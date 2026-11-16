@@ -1,0 +1,53 @@
+flowchart TB
+accTitle: 活動圖－畢業門檻狀態判定
+accDescr: 依適用年度逐項比較門檻規定與本人紀錄。缺少資料或規則未確認時標示待確認；只有資料完整且確定不足時才顯示未完成。資料庫讀取失敗則停止本次判定。
+
+start@{ shape: f-circ }
+load("`讀取適用門檻規定
+本人門檻紀錄與必要的修課資料`")
+readOk{"讀取成功？"}
+error("`顯示資料讀取失敗
+停止本次判定`")
+nextThreshold{"還有門檻項目？"}
+ruleKnown{"規定已確認？"}
+dataKnown{"紀錄完整且明確？"}
+pending("`標示待確認
+列出缺少的資料或待確認規定`")
+compare("`依該項規則比對
+狀態、修課完成情況或分類時數`")
+fulfilled{"符合門檻？"}
+completed("`標示已完成
+列出判定依據`")
+incomplete("`標示未完成
+列出尚缺時數或未達成項目`")
+summary("`顯示每項門檻與判定明細
+分別列出深耕學園各類時數`")
+finish@{ shape: fr-circ }
+
+thresholdMerge{" "}
+pendingMerge{" "}
+start --> load --> readOk
+readOk -->|否| error --> finish
+readOk -->|是| thresholdMerge --> nextThreshold
+nextThreshold -->|是| ruleKnown
+ruleKnown -->|否| pendingMerge
+ruleKnown -->|是| dataKnown
+dataKnown -->|否| pendingMerge --> pending --> thresholdMerge
+dataKnown -->|是| compare --> fulfilled
+fulfilled -->|是| completed --> thresholdMerge
+fulfilled -->|否| incomplete --> thresholdMerge
+nextThreshold -->|否| summary --> finish
+
+classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
+classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
+classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
+classDef success fill:#eaf6f3,stroke:#28796d,color:#123e38
+class readOk,nextThreshold,ruleKnown,dataKnown,fulfilled decision
+class error,pending,incomplete attention
+class completed,summary success
+
+classDef initial fill:#172c43,stroke:#172c43
+class start initial
+
+classDef merge fill:#ffffff,stroke:#788b9c
+class thresholdMerge,pendingMerge merge

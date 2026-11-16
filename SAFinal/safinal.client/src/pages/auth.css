@@ -1,0 +1,48 @@
+.au {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: var(--s-7) var(--s-4) var(--s-8);
+}
+.au h1 {
+    font-size: 1.75rem;
+    margin-bottom: var(--s-2);
+}
+.au-lede {
+    margin-bottom: var(--s-5);
+    color: var(--muted);
+}
+.au-form {
+    display: grid;
+    gap: var(--s-4);
+}
+.au-alt {
+    margin-top: var(--s-5);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+.au-stack {
+    display: grid;
+    gap: var(--s-3);
+}
+.au-dev {
+    display: grid;
+    gap: var(--s-2);
+    justify-items: start;
+    margin-top: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--r-md);
+    font-size: 0.875rem;
+}
+.au-dev-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+.au-ok-title {
+    font-size: 1.75rem;
+    margin-bottom: var(--s-3);
+}

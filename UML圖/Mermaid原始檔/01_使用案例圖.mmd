@@ -1,0 +1,54 @@
+usecase-beta
+direction LR
+accTitle: 長庚大學畢業學分與門檻檢視系統－使用案例圖
+accDescr: 學生以大學部學號註冊並完成學校信箱驗證後登入，可刪除自己的帳號；維護自己的基本資料、修課及門檻紀錄，再查詢畢業進度。另有兩個不需登入的輔助功能：詢問課業規定（由 LLM 服務依檢索到的法規條文產生回答）與預排課表（拖拉排課並檢查衝堂）。
+
+actor student("學生")
+actor llm("«系統» LLM 服務")
+actor mail("«系統» 寄信服務")
+
+systemBoundary graduationSystem["畢業進度檢視系統"]
+  register("註冊帳號")
+  verifyMail("驗證學校信箱")
+  login("登入系統")
+  deleteAccount("刪除帳號")
+  profile("設定基本資料")
+  enrollment("管理修課紀錄")
+  thresholdRecords("管理門檻紀錄")
+  creditProgress("查詢學分進度")
+  thresholdProgress("查詢畢業門檻")
+  creditCalculation("採計畢業學分")
+  requiredCheck("檢查必修要求")
+  askRegulation("詢問課業規定")
+  searchArticles("檢索法規條文")
+  planTimetable("預排課表")
+  clashCheck("檢查衝堂並置換")
+end
+
+student -- register
+student -- login
+student -- deleteAccount
+student -- profile
+student -- enrollment
+student -- thresholdRecords
+student -- creditProgress
+student -- thresholdProgress
+student -- askRegulation
+student -- planTimetable
+askRegulation -- llm
+verifyMail -- mail
+register ..> : include verifyMail
+creditProgress ..> : include creditCalculation
+creditProgress ..> : include requiredCheck
+askRegulation ..> : include searchArticles
+planTimetable ..> : include clashCheck
+
+classDef standard fill:#ffffff,stroke:#385879,color:#172c43
+classDef personal fill:#eef5fc,stroke:#416b95,color:#172c43
+classDef query fill:#eaf6f3,stroke:#28796d,color:#123e38
+classDef helper fill:#fdf6ea,stroke:#b5893b,color:#573c13
+class register,verifyMail,login,deleteAccount standard
+class profile,enrollment,thresholdRecords personal
+class creditProgress,thresholdProgress,creditCalculation,requiredCheck query
+class askRegulation,searchArticles,planTimetable,clashCheck helper
+style graduationSystem fill:#f8fafc,stroke:#7b91a8,color:#172c43

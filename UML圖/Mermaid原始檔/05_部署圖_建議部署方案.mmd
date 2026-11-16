@@ -1,0 +1,71 @@
+flowchart LR
+accTitle: 部署圖－React 與 ASP.NET Core Web API 建議方案
+accDescr: 學生的瀏覽器執行 React 前端，經 HTTPS 呼叫 ASP.NET Core Web API。API 使用 EF Core 存取 SQL Server，並讀取法規條文與開課資料檔；問答 API 另經 HTTPS 呼叫外部 LLM 服務；註冊時經寄信服務寄出學校信箱驗證信。開課資料由組員電腦上的擷取腳本從學校公開課程查詢取得。
+
+subgraph clientDevice ["«device» 學生電腦或手機"]
+  subgraph browserRuntime ["«executionEnvironment» 網頁瀏覽器"]
+    spa["`«artifact» React 前端（Vite 建置）
+畢業進度頁面
+課業諮詢聊天框
+預選排課週課表`"]
+    local["`«artifact» 瀏覽器本機儲存
+預排課表、對話紀錄`"]
+  end
+end
+
+subgraph applicationHost ["«device» 應用程式主機"]
+  subgraph applicationRuntime ["«executionEnvironment» ASP.NET Core"]
+    website["`«artifact» 畢業進度 Web API
+Identity 帳號驗證
+畢業進度計算服務
+問答 API 與法規檢索
+課程 API
+EF Core 資料存取`"]
+    files["`«artifact» 資料檔
+regulations.json
+courses-115-1.json`"]
+  end
+end
+
+subgraph databaseHost ["«device» 資料庫主機"]
+  subgraph databaseRuntime ["«executionEnvironment» SQL Server"]
+    database["`«artifact» 專題資料庫
+帳號與學生資料
+課程、規則與替代關係
+個人修課與門檻紀錄`"]
+  end
+end
+
+subgraph external ["外部服務"]
+  llm["`«device» LLM 服務
+Claude 或 OpenAI API`"]
+  mail["`«device» 寄信服務（SMTP）
+寄送驗證信到學校信箱`"]
+  catalog["`«device» 學校公開課程查詢
+catalog.cgu.edu.tw`"]
+end
+
+subgraph devMachine ["«device» 組員電腦"]
+  scripts["`«artifact» 資料擷取腳本
+fetch_courses.py
+build_regulations.py`"]
+end
+
+spa --- local
+spa <-->|HTTPS JSON| website
+website --- files
+website <-->|SQL 連線| database
+website <-->|HTTPS，金鑰只在後端| llm
+website -->|SMTP over TLS| mail
+scripts -->|新學期擷取一次| catalog
+scripts -.->|產生並部署| files
+
+classDef default fill:#ffffff,stroke:#385879,color:#172c43
+style clientDevice fill:#f3f7fb,stroke:#7890aa,color:#172c43
+style browserRuntime fill:#ffffff,stroke:#416b95,color:#172c43
+style applicationHost fill:#f0f8f5,stroke:#6b9b8d,color:#123e38
+style applicationRuntime fill:#ffffff,stroke:#28796d,color:#123e38
+style databaseHost fill:#f6f4fb,stroke:#9782ac,color:#47365e
+style databaseRuntime fill:#ffffff,stroke:#82669f,color:#47365e
+style external fill:#fdf6ea,stroke:#b5893b,color:#573c13
+style devMachine fill:#f6f6f6,stroke:#8a8a8a,color:#333333

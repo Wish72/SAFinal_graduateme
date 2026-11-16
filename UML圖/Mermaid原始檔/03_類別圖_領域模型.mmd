@@ -1,0 +1,174 @@
+classDiagram
+direction TB
+accTitle: 領域類別圖 v02－畢業進度檢視系統
+accDescr: 依第 3 週學習單修訂：每個類別補上操作，核心七個類別（學生、修課紀錄、課程、適用對照、畢業規則版本、學分要求、必修要求）以深色標示，並以附註寫出七條 { } 限制 C1～C7，分別對應 FR-03、BR-02、BR-03、BR-04、BR-05、BR-08、BR-09 與 T-09。屬性與關聯沿用 v01。
+
+class Student["學生 Student"] {
+  +string 學號
+  +string 姓名
+  +string 系所
+  +string 學制
+  +string 修讀方式（可空）
+  +string 分組（可空）
+  +int 入學年度
+  +string 帳號識別
+  +string 帳號狀態（待驗證／已啟用）
+  +datetime 驗證期限（可空）
+  +register(學號, 密碼)
+  +verifyEmail(權杖)
+  +updateProfile(基本資料)
+  +addEnrollment(課程, 學期, 狀態)
+  +deleteAccount(密碼)
+}
+class StudentIdDeptCode["學號系所代碼 StudentIdDeptCode"] {
+  +string 代碼（2 或 3 碼）
+  +string 系所
+  +string 學院
+  +lookup(學號) 系所與入學年度
+}
+class CurriculumAssignment["適用對照 CurriculumAssignment"] {
+  +string 系所
+  +string 學制
+  +string 修讀方式（可空）
+  +int 入學年度
+  +string 來源方式（正式公告／沿用）
+  +int 沿用自年度（可空）
+  +resolveFor(學生) 適用結果
+}
+class CurriculumVersion["畢業規則版本 CurriculumVersion"] {
+  +string 系所
+  +int 文件標示年度
+  +string 版本標籤
+  +date 修訂日期
+  +string 來源文件
+  +string 檔案雜湊
+  +string 版本狀態（現行／已取代）
+  +string 規則完整度（完整／僅必修）
+  +string 文字來源（原生文字／OCR）
+  +isCurrent() bool
+  +supersede(新版本)
+}
+class Course["課程 Course"] {
+  +string 課程代碼
+  +string 課程名稱
+  +decimal 學分
+  +isSameCourse(課程) bool
+}
+class Enrollment["修課紀錄 Enrollment"] {
+  +string 修課學期
+  +CourseStatus 修課狀態
+  +datetime 更新時間
+  +string 資料來源
+  +correct(學期, 狀態)
+  +isPassed() bool
+}
+class RequiredCourseRequirement["必修要求 RequiredCourseRequirement"] {
+  +string 要求編號
+  +string 完成條件
+  +string 適用分組（可空）
+  +checkCompletion(修課紀錄[]) 必修結果
+}
+class CourseSubstitutionRule["課程替代規則 CourseSubstitutionRule"] {
+  +string 適用條件
+  +string 來源依據
+  +bool 規則已確認
+  +appliesTo(修課紀錄) bool
+}
+class CreditRequirement["學分要求 CreditRequirement"] {
+  +string 學分類別
+  +decimal 最低學分
+  +decimal 採計上限
+  +string 子條件與重疊規定
+  +string 適用分組（可空）
+  +bool 規則已確認
+  +evaluate(修課紀錄[]) 學分結果
+}
+class CourseCreditRule["課程採計規則 CourseCreditRule"] {
+  +string 採計條件
+  +bool 規則已確認
+  +classify(修課紀錄) 學分類別
+}
+class ThresholdRequirement["畢業門檻要求 ThresholdRequirement"] {
+  +string 項目與分類
+  +string 判定標準
+  +string 來源依據
+  +bool 規則已確認
+  +evaluate(門檻紀錄[]) 門檻結果
+}
+class RegulationArticle["法規條文 RegulationArticle"] {
+  +string 規章編號
+  +string 法規名稱
+  +date 修正日期
+  +string 章（可空）
+  +int 條號
+  +string 引用標示
+  +string[] 主題標籤
+  +string 條文內容
+  +relevanceTo(問題) decimal
+}
+class CourseSection["開課班級 CourseSection"] {
+  +string 學期
+  +string 開課序號
+  +string 授課教師
+  +string 班別
+  +string 修別
+  +string 備註
+  +int 人數上限（可空）
+  +conflictsWith(開課班級) bool
+}
+class ClassMeeting["上課時段 ClassMeeting"] {
+  +int 星期
+  +int 起始節次
+  +int 結束節次
+  +overlaps(上課時段) bool
+}
+class PlannedTimetable["預排課表 PlannedTimetable"] {
+  +string 學期
+  +datetime 更新時間
+  +string 儲存位置（本人瀏覽器）
+  +place(開課班級) 被取代的班級[]
+  +undo()
+  +totalCredits() decimal
+}
+class StudentThresholdRecord["學生門檻紀錄 StudentThresholdRecord"] {
+  +decimal 數值或時數
+  +string 紀錄狀態
+  +date 發生日期
+  +string 資料來源
+  +correct(數值, 狀態, 日期)
+}
+
+CurriculumAssignment "0..1" -- "0..*" Student : 適用於
+CurriculumVersion "1" -- "0..*" CurriculumAssignment : 被指定或沿用
+StudentIdDeptCode "1" -- "0..*" Student : 入學系所（由學號判斷）
+Student "1" *-- "0..*" Enrollment : 擁有
+Course "1" -- "0..*" Enrollment : 實際修習
+CurriculumVersion "1" -- "0..*" RequiredCourseRequirement : 定義
+Course "1" -- "0..*" RequiredCourseRequirement : 原指定課程
+RequiredCourseRequirement "1" -- "0..*" CourseSubstitutionRule : 可用替代規則
+Course "1" -- "0..*" CourseSubstitutionRule : 替代課程
+CurriculumVersion "1" -- "0..*" CreditRequirement : 定義
+CreditRequirement "1" -- "0..*" CourseCreditRule : 採計依據
+Course "1" -- "0..*" CourseCreditRule : 可依不同年度分類
+CurriculumVersion "1" -- "0..*" ThresholdRequirement : 定義
+ThresholdRequirement "1" -- "0..*" StudentThresholdRecord : 對應紀錄
+Student "1" *-- "0..*" StudentThresholdRecord : 擁有
+Course "1" -- "0..*" CourseSection : 開設
+CourseSection "1" *-- "0..*" ClassMeeting : 上課時段
+PlannedTimetable "0..*" -- "0..*" CourseSection : 排入
+
+note for Enrollment "C1 {（學生, 課程, 修課學期）唯一}<br/>FR-03、T-02"
+note for CreditRequirement "C2 {系選修 ＝ 本系選修 ＋ min(他系選修, 12)；<br/>通識、體育、全民國防不計入他系 12 學分}　BR-02<br/>C5 {規則已確認 ＝ false ⇒ 判定 ＝ 待確認}　BR-03"
+note for CurriculumAssignment "C3 {每組（系所, 學制, 修讀方式, 入學年度）<br/>只對應一份版本，且版本狀態 ＝ 現行}<br/>BR-04、BR-05①"
+note for Student "C4 {學號 唯一 ∧ 學號符合 B＋7 碼<br/>∧ 系所代碼 ∈ 學號系所代碼}　BR-08、BR-09①<br/>C6 {帳號狀態 ＝ 待驗證 ∧ 現在 ＞ 驗證期限<br/>⇒ 帳號可刪除}　BR-09③"
+note for StudentThresholdRecord "C7 {數值或時數 ＝ 空值 ∨ 數值或時數 ≥ 0}<br/>FR-07、T-09"
+
+
+
+style Student fill:#dce9f7,stroke:#1f4e79,stroke-width:3px
+style Enrollment fill:#dce9f7,stroke:#1f4e79,stroke-width:3px
+style Course fill:#dce9f7,stroke:#1f4e79,stroke-width:3px
+style CurriculumAssignment fill:#dce9f7,stroke:#1f4e79,stroke-width:3px
+style CurriculumVersion fill:#dce9f7,stroke:#1f4e79,stroke-width:3px
+style CreditRequirement fill:#dce9f7,stroke:#1f4e79,stroke-width:3px
+style RequiredCourseRequirement fill:#dce9f7,stroke:#1f4e79,stroke-width:3px

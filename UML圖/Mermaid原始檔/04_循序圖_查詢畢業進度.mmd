@@ -1,0 +1,42 @@
+sequenceDiagram
+accTitle: 循序圖－查詢畢業進度
+accDescr: 以登入身分取得本人識別，載入完整的規則與紀錄後，計算學分、檢查必修與門檻，再回傳可解釋的結果。讀取失敗或無適用版本時回傳明確錯誤。
+autonumber
+
+actor student as 學生
+participant ui as 進度頁面
+participant controller as 查詢控制器
+participant service as 畢業進度計算服務
+participant data as 資料存取層
+participant database@{ "type": "database" } as 專題資料庫
+
+student->>ui: 點選查詢畢業進度
+ui->>controller: 送出查詢請求
+controller->>controller: 驗證登入與本人識別
+alt 尚未登入
+  controller-->>ui: 導向登入頁面
+  ui-->>student: 請先登入
+else 已登入
+  controller->>service: 請求計算本人進度
+  activate service
+  service->>data: 讀取本人、適用版本與所需紀錄
+  activate data
+  data->>database: 查詢規則、修課及門檻資料
+  database-->>data: 完整資料集或讀取錯誤
+  data-->>service: 回傳讀取結果
+  deactivate data
+  alt 資料讀取失敗
+    service-->>controller: 回傳錯誤，不產生部分結果
+  else 沒有適用規則版本
+    service-->>controller: 回傳尚未支援此系所或年度
+  else 可以判定
+    service->>service: 計算學分：去重與上限
+    service->>service: 比對必修與已確認替代
+    service->>service: 逐項檢查畢業門檻
+    service->>service: 整理完成與待確認明細
+    service-->>controller: 回傳畢業進度結果
+  end
+  deactivate service
+  controller-->>ui: 回傳進度畫面或明確錯誤訊息
+  ui-->>student: 顯示結果與可查看的判定明細
+end

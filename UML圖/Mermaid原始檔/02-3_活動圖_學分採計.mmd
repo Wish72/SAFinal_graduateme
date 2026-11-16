@@ -1,0 +1,67 @@
+flowchart TB
+accTitle: 活動圖－畢業學分採計
+accDescr: 依登入學生的年度規則判定每筆修課紀錄，區分已通過、未通過、修習中及待確認。可採計紀錄需去重並套用分類及上限規則，部分規則不明時只顯示已確認學分與待確認項目。
+
+start@{ shape: f-circ }
+load("`取得本人修課紀錄
+與適用年度的學分採計規則`")
+readOk{"讀取成功？"}
+readError("`顯示讀取失敗
+不產生本次計算結果`")
+versionOk{"有適用版本？"}
+unsupported("顯示不支援此系所或年度")
+nextRecord{"還有修課紀錄？"}
+status{"修課狀態？"}
+inProgress("`列為修習中
+不列入已完成學分`")
+failed("`保留未通過紀錄
+不列入已完成學分`")
+unknown("`列為待確認
+不列入已確認學分`")
+eligibility{"採計規則已確認？"}
+eligible{"符合採計條件？"}
+excluded("記錄不採計原因")
+candidate("加入可採計候選清單")
+applyRules("`依規則處理重修與重複採計
+套用分類、上限及重疊條件`")
+aggregate("`計算各類已確認學分與尚缺學分
+總學分依規定去重，不直接相加重疊分類`")
+uncertain{"尚有待確認項目？"}
+partial("`顯示已確認學分及待確認項目
+受影響類別不宣告確定完成`")
+complete("顯示各類要求、已完成與尚缺學分")
+finish@{ shape: fr-circ }
+
+recordMerge{" "}
+unknownMerge{" "}
+start --> load --> readOk
+readOk -->|否| readError --> finish
+readOk -->|是| versionOk
+versionOk -->|否| unsupported --> finish
+versionOk -->|是| recordMerge --> nextRecord
+nextRecord -->|是| status
+status -->|修習中| inProgress --> recordMerge
+status -->|未通過| failed --> recordMerge
+status -->|尚未確認| unknownMerge
+status -->|已通過| eligibility
+eligibility -->|否| unknownMerge --> unknown --> recordMerge
+eligibility -->|是| eligible
+eligible -->|否| excluded --> recordMerge
+eligible -->|是| candidate --> recordMerge
+nextRecord -->|否| applyRules --> aggregate --> uncertain
+uncertain -->|是| partial --> finish
+uncertain -->|否| complete --> finish
+
+classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
+classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
+classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
+classDef success fill:#eaf6f3,stroke:#28796d,color:#123e38
+class readOk,versionOk,nextRecord,status,eligibility,eligible,uncertain decision
+class readError,unsupported,unknown,partial attention
+class candidate,aggregate,complete success
+
+classDef initial fill:#172c43,stroke:#172c43
+class start initial
+
+classDef merge fill:#ffffff,stroke:#788b9c
+class recordMerge,unknownMerge merge

@@ -1,0 +1,65 @@
+flowchart TB
+accTitle: 活動圖－註冊帳號與學校信箱驗證
+accDescr: 學生輸入學號與密碼註冊。系統檢查學號格式與系所代碼，並確認這個學號沒有已啟用的帳號；接著建立待驗證帳號，寄驗證信到學校信箱。學生在 24 小時內點連結才啟用帳號，逾時未驗證的帳號會被刪除，學號可以重新註冊。
+
+  start@{ shape: f-circ }
+  input("輸入學號、密碼與確認密碼")
+  format{"`學號符合 B＋7 碼
+且系所代碼存在？`"}
+  formatError("`顯示「請輸入長庚大學部學號」
+不建立帳號`")
+  exists{"這個學號已有帳號？"}
+  activeCheck{"該帳號已啟用？"}
+  taken("`顯示「此學號已註冊」
+提供忘記密碼連結`")
+  expired{"待驗證帳號已超過 24 小時？"}
+  removeOld("刪除逾時的待驗證帳號")
+  stillPending("`顯示「驗證信已寄出」
+可重寄驗證信`")
+  create("`建立待驗證帳號
+（資料庫學號唯一限制）`")
+  dup{"同時註冊造成重複？"}
+  send("寄驗證連結到「學號＠學校信箱」")
+  openLink("到學校信箱點驗證連結")
+  inTime{"連結在 24 小時內且未使用？"}
+  linkExpired("`顯示「連結已失效」
+可重新註冊或重寄`")
+  activate("`啟用帳號
+依學號預填系所與入學年度`")
+  done("導向登入頁")
+  finish@{ shape: fr-circ }
+
+inputMerge{" "}
+freshMerge{" "}
+takenMerge{" "}
+start --> inputMerge --> input --> format
+format -->|否| formatError --> inputMerge
+format -->|是| exists
+exists -->|否| freshMerge
+exists -->|是| activeCheck
+activeCheck -->|是| takenMerge --> taken --> finish
+activeCheck -->|否| expired
+expired -->|否| stillPending --> finish
+expired -->|是| removeOld --> freshMerge
+freshMerge --> create --> dup
+dup -->|是| takenMerge
+dup -->|否| send --> openLink --> inTime
+inTime -->|否| linkExpired --> finish
+inTime -->|是| activate --> done --> finish
+
+classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
+classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
+classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
+classDef success fill:#eaf6f3,stroke:#28796d,color:#123e38
+class format,exists,activeCheck,expired,dup,inTime decision
+class formatError,taken,stillPending,linkExpired attention
+class activate success
+
+classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
+class input,openLink studentAction
+
+classDef initial fill:#172c43,stroke:#172c43
+class start initial
+
+classDef merge fill:#ffffff,stroke:#788b9c
+class inputMerge,freshMerge,takenMerge merge

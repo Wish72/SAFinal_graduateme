@@ -1,0 +1,42 @@
+schema: spec-driven
+
+context: |
+  Write all artifacts in Traditional Chinese (zh-TW); keep OpenSpec keywords
+  (SHALL/MUST, WHEN/THEN, section headers) in English so validation works.
+  Requirement IDs FR-xx / BR-xx / QR-xx / T-xx refer to
+  SAD_W2_Student_Workbook_需求規格與流程建模_完整版.md at the repo root; cite them
+  in specs and tasks so traceability to the course workbook is kept.
+  The application lives in SAFinal/ (ASP.NET Core 8 API + React client);
+  SAFinal/docs/ARCHITECTURE.md is the API contract and must be updated in the
+  same change whenever an API shape changes.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

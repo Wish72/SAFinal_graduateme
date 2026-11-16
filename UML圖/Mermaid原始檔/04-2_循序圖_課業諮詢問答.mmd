@@ -1,0 +1,43 @@
+sequenceDiagram
+accTitle: 循序圖－課業諮詢問答
+accDescr: 聊天框把問題送到問答控制器；控制器先限流，再由法規檢索服務從法規條文檔挑出相關條文。相關度不足時直接回覆查不到；足夠時組成只含條文的提示詞，呼叫外部 LLM 服務，檢查引用條號後回傳回答與出處。
+autonumber
+
+actor student as 學生
+participant widget as 聊天框（React）
+participant controller as 問答控制器
+participant search as 法規檢索服務
+participant articles as regulations.json
+participant llm as «外部» LLM 服務
+
+student->>widget: 輸入課業規定問題
+widget->>controller: POST /api/chat（問題）
+controller->>controller: 檢查同一來源的發問次數
+alt 超過每分鐘 20 則或每天 100 則
+  controller-->>widget: 429 發問太頻繁
+  widget-->>student: 請稍後再試
+else 未超過
+  controller->>search: 檢索相關條文
+  activate search
+  search->>articles: 讀取條文（啟動時載入）
+  articles-->>search: 89 條條文
+  search->>search: 關鍵字與主題標籤計分，取前幾條
+  search-->>controller: 候選條文與最高分
+  deactivate search
+  alt 查無相關條文或問題與規定無關
+    controller-->>widget: 查不到，列出洽詢單位
+  else 有相關條文
+    controller->>controller: 組成提示詞：只依條文、附出處、學則優先
+    controller->>llm: 送出提示詞（金鑰只在後端）
+    activate llm
+    llm-->>controller: 回答文字或錯誤
+    deactivate llm
+    alt LLM 呼叫失敗
+      controller-->>widget: 暫時無法回答
+    else 呼叫成功
+      controller->>controller: 檢查引用條號都在候選條文中
+      controller-->>widget: 回答、出處、法規修正日期
+    end
+  end
+  widget-->>student: 顯示回答與免責聲明
+end

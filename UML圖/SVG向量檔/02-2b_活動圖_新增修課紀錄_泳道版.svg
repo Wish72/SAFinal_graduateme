@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1250" width="1140" height="1250" role="img"
+ aria-label="活動圖－新增修課紀錄（泳道版）">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d7186"/></marker>
+<style>text{font-family:"Microsoft JhengHei",sans-serif;font-size:16px;fill:#172c43}
+.lane{font-size:19px;font-weight:700} .guard{font-size:15px;fill:#573c13;font-weight:600}</style></defs>
+<rect x="1" y="1" width="469" height="1248" fill="#f8fafc" stroke="#7b91a8" stroke-width="1.5"/>
+<rect x="470" y="1" width="669" height="1248" fill="#f3f7fb" stroke="#416b95" stroke-width="1.5"/>
+<rect x="1" y="1" width="469" height="44" fill="#e4ebf2" stroke="#7b91a8" stroke-width="1.5"/>
+<rect x="470" y="1" width="669" height="44" fill="#dce8f4" stroke="#416b95" stroke-width="1.5"/>
+<text x="235.0" y="24" text-anchor="middle" dominant-baseline="middle" class="lane">學生</text>
+<text x="805.0" y="24" text-anchor="middle" dominant-baseline="middle" class="lane">系統</text>
+<circle cx="235" cy="80" r="11" fill="#172c43"/>
+<rect x="110.0" y="118.0" width="250" height="44" rx="12" fill="#ffffff" stroke="#788b9c" stroke-width="1.6"/>
+<text x="235" y="140" text-anchor="middle" dominant-baseline="middle">1. 開啟我的修課紀錄</text>
+<rect x="535.0" y="193.0" width="250" height="44" rx="12" fill="#eef5fc" stroke="#416b95" stroke-width="1.6"/>
+<text x="660" y="215" text-anchor="middle" dominant-baseline="middle">1. 以登入身分載入本人紀錄</text>
+<rect x="110.0" y="268.0" width="250" height="44" rx="12" fill="#ffffff" stroke="#788b9c" stroke-width="1.6"/>
+<text x="235" y="290" text-anchor="middle" dominant-baseline="middle">2. 按「新增」</text>
+<polygon points="235,340.0 255.0,360 235,380.0 215.0,360" fill="#ffffff" stroke="#788b9c" stroke-width="1.6"/>
+<rect x="110.0" y="402.0" width="250" height="66" rx="12" fill="#ffffff" stroke="#788b9c" stroke-width="1.6"/>
+<text x="235" y="424" text-anchor="middle" dominant-baseline="middle">2. 選擇課程、修課學期</text>
+<text x="235" y="446" text-anchor="middle" dominant-baseline="middle">與修課狀態</text>
+<polygon points="235,488.0 340.0,525 235,562.0 130.0,525" fill="#fff7e7" stroke="#b5893b" stroke-width="1.6"/>
+<text x="235" y="525" text-anchor="middle" dominant-baseline="middle" fill="#573c13">3. 送出或取消？</text>
+<rect x="880.0" y="492.0" width="220" height="66" rx="12" fill="#fff1ed" stroke="#b56950" stroke-width="1.6"/>
+<text x="990" y="514" text-anchor="middle" dominant-baseline="middle">E4. 關閉表單、不送出</text>
+<text x="990" y="536" text-anchor="middle" dominant-baseline="middle">不產生任何紀錄</text>
+<circle cx="990" cy="587" r="13" fill="#fff" stroke="#172c43" stroke-width="2"/>
+<circle cx="990" cy="587" r="7" fill="#172c43"/>
+<polygon points="660,593.0 775.0,630 660,667.0 545.0,630" fill="#fff7e7" stroke="#b5893b" stroke-width="1.6"/>
+<text x="660" y="630" text-anchor="middle" dominant-baseline="middle" fill="#573c13">4. 必填欄位齊全？</text>
+<rect x="880.0" y="608.0" width="220" height="44" rx="12" fill="#fff1ed" stroke="#b56950" stroke-width="1.6"/>
+<text x="990" y="630" text-anchor="middle" dominant-baseline="middle">E2. 標出缺少的欄位</text>
+<polygon points="660,700.0 795.0,740 660,780.0 525.0,740" fill="#fff7e7" stroke="#b5893b" stroke-width="1.6"/>
+<text x="660" y="740" text-anchor="middle" dominant-baseline="middle" fill="#573c13">4. 同課同學期已有紀錄？</text>
+<rect x="880.0" y="707.0" width="220" height="66" rx="12" fill="#fff1ed" stroke="#b56950" stroke-width="1.6"/>
+<text x="990" y="729" text-anchor="middle" dominant-baseline="middle">E1. 顯示「同課程同學期</text>
+<text x="990" y="751" text-anchor="middle" dominant-baseline="middle">已有紀錄」，筆數不變</text>
+<rect x="535.0" y="818.0" width="250" height="44" rx="12" fill="#eef5fc" stroke="#416b95" stroke-width="1.6"/>
+<text x="660" y="840" text-anchor="middle" dominant-baseline="middle">5. 儲存紀錄（屬於登入者）</text>
+<polygon points="660,893.0 765.0,930 660,967.0 555.0,930" fill="#fff7e7" stroke="#b5893b" stroke-width="1.6"/>
+<text x="660" y="930" text-anchor="middle" dominant-baseline="middle" fill="#573c13">儲存成功？</text>
+<rect x="880.0" y="897.0" width="220" height="66" rx="12" fill="#fff1ed" stroke="#b56950" stroke-width="1.6"/>
+<text x="990" y="919" text-anchor="middle" dominant-baseline="middle">E3. 顯示「儲存失敗」</text>
+<text x="990" y="941" text-anchor="middle" dominant-baseline="middle">保留原有資料</text>
+<circle cx="990" cy="1002" r="13" fill="#fff" stroke="#172c43" stroke-width="2"/>
+<circle cx="990" cy="1002" r="7" fill="#172c43"/>
+<rect x="535.0" y="1003.0" width="250" height="44" rx="12" fill="#eaf6f3" stroke="#28796d" stroke-width="1.6"/>
+<text x="660" y="1025" text-anchor="middle" dominant-baseline="middle">5. 重新計算學分與必修進度</text>
+<rect x="110.0" y="1088.0" width="250" height="44" rx="12" fill="#ffffff" stroke="#788b9c" stroke-width="1.6"/>
+<text x="235" y="1110" text-anchor="middle" dominant-baseline="middle">6. 查看更新後的列表與進度</text>
+<circle cx="235" cy="1185" r="13" fill="#fff" stroke="#172c43" stroke-width="2"/>
+<circle cx="235" cy="1185" r="7" fill="#172c43"/>
+<path d="M235,91 L235,118" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M360,140 L660,140 L660,193" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M660,237 L660,290 L360,290" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M235,312 L235,340" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M235,380 L235,402" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M235,468 L235,488" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M340,525 L880,525" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="355" y="515" text-anchor="start" class="guard">〔取消〕</text>
+<path d="M990,558 L990,574" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M235,562 L235,630 L545,630" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="247" y="620" text-anchor="start" class="guard">〔送出〕</text>
+<path d="M775,630 L880,630" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="782" y="620" text-anchor="start" class="guard">〔否〕</text>
+<path d="M660,667 L660,700" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="670" y="692" text-anchor="start" class="guard">〔是〕</text>
+<path d="M795,740 L880,740" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="800" y="730" text-anchor="start" class="guard">〔是〕</text>
+<path d="M660,780 L660,818" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="670" y="802" text-anchor="start" class="guard">〔否〕</text>
+<path d="M1100,630 L1118,630 L1118,360 L255,360" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="1108" y="350" text-anchor="end" class="guard">回到步驟 2 修正</text>
+<path d="M1100,740 L1118,740 L1118,632" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M660,862 L660,893" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M765,930 L880,930" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="772" y="920" text-anchor="start" class="guard">〔否〕</text>
+<path d="M990,963 L990,989" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M660,967 L660,1003" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="670" y="990" text-anchor="start" class="guard">〔是〕</text>
+<path d="M660,1047 L660,1110 L360,1110" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M235,1132 L235,1172" fill="none" stroke="#5d7186" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

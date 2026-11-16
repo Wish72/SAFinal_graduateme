@@ -1,0 +1,71 @@
+flowchart TB
+accTitle: 活動圖－登入與基本資料設定
+accDescr: 學生以學號登入，帳號尚未完成學校信箱驗證時不能登入。登入後設定系所、學制、入學年度（系所與年度由學號預填，可修改），必要時選擇修讀方式與分組。系統依這些資料尋找適用對照：未選修讀方式時結果全部待確認；找不到對照時不判定；找到時連結正式公告或沿用的現行版本，並標示規則完整度、文字來源與分組造成的待確認項目。
+
+  start@{ shape: f-circ }
+  credentials("輸入學號與密碼")
+  profileInput("`首次使用或需要更正時
+確認學號預填的系所與入學年度
+（轉系可修改），選擇學制
+需要時選擇修讀方式與分組`")
+  dashboard("進入個人進度頁面")
+  finish@{ shape: fr-circ }
+  authenticate("驗證帳號與密碼")
+  validLogin{"驗證通過？"}
+  loginError("顯示帳號或密碼錯誤")
+  verified{"帳號已完成
+信箱驗證？"}
+  verifyHint("`顯示「請先到學校信箱完成驗證」
+可重寄驗證信`")
+  session("建立登入狀態並取得本人識別")
+  needsProfile{"需設定基本資料？"}
+  save("儲存基本資料")
+  modeMissing{"須選修讀方式
+但尚未選擇？"}
+  modePending("`暫不連結規則版本
+進度結果全部標示待確認`")
+  lookup("`依系所＋學制＋修讀方式＋入學年度
+尋找適用對照`")
+  found{"找到適用對照？"}
+  unsupported("`顯示尚未支援此系所或年度
+保留資料，暫不判定進度`")
+  source{"來源方式？"}
+  inherited("`標示「沿用自某年度」
+提醒系方未公告此年度`")
+  attach("`連結現行規則版本
+依規則完整度、文字來源與分組
+標示待確認項目`")
+
+credentialMerge{" "}
+sourceMerge{" "}
+profileMerge{" "}
+start --> credentialMerge --> credentials --> authenticate --> validLogin
+validLogin -->|否| loginError --> credentialMerge
+validLogin -->|是| verified
+verified -->|否| verifyHint --> credentialMerge
+verified -->|是| session --> needsProfile
+needsProfile -->|是| profileInput --> save --> modeMissing
+needsProfile -->|否| profileMerge
+modeMissing -->|是| modePending --> profileMerge
+modeMissing -->|否| lookup --> found
+found -->|否| unsupported --> finish
+found -->|是| source
+source -->|正式公告| sourceMerge
+source -->|沿用| inherited --> sourceMerge
+sourceMerge --> attach --> profileMerge --> dashboard
+dashboard --> finish
+
+classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
+classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
+classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
+class validLogin,verified,needsProfile,modeMissing,found,source decision
+class loginError,verifyHint,unsupported,modePending,inherited attention
+
+classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
+class credentials,profileInput,dashboard studentAction
+
+classDef initial fill:#172c43,stroke:#172c43
+class start initial
+
+classDef merge fill:#ffffff,stroke:#788b9c
+class credentialMerge,sourceMerge,profileMerge merge

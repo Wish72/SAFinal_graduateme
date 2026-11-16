@@ -1,0 +1,489 @@
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
+using Microsoft.EntityFrameworkCore;
+using SAFinal.Server.Models;
+
+namespace SAFinal.Server.Services.Seeding;
+
+/// <summary>
+/// 啟動時 Migrate 並匯入種子資料（ARCHITECTURE 第 2 節）。每一類「資料表為空才匯入」，可重複執行；
+/// 每一類各自在一個交易內，失敗時只還原該類並記錄錯誤。
+/// </summary>
+public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfiguration config, ILogger<DbSeeder> log)
+{
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
+    {
+        Converters = { new JsonStringEnumConverter() },
+        NumberHandling = JsonNumberHandling.AllowReadingFromString,
+    };
+
+    private string SeedDir => Path.GetFullPath(Path.Combine(env.ContentRootPath, config["Seed:Directory"] ?? Path.Combine("Data", "Seed")));
+    private string CoursesFile => Path.Combine(env.ContentRootPath, "Data", "courses-latest.json");
+
+    public static async Task RunAsync(IServiceProvider services)
+    {
+        using var scope = services.CreateScope();
+        await scope.ServiceProvider.GetRequiredService<DbSeeder>().RunAsync();
+    }
+
+    public async Task RunAsync()
+    {
+        await db.Database.MigrateAsync();
+
+        await Step("學號系所代碼", () => db.StudentIdDeptCodes.AnyAsync(), SeedDeptCodesAsync);
+        await Step("科目表版本與適用對照", () => db.CurriculumVersions.AnyAsync(), SeedCurriculumAsync);
+        // 資管規則：版本已存在但還沒有任何學分要求時才匯入，檔案晚出現也能在下次啟動補上
+        await Step("資管系規則", () => db.CreditRequirements.AnyAsync(r => r.CurriculumVersion.Department == ImDepartment), SeedImRulesAsync);
+        await Step("法規條文", () => db.RegulationArticles.AnyAsync(), SeedRegulationsAsync);
+        await Step("開課班級", () => db.CourseSections.AnyAsync(), SeedCourseSectionsAsync);
+    }
+
+    private async Task Step(string name, Func<Task<bool>> alreadySeeded, Func<Task<string?>> seed)
+    {
+        try
+        {
+            if (await alreadySeeded()) { log.LogInformation("種子資料「{Name}」已存在，略過", name); return; }
+            await using var tx = await db.Database.BeginTransactionAsync();
+            var summary = await seed();
+            if (summary is null) { await tx.RollbackAsync(); return; }
+            await tx.CommitAsync();
+            log.LogInformation("種子資料「{Name}」匯入完成：{Summary}", name, summary);
+        }
+        catch (Exception ex)
+        {
+            db.ChangeTracker.Clear();
+            log.LogError(ex, "種子資料「{Name}」匯入失敗，已還原該類", name);
+        }
+        finally
+        {
+            db.ChangeTracker.Clear();
+        }
+    }
+
+    private async Task<T?> ReadAsync<T>(string path) where T : class
+    {
+        if (!File.Exists(path)) return null;
+        await using var fs = File.OpenRead(path);
+        return await JsonSerializer.DeserializeAsync<T>(fs, Json);
+    }
+
+    #region 學號系所代碼
+
+    private sealed record DeptCodeFile([property: JsonPropertyName("代碼")] List<DeptCodeItem> Codes);
+    private sealed record DeptCodeItem(
+        [property: JsonPropertyName("代碼")] string Code,
+        [property: JsonPropertyName("系所")] string Department,
+        [property: JsonPropertyName("學院")] string College,
+        [property: JsonPropertyName("備註")] string? Note);
+
+    private async Task<string?> SeedDeptCodesAsync()
+    {
+        var path = Path.Combine(SeedDir, "student-id-dept-codes.json");
+        var file = await ReadAsync<DeptCodeFile>(path);
+        if (file is null) { log.LogWarning("找不到 {Path}，略過學號系所代碼", path); return null; }
+        db.StudentIdDeptCodes.AddRange(file.Codes.Select(c => new StudentIdDeptCode
+        {
+            Code = c.Code, Department = c.Department, College = c.College, Note = c.Note,
+        }));
+        await db.SaveChangesAsync();
+        return $"{file.Codes.Count} 筆";
+    }
+
+    #endregion
+
+    #region 科目表版本與適用對照（BR-04、BR-05；規則見 ARCHITECTURE 2.1）
+
+    private sealed class SourceRecord
+    {
+        [JsonPropertyName("admission_year_roc")] public int AdmissionYear { get; set; }
+        [JsonPropertyName("variant")] public string? Variant { get; set; }
+        [JsonPropertyName("college")] public string College { get; set; } = "";
+        [JsonPropertyName("department")] public string Department { get; set; } = "";
+        [JsonPropertyName("source_type")] public string? SourceType { get; set; }
+        [JsonPropertyName("inherited_from_year")] public int? InheritedFromYear { get; set; }
+        [JsonPropertyName("source_url")] public string? SourceUrl { get; set; }
+        [JsonPropertyName("file_path")] public string? FilePath { get; set; }
+        [JsonPropertyName("sha256")] public string? Sha256 { get; set; }
+        [JsonPropertyName("text_layer")] public string? TextLayer { get; set; }
+    }
+
+    private static readonly string[] StudyModes = ["單主修", "雙主修"];
+    private static readonly string[] Tracks = ["化學工程組", "材料工程組"];
+    private const string PostBachelor = "學士後";
+
+    [GeneratedRegex(@"^(\d{3})\.(\d{1,2})\.(\d{1,2})")]
+    private static partial Regex RevisionPattern();
+
+    private async Task<string?> SeedCurriculumAsync()
+    {
+        var path = Path.Combine(SeedDir, "curriculum-sources.json");
+        var records = await ReadAsync<List<SourceRecord>>(path);
+        if (records is null) { log.LogWarning("找不到 {Path}，略過科目表版本", path); return null; }
+
+        // 沒有 text_layer（來源紀錄為空值或空字串）＝系方未公告、沒有檔案 → 不建版本，改建沿用對照
+        static bool HasFile(SourceRecord r) =>
+            !string.IsNullOrEmpty(r.TextLayer) && !string.IsNullOrEmpty(r.SourceUrl) && r.SourceType != "沿用";
+
+        var versions = new List<(SourceRecord Rec, CurriculumVersion Version)>();
+        foreach (var r in records.Where(HasFile))
+        {
+            var (dept, program) = r.Department.EndsWith("（學士後）", StringComparison.Ordinal) || r.Variant == PostBachelor
+                ? (r.Department.Replace("（學士後）", ""), PostBachelor)
+                : (r.Department, "學士班");
+            var label = r.Variant is not null && !StudyModes.Contains(r.Variant) && !Tracks.Contains(r.Variant) && r.Variant != PostBachelor
+                ? r.Variant : null;
+            DateOnly? revised = null;
+            if (label is not null && RevisionPattern().Match(label) is { Success: true } m)
+                revised = new DateOnly(int.Parse(m.Groups[1].Value) + 1911, int.Parse(m.Groups[2].Value), int.Parse(m.Groups[3].Value));
+
+            versions.Add((r, new CurriculumVersion
+            {
+                Department = dept,
+                College = r.College,
+                Program = program,
+                StudyMode = r.Variant is not null && StudyModes.Contains(r.Variant) ? r.Variant : null,
+                Track = r.Variant is not null && Tracks.Contains(r.Variant) ? r.Variant : null,
+                DocumentYear = r.AdmissionYear,
+                VersionLabel = label,
+                RevisedOn = revised,
+                SourceFile = (r.FilePath ?? "").Replace('\\', '/'),
+                SourceUrl = r.SourceUrl,
+                FileHash = r.Sha256,
+                Status = VersionStatus.Current,
+                // BR-05②：醫學系官網只公告必修
+                Completeness = dept == "醫學系" ? Completeness.RequiredOnly : Completeness.Full,
+                // BR-05③：不是 ok 的文字層一律視為 OCR
+                TextSource = r.TextLayer == "ok" ? TextSource.Native : TextSource.Ocr,
+                RulesConfirmed = false,
+            }));
+        }
+
+        // BR-05①：同系所＋學制＋修讀方式＋分組＋年度有多份時，修訂日最新的為 Current，其餘 Superseded
+        foreach (var g in versions.Select(v => v.Version)
+                     .GroupBy(v => (v.Department, v.Program, v.StudyMode, v.Track, v.DocumentYear)).Where(g => g.Count() > 1))
+        {
+            var newest = g.OrderByDescending(v => v.RevisedOn).First();
+            foreach (var v in g.Where(v => v != newest)) v.Status = VersionStatus.Superseded;
+        }
+        db.CurriculumVersions.AddRange(versions.Select(v => v.Version));
+        await db.SaveChangesAsync();
+
+        // 對照：只指向全系表（Track 為空）的 Current 版本；化材 114 分組表不建對照
+        var current = versions.Select(v => v.Version)
+            .Where(v => v.Track is null && v.Status == VersionStatus.Current)
+            .ToDictionary(v => (v.Department, v.Program, v.StudyMode, v.DocumentYear));
+        var assignments = new List<CurriculumAssignment>();
+        foreach (var r in records.Where(r => r.Variant is null || !Tracks.Contains(r.Variant)))
+        {
+            var program = r.Variant == PostBachelor ? PostBachelor : "學士班";
+            var dept = r.Department.Replace("（學士後）", "");
+            var mode = r.Variant is not null && StudyModes.Contains(r.Variant) ? r.Variant : null;
+
+            if (HasFile(r))
+            {
+                // 職能 114 有兩份：只有 Current 那份建對照（Superseded 不參與計算）
+                if (!current.TryGetValue((dept, program, mode, r.AdmissionYear), out var v)) continue;
+                if (assignments.Any(a => a.Department == dept && a.Program == program && a.StudyMode == mode && a.AdmissionYear == r.AdmissionYear)) continue;
+                assignments.Add(new CurriculumAssignment
+                {
+                    Department = dept, Program = program, StudyMode = mode, AdmissionYear = r.AdmissionYear,
+                    Source = AssignmentSource.Official, CurriculumVersion = v,
+                });
+            }
+            else
+            {
+                // 沿用：指向被沿用年度的現行全系版本（BR-04②）
+                var from = r.InheritedFromYear ?? throw new InvalidOperationException($"{r.Department} {r.AdmissionYear} 沒有檔案也沒有沿用年度");
+                var v = current[(dept, program, mode, from)];
+                assignments.Add(new CurriculumAssignment
+                {
+                    Department = dept, Program = program, StudyMode = mode, AdmissionYear = r.AdmissionYear,
+                    Source = AssignmentSource.CarriedOver, CarriedOverFromYear = from, CurriculumVersion = v,
+                });
+            }
+        }
+        db.CurriculumAssignments.AddRange(assignments);
+        await db.SaveChangesAsync();
+
+        return $"版本 {versions.Count} 份（Superseded {versions.Count(v => v.Version.Status == VersionStatus.Superseded)}），" +
+               $"對照 {assignments.Count} 筆（沿用 {assignments.Count(a => a.Source == AssignmentSource.CarriedOver)}）";
+    }
+
+    #endregion
+
+    #region 資管系規則（curriculum-im.json）
+
+    private const string ImDepartment = "資訊管理學系";
+    private const string CollegeElectivePending = "管院共構選修是否列入本系選修，待系辦確認";
+
+    private sealed class ImFile
+    {
+        public string Department { get; set; } = ImDepartment;
+        public List<ImVersion> Versions { get; set; } = [];
+    }
+
+    private sealed class ImVersion
+    {
+        public int DocumentYear { get; set; }
+        public List<ImCredit> CreditRequirements { get; set; } = [];
+        public List<ImRequired> RequiredCourses { get; set; } = [];
+        public List<ImElective> Electives { get; set; } = [];
+        public List<ImElective> CollegeElectives { get; set; } = [];
+        public List<ImThreshold> Thresholds { get; set; } = [];
+    }
+
+    private sealed class ImCredit
+    {
+        public string Category { get; set; } = "";
+        public string Name { get; set; } = "";
+        public decimal MinCredits { get; set; }
+        public decimal? InDeptMinCredits { get; set; }
+        public decimal? OtherDeptCap { get; set; }
+        public string? Notes { get; set; }
+        public bool RuleConfirmed { get; set; } = true;
+        public string? PendingReason { get; set; }
+    }
+
+    private sealed class ImRequired
+    {
+        public string Code { get; set; } = "";
+        public string Category { get; set; } = "";
+        public string Name { get; set; } = "";
+        public decimal Credits { get; set; }
+        public string? ListedTerm { get; set; }
+    }
+
+    private sealed class ImElective
+    {
+        public string Name { get; set; } = "";
+        public decimal Credits { get; set; }
+        public string? Domain { get; set; }
+        public string? ListedTerm { get; set; }
+    }
+
+    private sealed class ImThreshold
+    {
+        public string Key { get; set; } = "";
+        public string Name { get; set; } = "";
+        public ThresholdKind Kind { get; set; }
+        public decimal? TargetValue { get; set; }
+        public string? Unit { get; set; }
+        public string Criterion { get; set; } = "";
+        public string SourceBasis { get; set; } = "";
+        public bool RuleConfirmed { get; set; }
+        public string? PendingReason { get; set; }
+    }
+
+    private async Task<string?> SeedImRulesAsync()
+    {
+        var path = Path.Combine(SeedDir, "curriculum-im.json");
+        var file = await ReadAsync<ImFile>(path);
+        if (file is null)
+        {
+            log.LogWarning("找不到 {Path}，略過資管系規則；檔案出現後下次啟動會補匯入", path);
+            return null;
+        }
+
+        var versions = await db.CurriculumVersions
+            .Where(v => v.Department == file.Department && v.Program == "學士班" && v.Track == null && v.Status == VersionStatus.Current)
+            .ToListAsync();
+        var courseCache = new Dictionary<(string, decimal), Course>();
+        foreach (var c in await db.Courses.Where(c => c.Origin == CourseOrigin.Curriculum).ToListAsync())
+            courseCache[(c.Name, c.Credits)] = c;
+
+        Course GetCourse(string name, decimal credits)
+        {
+            name = name.Trim();
+            if (courseCache.TryGetValue((name, credits), out var c)) return c;
+            c = new Course { Name = name, Credits = credits, Origin = CourseOrigin.Curriculum };
+            db.Courses.Add(c);
+            courseCache[(name, credits)] = c;
+            return c;
+        }
+
+        int nReq = 0, nRequired = 0, nRules = 0, nThreshold = 0, nVersions = 0;
+        foreach (var jv in file.Versions)
+        {
+            var version = versions.FirstOrDefault(v => v.DocumentYear == jv.DocumentYear);
+            if (version is null) { log.LogWarning("curriculum-im.json 的 {Year} 年度在資料庫找不到對應版本，略過", jv.DocumentYear); continue; }
+
+            var reqs = new Dictionary<string, CreditRequirement>();
+            var order = 0;
+            foreach (var c in jv.CreditRequirements)
+            {
+                var req = new CreditRequirement
+                {
+                    CurriculumVersion = version, Category = c.Category, Name = c.Name, MinCredits = c.MinCredits,
+                    InDeptMinCredits = c.InDeptMinCredits, OtherDeptCap = c.OtherDeptCap, Notes = c.Notes,
+                    RuleConfirmed = c.RuleConfirmed, PendingReason = c.PendingReason, SortOrder = order++,
+                };
+                reqs[c.Category] = req;
+                db.CreditRequirements.Add(req);
+                nReq++;
+            }
+
+            // 同一版本內同一課在同一類只建一筆規則（唯一索引：CreditRequirementId＋CourseId）
+            var ruled = new HashSet<(string Category, Course Course)>();
+            void AddRule(string category, Course course, string? domain, string? term, bool confirmed, string? pending)
+            {
+                if (!reqs.TryGetValue(category, out var req))
+                {
+                    log.LogWarning("{Year} 年度沒有類別 {Category} 的學分要求，課程「{Course}」未建立採計規則", jv.DocumentYear, category, course.Name);
+                    return;
+                }
+                if (!ruled.Add((category, course))) return;
+                db.CourseCreditRules.Add(new CourseCreditRule
+                {
+                    CreditRequirement = req, Course = course, Domain = domain, ListedTerm = term,
+                    RuleConfirmed = confirmed, PendingReason = pending,
+                });
+                nRules++;
+            }
+
+            foreach (var r in jv.RequiredCourses)
+            {
+                var course = GetCourse(r.Name, r.Credits);
+                db.RequiredCourseRequirements.Add(new RequiredCourseRequirement
+                {
+                    CurriculumVersion = version, Code = r.Code, Course = course, Category = r.Category, ListedTerm = r.ListedTerm,
+                });
+                nRequired++;
+                // 必修課也建立所屬類別的採計規則，讓它能被歸類（FR-05）
+                AddRule(r.Category, course, null, r.ListedTerm, true, null);
+            }
+            foreach (var e in jv.Electives)
+                AddRule(CreditCategories.DeptElective, GetCourse(e.Name, e.Credits), e.Domain, e.ListedTerm, true, null);
+            // BR-03②：管院共構的選修是否算本系選修尚未確認
+            foreach (var e in jv.CollegeElectives)
+                AddRule(CreditCategories.DeptElective, GetCourse(e.Name, e.Credits), e.Domain, e.ListedTerm, false, CollegeElectivePending);
+
+            order = 0;
+            foreach (var t in jv.Thresholds)
+            {
+                // 體育：科目表備註大一、大二必修，目標 4 學期（ARCHITECTURE 2.2）；來源檔沒帶目標值時補上
+                var target = t.TargetValue;
+                var unit = t.Unit;
+                if (t.Key == "physical_ed" && t.Kind == ThresholdKind.Count && target is null) { target = 4; unit ??= "學期"; }
+                db.ThresholdRequirements.Add(new ThresholdRequirement
+                {
+                    CurriculumVersion = version, Key = t.Key, Name = t.Name, Kind = t.Kind, TargetValue = target, Unit = unit,
+                    Criterion = t.Criterion, SourceBasis = t.SourceBasis, RuleConfirmed = t.RuleConfirmed,
+                    PendingReason = t.PendingReason, SortOrder = order++,
+                });
+                nThreshold++;
+            }
+
+            // BR-05③：資管四份已結構化並核對
+            version.RulesConfirmed = true;
+            nVersions++;
+        }
+
+        await db.SaveChangesAsync();
+        return $"版本 {nVersions} 份、學分要求 {nReq}、必修 {nRequired}、採計規則 {nRules}、門檻 {nThreshold}、課程 {courseCache.Count}";
+    }
+
+    #endregion
+
+    #region 法規條文
+
+    private sealed class RegulationFile { public List<RegArticle> Articles { get; set; } = []; }
+
+    private sealed class RegArticle
+    {
+        public string Id { get; set; } = "";
+        public string Regulation { get; set; } = "";
+        public string Code { get; set; } = "";
+        public DateOnly Amended { get; set; }
+        public string? Chapter { get; set; }
+        public int Article { get; set; }
+        public string? Title { get; set; }
+        public string Cite { get; set; } = "";
+        public List<string> Topics { get; set; } = [];
+        public string Text { get; set; } = "";
+    }
+
+    private async Task<string?> SeedRegulationsAsync()
+    {
+        var path = Path.Combine(SeedDir, "regulations.json");
+        var file = await ReadAsync<RegulationFile>(path);
+        if (file is null) { log.LogWarning("找不到 {Path}，略過法規條文", path); return null; }
+
+        var topicsJson = new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+        db.RegulationArticles.AddRange(file.Articles.Select(a => new RegulationArticle
+        {
+            Id = a.Id, RegulationCode = a.Code, RegulationName = a.Regulation, AmendedOn = a.Amended, Chapter = a.Chapter,
+            ArticleNo = a.Article, Title = a.Title, Cite = a.Cite, TopicsJson = JsonSerializer.Serialize(a.Topics, topicsJson), Text = a.Text,
+        }));
+        await db.SaveChangesAsync();
+        return $"{file.Articles.Count} 條";
+    }
+
+    #endregion
+
+    #region 開課班級
+
+    private sealed class CourseFile
+    {
+        public CourseTerm Term { get; set; } = new();
+        public List<CourseItem> Courses { get; set; } = [];
+    }
+    private sealed class CourseTerm { public int Year { get; set; } public string Semester { get; set; } = ""; }
+    private sealed class CourseItem
+    {
+        public string Id { get; set; } = "";
+        public string Code { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string? Teacher { get; set; }
+        public decimal Credits { get; set; }
+        public int Year { get; set; }
+        public string? Group { get; set; }
+        public string? DeptId { get; set; }
+        public string? Dept { get; set; }
+        public string? Type { get; set; }
+        public string? Lang { get; set; }
+        public string? Note { get; set; }
+        public int? Enrolled { get; set; }
+        public int? Capacity { get; set; }
+        public List<SlotItem> Slots { get; set; } = [];
+    }
+    private sealed class SlotItem
+    {
+        public int Day { get; set; }
+        public int Start { get; set; }
+        public int End { get; set; }
+        public string StartTime { get; set; } = "";
+        public string EndTime { get; set; } = "";
+    }
+
+    private async Task<string?> SeedCourseSectionsAsync()
+    {
+        var file = await ReadAsync<CourseFile>(CoursesFile);
+        if (file is null) { log.LogWarning("找不到 {Path}，略過開課班級", CoursesFile); return null; }
+
+        var term = $"{file.Term.Year}-{file.Term.Semester}";
+        int sections = 0, meetings = 0;
+        // 分批存檔，避免一次追蹤上萬筆
+        foreach (var batch in file.Courses.Chunk(500))
+        {
+            db.CourseSections.AddRange(batch.Select(c => new CourseSection
+            {
+                Id = c.Id, Term = term, CourseCode = c.Code, Name = c.Name, Teacher = c.Teacher ?? "", Credits = c.Credits,
+                Year = c.Year, ClassGroup = c.Group ?? "", DeptId = c.DeptId ?? "", Dept = c.Dept ?? "", Type = c.Type ?? "",
+                Lang = c.Lang ?? "", Note = c.Note ?? "", Enrolled = c.Enrolled, Capacity = c.Capacity,
+                Meetings = c.Slots.Select(s => new ClassMeeting
+                {
+                    Day = s.Day, StartPeriod = s.Start, EndPeriod = s.End, StartTime = s.StartTime, EndTime = s.EndTime,
+                }).ToList(),
+            }));
+            await db.SaveChangesAsync();
+            sections += batch.Length;
+            meetings += batch.Sum(c => c.Slots.Count);
+            db.ChangeTracker.Clear();
+        }
+        return $"班級 {sections}、上課時段 {meetings}";
+    }
+
+    #endregion
+}

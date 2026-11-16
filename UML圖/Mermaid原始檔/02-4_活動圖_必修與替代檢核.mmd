@@ -1,0 +1,50 @@
+flowchart TB
+accTitle: 活動圖－必修課程與替代規則檢核
+accDescr: 對每項適用年度的必修要求，先檢查原指定課程，再檢查已有依據且適用的替代規則。替代未確認時保留待確認，實際修課紀錄不改寫，也不憑課名相似自行抵認。
+
+start@{ shape: f-circ }
+load("`取得適用版本的必修要求
+本人修課紀錄與已建置的替代規則`")
+nextRequirement{"還有必修要求？"}
+direct{"原課程符合要求？"}
+completedDirect("`標示已完成
+連結實際修課紀錄`")
+ruleExists{"有適用替代規則？"}
+substitute{"替代課程符合要求？"}
+completedSubstitute("`標示已完成並註明替代課程
+保留採用的規則與原始紀錄`")
+uncertain{"存在待確認資訊？"}
+pending("`標示待確認
+暫不宣告該項完成`")
+missing("`標示未完成
+列出原要求及已確認的替代選項`")
+summarize("彙整必修完成、未完成與待確認清單")
+finish@{ shape: fr-circ }
+
+requirementMerge{" "}
+pendingMerge{" "}
+start --> load --> requirementMerge --> nextRequirement
+nextRequirement -->|是| direct
+direct -->|是| completedDirect --> requirementMerge
+direct -->|否| ruleExists
+ruleExists -->|是| substitute
+substitute -->|是| completedSubstitute --> requirementMerge
+substitute -->|否| pendingMerge
+ruleExists -->|否| pendingMerge --> uncertain
+uncertain -->|是| pending --> requirementMerge
+uncertain -->|否| missing --> requirementMerge
+nextRequirement -->|否| summarize --> finish
+
+classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
+classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
+classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
+classDef success fill:#eaf6f3,stroke:#28796d,color:#123e38
+class nextRequirement,direct,ruleExists,substitute,uncertain decision
+class pending,missing attention
+class completedDirect,completedSubstitute,summarize success
+
+classDef initial fill:#172c43,stroke:#172c43
+class start initial
+
+classDef merge fill:#ffffff,stroke:#788b9c
+class requirementMerge,pendingMerge merge

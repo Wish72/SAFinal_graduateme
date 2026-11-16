@@ -1,0 +1,170 @@
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
+namespace SAFinal.Server.Models;
+
+public class SAFinalContext(DbContextOptions<SAFinalContext> options) : IdentityDbContext<Student>(options)
+{
+    public DbSet<StudentIdDeptCode> StudentIdDeptCodes => Set<StudentIdDeptCode>();
+    public DbSet<CurriculumVersion> CurriculumVersions => Set<CurriculumVersion>();
+    public DbSet<CurriculumAssignment> CurriculumAssignments => Set<CurriculumAssignment>();
+    public DbSet<Course> Courses => Set<Course>();
+    public DbSet<Enrollment> Enrollments => Set<Enrollment>();
+    public DbSet<CreditRequirement> CreditRequirements => Set<CreditRequirement>();
+    public DbSet<CourseCreditRule> CourseCreditRules => Set<CourseCreditRule>();
+    public DbSet<RequiredCourseRequirement> RequiredCourseRequirements => Set<RequiredCourseRequirement>();
+    public DbSet<CourseSubstitutionRule> CourseSubstitutionRules => Set<CourseSubstitutionRule>();
+    public DbSet<ThresholdRequirement> ThresholdRequirements => Set<ThresholdRequirement>();
+    public DbSet<StudentThresholdRecord> StudentThresholdRecords => Set<StudentThresholdRecord>();
+    public DbSet<RegulationArticle> RegulationArticles => Set<RegulationArticle>();
+    public DbSet<CourseSection> CourseSections => Set<CourseSection>();
+    public DbSet<ClassMeeting> ClassMeetings => Set<ClassMeeting>();
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder cb)
+    {
+        // 學分與數值一律 decimal，可到 0.5（QR-03）；列舉存成字串，資料庫可讀。
+        cb.Properties<decimal>().HavePrecision(6, 1);
+        cb.Properties<Enum>().HaveConversion<string>().HaveMaxLength(20);
+    }
+
+    protected override void OnModelCreating(ModelBuilder b)
+    {
+        base.OnModelCreating(b);
+
+        b.Entity<Student>(e =>
+        {
+            // 一個學號一個帳號：Identity 的 NormalizedUserName 已有唯一索引（BR-09①）。
+            e.Property(x => x.Department).HasMaxLength(40);
+            e.Property(x => x.Program).HasMaxLength(20);
+            e.Property(x => x.StudyMode).HasMaxLength(20);
+            e.Property(x => x.Track).HasMaxLength(30);
+            e.Property(x => x.Name).HasMaxLength(40);
+            e.Property(x => x.DeptCode).HasMaxLength(3);
+            e.HasOne(x => x.DeptCodeRef).WithMany().HasForeignKey(x => x.DeptCode).OnDelete(DeleteBehavior.Restrict);
+            // 組合關係：刪除帳號時串聯刪除本人的修課與門檻紀錄（FR-11、BR-09④）。
+            e.HasMany(x => x.Enrollments).WithOne(x => x.Student).HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasMany(x => x.ThresholdRecords).WithOne(x => x.Student).HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<StudentIdDeptCode>(e =>
+        {
+            e.HasKey(x => x.Code);
+            e.Property(x => x.Code).HasMaxLength(3);
+            e.Property(x => x.Department).HasMaxLength(40);
+            e.Property(x => x.College).HasMaxLength(20);
+        });
+
+        b.Entity<CurriculumVersion>(e =>
+        {
+            e.Property(x => x.Department).HasMaxLength(40);
+            e.Property(x => x.College).HasMaxLength(20);
+            e.Property(x => x.Program).HasMaxLength(20);
+            e.Property(x => x.StudyMode).HasMaxLength(20);
+            e.Property(x => x.Track).HasMaxLength(30);
+            e.Property(x => x.VersionLabel).HasMaxLength(40);
+            e.Property(x => x.FileHash).HasMaxLength(64);
+            e.HasIndex(x => new { x.Department, x.Program, x.DocumentYear });
+        });
+
+        b.Entity<CurriculumAssignment>(e =>
+        {
+            e.Property(x => x.Department).HasMaxLength(40);
+            e.Property(x => x.Program).HasMaxLength(20);
+            e.Property(x => x.StudyMode).HasMaxLength(20);
+            // 同一個「系所＋學制＋修讀方式＋入學年度」只指向一份現行版本（BR-05①）。
+            e.HasIndex(x => new { x.Department, x.Program, x.StudyMode, x.AdmissionYear }).IsUnique();
+            e.HasOne(x => x.CurriculumVersion).WithMany().HasForeignKey(x => x.CurriculumVersionId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<Course>(e =>
+        {
+            e.Property(x => x.Code).HasMaxLength(20);
+            e.Property(x => x.Name).HasMaxLength(80);
+            e.HasIndex(x => new { x.Name, x.Credits, x.Origin }).IsUnique();
+        });
+
+        b.Entity<Enrollment>(e =>
+        {
+            e.Property(x => x.Term).HasMaxLength(8);
+            e.Property(x => x.Source).HasMaxLength(20);
+            e.HasIndex(x => new { x.StudentId, x.CourseId, x.Term }).IsUnique();
+            e.HasOne(x => x.Course).WithMany().HasForeignKey(x => x.CourseId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<CreditRequirement>(e =>
+        {
+            e.Property(x => x.Category).HasMaxLength(30);
+            e.Property(x => x.Name).HasMaxLength(40);
+            e.Property(x => x.ApplicableTrack).HasMaxLength(30);
+            e.HasIndex(x => new { x.CurriculumVersionId, x.Category, x.ApplicableTrack }).IsUnique();
+            e.HasOne(x => x.CurriculumVersion).WithMany(v => v.CreditRequirements).HasForeignKey(x => x.CurriculumVersionId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<CourseCreditRule>(e =>
+        {
+            e.Property(x => x.Domain).HasMaxLength(40);
+            e.Property(x => x.ListedTerm).HasMaxLength(10);
+            e.HasIndex(x => new { x.CreditRequirementId, x.CourseId }).IsUnique();
+            e.HasOne(x => x.CreditRequirement).WithMany(r => r.CourseRules).HasForeignKey(x => x.CreditRequirementId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.Course).WithMany().HasForeignKey(x => x.CourseId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<RequiredCourseRequirement>(e =>
+        {
+            e.Property(x => x.Code).HasMaxLength(10);
+            e.Property(x => x.Category).HasMaxLength(30);
+            e.Property(x => x.ListedTerm).HasMaxLength(10);
+            e.Property(x => x.ApplicableTrack).HasMaxLength(30);
+            e.HasIndex(x => new { x.CurriculumVersionId, x.Code }).IsUnique();
+            e.HasOne(x => x.CurriculumVersion).WithMany(v => v.RequiredCourses).HasForeignKey(x => x.CurriculumVersionId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.Course).WithMany().HasForeignKey(x => x.CourseId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<CourseSubstitutionRule>(e =>
+        {
+            e.HasOne(x => x.RequiredCourseRequirement).WithMany(r => r.Substitutions).HasForeignKey(x => x.RequiredCourseRequirementId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.SubstituteCourse).WithMany().HasForeignKey(x => x.SubstituteCourseId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<ThresholdRequirement>(e =>
+        {
+            e.Property(x => x.Key).HasMaxLength(30);
+            e.Property(x => x.Name).HasMaxLength(40);
+            e.Property(x => x.Unit).HasMaxLength(10);
+            e.HasIndex(x => new { x.CurriculumVersionId, x.Key }).IsUnique();
+            e.HasOne(x => x.CurriculumVersion).WithMany(v => v.Thresholds).HasForeignKey(x => x.CurriculumVersionId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<StudentThresholdRecord>(e =>
+        {
+            e.Property(x => x.Source).HasMaxLength(20);
+            e.Property(x => x.Note).HasMaxLength(200);
+            e.HasOne(x => x.ThresholdRequirement).WithMany().HasForeignKey(x => x.ThresholdRequirementId).OnDelete(DeleteBehavior.Restrict);
+            e.ToTable(t => t.HasCheckConstraint("CK_ThresholdRecord_Value_NonNegative", "[Value] IS NULL OR [Value] >= 0"));
+        });
+
+        b.Entity<RegulationArticle>(e =>
+        {
+            e.Property(x => x.Id).HasMaxLength(20);
+            e.Property(x => x.RegulationCode).HasMaxLength(10);
+            e.Property(x => x.RegulationName).HasMaxLength(40);
+            e.Property(x => x.Cite).HasMaxLength(60);
+        });
+
+        b.Entity<CourseSection>(e =>
+        {
+            e.Property(x => x.Id).HasMaxLength(20);
+            e.Property(x => x.Term).HasMaxLength(8);
+            e.Property(x => x.CourseCode).HasMaxLength(20);
+            e.HasIndex(x => new { x.Term, x.CourseCode });
+        });
+
+        b.Entity<ClassMeeting>(e =>
+        {
+            e.Property(x => x.CourseSectionId).HasMaxLength(20);
+            e.Property(x => x.StartTime).HasMaxLength(5);
+            e.Property(x => x.EndTime).HasMaxLength(5);
+            e.HasOne(x => x.CourseSection).WithMany(s => s.Meetings).HasForeignKey(x => x.CourseSectionId).OnDelete(DeleteBehavior.Cascade);
+        });
+    }
+}

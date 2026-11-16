@@ -1,0 +1,166 @@
+{
+  "mermaid": "12.3.0",
+  "scale": 2,
+  "diagrams": [
+    {
+      "file": "01_使用案例圖.png",
+      "width": 1180,
+      "nativeWidth": 945.125,
+      "nativeHeight": 1331.5,
+      "renderedWidth": 945.125,
+      "pixelWidth": 2360,
+      "pixelHeight": 3311,
+      "textWarnings": []
+    },
+    {
+      "file": "02-1_活動圖_登入與基本資料.png",
+      "width": 1180,
+      "nativeWidth": 1059.25,
+      "nativeHeight": 3363,
+      "renderedWidth": 1059.25,
+      "pixelWidth": 2360,
+      "pixelHeight": 7429,
+      "textWarnings": []
+    },
+    {
+      "file": "02-10_活動圖_刪除帳號.png",
+      "width": 1180,
+      "nativeWidth": 930.1666870117188,
+      "nativeHeight": 2411,
+      "renderedWidth": 930.1666870117188,
+      "pixelWidth": 2360,
+      "pixelHeight": 5470,
+      "textWarnings": []
+    },
+    {
+      "file": "02-2_活動圖_修課紀錄管理.png",
+      "width": 1180,
+      "nativeWidth": 727.2916870117188,
+      "nativeHeight": 2210,
+      "renderedWidth": 727.2916870117188,
+      "pixelWidth": 2360,
+      "pixelHeight": 5068,
+      "textWarnings": []
+    },
+    {
+      "file": "02-3_活動圖_學分採計.png",
+      "width": 1940,
+      "nativeWidth": 1839.5,
+      "nativeHeight": 2451.5,
+      "renderedWidth": 1836,
+      "pixelWidth": 3880,
+      "pixelHeight": 5542,
+      "textWarnings": []
+    },
+    {
+      "file": "02-4_活動圖_必修與替代檢核.png",
+      "width": 1180,
+      "nativeWidth": 876.2916870117188,
+      "nativeHeight": 2148,
+      "renderedWidth": 876.2916870117188,
+      "pixelWidth": 2360,
+      "pixelHeight": 4944,
+      "textWarnings": []
+    },
+    {
+      "file": "02-5_活動圖_門檻紀錄管理.png",
+      "width": 1180,
+      "nativeWidth": 723,
+      "nativeHeight": 2238.5,
+      "renderedWidth": 723,
+      "pixelWidth": 2360,
+      "pixelHeight": 5125,
+      "textWarnings": []
+    },
+    {
+      "file": "02-6_活動圖_畢業門檻判定.png",
+      "width": 1180,
+      "nativeWidth": 1033.25,
+      "nativeHeight": 2033,
+      "renderedWidth": 1033.25,
+      "pixelWidth": 2360,
+      "pixelHeight": 4714,
+      "textWarnings": []
+    },
+    {
+      "file": "02-7_活動圖_課業諮詢問答.png",
+      "width": 1265,
+      "nativeWidth": 1164.329345703125,
+      "nativeHeight": 2445.5,
+      "renderedWidth": 1161,
+      "pixelWidth": 2530,
+      "pixelHeight": 5525,
+      "textWarnings": []
+    },
+    {
+      "file": "02-8_活動圖_預選排課.png",
+      "width": 1180,
+      "nativeWidth": 789.7916870117188,
+      "nativeHeight": 3024.546875,
+      "renderedWidth": 789.7916870117188,
+      "pixelWidth": 2360,
+      "pixelHeight": 6697,
+      "textWarnings": []
+    },
+    {
+      "file": "02-9_活動圖_註冊與信箱驗證.png",
+      "width": 1180,
+      "nativeWidth": 887.299560546875,
+      "nativeHeight": 3306.5625,
+      "renderedWidth": 887.299560546875,
+      "pixelWidth": 2360,
+      "pixelHeight": 7261,
+      "textWarnings": []
+    },
+    {
+      "file": "03_類別圖_領域模型.png",
+      "width": 2200,
+      "nativeWidth": 3441.416748046875,
+      "nativeHeight": 2430.75,
+      "renderedWidth": 2096,
+      "pixelWidth": 4400,
+      "pixelHeight": 3609,
+      "textWarnings": []
+    },
+    {
+      "file": "04_循序圖_查詢畢業進度.png",
+      "width": 1662,
+      "nativeWidth": 1562,
+      "nativeHeight": 1591.9998779296875,
+      "renderedWidth": 1558,
+      "pixelWidth": 3324,
+      "pixelHeight": 3824,
+      "textWarnings": []
+    },
+    {
+      "file": "04-2_循序圖_課業諮詢問答.png",
+      "width": 1422,
+      "nativeWidth": 1322,
+      "nativeHeight": 1561,
+      "renderedWidth": 1318,
+      "pixelWidth": 2844,
+      "pixelHeight": 3761,
+      "textWarnings": []
+    },
+    {
+      "file": "05_部署圖_建議部署方案.png",
+      "width": 2200,
+      "nativeWidth": 2455.515625,
+      "nativeHeight": 831.5,
+      "renderedWidth": 2096,
+      "pixelWidth": 4400,
+      "pixelHeight": 2068,
+      "textWarnings": []
+    },
+    {
+      "file": "06_狀態機圖_修課紀錄.png",
+      "width": 1497,
+      "nativeWidth": 1396.0980224609375,
+      "nativeHeight": 898,
+      "renderedWidth": 1393,
+      "pixelWidth": 2994,
+      "pixelHeight": 2440,
+      "textWarnings": []
+    }
+  ]
+}

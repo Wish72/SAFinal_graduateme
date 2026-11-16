@@ -1,0 +1,57 @@
+flowchart TB
+accTitle: 活動圖－課業諮詢問答
+accDescr: 學生在聊天框輸入問題。系統先檢查發問次數，再判斷是否需要個人資料，接著從法規條文中檢索；相關度不足時回覆查不到與洽詢單位，足夠時只以檢索到的條文組成提示詞呼叫 LLM，回答附出處與免責聲明。
+
+  start@{ shape: f-circ }
+  ask("在聊天框輸入課業規定問題")
+  read("閱讀回答與出處")
+  finish@{ shape: fr-circ }
+  rate{"超過發問次數？"}
+  tooMany("顯示發問太頻繁，請稍後再試")
+  personal{"需要個人資料？"}
+  guide("引導到學分進度頁")
+  search("`在 regulations.json 檢索
+相關法規條文並計分`")
+  relevant{"相關度達門檻？"}
+  notFound("`回覆資料中查不到
+列出教務處註冊組或系辦`")
+  prompt("`只以檢索到的條文組成提示詞
+規則：附條號、學則優先、查不到就說`")
+  callLlm("呼叫 LLM 服務產生回答")
+  llmOk{"呼叫成功？"}
+  llmError("顯示暫時無法回答，請稍後再試")
+  cite{"`回答引用的條號
+都在檢索結果中？`"}
+  show("`顯示回答與出處
+加上免責聲明與法規修正日期`")
+
+replyMerge{" "}
+start --> ask --> rate
+rate -->|是| tooMany --> replyMerge
+rate -->|否| personal
+personal -->|是| guide --> replyMerge
+personal -->|否| search --> relevant
+relevant -->|否| notFound --> replyMerge
+relevant -->|是| prompt --> callLlm --> llmOk
+llmOk -->|否| llmError --> replyMerge
+llmOk -->|是| cite
+cite -->|否| notFound
+cite -->|是| show --> replyMerge
+replyMerge --> read --> finish
+
+classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
+classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
+classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
+classDef result fill:#eaf6f3,stroke:#28796d,color:#123e38
+class rate,personal,relevant,llmOk,cite decision
+class tooMany,notFound,llmError attention
+class show result
+
+classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
+class ask,read studentAction
+
+classDef initial fill:#172c43,stroke:#172c43
+class start initial
+
+classDef merge fill:#ffffff,stroke:#788b9c
+class replyMerge merge

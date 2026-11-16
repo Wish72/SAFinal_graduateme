@@ -1,0 +1,6 @@
+@SAFinal.Server_HostAddress = http://localhost:5081
+
+GET {{SAFinal.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

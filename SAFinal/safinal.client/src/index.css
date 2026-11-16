@@ -1,0 +1,177 @@
+/*
+ * 設計權杖。全站只從這裡取色與尺寸，不在元件裡寫死色碼。
+ * 強調色 #E39800（琥珀）：用在主要按鈕底色、進度填色、焦點與首頁圖形。
+ *   - 琥珀底上的字一律用 --on-accent（深墨色），不用白字（對比不足）。
+ *   - 淺色底上要用琥珀色「文字／連結」時用 --accent-text（加深版，對比 ≥ 4.5）。
+ * 狀態色與強調色分開：已完成＝綠、未完成＝磚紅、待確認＝灰藍、規則未取得＝中性灰。
+ * 中性色都往琥珀色相偏一點（暖紙色、暖墨色），不用純黑純白。
+ */
+:root {
+  /* 表面 */
+  --bg: #faf7f1;
+  --surface: #ffffff;
+  --surface-2: #f3eee4;
+  --border: #e4dccd;
+  --border-strong: #c9bfab;
+
+  /* 文字 */
+  --text-h: #1d1912;
+  --text: #4d463a;
+  --muted: #7b7264;
+
+  /* 強調 */
+  --accent: #e39800;
+  --accent-hover: #cc8800;
+  --accent-text: #8a5a00;
+  --on-accent: #1d1912;
+  --accent-bg: rgba(227, 152, 0, 0.12);
+  --accent-border: rgba(227, 152, 0, 0.55);
+
+  /* 狀態 */
+  --done: #2c7a4b;
+  --done-bg: rgba(44, 122, 75, 0.12);
+  --notdone: #b3432b;
+  --notdone-bg: rgba(179, 67, 43, 0.1);
+  --pending: #44688c;
+  --pending-bg: rgba(68, 104, 140, 0.12);
+  --missing: #7b7264;
+  --missing-bg: rgba(123, 114, 100, 0.12);
+
+  /* 既有排課頁沿用的名稱 */
+  --ok: var(--done);
+  --ok-bg: var(--done-bg);
+  --warn: var(--accent-text);
+  --danger: var(--notdone);
+  --danger-bg: var(--notdone-bg);
+
+  --shadow: rgba(60, 45, 10, 0.16) 0 10px 24px -8px;
+  --shadow-sm: rgba(60, 45, 10, 0.1) 0 2px 6px -2px;
+
+  /* 尺寸：4 的倍數間距；圓角只用三種 */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+
+  --content: 1120px;
+  --nav-h: 60px;
+
+  --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+  --num: 'Inter', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+
+  /* 動態：只動 transform 與 opacity；進場用 ease-out，不用彈跳 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+
+  font: 16px/1.6 var(--sans);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14120e;
+    --surface: #1d1a15;
+    --surface-2: #26221b;
+    --border: #353026;
+    --border-strong: #4b4435;
+
+    --text-h: #f5f0e6;
+    --text: #c5bdae;
+    --muted: #91887a;
+
+    --accent: #e39800;
+    --accent-hover: #f2ab1f;
+    --accent-text: #f0b03a;
+    --on-accent: #1d1912;
+    --accent-bg: rgba(227, 152, 0, 0.16);
+    --accent-border: rgba(227, 152, 0, 0.55);
+
+    --done: #6fc48f;
+    --done-bg: rgba(111, 196, 143, 0.14);
+    --notdone: #ec8a72;
+    --notdone-bg: rgba(236, 138, 114, 0.14);
+    --pending: #8fb2d6;
+    --pending-bg: rgba(143, 178, 214, 0.14);
+    --missing: #91887a;
+    --missing-bg: rgba(145, 136, 122, 0.16);
+
+    --shadow: rgba(0, 0, 0, 0.55) 0 10px 24px -8px;
+    --shadow-sm: rgba(0, 0, 0, 0.4) 0 2px 6px -2px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-h);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.num {
+  font-family: var(--num);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

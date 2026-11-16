@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="safinal.client/safinal.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="SAFinal.Server/SAFinal.Server.csproj" />
+  <Project Path="SAFinal.Tests/SAFinal.Tests.csproj" />
+</Solution>

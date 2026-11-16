@@ -1,0 +1,57 @@
+flowchart TB
+accTitle: 活動圖－個人畢業門檻紀錄管理
+accDescr: 學生填寫或更新英文及活動時數等無法完全由修課資料取得的門檻紀錄。紀錄由本人維護，缺少或不確定的資料保留待確認，沒有新增教師審核流程。
+
+  start@{ shape: f-circ }
+  openThreshold("開啟我的門檻紀錄")
+  chooseOperation{"選擇操作"}
+  inputRecord("`選擇門檻項目
+填寫日期、數值或完成狀態`")
+  confirmDelete{"確認刪除？"}
+  viewUpdated("查看已保存紀錄與更新後的狀態")
+  finish@{ shape: fr-circ }
+  loadOwn("讀取適用門檻項目與本人紀錄")
+  validate("`檢查本人權限、欄位格式
+時數或數值是否合理`")
+  valid{"資料有效且有權限？"}
+  invalid("顯示錯誤並要求修正")
+  validateDelete("檢查待刪紀錄的本人權限")
+  deleteAllowed{"允許刪除？"}
+  rejected("拒絕存取他人紀錄")
+  persist("儲存或刪除本人門檻紀錄")
+  saved{"儲存成功？"}
+  error("`顯示儲存失敗
+保留原有資料`")
+  evaluate("`重新判定相關門檻
+已完成、未完成或待確認`")
+
+operationMerge{" "}
+editMerge{" "}
+saveMerge{" "}
+start --> openThreshold --> loadOwn --> operationMerge --> chooseOperation
+chooseOperation -->|新增或修改| editMerge --> inputRecord --> validate --> valid
+valid -->|否| invalid --> editMerge
+valid -->|是| saveMerge
+chooseOperation -->|刪除| confirmDelete
+confirmDelete -->|否| operationMerge
+confirmDelete -->|是| validateDelete --> deleteAllowed
+deleteAllowed -->|否| rejected --> finish
+deleteAllowed -->|是| saveMerge --> persist
+persist --> saved
+saved -->|否| error --> finish
+saved -->|是| evaluate --> viewUpdated --> finish
+
+classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
+classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
+classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
+class chooseOperation,confirmDelete,valid,deleteAllowed,saved decision
+class invalid,rejected,error attention
+
+classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
+class openThreshold,inputRecord,viewUpdated studentAction
+
+classDef initial fill:#172c43,stroke:#172c43
+class start initial
+
+classDef merge fill:#ffffff,stroke:#788b9c
+class operationMerge,editMerge,saveMerge merge

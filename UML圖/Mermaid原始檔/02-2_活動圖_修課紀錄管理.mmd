@@ -1,0 +1,56 @@
+flowchart TB
+accTitle: 活動圖－個人修課紀錄管理
+accDescr: 已登入學生新增、修改或刪除自己的修課紀錄。儲存前檢查資料與權限，成功後重新計算進度。不同學期重修保留不同紀錄。
+
+  start@{ shape: f-circ }
+  openRecords("開啟我的修課紀錄")
+  chooseOperation{"選擇操作"}
+  editRecord("`選擇課程、學期與修課狀態
+新增或修改後送出`")
+  confirmDelete{"確認刪除？"}
+  viewUpdated("查看更新後的紀錄與進度")
+  finish@{ shape: fr-circ }
+  loadOwn("以登入者識別讀取本人紀錄")
+  validate("`檢查本人權限、必填欄位
+與同課同學期的重複紀錄`")
+  valid{"資料有效且有權限？"}
+  validationError("顯示欄位錯誤或拒絕操作")
+  authorizeDelete("確認待刪紀錄屬於登入者")
+  allowedDelete{"允許刪除？"}
+  rejected("拒絕存取他人紀錄")
+  persist("新增、更新或刪除資料")
+  saved{"儲存成功？"}
+  storageError("`顯示儲存失敗
+保留原有資料`")
+  recalculate("重新計算學分與必修進度")
+
+operationMerge{" "}
+editMerge{" "}
+saveMerge{" "}
+start --> openRecords --> loadOwn --> operationMerge --> chooseOperation
+chooseOperation -->|新增或修改| editMerge --> editRecord --> validate --> valid
+valid -->|否| validationError --> editMerge
+valid -->|是| saveMerge
+chooseOperation -->|刪除| confirmDelete
+confirmDelete -->|否| operationMerge
+confirmDelete -->|是| authorizeDelete --> allowedDelete
+allowedDelete -->|否| rejected --> finish
+allowedDelete -->|是| saveMerge --> persist
+persist --> saved
+saved -->|否| storageError --> finish
+saved -->|是| recalculate --> viewUpdated --> finish
+
+classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
+classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
+classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
+class chooseOperation,confirmDelete,valid,allowedDelete,saved decision
+class validationError,rejected,storageError attention
+
+classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
+class openRecords,editRecord,viewUpdated studentAction
+
+classDef initial fill:#172c43,stroke:#172c43
+class start initial
+
+classDef merge fill:#ffffff,stroke:#788b9c
+class operationMerge,editMerge,saveMerge merge

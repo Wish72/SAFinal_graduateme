@@ -1,0 +1,10 @@
+{
+"SpaProxyServer": {
+"ServerUrl": "https://localhost:4567",
+"RedirectUrl": "",
+"LaunchCommand": "npm run dev",
+"WorkingDirectory": "C:\\Users\\UsersFiles\\OneDrive\\College\\長庚大學\\系統分析與設計\\期末專題\\SAFinal\\SAFinal.Server\\..\\safinal.client",
+"MaxTimeoutInSeconds": "120",
+"KeepRunning": "false"
+}
+}

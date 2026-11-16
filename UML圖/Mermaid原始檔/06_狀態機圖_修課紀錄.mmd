@@ -1,0 +1,32 @@
+stateDiagram-v2
+direction LR
+accTitle: 狀態機圖 v02－個人修課紀錄
+accDescr: 依第 3 週學習單修訂：每條轉換寫成「事件 [守衛條件] / 動作」。新增時須已登入、必填齊全、學期格式正確且同課同學期無紀錄；更正與刪除須為本人的紀錄；刪除帳號時紀錄與帳號在同一交易刪除。守衛不成立時轉換不發生，紀錄停在原狀態。
+
+state statusChoice <<choice>>
+state "已儲存的修課紀錄" as persisted {
+  state "修習中" as inProgress
+  state "已通過" as passed
+  state "未通過" as failed
+  state "尚未確認" as unconfirmed
+  inProgress : 另列修習中，不採計已完成學分
+  passed : 送交採計規則判定，避免重複計算
+  failed : 保留修課紀錄，不採計已完成學分
+  unconfirmed : 標示待確認，不採計已確認學分
+}
+
+[*] --> statusChoice : 學生新增並儲存<br/>[已登入 ∧ 必填齊全<br/>∧ 學期格式正確<br/>∧ 同課同學期無紀錄]<br/>/ 寫入紀錄
+statusChoice --> inProgress : [選擇修習中]
+statusChoice --> passed : [選擇已通過]
+statusChoice --> failed : [選擇未通過]
+statusChoice --> unconfirmed : [選擇尚未確認]
+persisted --> statusChoice : 學生更正並儲存<br/>[紀錄屬於登入者<br/>∧ 更正後不重複]<br/>/ 更新學期、狀態與時間
+persisted --> [*] : 學生確認刪除<br/>[紀錄屬於登入者<br/>∧ 按「確認」]<br/>/ 刪除紀錄
+persisted --> [*] : 帳號刪除<br/>[密碼正確<br/>∧ 已勾選無法復原]<br/>/ 同一交易串聯刪除
+
+note right of persisted
+  守衛不成立時，轉換不發生
+  E1 重複、E2 必填未填：不建立紀錄
+  QR-02 非本人：回 403，紀錄不變
+  E3 儲存失敗：整筆還原
+end note
