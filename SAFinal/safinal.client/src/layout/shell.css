@@ -97,6 +97,61 @@
     background: var(--accent);
 }
 
+/* 主題與語言：分段單選。選中項用表面色浮起，不用強調色（強調色留給主要動作與目前頁面） */
+.sh-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+}
+.sh-display {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+}
+.sh-seg {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+}
+.sh-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-1);
+    min-width: 36px;
+    height: 32px;
+    padding: 0 var(--s-2);
+    border: 0;
+    border-radius: calc(var(--r-md) - 2px);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.sh-seg-btn--icon {
+    padding: 0;
+}
+.sh-seg-btn:hover {
+    color: var(--text-h);
+}
+.sh-seg-btn[aria-checked='true'] {
+    background: var(--surface);
+    color: var(--text-h);
+    box-shadow: var(--shadow-sm);
+}
+.sh-seg-text {
+    display: none;
+}
+
+.sh-auth .ui-btn,
+.sh-link {
+    white-space: nowrap;
+}
 .sh-auth {
     display: flex;
     gap: var(--s-2);
@@ -217,6 +272,28 @@
         left: var(--s-3);
         right: auto;
         width: 24px;
+    }
+    .sh-tools {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: var(--s-4);
+    }
+    .sh-display {
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: var(--s-4);
+        border-top: 1px solid var(--border);
+    }
+    .sh-seg {
+        display: flex;
+    }
+    .sh-seg-btn {
+        flex: 1;
+        height: 40px;
+        gap: var(--s-2);
+    }
+    .sh-seg-text {
+        display: inline;
     }
     .sh-account {
         padding-top: var(--s-3);

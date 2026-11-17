@@ -247,3 +247,9 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* 英文標籤（Remaining、Details）比中文長，加寬標籤欄避免貼住後面的文字 */
+:lang(en) .pr-th-key {
+    min-width: 6.5em;
+    padding-right: var(--s-2);
+}

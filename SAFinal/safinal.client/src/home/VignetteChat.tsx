@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { createTimeline } from './timeline';
 import { useTimelineStage } from './useTimelineStage';
 
@@ -31,7 +32,7 @@ export default function VignetteChat() {
                     <g data-t="u1">
                         <rect x={150} y={10} width={162} height={28} rx={14} className="home-fx-ink" />
                         <text x={231} y={24} textAnchor="middle" dominantBaseline="central" fontSize={12} className="home-svgtext home-fx-bg">
-                            這門可以抵免嗎？
+                            {t('vig.q1')}
                         </text>
                     </g>
                     <rect data-t="a1" x={8} y={46} width={232} height={46} rx={12} strokeWidth={2} className="home-fx-surface home-sk-ink" />
@@ -40,7 +41,7 @@ export default function VignetteChat() {
                     <g data-t="t1">
                         <rect x={8} y={84} width={108} height={24} rx={6} strokeWidth={2} className="home-fx-amber home-sk-ink" />
                         <text x={62} y={96} textAnchor="middle" dominantBaseline="central" fontSize={12} className="home-svgtext home-fx-onaccent">
-                            學則 第13條
+                            {t('hero.cite')}
                         </text>
                     </g>
 
@@ -48,12 +49,12 @@ export default function VignetteChat() {
                     <g data-t="u2">
                         <rect x={150} y={124} width={162} height={28} rx={14} className="home-fx-ink" />
                         <text x={231} y={138} textAnchor="middle" dominantBaseline="central" fontSize={12} className="home-svgtext home-fx-bg">
-                            宿舍可以抽哪一間？
+                            {t('vig.q2')}
                         </text>
                     </g>
                     <rect data-t="a2" x={8} y={160} width={232} height={34} rx={12} strokeWidth={2} className="home-fx-surface home-sk-ink" />
                     <text data-t="x2" x={20} y={174} dominantBaseline="central" fontSize={12} className="home-svgtext home-fx-ink">
-                        這三份規定裡查不到。
+                        {t('vig.a2')}
                     </text>
                     <g data-t="t2">
                         <rect
@@ -67,7 +68,7 @@ export default function VignetteChat() {
                             className="home-fx-surface home-sk-muted"
                         />
                         <text x={62} y={200} textAnchor="middle" dominantBaseline="central" fontSize={12} className="home-svgtext home-fx-muted">
-                            查無條文
+                            {t('vig.noArticle')}
                         </text>
                     </g>
                 </g>

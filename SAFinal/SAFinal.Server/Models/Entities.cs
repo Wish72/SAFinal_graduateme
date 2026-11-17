@@ -119,6 +119,8 @@ public class Course
     public int Id { get; set; }
     public string? Code { get; set; }
     public string Name { get; set; } = "";
+    /// <summary>英文課名（可空）：以中文課名完全相符，對照選課網頁的英文課名（Data/Seed/course-names-en.json）；對不到、或學生自填的課為 null。</summary>
+    public string? NameEn { get; set; }
     /// <summary>學分，可到 0.5</summary>
     public decimal Credits { get; set; }
     public CourseOrigin Origin { get; set; } = CourseOrigin.Curriculum;

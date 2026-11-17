@@ -22,6 +22,6 @@ public class AccountController(AccountService accounts, SignInManager<Student> s
     {
         await accounts.DeleteAccountAsync(await CurrentStudentAsync(), req.Password, req.Acknowledge == true);
         await signIn.SignOutAsync();
-        return Ok(new { message = "帳號已刪除" });
+        return Ok(new { message = Msg.T("帳號已刪除", "Your account has been deleted.") });
     }
 }

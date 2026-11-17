@@ -1,3 +1,5 @@
+import Rich from '../i18n/Rich';
+import { t } from '../i18n';
 import { memo } from 'react';
 import {
     ANSWER,
@@ -22,7 +24,7 @@ import {
     type Block,
 } from './heroGeo';
 
-const DAYS = ['一', '二', '三', '四', '五'];
+const DAYS = [t('dayShort.1'), t('dayShort.2'), t('dayShort.3'), t('dayShort.4'), t('dayShort.5')];
 
 function BlockShape({ b, dataT, isNew }: { b: Block; dataT: string; isNew?: boolean }) {
     const r = blockRect(b);
@@ -91,7 +93,7 @@ const HeroSvg = memo(function HeroSvg() {
                 </text>
             </g>
             <text data-t="den" x={RING.cx} y={RING.cy + 38} textAnchor="middle" fontSize={15} className="home-svgtext home-fx-muted">
-                / 128 學分
+                {t('hero.of128')}
             </text>
 
             {/* 三條類別橫條 */}
@@ -113,7 +115,7 @@ const HeroSvg = memo(function HeroSvg() {
                                 fontSize={15}
                                 className="home-svgtext home-fx-pending"
                             >
-                                待確認
+                                {t('hero.pending')}
                             </text>
                         </>
                     )}
@@ -171,7 +173,7 @@ const HeroSvg = memo(function HeroSvg() {
                 <rect x={318} y={24} width={122} height={40} className="home-fx-ink" />
                 <g data-t="pulse">
                     <text x={379} y={44} textAnchor="middle" dominantBaseline="central" fontSize={16} className="home-svgtext home-fx-bg">
-                        預選 <tspan data-cnt className="home-num">18</tspan> 學分
+                        <Rich k="hero.planned" parts={{ n: <tspan data-cnt className="home-num">18</tspan> }} />
                     </text>
                 </g>
             </g>
@@ -187,7 +189,7 @@ const HeroSvg = memo(function HeroSvg() {
                     fontSize={16}
                     className="home-svgtext home-fx-onaccent"
                 >
-                    學則 第13條
+                    {t('hero.cite')}
                 </text>
             </g>
             <rect
@@ -227,7 +229,7 @@ const HeroSvg = memo(function HeroSvg() {
                     fontSize={16}
                     className="home-svgtext home-fx-bg"
                 >
-                    學分可以抵免嗎？
+                    {t('hero.q')}
                 </text>
             </g>
             <circle data-t="dt" cx={sqPos(0).cx} cy={sqPos(0).cy} r={SQ / 2} className="home-fx-amber" />

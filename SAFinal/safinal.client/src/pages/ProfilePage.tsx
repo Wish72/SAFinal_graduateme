@@ -1,9 +1,11 @@
+import { displayName, t, type MsgKey } from '../i18n';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ApiError, fieldError } from '../api/client';
 import { metaApi } from '../api/resources';
 import type { Applicability, DepartmentMeta } from '../api/types';
 import { useAuth } from '../auth/authContext';
+import { collegeName } from '../timetable/labels';
 import Button from '../ui/Button';
 import { btnClass } from '../ui/btnClass';
 import Field from '../ui/Field';
@@ -11,6 +13,17 @@ import { useToast } from '../ui/toastContext';
 import './pages.css';
 
 const SUPPORTED = [112, 115];
+
+/** 學制與修讀方式是後端的資料值，送出時維持中文；只有顯示文字依語言，查不到就顯示原文。 */
+const VALUE_KEYS: Record<string, MsgKey> = {
+    學士班: 'profile.val.bachelor',
+    碩士班: 'profile.val.master',
+    博士班: 'profile.val.doctoral',
+    學士後護理: 'profile.val.postBacNursing',
+    雙主修: 'profile.val.doubleMajor',
+    輔系: 'profile.val.minor',
+};
+const valueLabel = (v: string) => (VALUE_KEYS[v] ? t(VALUE_KEYS[v]) : v);
 
 export default function ProfilePage() {
     const { user, setUser } = useAuth();
@@ -37,7 +50,7 @@ export default function ProfilePage() {
         let alive = true;
         metaApi.departments().then(
             d => alive && setDepts(d),
-            e => alive && setLoadError(e instanceof ApiError ? e.message : '系所清單載入失敗'),
+            e => alive && setLoadError(e instanceof ApiError ? e.message : t('profile.deptsFailed')),
         );
         if (hasDept) {
             metaApi.applicability().then(a => alive && setApplic(a), () => undefined);
@@ -59,6 +72,9 @@ export default function ProfilePage() {
     const trackNames = deptMeta?.tracks.find(t => t.year === yearNum)?.names ?? [];
     const transferred = !!user?.deptFromStudentNo && !!department && department !== user.deptFromStudentNo;
 
+    const fromMeta = depts?.find(d => d.department === user?.deptFromStudentNo);
+    const transferredName = fromMeta ? displayName({ name: fromMeta.department, nameEn: fromMeta.nameEn }) : (user?.deptFromStudentNo ?? '');
+
     function onDeptChange(v: string) {
         setDepartment(v);
         const meta = depts?.find(d => d.department === v);
@@ -74,9 +90,9 @@ export default function ProfilePage() {
     async function onSubmit(e: FormEvent) {
         e.preventDefault();
         const next: Record<string, string> = {};
-        if (!department) next.department = '請選擇系所';
-        if (!program) next.program = '請選擇學制';
-        if (!/^\d{3}$/.test(year) || yearNum < 100 || yearNum > 130) next.admissionYear = '入學年度需為 100～130 的 3 位數';
+        if (!department) next.department = t('profile.errDept');
+        if (!program) next.program = t('profile.errProgram');
+        if (!/^\d{3}$/.test(year) || yearNum < 100 || yearNum > 130) next.admissionYear = t('profile.errYear');
         setErrs(next);
         setFormError('');
         if (Object.keys(next).length) return;
@@ -93,7 +109,7 @@ export default function ProfilePage() {
             });
             setUser(me);
             setUnsupported(yearNum < SUPPORTED[0] || yearNum > SUPPORTED[1]);
-            toast.show('基本資料已儲存');
+            toast.show(t('profile.saved'));
             try {
                 setApplic(await metaApi.applicability());
             } catch {
@@ -109,7 +125,7 @@ export default function ProfilePage() {
                 setErrs(mapped);
                 if (!Object.keys(mapped).length) setFormError(err.message);
             } else {
-                setFormError('儲存失敗，請稍後再試');
+                setFormError(t('profile.saveFailed'));
             }
         } finally {
             setBusy(false);
@@ -120,28 +136,28 @@ export default function ProfilePage() {
         <div className="ui-page ui-page--narrow">
             <div className="ui-pagehead">
                 <div>
-                    <h1>基本資料</h1>
-                    <p className="ui-lede">進度頁依這裡的系所、學制與入學年度，找出適用的必選修科目表。已依學號預填，轉系或有不同請自行修改。</p>
+                    <h1>{t('profile.title')}</h1>
+                    <p className="ui-lede">{t('profile.lede')}</p>
                 </div>
             </div>
 
             {loadError && <p className="ui-formerror" role="alert">{loadError}</p>}
 
             <form className="ui-form" onSubmit={onSubmit} noValidate>
-                <Field label="姓名（選填）" error={errs.name}>
+                <Field label={t('profile.name')} error={errs.name}>
                     {p => <input {...p} className="ui-input" autoComplete="name" value={name} onChange={e => setName(e.target.value)} />}
                 </Field>
 
                 <Field
-                    label="系所" error={errs.department}
-                    hint={transferred ? `與學號系所不同（轉系）：學號對應 ${user?.deptFromStudentNo}` : undefined}
+                    label={t('profile.dept')} error={errs.department}
+                    hint={transferred ? t('profile.transferred', { dept: transferredName }) : undefined}
                 >
                     {p => (
                         <select {...p} className="ui-select" value={department} onChange={e => onDeptChange(e.target.value)} disabled={!depts}>
-                            <option value="">{depts ? '請選擇系所' : '載入中…'}</option>
+                            <option value="">{depts ? t('profile.errDept') : t('common.loading')}</option>
                             {groups.map(([college, list]) => (
-                                <optgroup key={college} label={college}>
-                                    {list.map(d => <option key={d.department} value={d.department}>{d.department}</option>)}
+                                <optgroup key={college} label={collegeName(college)}>
+                                    {list.map(d => <option key={d.department} value={d.department}>{displayName({ name: d.department, nameEn: d.nameEn })}</option>)}
                                 </optgroup>
                             ))}
                         </select>
@@ -149,15 +165,15 @@ export default function ProfilePage() {
                 </Field>
 
                 <div className="ui-row">
-                    <Field label="學制" error={errs.program}>
+                    <Field label={t('profile.program')} error={errs.program}>
                         {p => (
                             <select {...p} className="ui-select" value={program} onChange={e => onProgramChange(e.target.value)} disabled={!deptMeta}>
-                                <option value="">請選擇學制</option>
-                                {deptMeta?.programs.map(x => <option key={x.program} value={x.program}>{x.program}</option>)}
+                                <option value="">{t('profile.errProgram')}</option>
+                                {deptMeta?.programs.map(x => <option key={x.program} value={x.program}>{valueLabel(x.program)}</option>)}
                             </select>
                         )}
                     </Field>
-                    <Field label="入學年度（學年度）" error={errs.admissionYear} hint="輸入 100～130，例如 112">
+                    <Field label={t('profile.year')} error={errs.admissionYear} hint={t('profile.yearHint')}>
                         {p => (
                             <input
                                 {...p} className="ui-input num" inputMode="numeric" maxLength={3}
@@ -168,21 +184,21 @@ export default function ProfilePage() {
                 </div>
 
                 {programMeta && programMeta.studyModes.length > 0 && (
-                    <Field label="修讀方式" error={errs.studyMode} hint="這個系所的科目表依修讀方式不同；沒選時進度會全部列為待確認">
+                    <Field label={t('profile.studyMode')} error={errs.studyMode} hint={t('profile.studyModeHint')}>
                         {p => (
                             <select {...p} className="ui-select" value={studyMode} onChange={e => setStudyMode(e.target.value)}>
-                                <option value="">尚未選擇</option>
-                                {programMeta.studyModes.map(m => <option key={m} value={m}>{m}</option>)}
+                                <option value="">{t('profile.notChosen')}</option>
+                                {programMeta.studyModes.map(m => <option key={m} value={m}>{valueLabel(m)}</option>)}
                             </select>
                         )}
                     </Field>
                 )}
 
                 {trackNames.length > 0 && (
-                    <Field label="分組" error={errs.track} hint="這個系所在該入學年度有分組；沒選時分組要求會列為待確認">
+                    <Field label={t('profile.track')} error={errs.track} hint={t('profile.trackHint')}>
                         {p => (
                             <select {...p} className="ui-select" value={track} onChange={e => setTrack(e.target.value)}>
-                                <option value="">尚未選擇</option>
+                                <option value="">{t('profile.notChosen')}</option>
                                 {trackNames.map(t => <option key={t} value={t}>{t}</option>)}
                             </select>
                         )}
@@ -192,19 +208,19 @@ export default function ProfilePage() {
                 <div aria-live="polite">
                     {formError && <p className="ui-formerror" role="alert">{formError}</p>}
                     {unsupported && (
-                        <p className="ui-formnote">尚未支援此年度：資料已儲存，但進度頁不會顯示任何判定。</p>
+                        <p className="ui-formnote">{t('profile.unsupported')}</p>
                     )}
                 </div>
 
                 <div className="ui-actions">
-                    <Button type="submit" variant="primary" loading={busy}>儲存基本資料</Button>
-                    <Link to="/progress" className={btnClass('ghost')}>前往學分進度</Link>
+                    <Button type="submit" variant="primary" loading={busy}>{t('profile.save')}</Button>
+                    <Link to="/progress" className={btnClass('ghost')}>{t('common.goProgress')}</Link>
                 </div>
             </form>
 
             {applic && (
                 <section className="pg-applic" aria-live="polite">
-                    <h2 className="ui-h2">適用版本</h2>
+                    <h2 className="ui-h2">{t('profile.applicTitle')}</h2>
                     <p className="pg-applic-label">{applic.label}</p>
                     {applic.notes.length > 0 && (
                         <ul className="pg-notes">

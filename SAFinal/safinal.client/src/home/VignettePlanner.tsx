@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { createTimeline } from './timeline';
 import { useTimelineStage } from './useTimelineStage';
 
@@ -58,7 +59,7 @@ export default function VignettePlanner() {
                     <circle key={x} cx={x} cy={16} r={3.5} className="home-fx-strong" />
                 ))}
                 <text x={304} y={17} textAnchor="end" dominantBaseline="central" fontSize={12} className="home-svgtext home-fx-muted">
-                    只存在你的瀏覽器
+                    {t('vig.browserOnly')}
                 </text>
 
                 <g data-t="all">
@@ -106,13 +107,13 @@ export default function VignettePlanner() {
                     <g data-t="tag">
                         <rect x={20} y={180} width={96} height={26} rx={6} className="home-chip-done" />
                         <text x={68} y={193} textAnchor="middle" dominantBaseline="central" fontSize={13} className="home-svgtext home-chiptext-done">
-                            衝堂已置換
+                            {t('vig.swapped')}
                         </text>
                     </g>
                     <g data-t="undo">
                         <rect x={236} y={180} width={64} height={26} rx={6} strokeWidth={2} className="home-fx-surface home-sk-ink" />
                         <text x={268} y={193} textAnchor="middle" dominantBaseline="central" fontSize={13} className="home-svgtext home-fx-ink">
-                            復原
+                            {t('tt.undo')}
                         </text>
                     </g>
                 </g>

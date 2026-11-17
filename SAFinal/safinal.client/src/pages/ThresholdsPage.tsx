@@ -1,3 +1,5 @@
+import Rich from '../i18n/Rich';
+import { t } from '../i18n';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { ApiError, fieldError } from '../api/client';
 import { thresholdApi } from '../api/resources';
@@ -20,7 +22,7 @@ function today(): string {
 
 function valueText(r: ThresholdRecord | { kind: string; value: number | null; unit: string | null }): string {
     if (r.kind === 'Flag') return '—';
-    if (r.value === null || r.value === undefined) return '未填';
+    if (r.value === null || r.value === undefined) return t('thr.unfilled');
     return r.kind === 'Score' ? fmt(r.value) : `${fmt(r.value)}${r.unit ? ` ${r.unit}` : ''}`;
 }
 
@@ -51,7 +53,7 @@ export default function ThresholdsPage() {
                 setRecords(rec);
                 setError('');
             },
-            e => alive && setError(e instanceof ApiError ? e.message : '載入失敗'),
+            e => alive && setError(e instanceof ApiError ? e.message : t('common.loadFailed')),
         );
         return () => {
             alive = false;
@@ -64,11 +66,11 @@ export default function ThresholdsPage() {
         setDelError('');
         try {
             await thresholdApi.remove(deleting.id);
-            toast.show('已刪除門檻紀錄');
+            toast.show(t('thr.deleted'));
             setDeleting(null);
             reload();
         } catch (e) {
-            setDelError(e instanceof ApiError ? e.message : '刪除失敗');
+            setDelError(e instanceof ApiError ? e.message : t('common.deleteFailed'));
         } finally {
             setDelBusy(false);
         }
@@ -78,21 +80,21 @@ export default function ThresholdsPage() {
         <div className="ui-page">
             <div className="ui-pagehead">
                 <div>
-                    <h1>我的門檻紀錄</h1>
-                    <p className="ui-lede">英文檢定、體育、深耕學園等畢業門檻，記下每次的日期與數值。進度頁會依這些紀錄判定。</p>
+                    <h1>{t('thr.title')}</h1>
+                    <p className="ui-lede">{t('thr.lede')}</p>
                 </div>
             </div>
 
             {error && (
                 <p className="ui-formerror" role="alert">
-                    {error}&emsp;<button type="button" className="ui-btn ui-btn--ghost ui-btn--sm" onClick={reload}>重新載入</button>
+                    {error}&emsp;<button type="button" className="ui-btn ui-btn--ghost ui-btn--sm" onClick={reload}>{t('common.reload')}</button>
                 </p>
             )}
-            {!reqs && !error && <p className="ui-loading" role="status">載入中…</p>}
+            {!reqs && !error && <p className="ui-loading" role="status">{t('common.loading')}</p>}
 
             {reqs && reqs.length === 0 && (
-                <EmptyState title="還沒有可記錄的門檻項目">
-                    請先到「基本資料」設定系所與入學年度，系統才知道你適用哪些門檻。
+                <EmptyState title={t('thr.emptyTitle')}>
+                    {t('thr.emptyBody')}
                 </EmptyState>
             )}
 
@@ -106,42 +108,42 @@ export default function ThresholdsPage() {
                                 <p className="th-req-note">
                                     {req.criterion}
                                     {req.targetValue !== null && req.kind !== 'Flag' && (
-                                        <> {req.criterion ? '・' : ''}目標 <span className="num">{fmt(req.targetValue)}</span>{req.unit ? ` ${req.unit}` : ''}</>
+                                        <> {req.criterion ? t('thr.dot') : ''}{t('thr.target')} <span className="num">{fmt(req.targetValue)}</span>{req.unit ? ` ${req.unit}` : ''}</>
                                     )}
-                                    {!req.ruleConfirmed && <>{'&emsp;'}<StatusBadge state="pending" label={req.pendingReason ?? '規定待確認'} /></>}
+                                    {!req.ruleConfirmed && <>{'\u2003'}<StatusBadge state="pending" label={req.pendingReason ?? t('thr.rulePending')} /></>}
                                 </p>
                             </div>
                             <Button size="sm" onClick={() => setForm({ editing: null, reqId: req.id })}>
-                                <IconPlus width={16} height={16} />新增紀錄
+                                <IconPlus width={16} height={16} />{t('thr.addShort')}
                             </Button>
                         </div>
 
                         {list.length === 0 ? (
-                            <p className="th-empty">還沒有「{req.name}」的紀錄。有成績或時數時，按「新增紀錄」填入。</p>
+                            <p className="th-empty">{t('thr.noRecords', { name: req.name })}</p>
                         ) : (
                             <table className="ui-table rc-table">
                                 <thead>
                                     <tr>
-                                        <th scope="col">日期</th>
-                                        {req.kind !== 'Flag' && <th scope="col" className="ui-right">{req.kind === 'Score' ? '分數' : '數量'}</th>}
-                                        <th scope="col">狀態</th>
-                                        <th scope="col">備註</th>
-                                        <th scope="col"><span className="rc-sr">操作</span></th>
+                                        <th scope="col">{t('thr.date')}</th>
+                                        {req.kind !== 'Flag' && <th scope="col" className="ui-right">{req.kind === 'Score' ? t('thr.score') : t('thr.amount')}</th>}
+                                        <th scope="col">{t('common.status')}</th>
+                                        <th scope="col">{t('thr.note')}</th>
+                                        <th scope="col"><span className="rc-sr">{t('common.actions')}</span></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {list.map(r => (
                                         <tr key={r.id}>
                                             <td className="rc-cell-main"><span className="num rc-name">{r.occurredOn.slice(0, 10)}</span></td>
-                                            {req.kind !== 'Flag' && <td className="ui-right num" data-label="數量">{valueText(r)}</td>}
+                                            {req.kind !== 'Flag' && <td className="ui-right num" data-label={req.kind === 'Score' ? t('thr.score') : t('thr.amount')}>{valueText(r)}</td>}
                                             <td><RecordBadge status={r.status} /></td>
-                                            <td data-label="備註">{r.note || '—'}</td>
+                                            <td data-label={t('thr.note')}>{r.note || '—'}</td>
                                             <td className="rc-cell-actions">
                                                 <div className="rc-actions">
-                                                    <button type="button" className="ui-iconbtn" aria-label={`修改 ${r.occurredOn.slice(0, 10)} 的${r.requirementName}紀錄`} onClick={() => setForm({ editing: r, reqId: req.id })}>
+                                                    <button type="button" className="ui-iconbtn" aria-label={t('thr.editAria', { date: r.occurredOn.slice(0, 10), name: r.requirementName })} onClick={() => setForm({ editing: r, reqId: req.id })}>
                                                         <IconPencil />
                                                     </button>
-                                                    <button type="button" className="ui-iconbtn" aria-label={`刪除 ${r.occurredOn.slice(0, 10)} 的${r.requirementName}紀錄`} onClick={() => { setDelError(''); setDeleting(r); }}>
+                                                    <button type="button" className="ui-iconbtn" aria-label={t('thr.deleteAria', { date: r.occurredOn.slice(0, 10), name: r.requirementName })} onClick={() => { setDelError(''); setDeleting(r); }}>
                                                         <IconTrash />
                                                     </button>
                                                 </div>
@@ -169,14 +171,14 @@ export default function ThresholdsPage() {
             )}
 
             {deleting && (
-                <Dialog title="刪除這筆門檻紀錄？" onClose={() => !delBusy && setDeleting(null)}>
+                <Dialog title={t('thr.deleteTitle')} onClose={() => !delBusy && setDeleting(null)}>
                     <p>
-                        {deleting.requirementName}&emsp;<span className="num">{deleting.occurredOn.slice(0, 10)}</span>&emsp;{valueText(deleting)} 的紀錄將被刪除，進度頁會重新判定。
+                        <Rich k="thr.deleteBody" parts={{ name: deleting.requirementName, date: <span className="num">{deleting.occurredOn.slice(0, 10)}</span>, value: valueText(deleting) }} />
                     </p>
                     {delError && <p className="ui-formerror" role="alert" style={{ marginTop: 'var(--s-3)' }}>{delError}</p>}
                     <div className="ui-dialog-foot">
-                        <Button onClick={() => setDeleting(null)} disabled={delBusy}>取消</Button>
-                        <Button variant="danger" loading={delBusy} onClick={confirmDelete}>確定刪除</Button>
+                        <Button onClick={() => setDeleting(null)} disabled={delBusy}>{t('common.cancel')}</Button>
+                        <Button variant="danger" loading={delBusy} onClick={confirmDelete}>{t('common.delete')}</Button>
                     </div>
                 </Dialog>
             )}
@@ -199,7 +201,8 @@ function RecordForm({ editing, req, onClose, onSaved }: {
     const [formError, setFormError] = useState('');
     const [busy, setBusy] = useState(false);
 
-    const valueLabel = req.kind === 'Score' ? '分數' : req.kind === 'Hours' ? `時數${req.unit ? `（${req.unit}）` : ''}` : `數量${req.unit ? `（${req.unit}）` : ''}`;
+    const unitParen = req.unit ? t('thr.unitParen', { unit: req.unit }) : '';
+    const valueLabel = req.kind === 'Score' ? t('thr.score') : req.kind === 'Hours' ? t('thr.hours') + unitParen : t('thr.amount') + unitParen;
 
     async function onSubmit(e: FormEvent) {
         e.preventDefault();
@@ -207,10 +210,10 @@ function RecordForm({ editing, req, onClose, onSaved }: {
         let numeric: number | null = null;
         if (req.kind !== 'Flag' && value.trim() !== '') {
             numeric = Number(value);
-            if (!Number.isFinite(numeric)) next.value = '請輸入數字';
-            else if (numeric < 0) next.value = '時數需為 0 以上';
+            if (!Number.isFinite(numeric)) next.value = t('thr.errNumber');
+            else if (numeric < 0) next.value = t('thr.errNegative');
         }
-        if (!date) next.occurredOn = '請選擇日期';
+        if (!date) next.occurredOn = t('thr.errDate');
         setErrs(next);
         setFormError('');
         if (Object.keys(next).length) return;
@@ -226,7 +229,7 @@ function RecordForm({ editing, req, onClose, onSaved }: {
         try {
             if (editing) await thresholdApi.update(editing.id, body);
             else await thresholdApi.create(body);
-            await onSaved(isEdit ? '門檻紀錄已更新' : '門檻紀錄已新增');
+            await onSaved(isEdit ? t('thr.updated') : t('thr.added'));
         } catch (err) {
             setBusy(false);
             if (err instanceof ApiError) {
@@ -239,13 +242,13 @@ function RecordForm({ editing, req, onClose, onSaved }: {
                 // 後端 400 的整體訊息（例如「時數需為 0 以上」）一定顯示出來
                 setFormError(err.message);
             } else {
-                setFormError('儲存失敗，請稍後再試');
+                setFormError(t('common.saveFailed'));
             }
         }
     }
 
     return (
-        <Dialog title={isEdit ? `修改「${req.name}」紀錄` : `新增「${req.name}」紀錄`} onClose={() => !busy && onClose()}>
+        <Dialog title={isEdit ? t('thr.editTitle', { name: req.name }) : t('thr.addTitle', { name: req.name })} onClose={() => !busy && onClose()}>
             <form className="ui-form" onSubmit={onSubmit} noValidate>
                 {req.kind !== 'Flag' && (
                     <Field label={valueLabel} error={errs.value}>
@@ -257,11 +260,11 @@ function RecordForm({ editing, req, onClose, onSaved }: {
                         )}
                     </Field>
                 )}
-                <Field label="日期" error={errs.occurredOn}>
+                <Field label={t('thr.date')} error={errs.occurredOn}>
                     {p => <input {...p} className="ui-input num" type="date" value={date} onChange={e => setDate(e.target.value)} />}
                 </Field>
                 <fieldset className="ui-fieldset">
-                    <legend>狀態</legend>
+                    <legend>{t('common.status')}</legend>
                     <div className="ui-choices">
                         {STATUS_ORDER.map(s => (
                             <label key={s} className="ui-choice">
@@ -272,7 +275,7 @@ function RecordForm({ editing, req, onClose, onSaved }: {
                     </div>
                     {errs.status && <p className="ui-error" role="alert">{errs.status}</p>}
                 </fieldset>
-                <Field label="備註（選填）" error={errs.note}>
+                <Field label={t('thr.noteOptional')} error={errs.note}>
                     {p => <input {...p} className="ui-input" value={note} maxLength={200} onChange={e => setNote(e.target.value)} />}
                 </Field>
 
@@ -281,8 +284,8 @@ function RecordForm({ editing, req, onClose, onSaved }: {
                 </div>
 
                 <div className="ui-dialog-foot" style={{ marginTop: 0 }}>
-                    <Button onClick={onClose} disabled={busy}>取消</Button>
-                    <Button type="submit" variant="primary" loading={busy}>{isEdit ? '儲存修改' : '新增門檻紀錄'}</Button>
+                    <Button onClick={onClose} disabled={busy}>{t('common.cancel')}</Button>
+                    <Button type="submit" variant="primary" loading={busy}>{isEdit ? t('common.saveEdit') : t('thr.add')}</Button>
                 </div>
             </form>
         </Dialog>

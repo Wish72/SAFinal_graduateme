@@ -172,3 +172,5 @@ C:\Users\UsersFiles\AppData\Local\Temp\claude\08473b3d9cd8d752\f15427a2-0fb6-4a2
 C:\Users\UsersFiles\AppData\Local\Temp\claude\08473b3d9cd8d752\f15427a2-0fb6-4a26-837e-057ae0104a1f\scratchpad\build\SAFinal.Server.dll
 C:\Users\UsersFiles\AppData\Local\Temp\claude\08473b3d9cd8d752\f15427a2-0fb6-4a26-837e-057ae0104a1f\scratchpad\build\SAFinal.Server.pdb
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\course-names-en.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\dept-names-en.json

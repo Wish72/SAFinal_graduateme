@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import type { CourseStatus, DeclaredCategory, ThresholdRecordStatus } from '../api/types';
 
 /** 學分原樣顯示（12.5 就是 12.5），只去掉浮點誤差 */
@@ -7,32 +8,32 @@ export function fmt(n: number | null | undefined): string {
 }
 
 export const STATUS_LABEL: Record<CourseStatus, string> = {
-    InProgress: '修習中',
-    Passed: '已通過',
-    Failed: '未通過',
-    Unconfirmed: '尚未確認',
+    InProgress: t('status.InProgress'),
+    Passed: t('status.Passed'),
+    Failed: t('status.Failed'),
+    Unconfirmed: t('status.Unconfirmed'),
 };
 export const STATUS_ORDER: CourseStatus[] = ['Passed', 'InProgress', 'Failed', 'Unconfirmed'];
 
 export const CATEGORY_LABEL: Record<DeclaredCategory, string> = {
-    GeneralEd: '通識',
-    OtherDept: '他系選修',
-    PhysicalEd: '體育',
-    Military: '全民國防',
-    Other: '其他',
+    GeneralEd: t('cat.GeneralEd'),
+    OtherDept: t('cat.OtherDept'),
+    PhysicalEd: t('cat.PhysicalEd'),
+    Military: t('cat.Military'),
+    Other: t('cat.Other'),
 };
 export const CATEGORY_ORDER = Object.keys(CATEGORY_LABEL) as DeclaredCategory[];
 
 export const RECORD_STATUS_LABEL: Record<ThresholdRecordStatus, string> = {
-    Completed: '已完成',
-    InProgress: '進行中',
-    Unconfirmed: '尚未確認',
+    Completed: t('record.Completed'),
+    InProgress: t('record.InProgress'),
+    Unconfirmed: t('record.Unconfirmed'),
 };
 
 export function termLabel(term: string): string {
     const m = /^(\d{3})-([12S])$/.exec(term);
     if (!m) return term;
-    return m[2] === 'S' ? `${m[1]} 學年度 暑修` : `${m[1]} 學年度 第 ${m[2]} 學期`;
+    return m[2] === 'S' ? t('term.summer', { year: m[1] }) : t('term.sem', { year: m[1], sem: m[2] });
 }
 
 export function splitTerm(term: string): { year: string; sem: '1' | '2' | 'S' } {

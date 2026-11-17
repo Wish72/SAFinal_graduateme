@@ -33,7 +33,7 @@ public class AuthController(AccountService accounts, SignInManager<Student> sign
     public async Task<IActionResult> Verify(VerifyRequest req)
     {
         await accounts.VerifyAsync(req.UserId, req.Token);
-        return Ok(new { message = "信箱驗證完成，請登入" });
+        return Ok(new { message = Msg.T("信箱驗證完成，請登入", "Email verified. Please sign in.") });
     }
 
     [HttpPost("login")]
@@ -59,7 +59,7 @@ public class AuthController(AccountService accounts, SignInManager<Student> sign
     public async Task<IActionResult> Me()
     {
         var student = User.Identity?.IsAuthenticated == true ? await users.GetUserAsync(User) : null;
-        if (student is null) return Unauthorized(new ApiError("請先登入"));
+        if (student is null) return Unauthorized(new ApiError(Msg.T("請先登入", "Please sign in first.")));
         return Ok(await accounts.BuildMeAsync(student));
     }
 }

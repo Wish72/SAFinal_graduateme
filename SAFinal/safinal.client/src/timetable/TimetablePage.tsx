@@ -1,7 +1,10 @@
+import Rich from '../i18n/Rich';
+import { t } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { collegeName, courseDept, courseName, dayName, deptName, timeLabel, typeLabel } from './labels';
 import type { Course, CourseCatalog, Department } from './types';
 import {
-    CREDIT_MAX, CREDIT_MIN, CREDIT_MIN_SENIOR, DAY_NAMES, PERIODS,
+    CREDIT_MAX, CREDIT_MIN, CREDIT_MIN_SENIOR, PERIODS,
     courseColor, findReplaced, isRequired, placeCourse, totalCredits,
 } from './schedule';
 import './timetable.css';
@@ -38,8 +41,8 @@ export default function TimetablePage() {
             .catch(e => setError(String(e.message ?? e)));
     }, []);
 
-    if (error) return <div className="tt-status">開課資料載入失敗：{error}（後端有沒有啟動？）</div>;
-    if (!catalog) return <div className="tt-status">載入開課資料中…</div>;
+    if (error) return <div className="tt-status">{t('tt.loadFailed', { error })}</div>;
+    if (!catalog) return <div className="tt-status">{t('tt.loading')}</div>;
     return <Planner catalog={catalog} />;
 }
 
@@ -77,16 +80,16 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
         setPlanIds(next.map(c => c.id));
         if (replaced.length) {
             const label = (c: Course) => c.code === course.code
-                ? `同科目的 ${c.teacher} 老師班`
-                : `衝堂的「${c.name}」`;
-            showToast(`已放入「${course.name}」（${course.teacher}），取代${replaced.map(label).join('、')}`, before);
+                ? t('tt.sameCourse', { teacher: c.teacher })
+                : t('tt.clashing', { name: courseName(c) });
+            showToast(t('tt.placed', { name: courseName(course), teacher: course.teacher, replaced: replaced.map(label).join(t('tt.listSep')) }), before);
         }
     }
 
     function removeCourse(course: Course) {
         const before = planIds;
         setPlanIds(planIds.filter(id => id !== course.id));
-        showToast(`已移除「${course.name}」`, before);
+        showToast(t('tt.removed', { name: courseName(course) }), before);
     }
 
     function undo() {
@@ -112,7 +115,7 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
     const deptGroups = useMemo(() => {
         const groups = new Map<string, Department[]>();
         for (const d of catalog.departments) {
-            const g = d.college ?? '其他';
+            const g = collegeName(d.college);
             if (!groups.has(g)) groups.set(g, []);
             groups.get(g)!.push(d);
         }
@@ -148,22 +151,27 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
         <div className="tt">
             <header className="tt-header">
                 <div>
-                    <h1>選課模擬課表</h1>
+                    <h1>{t('tt.title')}</h1>
                     <p className="tt-sub">
-                        {catalog.term.name} 學期開課資料（{catalog.fetchedAt} 取自
-                        {' '}<a href={catalog.source} target="_blank" rel="noreferrer">長庚課程查詢</a>）。
-                        把左邊的課拖進課表；時間衝突的課會直接被置換。
+                        <Rich
+                            k="tt.sub"
+                            parts={{
+                                term: catalog.term.name,
+                                fetched: catalog.fetchedAt,
+                                link: <a href={catalog.source} target="_blank" rel="noreferrer">{t('tt.source')}</a>,
+                            }}
+                        />
                     </p>
                 </div>
                 <div className={`tt-credits tt-credits--${creditState}`}>
-                    <div><strong>{credits}</strong> 學分・{plan.length} 門</div>
+                    <div><Rich k="tt.creditsLine" parts={{ credits: <strong>{credits}</strong>, n: plan.length }} /></div>
                     <span>
-                        {creditState === 'over' && `超過上限 ${CREDIT_MAX} 學分，需系主任同意才可超修`}
-                        {creditState === 'under' && `低於最低 ${CREDIT_MIN} 學分（最高年級 ${CREDIT_MIN_SENIOR} 學分）`}
-                        {creditState === 'warn' && `低於 ${CREDIT_MIN} 學分（最高年級可修 ${CREDIT_MIN_SENIOR} 學分）`}
-                        {creditState === 'ok' && `在 ${CREDIT_MIN}～${CREDIT_MAX} 學分範圍內`}
+                        {creditState === 'over' && t('tt.over', { max: CREDIT_MAX })}
+                        {creditState === 'under' && t('tt.under', { min: CREDIT_MIN, senior: CREDIT_MIN_SENIOR })}
+                        {creditState === 'warn' && t('tt.warn', { min: CREDIT_MIN, senior: CREDIT_MIN_SENIOR })}
+                        {creditState === 'ok' && t('tt.ok', { min: CREDIT_MIN, max: CREDIT_MAX })}
                     </span>
-                    <small>依《選課實施辦法》第 9 條，中醫系上限另計</small>
+                    <small>{t('tt.rule')}</small>
                 </div>
             </header>
 
@@ -174,29 +182,29 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                     onDrop={onListDrop}
                 >
                     <div className="tt-filters">
-                        <select value={dept} onChange={e => setDept(e.target.value)} aria-label="開課單位">
-                            <option value="">全部系所</option>
+                        <select value={dept} onChange={e => setDept(e.target.value)} aria-label={t('tt.deptFilter')}>
+                            <option value="">{t('tt.allDepts')}</option>
                             {deptGroups.map(([g, ds]) => (
                                 <optgroup key={g} label={g}>
-                                    {ds.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+                                    {ds.map(d => <option key={d.id} value={d.id}>{deptName(d)}</option>)}
                                 </optgroup>
                             ))}
                         </select>
-                        <select value={year} onChange={e => setYear(e.target.value)} aria-label="年級">
-                            <option value="">全部年級</option>
-                            {[1, 2, 3, 4, 5, 6, 7].map(y => <option key={y} value={y}>{y} 年級</option>)}
+                        <select value={year} onChange={e => setYear(e.target.value)} aria-label={t('tt.yearFilter')}>
+                            <option value="">{t('tt.allYears')}</option>
+                            {[1, 2, 3, 4, 5, 6, 7].map(y => <option key={y} value={y}>{t('tt.yearN', { n: y })}</option>)}
                         </select>
                         <input
-                            type="search" placeholder="搜尋課名、老師、科目代號"
+                            type="search" placeholder={t('tt.search')}
                             value={query} onChange={e => setQuery(e.target.value)}
                         />
                         <label className="tt-check">
                             <input type="checkbox" checked={hideConflicts} onChange={e => setHideConflicts(e.target.checked)} />
-                            隱藏會衝堂的課
+                            {t('tt.hideClash')}
                         </label>
                     </div>
-                    {drag?.from === 'plan' && <div className="tt-drop-hint">放到這裡移除「{drag.course.name}」</div>}
-                    <div className="tt-count">共 {list.length} 門{list.length > LIST_LIMIT && `，顯示前 ${LIST_LIMIT} 門，請縮小範圍`}</div>
+                    {drag?.from === 'plan' && <div className="tt-drop-hint">{t('tt.dropRemove', { name: courseName(drag.course) })}</div>}
+                    <div className="tt-count">{t('tt.count', { n: list.length })}{list.length > LIST_LIMIT && t('tt.countLimit', { limit: LIST_LIMIT })}</div>
                     <ul>
                         {list.slice(0, LIST_LIMIT).map(c => {
                             const inPlan = planSet.has(c.id);
@@ -215,23 +223,23 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                                     style={{ borderLeftColor: courseColor(c.code) }}
                                 >
                                     <div className="tt-card-top">
-                                        <span className={`tt-badge ${isRequired(c) ? 'tt-badge--req' : ''}`}>{c.type.replace('系定', '').replace('校定', '校')}</span>
-                                        <strong>{c.name}</strong>
+                                        <span className={`tt-badge ${isRequired(c) ? 'tt-badge--req' : ''}`}>{typeLabel(c)}</span>
+                                        <strong>{courseName(c)}</strong>
                                         <button
                                             type="button" className="tt-add" disabled={inPlan}
                                             onClick={() => addCourse(c)}
-                                            aria-label={`加入 ${c.name}`}
-                                        >{inPlan ? '已加入' : '加入'}</button>
+                                            aria-label={t('tt.addAria', { name: courseName(c) })}
+                                        >{inPlan ? t('tt.added') : t('tt.add')}</button>
                                     </div>
                                     <div className="tt-card-meta">
-                                        {c.teacher}・{c.credits} 學分・{c.year} 年級{c.group && ` ${c.group}班`}
+                                        {t('tt.meta', { teacher: c.teacher, credits: c.credits, year: c.year })}{c.group && t('tt.group', { group: c.group })}
                                     </div>
                                     <div className="tt-card-meta">
-                                        {c.timeText}・{c.dept}・{c.code}／{c.id}
-                                        {c.capacity ? `・${c.enrolled}/${c.capacity} 人` : ''}
+                                        {timeLabel(c)}{t('tt.dot')}{courseDept(c)}{t('tt.dot')}{c.code}{t('tt.slash')}{c.id}
+                                        {c.capacity ? t('tt.seats', { enrolled: c.enrolled ?? 0, capacity: c.capacity }) : ''}
                                     </div>
                                     {clash.length > 0 && (
-                                        <div className="tt-card-clash">放入會取代：{clash.map(x => x.name).join('、')}</div>
+                                        <div className="tt-card-clash">{t('tt.willReplace', { names: clash.map(courseName).join(t('tt.listSep')) })}</div>
                                     )}
                                     {c.note && <div className="tt-card-note">{c.note}</div>}
                                 </li>
@@ -249,7 +257,7 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                     >
                         <div className="tt-corner" style={{ gridColumn: 1, gridRow: 1 }} />
                         {days.map(d => (
-                            <div key={d} className="tt-dayhead" style={{ gridColumn: col(d), gridRow: 1 }}>星期{DAY_NAMES[d]}</div>
+                            <div key={d} className="tt-dayhead" style={{ gridColumn: col(d), gridRow: 1 }}>{dayName(d)}</div>
                         ))}
                         {PERIODS.map(p => (
                             <div key={p.no} className="tt-period" style={{ gridColumn: 1, gridRow: p.no + 1 }}>
@@ -272,10 +280,10 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                                     setDrag({ course: c, from: 'plan' });
                                 }}
                                 onDragEnd={() => setDrag(null)}
-                                title={`${c.name}｜${c.teacher}｜${c.timeText}｜拖回左側可移除`}
+                                title={t('tt.blockTitle', { name: courseName(c), teacher: c.teacher, time: timeLabel(c) })}
                             >
-                                <button type="button" className="tt-remove" onClick={() => removeCourse(c)} aria-label={`移除 ${c.name}`}>×</button>
-                                <strong>{c.name}</strong>
+                                <button type="button" className="tt-remove" onClick={() => removeCourse(c)} aria-label={t('tt.removeAria', { name: courseName(c) })}>×</button>
+                                <strong>{courseName(c)}</strong>
                                 <span>{c.teacher}</span>
                                 <span>{s.startTime}–{s.endTime}</span>
                             </div>
@@ -287,27 +295,27 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                                 className={`tt-ghost ${replacedIds.size ? 'tt-ghost--clash' : ''}`}
                                 style={{ gridColumn: col(s.day), gridRow: `${s.start + 1} / ${s.end + 2}` }}
                             >
-                                <strong>{preview.name}</strong>
-                                <span>{replacedIds.size ? '放下即置換衝堂課程' : '可放入'}</span>
+                                <strong>{courseName(preview)}</strong>
+                                <span>{replacedIds.size ? t('tt.dropReplace') : t('tt.canDrop')}</span>
                             </div>
                         ))}
                     </div>
 
                     {(unscheduled.length > 0 || (preview && preview.slots.length === 0)) && (
                         <div className="tt-unscheduled">
-                            <h2>未排定時間的課</h2>
-                            {preview && preview.slots.length === 0 && <span className="tt-chip tt-chip--ghost">{preview.name}（放下加入）</span>}
+                            <h2>{t('tt.unscheduled')}</h2>
+                            {preview && preview.slots.length === 0 && <span className="tt-chip tt-chip--ghost">{t('tt.dropAdd', { name: courseName(preview) })}</span>}
                             {unscheduled.map(c => (
                                 <span key={c.id} className="tt-chip" style={{ borderColor: courseColor(c.code) }}>
-                                    {c.name}・{c.credits} 學分
-                                    <button type="button" onClick={() => removeCourse(c)} aria-label={`移除 ${c.name}`}>×</button>
+                                    {t('tt.chip', { name: courseName(c), credits: c.credits })}
+                                    <button type="button" onClick={() => removeCourse(c)} aria-label={t('tt.removeAria', { name: courseName(c) })}>×</button>
                                 </span>
                             ))}
                         </div>
                     )}
 
                     <p className="tt-disclaimer">
-                        本工具僅供預選前模擬排課，不會幫你選課；實際選課結果、人數限制與擋修以校務資訊系統為準。
+                        {t('tt.disclaimer')}
                     </p>
                 </section>
             </div>
@@ -315,7 +323,7 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
             {toast && (
                 <div className="tt-toast" role="status">
                     {toast.message}
-                    <button type="button" onClick={undo}>復原</button>
+                    <button type="button" onClick={undo}>{t('tt.undo')}</button>
                 </div>
             )}
         </div>

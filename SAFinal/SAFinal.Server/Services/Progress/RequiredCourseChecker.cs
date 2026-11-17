@@ -17,7 +17,7 @@ public static class RequiredCourseChecker
         foreach (var r in rules.RequiredCourses)
         {
             RequiredItem Make(string state, EnrollmentSnapshot? e = null, SubstituteUsed? via = null, string? note = null) =>
-                new(r.Code, r.CourseName, r.Credits, r.ListedTerm, r.Category, state, e?.Id, e?.Term, via, note);
+                new(r.Code, r.CourseName, r.CourseNameEn, r.Credits, Msg.Data(r.ListedTerm), r.Category, state, e?.Id, e?.Term, via, note);
 
             RequiredItem item;
             var passed = Find(r.CourseId, CourseStatus.Passed);
@@ -30,21 +30,24 @@ public static class RequiredCourseChecker
                 item = Make(JudgeStates.Done, passed);
             else if (confirmedSub.Enrollment is not null)
                 item = Make(JudgeStates.Done, confirmedSub.Enrollment,
-                    new SubstituteUsed(confirmedSub.Sub.CourseName, confirmedSub.Sub.SourceBasis));
+                    new SubstituteUsed(confirmedSub.Sub.CourseName, Msg.DataOrSame(confirmedSub.Sub.SourceBasis)));
             else if (unconfirmedSub.Enrollment is not null)
-                item = Make(JudgeStates.Pending, note: $"已通過「{unconfirmedSub.Sub.CourseName}」，但是否可替代本課的規則尚未確認（{unconfirmedSub.Sub.SourceBasis}）");
+                item = Make(JudgeStates.Pending, note: Msg.T($"已通過「{unconfirmedSub.Sub.CourseName}」，但是否可替代本課的規則尚未確認（{unconfirmedSub.Sub.SourceBasis}）",
+                    $"Passed \"{unconfirmedSub.Sub.CourseName}\", but whether it can substitute for this course has not been confirmed ({Msg.DataOrSame(unconfirmedSub.Sub.SourceBasis)})"));
             else if (Find(r.CourseId, CourseStatus.Unconfirmed) is { } unconfirmed)
-                item = Make(JudgeStates.Pending, unconfirmed, note: "修課狀態尚未確認");
+                item = Make(JudgeStates.Pending, unconfirmed, note: Msg.T("修課狀態尚未確認", "Course status not yet confirmed"));
             else if (Find(r.CourseId, CourseStatus.InProgress) is { } inProgress)
-                item = Make(JudgeStates.NotDone, inProgress, note: "修習中");
+                item = Make(JudgeStates.NotDone, inProgress, note: Msg.T("修習中", "In progress"));
             else if (Find(r.CourseId, CourseStatus.Failed) is not null)
-                item = Make(JudgeStates.NotDone, note: "未通過，需要重修");
+                item = Make(JudgeStates.NotDone, note: Msg.T("未通過，需要重修", "Not passed; must retake"));
             else
                 item = Make(JudgeStates.NotDone);
 
             // 版本規則尚未核對（BR-05③）：整份必修表都不宣告完成或未完成
             if (!rules.RulesConfirmed)
-                item = item with { State = JudgeStates.Pending, Note = item.Note is null ? "規則尚未核對" : item.Note + "；規則尚未核對" };
+                item = item with { State = JudgeStates.Pending, Note = item.Note is null
+                        ? Msg.T("規則尚未核對", "Rules not yet verified")
+                        : item.Note + Msg.T("；規則尚未核對", "; rules not yet verified") };
 
             result.Add(item);
         }

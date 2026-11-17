@@ -5,6 +5,19 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>長庚畢業進度</title>
+    <script>
+      // 繪製前套用已保存的主題與語言，避免先閃一下另一種主題（主題見 src/theme/theme.ts、語言見 src/i18n/index.ts）
+      (function () {
+        try {
+          var d = document.documentElement;
+          var t = localStorage.getItem('safinal.theme');
+          if (t === 'light' || t === 'dark') d.dataset.theme = t;
+          var l = localStorage.getItem('safinal.lang');
+          if (l !== 'zh-TW' && l !== 'en') l = /^zh\b/i.test(navigator.language || '') ? 'zh-TW' : 'en';
+          d.lang = l === 'en' ? 'en' : 'zh-Hant';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -167,3 +167,5 @@ C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末�
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\obj\Release\net8.0\SAFinal.Tests.pdb
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\obj\Release\net8.0\SAFinal.Tests.genruntimeconfig.cache
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\obj\Release\net8.0\ref\SAFinal.Tests.dll
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\Data\Seed\dept-names-en.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\Data\Seed\course-names-en.json

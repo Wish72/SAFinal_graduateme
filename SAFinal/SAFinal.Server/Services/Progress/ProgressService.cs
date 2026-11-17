@@ -9,7 +9,7 @@ namespace SAFinal.Server.Services.Progress;
 /// </summary>
 public class ProgressService(SAFinalContext db, CurriculumResolver resolver, ILogger<ProgressService> log)
 {
-    public const string LoadFailedMessage = "資料讀取失敗，請稍後再試";
+    public static string LoadFailedMessage => Msg.T("資料讀取失敗，請稍後再試", "Could not load your data. Please try again later.");
 
     public async Task<ProgressResponse> GetAsync(Student s, CancellationToken ct = default)
     {
@@ -39,12 +39,12 @@ public class ProgressService(SAFinalContext db, CurriculumResolver resolver, ILo
                 .OrderBy(r => r.Id)
                 .Select(r => new
                 {
-                    r.Code, r.CourseId, CourseName = r.Course.Name, r.Course.Credits, r.Category, r.ListedTerm,
+                    r.Code, r.CourseId, CourseName = r.Course.Name, CourseNameEn = r.Course.NameEn, r.Course.Credits, r.Category, r.ListedTerm,
                     Subs = r.Substitutions.Select(x => new SubstituteSnapshot(x.SubstituteCourseId, x.SubstituteCourse.Name, x.RuleConfirmed, x.SourceBasis)).ToList(),
                 })
                 .ToListAsync(ct);
             var required = requiredRows
-                .Select(r => new RequiredCourseSnapshot(r.Code, r.CourseId, r.CourseName, r.Credits, r.Category, r.ListedTerm, r.Subs))
+                .Select(r => new RequiredCourseSnapshot(r.Code, r.CourseId, r.CourseName, r.Credits, r.Category, r.ListedTerm, r.Subs, r.CourseNameEn))
                 .ToList();
 
             var thresholds = await db.ThresholdRequirements.AsNoTracking()
@@ -57,7 +57,7 @@ public class ProgressService(SAFinalContext db, CurriculumResolver resolver, ILo
             // QR-02：只讀登入者自己的資料
             var enrollments = await db.Enrollments.AsNoTracking()
                 .Where(e => e.StudentId == s.Id)
-                .Select(e => new EnrollmentSnapshot(e.Id, e.CourseId, e.Course.Name, e.Course.Credits, e.Term, e.Status, e.DeclaredCategory))
+                .Select(e => new EnrollmentSnapshot(e.Id, e.CourseId, e.Course.Name, e.Course.Credits, e.Term, e.Status, e.DeclaredCategory, e.Course.NameEn))
                 .ToListAsync(ct);
 
             var records = await db.StudentThresholdRecords.AsNoTracking()

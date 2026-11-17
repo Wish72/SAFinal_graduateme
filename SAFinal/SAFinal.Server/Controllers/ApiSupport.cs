@@ -26,7 +26,7 @@ public class ApiExceptionFilter(ILogger<ApiExceptionFilter> log) : IExceptionFil
         else
         {
             log.LogError(context.Exception, "未處理的例外");
-            context.Result = new ObjectResult(new ApiError("系統發生錯誤，請稍後再試")) { StatusCode = 500 };
+            context.Result = new ObjectResult(new ApiError(Msg.T("系統發生錯誤，請稍後再試", "Something went wrong. Please try again later."))) { StatusCode = 500 };
             context.ExceptionHandled = true;
         }
     }
@@ -38,5 +38,5 @@ public abstract class StudentControllerBase(UserManager<Student> userManager) : 
     protected UserManager<Student> Users { get; } = userManager;
 
     protected async Task<Student> CurrentStudentAsync() =>
-        await Users.GetUserAsync(User) ?? throw new ServiceException(401, "請先登入");
+        await Users.GetUserAsync(User) ?? throw new ServiceException(401, Msg.T("請先登入", "Please sign in first."));
 }

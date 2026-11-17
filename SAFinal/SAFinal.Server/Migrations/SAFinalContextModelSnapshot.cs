@@ -215,6 +215,10 @@ namespace SAFinal.Server.Migrations
                         .HasMaxLength(80)
                         .HasColumnType("nvarchar(80)");
 
+                    b.Property<string>("NameEn")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<string>("Origin")
                         .IsRequired()
                         .HasMaxLength(20)

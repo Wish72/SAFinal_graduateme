@@ -5,37 +5,40 @@
  *   - 淺色底上要用琥珀色「文字／連結」時用 --accent-text（加深版，對比 ≥ 4.5）。
  * 狀態色與強調色分開：已完成＝綠、未完成＝磚紅、待確認＝灰藍、規則未取得＝中性灰。
  * 中性色都往琥珀色相偏一點（暖紙色、暖墨色），不用純黑純白。
+ * 主題：顏色用 light-dark(淺色, 深色) 寫在同一處，由 color-scheme 決定取哪一個。
+ *   - 沒有 data-theme → color-scheme: light dark，跟隨系統。
+ *   - data-theme="light"／"dark" → 強制指定（頁首的主題選擇，見 src/theme/）。
  */
 :root {
   /* 表面 */
-  --bg: #faf7f1;
-  --surface: #ffffff;
-  --surface-2: #f3eee4;
-  --border: #e4dccd;
-  --border-strong: #c9bfab;
+  --bg: light-dark(#faf7f1, #14120e);
+  --surface: light-dark(#ffffff, #1d1a15);
+  --surface-2: light-dark(#f3eee4, #26221b);
+  --border: light-dark(#e4dccd, #353026);
+  --border-strong: light-dark(#c9bfab, #4b4435);
 
   /* 文字 */
-  --text-h: #1d1912;
-  --text: #4d463a;
-  --muted: #7b7264;
+  --text-h: light-dark(#1d1912, #f5f0e6);
+  --text: light-dark(#4d463a, #c5bdae);
+  --muted: light-dark(#7b7264, #91887a);
 
   /* 強調 */
   --accent: #e39800;
-  --accent-hover: #cc8800;
-  --accent-text: #8a5a00;
+  --accent-hover: light-dark(#cc8800, #f2ab1f);
+  --accent-text: light-dark(#8a5a00, #f0b03a);
   --on-accent: #1d1912;
-  --accent-bg: rgba(227, 152, 0, 0.12);
+  --accent-bg: light-dark(rgba(227, 152, 0, 0.12), rgba(227, 152, 0, 0.16));
   --accent-border: rgba(227, 152, 0, 0.55);
 
   /* 狀態 */
-  --done: #2c7a4b;
-  --done-bg: rgba(44, 122, 75, 0.12);
-  --notdone: #b3432b;
-  --notdone-bg: rgba(179, 67, 43, 0.1);
-  --pending: #44688c;
-  --pending-bg: rgba(68, 104, 140, 0.12);
-  --missing: #7b7264;
-  --missing-bg: rgba(123, 114, 100, 0.12);
+  --done: light-dark(#2c7a4b, #6fc48f);
+  --done-bg: light-dark(rgba(44, 122, 75, 0.12), rgba(111, 196, 143, 0.14));
+  --notdone: light-dark(#b3432b, #ec8a72);
+  --notdone-bg: light-dark(rgba(179, 67, 43, 0.1), rgba(236, 138, 114, 0.14));
+  --pending: light-dark(#44688c, #8fb2d6);
+  --pending-bg: light-dark(rgba(68, 104, 140, 0.12), rgba(143, 178, 214, 0.14));
+  --missing: light-dark(#7b7264, #91887a);
+  --missing-bg: light-dark(rgba(123, 114, 100, 0.12), rgba(145, 136, 122, 0.16));
 
   /* 既有排課頁沿用的名稱 */
   --ok: var(--done);
@@ -44,8 +47,8 @@
   --danger: var(--notdone);
   --danger-bg: var(--notdone-bg);
 
-  --shadow: rgba(60, 45, 10, 0.16) 0 10px 24px -8px;
-  --shadow-sm: rgba(60, 45, 10, 0.1) 0 2px 6px -2px;
+  --shadow: light-dark(rgba(60, 45, 10, 0.16), rgba(0, 0, 0, 0.55)) 0 10px 24px -8px;
+  --shadow-sm: light-dark(rgba(60, 45, 10, 0.1), rgba(0, 0, 0, 0.4)) 0 2px 6px -2px;
 
   /* 尺寸：4 的倍數間距；圓角只用三種 */
   --r-sm: 6px;
@@ -80,37 +83,11 @@
   text-rendering: optimizeLegibility;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14120e;
-    --surface: #1d1a15;
-    --surface-2: #26221b;
-    --border: #353026;
-    --border-strong: #4b4435;
-
-    --text-h: #f5f0e6;
-    --text: #c5bdae;
-    --muted: #91887a;
-
-    --accent: #e39800;
-    --accent-hover: #f2ab1f;
-    --accent-text: #f0b03a;
-    --on-accent: #1d1912;
-    --accent-bg: rgba(227, 152, 0, 0.16);
-    --accent-border: rgba(227, 152, 0, 0.55);
-
-    --done: #6fc48f;
-    --done-bg: rgba(111, 196, 143, 0.14);
-    --notdone: #ec8a72;
-    --notdone-bg: rgba(236, 138, 114, 0.14);
-    --pending: #8fb2d6;
-    --pending-bg: rgba(143, 178, 214, 0.14);
-    --missing: #91887a;
-    --missing-bg: rgba(145, 136, 122, 0.16);
-
-    --shadow: rgba(0, 0, 0, 0.55) 0 10px 24px -8px;
-    --shadow-sm: rgba(0, 0, 0, 0.4) 0 2px 6px -2px;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,
@@ -163,6 +140,10 @@ textarea {
 .num {
   font-family: var(--num);
   font-variant-numeric: tabular-nums;
+}
+/* 表格裡的學期、日期（113-2、2026-11-17）不在連字號處斷行 */
+td .num {
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

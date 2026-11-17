@@ -8,13 +8,13 @@ public sealed record CustomCourseRequest(string? Name, decimal? Credits, Declare
 public sealed record EnrollmentCreateRequest(int? CourseId, CustomCourseRequest? Custom, string? Term, CourseStatus? Status);
 public sealed record EnrollmentUpdateRequest(string? Term, CourseStatus? Status, DeclaredCategory? DeclaredCategory);
 
-public sealed record EnrollmentDto(int Id, int CourseId, string CourseName, decimal Credits, string Term, CourseStatus Status,
+public sealed record EnrollmentDto(int Id, int CourseId, string CourseName, string? CourseNameEn, decimal Credits, string Term, CourseStatus Status,
     DeclaredCategory? DeclaredCategory, string? Category, string? CategoryName, DateTimeOffset UpdatedAt);
 
 /// <summary>修課紀錄的驗證與 CRUD（FR-03、FR-04、QR-02、T-02、T-07）。</summary>
 public partial class EnrollmentService(SAFinalContext db, CurriculumResolver resolver, TimeProvider clock)
 {
-    private const string DuplicateMessage = "同課程同學期已有紀錄";
+    private static string DuplicateMessage => Msg.T("同課程同學期已有紀錄", "A record for this course in this term already exists.");
 
     [GeneratedRegex(@"^\d{3}-[12S]$", RegexOptions.CultureInvariant)]
     private static partial Regex TermPattern();
@@ -32,20 +32,20 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
     {
         var errors = new Dictionary<string, string>();
         ValidateTerm(req.Term, errors);
-        if (req.Status is null) errors["status"] = "請選擇修課狀態";
+        if (req.Status is null) errors["status"] = Msg.T("請選擇修課狀態", "Please select a course status");
 
         var hasCourse = req.CourseId is not null;
         var hasCustom = req.Custom is not null;
-        if (hasCourse == hasCustom) errors["courseId"] = "請選擇科目表中的課程，或自行填寫課程資料（擇一）";
+        if (hasCourse == hasCustom) errors["courseId"] = Msg.T("請選擇科目表中的課程，或自行填寫課程資料（擇一）", "Choose a course from the curriculum, or enter a custom course (one or the other)");
         if (hasCustom) ValidateCustom(req.Custom!, errors);
-        if (errors.Count > 0) throw new ServiceException(400, "資料有誤，請檢查標示的欄位", null, errors);
+        if (errors.Count > 0) throw new ServiceException(400, Msg.T("資料有誤，請檢查標示的欄位", "Some fields are invalid. Please check the marked fields."), null, errors);
 
         Course course;
         DeclaredCategory? declared = null;
         if (hasCourse)
         {
             course = await db.Courses.FindAsync([req.CourseId!.Value], ct)
-                ?? throw ServiceException.Invalid("找不到這門課程", "courseId");
+                ?? throw ServiceException.Invalid(Msg.T("找不到這門課程", "Course not found."), "courseId");
         }
         else
         {
@@ -80,8 +80,8 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
 
         var errors = new Dictionary<string, string>();
         ValidateTerm(req.Term, errors);
-        if (req.Status is null) errors["status"] = "請選擇修課狀態";
-        if (errors.Count > 0) throw new ServiceException(400, "資料有誤，請檢查標示的欄位", null, errors);
+        if (req.Status is null) errors["status"] = Msg.T("請選擇修課狀態", "Please select a course status");
+        if (errors.Count > 0) throw new ServiceException(400, Msg.T("資料有誤，請檢查標示的欄位", "Some fields are invalid. Please check the marked fields."), null, errors);
 
         var term = req.Term!.Trim();
         if (await db.Enrollments.AnyAsync(e => e.StudentId == s.Id && e.CourseId == enrollment.CourseId && e.Term == term && e.Id != id, ct))
@@ -116,20 +116,20 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
     private static void ValidateTerm(string? term, Dictionary<string, string> errors)
     {
         if (string.IsNullOrWhiteSpace(term) || !TermPattern().IsMatch(term.Trim()))
-            errors["term"] = "修課學期格式為「113-1」（1 上學期、2 下學期、S 暑修）";
+            errors["term"] = Msg.T("修課學期格式為「113-1」（1 上學期、2 下學期、S 暑修）", "Term format is \"113-1\" (1 = fall, 2 = spring, S = summer)");
     }
 
     private static void ValidateCustom(CustomCourseRequest c, Dictionary<string, string> errors)
     {
         var name = c.Name?.Trim();
-        if (string.IsNullOrEmpty(name)) errors["custom.name"] = "請填寫課程名稱";
-        else if (name.Length > 80) errors["custom.name"] = "課程名稱最多 80 字";
+        if (string.IsNullOrEmpty(name)) errors["custom.name"] = Msg.T("請填寫課程名稱", "Please enter a course name");
+        else if (name.Length > 80) errors["custom.name"] = Msg.T("課程名稱最多 80 字", "Course name must be at most 80 characters");
 
-        if (c.Credits is null) errors["custom.credits"] = "請填寫學分";
+        if (c.Credits is null) errors["custom.credits"] = Msg.T("請填寫學分", "Please enter the credits");
         else if (c.Credits < 0 || c.Credits > 30 || c.Credits * 2 % 1 != 0)
-            errors["custom.credits"] = "學分需為 0～30，且為 0.5 的倍數";
+            errors["custom.credits"] = Msg.T("學分需為 0～30，且為 0.5 的倍數", "Credits must be between 0 and 30, in multiples of 0.5");
 
-        if (c.Category is null) errors["custom.category"] = "請選擇課程類別";
+        if (c.Category is null) errors["custom.category"] = Msg.T("請選擇課程類別", "Please select a course category");
     }
 
     /// <summary>以 名稱＋學分＋Origin=SelfReported 找或建課程；同時建立時靠唯一索引收斂。</summary>
@@ -166,13 +166,13 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         if (classes.TryGetValue(e.CourseId, out var c))
         {
             category = c.Category;
-            categoryName = c.CategoryName;
+            categoryName = Msg.Data(c.CategoryName);
         }
         else if (e.DeclaredCategory is { } d)
         {
             (category, categoryName) = DeclaredCategories.Describe(d);
         }
-        return new EnrollmentDto(e.Id, e.CourseId, e.Course.Name, e.Course.Credits, e.Term, e.Status,
+        return new EnrollmentDto(e.Id, e.CourseId, e.Course.Name, e.Course.NameEn, e.Course.Credits, e.Term, e.Status,
             e.DeclaredCategory, category, categoryName, e.UpdatedAt);
     }
 }
@@ -182,10 +182,10 @@ public static class DeclaredCategories
 {
     public static (string Key, string Name) Describe(DeclaredCategory d) => d switch
     {
-        DeclaredCategory.GeneralEd => (CreditCategories.GeneralEd, "通識"),
-        DeclaredCategory.OtherDept => ("other_dept", "他系選修"),
-        DeclaredCategory.PhysicalEd => ("physical_ed", "體育"),
-        DeclaredCategory.Military => ("military", "全民國防"),
-        _ => ("other", "其他"),
+        DeclaredCategory.GeneralEd => (CreditCategories.GeneralEd, Msg.T("通識", "General education")),
+        DeclaredCategory.OtherDept => ("other_dept", Msg.T("他系選修", "Other-department electives")),
+        DeclaredCategory.PhysicalEd => ("physical_ed", Msg.T("體育", "Physical education")),
+        DeclaredCategory.Military => ("military", Msg.T("全民國防", "National defense education")),
+        _ => ("other", Msg.T("其他", "Other")),
     };
 }

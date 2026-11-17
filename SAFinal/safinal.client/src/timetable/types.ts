@@ -23,6 +23,8 @@ export interface Course {
     group: string;
     deptId: string;
     dept: string;
+    /** 開課單位英文名稱（選課網站有提供時） */
+    deptEn?: string | null;
     /** 系定必修／系定選修／校定必修／校定選修 */
     type: string;
     lang: string;
@@ -36,6 +38,7 @@ export interface Course {
 export interface Department {
     id: string;
     name: string;
+    nameEn?: string | null;
     college: string | null;
 }
 

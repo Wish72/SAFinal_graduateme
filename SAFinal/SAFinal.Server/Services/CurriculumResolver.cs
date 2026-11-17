@@ -49,14 +49,14 @@ public class CurriculumResolver(SAFinalContext db)
 
         // 年度不在 112～115：資料保留，但不做任何判定（FR-02）
         if (s.AdmissionYear is < MinSupportedYear or > MaxSupportedYear)
-            return Fail(ApplicabilityStates.UnsupportedYear, "尚未支援此年度");
+            return Fail(ApplicabilityStates.UnsupportedYear, Msg.T("尚未支援此年度", "This admission year is not supported yet"));
 
         var assignments = await db.CurriculumAssignments.AsNoTracking()
             .Include(a => a.CurriculumVersion)
             .Where(a => a.Department == s.Department && a.Program == s.Program && a.AdmissionYear == s.AdmissionYear)
             .ToListAsync(ct);
         if (assignments.Count == 0)
-            return Fail(ApplicabilityStates.NoAssignment, "尚未支援此系所或年度");
+            return Fail(ApplicabilityStates.NoAssignment, Msg.T("尚未支援此系所或年度", "This department or admission year is not supported yet"));
 
         CurriculumAssignment? hit;
         if (assignments.Any(a => a.StudyMode != null))
@@ -64,11 +64,14 @@ public class CurriculumResolver(SAFinalContext db)
             // BR-04①：有修讀方式而學生沒選，不套用任何版本
             var modes = string.Join("／", assignments.Where(a => a.StudyMode != null).Select(a => a.StudyMode).Order());
             if (string.IsNullOrWhiteSpace(s.StudyMode))
-                return Fail(ApplicabilityStates.NeedStudyMode, $"請先選擇修讀方式（{modes}）",
-                    $"此系所有不同修讀方式的科目表（{modes}），請先到基本資料選擇修讀方式；在那之前所有類別列為待確認。");
+                return Fail(ApplicabilityStates.NeedStudyMode,
+                    Msg.T($"請先選擇修讀方式（{modes}）", $"Please select a study mode first ({modes})"),
+                    Msg.T($"此系所有不同修讀方式的科目表（{modes}），請先到基本資料選擇修讀方式；在那之前所有類別列為待確認。",
+                        $"This department has different curriculum tables for different study modes ({modes}). Please select a study mode in your profile first; until then, all categories are marked pending."));
             hit = assignments.FirstOrDefault(a => a.StudyMode == s.StudyMode);
             if (hit is null)
-                return Fail(ApplicabilityStates.NoAssignment, "尚未支援此系所或年度", $"找不到修讀方式「{s.StudyMode}」的科目表。");
+                return Fail(ApplicabilityStates.NoAssignment, Msg.T("尚未支援此系所或年度", "This department or admission year is not supported yet"),
+                    Msg.T($"找不到修讀方式「{s.StudyMode}」的科目表。", $"No curriculum table was found for study mode \"{s.StudyMode}\"."));
         }
         else
         {
@@ -79,18 +82,24 @@ public class CurriculumResolver(SAFinalContext db)
         var carried = hit.Source == AssignmentSource.CarriedOver;
         var notes = new List<string>();
 
-        var label = $"適用：{v.DocumentYear} 學年度入學必選修科目表";
-        if (!string.IsNullOrEmpty(v.VersionLabel)) label += $"（{v.VersionLabel}）";
+        // 英文 label 沿用時含 "carried over"，前端以此判斷是否為沿用（ARCHITECTURE 第 4 節）
+        var label = Msg.T($"適用：{v.DocumentYear} 學年度入學必選修科目表",
+            $"Applies: curriculum for students admitted in academic year {v.DocumentYear}");
+        if (!string.IsNullOrEmpty(v.VersionLabel)) label += Msg.T($"（{v.VersionLabel}）", $" ({EnglishVersionLabel(v.VersionLabel)})");
         if (carried)
         {
-            label += $"（沿用；系方未公告 {s.AdmissionYear} 年度）";
-            notes.Add($"系方尚未公告 {s.AdmissionYear} 學年度入學的科目表，暫時沿用 {hit.CarriedOverFromYear ?? v.DocumentYear} 學年度版本，公告後會改指向正式版本。");
+            label += Msg.T($"（沿用；系方未公告 {s.AdmissionYear} 年度）",
+                $" (carried over; the department has not published one for {s.AdmissionYear})");
+            var from = hit.CarriedOverFromYear ?? v.DocumentYear;
+            notes.Add(Msg.T($"系方尚未公告 {s.AdmissionYear} 學年度入學的科目表，暫時沿用 {from} 學年度版本，公告後會改指向正式版本。",
+                $"The department has not published a curriculum table for students admitted in academic year {s.AdmissionYear}. The academic year {from} version is used for now and will be replaced once the official one is published."));
         }
 
         if (!v.RulesConfirmed)
-            notes.Add("規則尚未核對，所有類別列為待確認。");
+            notes.Add(Msg.T("規則尚未核對，所有類別列為待確認。", "The rules have not been verified yet; all categories are marked pending."));
         if (v.Completeness == Completeness.RequiredOnly)
-            notes.Add("系所官網只公告必修科目表，選修相關類別的規則未取得。");
+            notes.Add(Msg.T("系所官網只公告必修科目表，選修相關類別的規則未取得。",
+                "The department website only publishes the required-course table, so the rules for elective-related categories are not available."));
 
         // BR-04③：該系該年度有分組版本；學生沒選分組 → 分組要求待確認
         var trackNames = await db.CurriculumVersions.AsNoTracking()
@@ -99,9 +108,11 @@ public class CurriculumResolver(SAFinalContext db)
             .Select(t => t.Track!).Distinct().OrderBy(t => t).ToListAsync(ct);
         var needTrack = trackNames.Count > 0 && string.IsNullOrWhiteSpace(s.Track);
         if (needTrack)
-            notes.Add($"此年度有分組科目表（{string.Join("／", trackNames)}），尚未選擇分組，分組要求待確認。");
+            notes.Add(Msg.T($"此年度有分組科目表（{string.Join("／", trackNames)}），尚未選擇分組，分組要求待確認。",
+                $"This year has track-specific curriculum tables ({string.Join(", ", trackNames)}). No track has been selected, so track requirements are pending."));
         else if (trackNames.Count > 0)
-            notes.Add($"已選分組「{s.Track}」，分組科目表的規則尚未建置，分組要求待確認。");
+            notes.Add(Msg.T($"已選分組「{s.Track}」，分組科目表的規則尚未建置，分組要求待確認。",
+                $"Track \"{s.Track}\" is selected, but the rules for track-specific tables have not been built yet, so track requirements are pending."));
 
         return new Applicability(ApplicabilityStates.Ok, label, s.Department, s.AdmissionYear, v.DocumentYear,
             carried, carried ? hit.CarriedOverFromYear : null, v.VersionLabel, v.RevisedOn, v.Completeness,
@@ -146,6 +157,12 @@ public class CurriculumResolver(SAFinalContext db)
 
         return result;
     }
+
+    /// <summary>版本標籤「115.4.10修訂版」的英文寫法；其他格式原樣。</summary>
+    private static string EnglishVersionLabel(string label) =>
+        System.Text.RegularExpressions.Regex.Match(label, @"^(\d{3}\.\d{1,2}\.\d{1,2})修訂版$") is { Success: true } m
+            ? $"revised {m.Groups[1].Value}"
+            : label;
 
     private static int CategoryPriority(string category) => category switch
     {

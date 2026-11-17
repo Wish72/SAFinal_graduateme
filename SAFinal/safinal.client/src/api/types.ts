@@ -30,6 +30,7 @@ export interface ResendResult {
 
 export interface DepartmentMeta {
     department: string;
+    nameEn?: string | null;
     college: string;
     programs: { program: string; studyModes: string[] }[];
     tracks: { year: number; names: string[] }[];
@@ -64,6 +65,7 @@ export interface Applicability {
 export interface CurriculumCourse {
     courseId: number;
     name: string;
+    nameEn?: string | null;
     credits: number;
     category: string | null;
     categoryName: string | null;
@@ -76,6 +78,7 @@ export interface Enrollment {
     id: number;
     courseId: number | null;
     courseName: string;
+    courseNameEn?: string | null;
     credits: number;
     term: string;
     status: CourseStatus;
@@ -131,6 +134,7 @@ export interface ThresholdRecordInput {
 export interface CreditItem {
     enrollmentId: number;
     courseName: string;
+    courseNameEn?: string | null;
     credits: number;
     term: string;
     reason?: string;
@@ -168,6 +172,7 @@ export interface CreditTotal {
 export interface RequiredItem {
     code: string;
     courseName: string;
+    courseNameEn?: string | null;
     credits: number;
     listedTerm: string | null;
     category: string;

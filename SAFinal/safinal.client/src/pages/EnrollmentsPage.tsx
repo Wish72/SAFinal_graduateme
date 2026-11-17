@@ -1,3 +1,5 @@
+import Rich from '../i18n/Rich';
+import { courseLabel, t } from '../i18n';
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ApiError, fieldError } from '../api/client';
@@ -31,7 +33,7 @@ function CourseStatusBadge({ status }: { status: CourseStatus }) {
 function categoryOf(e: Enrollment): string {
     if (e.categoryName) return e.categoryName;
     if (e.declaredCategory) return CATEGORY_LABEL[e.declaredCategory];
-    return '未分類';
+    return t('enr.uncategorized');
 }
 
 export default function EnrollmentsPage() {
@@ -56,7 +58,7 @@ export default function EnrollmentsPage() {
                 setItems(d);
                 setError('');
             },
-            e => alive && setError(e instanceof ApiError ? e.message : '載入失敗'),
+            e => alive && setError(e instanceof ApiError ? e.message : t('common.loadFailed')),
         );
         metaApi.courses().then(c => alive && setCourses(c), () => undefined);
         return () => {
@@ -77,11 +79,11 @@ export default function EnrollmentsPage() {
         setDelError('');
         try {
             await enrollmentApi.remove(deleting.id);
-            toast.show(`已刪除「${deleting.courseName}」`);
+            toast.show(t('enr.deleted', { name: courseLabel(deleting.courseName, deleting.courseNameEn) }));
             setDeleting(null);
             reload();
         } catch (e) {
-            setDelError(e instanceof ApiError ? e.message : '刪除失敗');
+            setDelError(e instanceof ApiError ? e.message : t('common.deleteFailed'));
         } finally {
             setDelBusy(false);
         }
@@ -89,7 +91,7 @@ export default function EnrollmentsPage() {
 
     const addButton = (
         <Button variant="primary" onClick={() => setForm({ editing: null })}>
-            <IconPlus width={16} height={16} />新增修課紀錄
+            <IconPlus width={16} height={16} />{t('enr.add')}
         </Button>
     );
 
@@ -97,22 +99,22 @@ export default function EnrollmentsPage() {
         <div className="ui-page">
             <div className="ui-pagehead">
                 <div>
-                    <h1>我的修課紀錄</h1>
-                    <p className="ui-lede">每新增或修改一筆，學分進度就會自動重新計算。</p>
+                    <h1>{t('enr.title')}</h1>
+                    <p className="ui-lede">{t('enr.lede')}</p>
                 </div>
                 {items && items.length > 0 && addButton}
             </div>
 
             {error && (
                 <p className="ui-formerror" role="alert">
-                    {error}&emsp;<button type="button" className="ui-btn ui-btn--ghost ui-btn--sm" onClick={reload}>重新載入</button>
+                    {error}&emsp;<button type="button" className="ui-btn ui-btn--ghost ui-btn--sm" onClick={reload}>{t('common.reload')}</button>
                 </p>
             )}
-            {!items && !error && <p className="ui-loading" role="status">載入中…</p>}
+            {!items && !error && <p className="ui-loading" role="status">{t('common.loading')}</p>}
 
             {items && items.length === 0 && (
-                <EmptyState title="還沒有修課紀錄" action={addButton}>
-                    新增修過的課之後，學分進度與必修檢核會自動計算。不確定成績時，狀態可以先選「尚未確認」。
+                <EmptyState title={t('enr.emptyTitle')} action={addButton}>
+                    {t('enr.emptyBody')}
                 </EmptyState>
             )}
 
@@ -120,28 +122,28 @@ export default function EnrollmentsPage() {
                 <table className="ui-table rc-table">
                     <thead>
                         <tr>
-                            <th scope="col">課程</th>
-                            <th scope="col" className="ui-right">學分</th>
-                            <th scope="col">類別</th>
-                            <th scope="col">學期</th>
-                            <th scope="col">狀態</th>
-                            <th scope="col"><span className="rc-sr">操作</span></th>
+                            <th scope="col">{t('enr.course')}</th>
+                            <th scope="col" className="ui-right">{t('enr.credits')}</th>
+                            <th scope="col">{t('enr.category')}</th>
+                            <th scope="col">{t('enr.term')}</th>
+                            <th scope="col">{t('common.status')}</th>
+                            <th scope="col"><span className="rc-sr">{t('common.actions')}</span></th>
                         </tr>
                     </thead>
                     <tbody>
                         {sorted.map(e => (
                             <tr key={e.id} id={`e${e.id}`} className={hl === String(e.id) ? 'rc-row-hl' : ''}>
-                                <td className="rc-cell-main"><span className="rc-name">{e.courseName}</span></td>
-                                <td className="ui-right num" data-label="學分">{fmt(e.credits)}</td>
-                                <td data-label="類別">{categoryOf(e)}</td>
-                                <td data-label="學期"><span className="num">{e.term}</span></td>
+                                <td className="rc-cell-main"><span className="rc-name">{courseLabel(e.courseName, e.courseNameEn)}</span></td>
+                                <td className="ui-right num" data-label={t('enr.credits')}>{fmt(e.credits)}</td>
+                                <td data-label={t('enr.category')}>{categoryOf(e)}</td>
+                                <td data-label={t('enr.term')}><span className="num">{e.term}</span></td>
                                 <td><CourseStatusBadge status={e.status} /></td>
                                 <td className="rc-cell-actions">
                                     <div className="rc-actions">
-                                        <button type="button" className="ui-iconbtn" aria-label={`修改 ${e.courseName}`} onClick={() => setForm({ editing: e })}>
+                                        <button type="button" className="ui-iconbtn" aria-label={t('enr.editAria', { name: courseLabel(e.courseName, e.courseNameEn) })} onClick={() => setForm({ editing: e })}>
                                             <IconPencil />
                                         </button>
-                                        <button type="button" className="ui-iconbtn" aria-label={`刪除 ${e.courseName}`} onClick={() => { setDelError(''); setDeleting(e); }}>
+                                        <button type="button" className="ui-iconbtn" aria-label={t('enr.deleteAria', { name: courseLabel(e.courseName, e.courseNameEn) })} onClick={() => { setDelError(''); setDeleting(e); }}>
                                             <IconTrash />
                                         </button>
                                     </div>
@@ -154,7 +156,7 @@ export default function EnrollmentsPage() {
 
             {items && items.length > 0 && (
                 <p className="ui-sub" style={{ marginTop: 'var(--s-4)' }}>
-                    資料有更新？到<Link className="ui-link" to="/progress">學分進度</Link>看重新計算的結果。
+                    <Rich k="enr.updatedHint" parts={{ link: <Link className="ui-link" to="/progress">{t('enr.updatedLink')}</Link> }} />
                 </p>
             )}
 
@@ -172,14 +174,14 @@ export default function EnrollmentsPage() {
             )}
 
             {deleting && (
-                <Dialog title="刪除這筆修課紀錄？" onClose={() => !delBusy && setDeleting(null)}>
+                <Dialog title={t('enr.deleteTitle')} onClose={() => !delBusy && setDeleting(null)}>
                     <p>
-                        <strong>{deleting.courseName}</strong>（<span className="num">{termLabel(deleting.term)}</span>）將從列表移除，學分進度會重新計算。
+                        <Rich k="enr.deleteBody" parts={{ name: <strong>{courseLabel(deleting.courseName, deleting.courseNameEn)}</strong>, term: <span className="num">{termLabel(deleting.term)}</span> }} />
                     </p>
                     {delError && <p className="ui-formerror" role="alert" style={{ marginTop: 'var(--s-3)' }}>{delError}</p>}
                     <div className="ui-dialog-foot">
-                        <Button onClick={() => setDeleting(null)} disabled={delBusy}>取消</Button>
-                        <Button variant="danger" loading={delBusy} onClick={confirmDelete}>確定刪除</Button>
+                        <Button onClick={() => setDeleting(null)} disabled={delBusy}>{t('common.cancel')}</Button>
+                        <Button variant="danger" loading={delBusy} onClick={confirmDelete}>{t('common.delete')}</Button>
                     </div>
                 </Dialog>
             )}
@@ -214,14 +216,14 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
     async function onSubmit(e: FormEvent) {
         e.preventDefault();
         const next: Record<string, string> = {};
-        if (!/^\d{3}$/.test(year)) next.term = '學年請輸入 3 位數，例如 113';
+        if (!/^\d{3}$/.test(year)) next.term = t('enr.errYear');
         if (!isEdit) {
             if (custom) {
-                if (!name.trim()) next.name = '請輸入課程名稱';
+                if (!name.trim()) next.name = t('enr.errName');
                 const cr = Number(credits);
-                if (credits === '' || !Number.isFinite(cr) || cr < 0) next.credits = '學分需為 0 以上的數字';
+                if (credits === '' || !Number.isFinite(cr) || cr < 0) next.credits = t('enr.errCredits');
             } else if (courseId === null) {
-                next.courseId = '請選擇課程';
+                next.courseId = t('enr.errCourse');
             }
         }
         setErrs(next);
@@ -236,19 +238,19 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                     // 後端每筆都有 courseId；自填課的判斷依據是有沒有宣告類別。PUT 是整筆取代，所以一定要帶回去。
                     declaredCategory: editing.declaredCategory !== null ? editCategory : undefined,
                 });
-                await onSaved('修課紀錄已更新');
+                await onSaved(t('enr.updated'));
             } else {
                 await enrollmentApi.create(custom
                     ? { custom: { name: name.trim(), credits: Number(credits), category }, term, status }
                     : { courseId: courseId!, term, status });
-                await onSaved('修課紀錄已新增');
+                await onSaved(t('enr.added'));
             }
         } catch (err) {
             setBusy(false);
             if (err instanceof ApiError) {
                 if (err.status === 409) {
-                    setErrs({ term: '同課程同學期已有紀錄' });
-                    setFormError('同課程同學期已有紀錄');
+                    setErrs({ term: t('enr.duplicate') });
+                    setFormError(t('enr.duplicate'));
                 } else {
                     const mapped: Record<string, string> = {};
                     const pairs: [string, string[]][] = [
@@ -263,46 +265,46 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                     if (!Object.keys(mapped).length) setFormError(err.message);
                 }
             } else {
-                setFormError('儲存失敗，請稍後再試');
+                setFormError(t('common.saveFailed'));
             }
         }
     }
 
     return (
-        <Dialog title={isEdit ? '修改修課紀錄' : '新增修課紀錄'} onClose={() => !busy && onClose()} wide>
+        <Dialog title={isEdit ? t('enr.editTitle') : t('enr.add')} onClose={() => !busy && onClose()} wide>
             <form className="ui-form" onSubmit={onSubmit} noValidate>
                 {isEdit ? (
                     <div>
-                        <div className="ui-label">課程</div>
-                        <p><strong>{editing.courseName}</strong><span className="num">&emsp;{fmt(editing.credits)} 學分</span></p>
+                        <div className="ui-label">{t('enr.course')}</div>
+                        <p><strong>{courseLabel(editing.courseName, editing.courseNameEn)}</strong><span className="num">&emsp;{t('common.credits', { n: fmt(editing.credits) })}</span></p>
                     </div>
                 ) : (
                     <>
                         <fieldset className="ui-fieldset">
-                            <legend>課程來源</legend>
+                            <legend>{t('enr.source')}</legend>
                             <div className="ui-choices">
                                 <label className="ui-choice">
                                     <input type="radio" name="src" checked={!custom} onChange={() => setCustom(false)} />
-                                    <span>從科目表選擇</span>
+                                    <span>{t('enr.fromList')}</span>
                                 </label>
                                 <label className="ui-choice">
                                     <input type="radio" name="src" checked={custom} onChange={() => setCustom(true)} />
-                                    <span>不在清單內（通識、他系課）</span>
+                                    <span>{t('enr.notInList')}</span>
                                 </label>
                             </div>
                         </fieldset>
 
                         {!custom ? (
-                            <Field label="課程" error={errs.courseId}>
+                            <Field label={t('enr.course')} error={errs.courseId}>
                                 {p => <CoursePicker courses={courses} value={courseId} onChange={setCourseId} control={p} />}
                             </Field>
                         ) : (
                             <>
-                                <Field label="課程名稱" error={errs.name}>
+                                <Field label={t('enr.courseName')} error={errs.name}>
                                     {p => <input {...p} className="ui-input" value={name} onChange={e => setName(e.target.value)} />}
                                 </Field>
                                 <div className="ui-row">
-                                    <Field label="學分" error={errs.credits}>
+                                    <Field label={t('enr.credits')} error={errs.credits}>
                                         {p => (
                                             <input
                                                 {...p} className="ui-input num" type="number" min={0} step={0.5} inputMode="decimal"
@@ -310,7 +312,7 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                                             />
                                         )}
                                     </Field>
-                                    <Field label="類別" error={errs.category}>
+                                    <Field label={t('enr.category')} error={errs.category}>
                                         {p => (
                                             <select {...p} className="ui-select" value={category} onChange={e => setCategory(e.target.value as DeclaredCategory)}>
                                                 {CATEGORY_ORDER.map(c => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
@@ -324,7 +326,7 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                 )}
 
                 {isEdit && editing.declaredCategory !== null && (
-                    <Field label="類別" error={errs.category}>
+                    <Field label={t('enr.category')} error={errs.category}>
                         {p => (
                             <select {...p} className="ui-select" value={editCategory} onChange={e => setEditCategory(e.target.value as DeclaredCategory)}>
                                 {CATEGORY_ORDER.map(c => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
@@ -334,7 +336,7 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                 )}
 
                 <div className="ui-row">
-                    <Field label="學年度" error={errs.term} hint="3 位數，例如 113">
+                    <Field label={t('enr.year')} error={errs.term} hint={t('enr.yearHint')}>
                         {p => (
                             <input
                                 {...p} className="ui-input num" inputMode="numeric" maxLength={3}
@@ -342,19 +344,19 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                             />
                         )}
                     </Field>
-                    <Field label="學期">
+                    <Field label={t('enr.term')}>
                         {p => (
                             <select {...p} className="ui-select" value={sem} onChange={e => setSem(e.target.value as '1' | '2' | 'S')}>
-                                <option value="1">第 1 學期</option>
-                                <option value="2">第 2 學期</option>
-                                <option value="S">暑修</option>
+                                <option value="1">{t('enr.sem1')}</option>
+                                <option value="2">{t('enr.sem2')}</option>
+                                <option value="S">{t('enr.summer')}</option>
                             </select>
                         )}
                     </Field>
                 </div>
 
                 <fieldset className="ui-fieldset">
-                    <legend>修課狀態</legend>
+                    <legend>{t('enr.statusLegend')}</legend>
                     <div className="ui-choices">
                         {STATUS_ORDER.map(s => (
                             <label key={s} className="ui-choice">
@@ -371,8 +373,8 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                 </div>
 
                 <div className="ui-dialog-foot" style={{ marginTop: 0 }}>
-                    <Button onClick={onClose} disabled={busy}>取消</Button>
-                    <Button type="submit" variant="primary" loading={busy}>{isEdit ? '儲存修改' : '新增修課紀錄'}</Button>
+                    <Button onClick={onClose} disabled={busy}>{t('common.cancel')}</Button>
+                    <Button type="submit" variant="primary" loading={busy}>{isEdit ? t('common.saveEdit') : t('enr.add')}</Button>
                 </div>
             </form>
         </Dialog>

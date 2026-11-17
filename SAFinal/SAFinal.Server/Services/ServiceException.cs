@@ -12,8 +12,10 @@ public class ServiceException(int status, string message, string? code = null, D
     public static ServiceException Invalid(string message, string field, string? fieldMessage = null) =>
         new(400, message, null, new Dictionary<string, string> { [field] = fieldMessage ?? message });
 
-    public static ServiceException NotFound(string message = "找不到這筆紀錄") => new(404, message);
+    public static ServiceException NotFound(string? message = null) =>
+        new(404, message ?? Msg.T("找不到這筆紀錄", "Record not found."));
 
     /// <summary>QR-02：存在但不屬於登入者 → 403，且不得帶出任何內容。</summary>
-    public static ServiceException Forbidden(string message = "無權限存取這筆紀錄") => new(403, message);
+    public static ServiceException Forbidden(string? message = null) =>
+        new(403, message ?? Msg.T("無權限存取這筆紀錄", "You do not have permission to access this record."));
 }

@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +17,10 @@ namespace SAFinal.Server
     {
         public static async Task Main(string[] args)
         {
+            // 沒有請求語言（背景工作、啟動時）一律用中文；請求中的語言由 RequestLocalization 依 Accept-Language 設定
+            CultureInfo.DefaultThreadCurrentUICulture = Msg.Chinese;
+            CultureInfo.DefaultThreadCurrentCulture = Msg.Chinese;
+
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddControllers(o => o.Filters.Add<ApiExceptionFilter>())
@@ -26,14 +32,15 @@ namespace SAFinal.Server
                     {
                         // 只留 JSON 欄位路徑（以 $ 開頭）的錯誤，參數層級的重複訊息不輸出
                         var errors = ctx.ModelState.Where(e => e.Value?.Errors.Count > 0 && e.Key.StartsWith('$'))
-                            .ToDictionary(e => e.Key.TrimStart('$', '.') is { Length: > 0 } k ? k : "body", _ => "格式不正確");
-                        if (errors.Count == 0) errors["body"] = "格式不正確";
-                        return new BadRequestObjectResult(new ApiError("資料格式不正確", null, errors));
+                            .ToDictionary(e => e.Key.TrimStart('$', '.') is { Length: > 0 } k ? k : "body", _ => Msg.T("格式不正確", "Invalid format"));
+                        if (errors.Count == 0) errors["body"] = Msg.T("格式不正確", "Invalid format");
+                        return new BadRequestObjectResult(new ApiError(Msg.T("資料格式不正確", "The request data is not in the correct format."), null, errors));
                     };
                 });
             builder.Services.AddDbContext<SAFinalContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("SAFinalDatabase")));
             builder.Services.AddSingleton<CourseCatalog>();
+            builder.Services.AddSingleton<DepartmentNames>();
             // 開課資料約 800KB，壓縮後約剩 1/5
             builder.Services.AddResponseCompression(o => o.EnableForHttps = true);
             builder.Services.AddEndpointsApiExplorer();
@@ -68,12 +75,12 @@ namespace SAFinal.Server
                 o.Events.OnRedirectToLogin = ctx =>
                 {
                     ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
-                    return ctx.Response.WriteAsJsonAsync(new ApiError("請先登入"));
+                    return ctx.Response.WriteAsJsonAsync(new ApiError(Msg.T("請先登入", "Please sign in first.")));
                 };
                 o.Events.OnRedirectToAccessDenied = ctx =>
                 {
                     ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
-                    return ctx.Response.WriteAsJsonAsync(new ApiError("無權限存取"));
+                    return ctx.Response.WriteAsJsonAsync(new ApiError(Msg.T("無權限存取", "You do not have permission to access this.")));
                 };
             });
 
@@ -118,6 +125,10 @@ namespace SAFinal.Server
 
             // 先 Migrate 並匯入種子資料，再開始接受請求
             await DbSeeder.RunAsync(app.Services);
+
+            // 回應語言只看 Accept-Language：支援 zh-TW、en，預設 zh-TW；沒指定或不支援的語言回中文（不看查詢字串與 Cookie）
+            var localization = Msg.RequestLocalizationOptions();
+            app.UseRequestLocalization(localization);
 
             app.UseResponseCompression();
 

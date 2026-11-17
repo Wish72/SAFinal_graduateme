@@ -20,6 +20,8 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
     };
 
     private string SeedDir => Path.GetFullPath(Path.Combine(env.ContentRootPath, config["Seed:Directory"] ?? Path.Combine("Data", "Seed")));
+    private CourseNameMap? _courseNames;
+    private CourseNameMap CourseNames => _courseNames ??= CourseNameMap.Load(Path.Combine(SeedDir, "course-names-en.json"));
     private string CoursesFile => Path.Combine(env.ContentRootPath, "Data", "courses-latest.json");
 
     public static async Task RunAsync(IServiceProvider services)
@@ -36,6 +38,8 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         await Step("科目表版本與適用對照", () => db.CurriculumVersions.AnyAsync(), SeedCurriculumAsync);
         // 資管規則：版本已存在但還沒有任何學分要求時才匯入，檔案晚出現也能在下次啟動補上
         await Step("資管系規則", () => db.CreditRequirements.AnyAsync(r => r.CurriculumVersion.Department == ImDepartment), SeedImRulesAsync);
+        // 英文課名：每次啟動都檢查（便宜），讓既有課程也補上；對照檔更新後重啟即可同步
+        await Step("英文課名", () => Task.FromResult(false), SeedCourseNamesEnAsync);
         await Step("法規條文", () => db.RegulationArticles.AnyAsync(), SeedRegulationsAsync);
         await Step("開課班級", () => db.CourseSections.AnyAsync(), SeedCourseSectionsAsync);
     }
@@ -297,7 +301,7 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         {
             name = name.Trim();
             if (courseCache.TryGetValue((name, credits), out var c)) return c;
-            c = new Course { Name = name, Credits = credits, Origin = CourseOrigin.Curriculum };
+            c = new Course { Name = name, NameEn = CourseNames.English(name), Credits = credits, Origin = CourseOrigin.Curriculum };
             db.Courses.Add(c);
             courseCache[(name, credits)] = c;
             return c;
@@ -382,6 +386,21 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
 
         await db.SaveChangesAsync();
         return $"版本 {nVersions} 份、學分要求 {nReq}、必修 {nRequired}、採計規則 {nRules}、門檻 {nThreshold}、課程 {courseCache.Count}";
+    }
+
+    #endregion
+
+    #region 英文課名
+
+    /// <summary>既有科目表課程補上英文課名：中文課名完全相符才填，對不到留空；已是最新值就不動，重跑不產生任何變更。</summary>
+    private async Task<string?> SeedCourseNamesEnAsync()
+    {
+        if (CourseNames.Count == 0) { log.LogWarning("找不到或讀不到 {Dir}/course-names-en.json，略過英文課名", SeedDir); return null; }
+        var courses = await db.Courses.Where(c => c.Origin == CourseOrigin.Curriculum).ToListAsync();
+        var changed = CourseNames.Apply(courses);
+        if (changed == 0) return null;
+        await db.SaveChangesAsync();
+        return $"{changed} 門課補上英文課名（科目表課程共 {courses.Count} 門，其餘對不到、保持空白）";
     }
 
     #endregion

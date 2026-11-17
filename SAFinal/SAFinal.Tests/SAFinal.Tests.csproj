@@ -22,6 +22,7 @@
   <ItemGroup>
     <None Include="..\SAFinal.Server\Data\Seed\curriculum-im.json" Link="Data\Seed\curriculum-im.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\SAFinal.Server\Data\Seed\regulations.json" Link="Data\Seed\regulations.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\SAFinal.Server\Data\Seed\course-names-en.json" Link="Data\Seed\course-names-en.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Data\chat-question-bank.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

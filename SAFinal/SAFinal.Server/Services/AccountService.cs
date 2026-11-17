@@ -32,7 +32,6 @@ public class AccountService(
     ILogger<AccountService> log)
 {
     private static readonly TimeSpan VerifyWindow = TimeSpan.FromHours(24);
-    private const string LinkExpired = "連結已失效";
 
     public async Task<RegisterResult> RegisterAsync(string? studentNo, string? password, CancellationToken ct = default)
     {
@@ -40,9 +39,9 @@ public class AccountService(
         var parsed = StudentNoParser.Parse(studentNo);
         var dept = parsed is null ? null : await db.StudentIdDeptCodes.FindAsync([parsed.DeptCode], ct);
         if (parsed is null || dept is null)
-            throw ServiceException.Invalid("請輸入長庚大學部學號", "studentNo");
+            throw ServiceException.Invalid(Msg.T("請輸入長庚大學部學號", "Please enter a valid CGU undergraduate student ID."), "studentNo");
         if (string.IsNullOrEmpty(password) || password.Length < 8)
-            throw ServiceException.Invalid("密碼至少 8 碼", "password");
+            throw ServiceException.Invalid(Msg.T("密碼至少 8 碼", "Password must be at least 8 characters."), "password");
 
         var now = clock.GetUtcNow();
 
@@ -51,7 +50,7 @@ public class AccountService(
         if (existing is not null)
         {
             var expired = !existing.EmailConfirmed && existing.VerificationDeadline is { } d && d <= now;
-            if (!expired) throw new ServiceException(409, "此學號已註冊");
+            if (!expired) throw new ServiceException(409, Msg.T("此學號已註冊", "This student ID is already registered."));
             await users.DeleteAsync(existing);
         }
 
@@ -75,13 +74,13 @@ public class AccountService(
             {
                 // BR-09①：重複學號；兩人同時註冊時輸的一方會走到這裡或下面的 DbUpdateException（T-06）
                 if (result.Errors.Any(e => e.Code is "DuplicateUserName" or "DuplicateEmail"))
-                    throw new ServiceException(409, "此學號已註冊");
-                throw ServiceException.Invalid("密碼至少 8 碼", "password");
+                    throw new ServiceException(409, Msg.T("此學號已註冊", "This student ID is already registered."));
+                throw ServiceException.Invalid(Msg.T("密碼至少 8 碼", "Password must be at least 8 characters."), "password");
             }
         }
         catch (DbUpdateException)
         {
-            throw new ServiceException(409, "此學號已註冊");
+            throw new ServiceException(409, Msg.T("此學號已註冊", "This student ID is already registered."));
         }
 
         var url = await SendVerificationAsync(student, ct, deleteOnFailure: true);
@@ -92,7 +91,7 @@ public class AccountService(
     /// <summary>重寄驗證信：不論帳號是否存在都回同樣內容，避免被用來探測學號。</summary>
     public async Task<ResendResult> ResendAsync(string? studentNo, CancellationToken ct = default)
     {
-        const string msg = "若此學號已註冊且尚未驗證，驗證信已重新寄出";
+        var msg = Msg.T("若此學號已註冊且尚未驗證，驗證信已重新寄出", "If this student ID is registered and not yet verified, the verification email has been sent again.");
         var no = studentNo?.Trim().ToUpperInvariant();
         var student = string.IsNullOrEmpty(no) ? null : await users.FindByNameAsync(no);
         var now = clock.GetUtcNow();
@@ -113,10 +112,10 @@ public class AccountService(
         // 逾期也看 VerificationDeadline：權杖本身用系統時鐘判斷，T-19 調 TimeProvider 時才會一致。
         if (student is null || student.EmailConfirmed || string.IsNullOrEmpty(token)
             || student.VerificationDeadline is not { } d || d <= clock.GetUtcNow())
-            throw new ServiceException(400, LinkExpired);
+            throw new ServiceException(400, Msg.T("連結已失效", "This link is no longer valid."));
 
         var result = await users.ConfirmEmailAsync(student, token);
-        if (!result.Succeeded) throw new ServiceException(400, LinkExpired);
+        if (!result.Succeeded) throw new ServiceException(400, Msg.T("連結已失效", "This link is no longer valid."));
 
         student.VerificationDeadline = null;
         await users.UpdateAsync(student);
@@ -128,10 +127,10 @@ public class AccountService(
         var no = studentNo?.Trim().ToUpperInvariant();
         var student = string.IsNullOrEmpty(no) ? null : await users.FindByNameAsync(no);
         if (student is null || string.IsNullOrEmpty(password) || !await users.CheckPasswordAsync(student, password))
-            throw new ServiceException(401, "帳號或密碼錯誤");
+            throw new ServiceException(401, Msg.T("帳號或密碼錯誤", "Incorrect student ID or password."));
         // RequireConfirmedEmail 的效果：密碼正確但尚未驗證 → 403（FR-01）
         if (!student.EmailConfirmed)
-            throw new ServiceException(403, "請先到學校信箱完成驗證", "unverified");
+            throw new ServiceException(403, Msg.T("請先到學校信箱完成驗證", "Please verify your school email first."), "unverified");
         return student;
     }
 
@@ -150,13 +149,13 @@ public class AccountService(
     /// <summary>FR-11、BR-09④：驗密碼後在同一交易刪除帳號與本人紀錄（資料庫串聯刪除）。</summary>
     public async Task DeleteAccountAsync(Student s, string? password, bool acknowledge)
     {
-        if (!acknowledge) throw ServiceException.Invalid("請勾選「我了解無法復原」", "acknowledge");
+        if (!acknowledge) throw ServiceException.Invalid(Msg.T("請勾選「我了解無法復原」", "Please check \"I understand this cannot be undone\"."), "acknowledge");
         if (string.IsNullOrEmpty(password) || !await users.CheckPasswordAsync(s, password))
-            throw new ServiceException(400, "密碼錯誤");
+            throw new ServiceException(400, Msg.T("密碼錯誤", "Incorrect password."));
 
         await using var tx = await db.Database.BeginTransactionAsync();
         var result = await users.DeleteAsync(s);
-        if (!result.Succeeded) throw new ServiceException(500, "刪除帳號失敗，資料未變動");
+        if (!result.Succeeded) throw new ServiceException(500, Msg.T("刪除帳號失敗，資料未變動", "Could not delete the account. No data was changed."));
         await tx.CommitAsync();
     }
 
@@ -181,7 +180,7 @@ public class AccountService(
             log.LogError(ex, "驗證信寄送失敗：{StudentNo}", student.UserName);
             // 信沒寄出就不留下佔住學號的待驗證帳號
             if (deleteOnFailure) await users.DeleteAsync(student);
-            throw new ServiceException(503, "驗證信寄送失敗，請稍後再試");
+            throw new ServiceException(503, Msg.T("驗證信寄送失敗，請稍後再試", "Could not send the verification email. Please try again later."));
         }
         return url;
     }

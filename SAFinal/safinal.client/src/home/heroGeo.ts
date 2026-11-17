@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 /* 首屏舞台的幾何常數（viewBox 480 x 400）。JSX 與時間軸共用，避免兩邊對不上。 */
 
 export const LOOP = 16000;
@@ -29,9 +30,9 @@ export const BAR_X = 292;
 export const BAR_W = 160;
 export const BAR_H = 16;
 export const BARS = [
-    { y: 146, label: '必修', w: 128 },
-    { y: 202, label: '選修', w: 88 },
-    { y: 258, label: '通識', w: 64 },
+    { y: 146, label: t('hero.required'), w: 128 },
+    { y: 202, label: t('hero.elective'), w: 88 },
+    { y: 258, label: t('hero.general'), w: 64 },
 ] as const;
 export const BAR_PENDING_W = 48;
 

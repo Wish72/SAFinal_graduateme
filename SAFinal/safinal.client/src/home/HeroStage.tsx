@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useCallback, useEffect, useState } from 'react';
 import HeroStatic from './HeroStatic';
 import HeroSvg from './HeroSvg';
@@ -7,16 +8,14 @@ import { usePrefersReducedMotion } from './usePageState';
 import { useTimelineStage } from './useTimelineStage';
 
 const SCENES = [
-    { name: '學分', detail: '方塊堆成圓環，數字從 0 跳到 86，旁邊三條類別橫條長出來' },
-    { name: '排課', detail: '圓環縮成徽章，週課表畫出來，色塊卡位，新色塊直接置換舊色塊' },
-    { name: '諮詢', detail: '色塊收成對話泡泡，回答展開，底下滑出條號標籤' },
+    { name: t('hero.s1.name'), detail: t('hero.s1.detail') },
+    { name: t('hero.s2.name'), detail: t('hero.s2.detail') },
+    { name: t('hero.s3.name'), detail: t('hero.s3.detail') },
 ] as const;
 const SCENE_END = [SCENE_START[1], SCENE_START[2], LOOP];
 
 const LABEL =
-    '示意動畫，分三幕：第一幕，方塊堆疊成圓環，顯示已確認 86 學分、畢業需要 128 學分，其中一類標示待確認；' +
-    '第二幕，週課表排入課程色塊，新色塊直接置換衝堂的舊色塊，學分即時加總；' +
-    '第三幕，對話泡泡回答問題，並附上條號出處「學則 第13條」。';
+    t('hero.alt');
 
 /** 只在不減少動態時使用的舞台：時間軸由 WAAPI 播放，數字用 rAF 直接寫 textContent。 */
 function LiveStage() {
@@ -89,14 +88,14 @@ function LiveStage() {
                 <HeroSvg />
             </div>
             <div className="home-controls">
-                <div className="home-marks" role="group" aria-label="跳到動畫的某一幕">
+                <div className="home-marks" role="group" aria-label={t('hero.marks')}>
                     {SCENES.map((s, i) => (
                         <button
                             key={s.name}
                             type="button"
                             className="home-mark"
                             aria-current={scene === i ? 'step' : undefined}
-                            aria-label={`第 ${i + 1} 幕：${s.name}`}
+                            aria-label={t('hero.scene', { n: i + 1, name: s.name })}
                             title={s.detail}
                             onClick={() => jump(i)}
                         >
@@ -111,7 +110,7 @@ function LiveStage() {
                 <button
                     type="button"
                     className="home-pause"
-                    aria-label={userPaused ? '播放動畫' : '暫停動畫'}
+                    aria-label={userPaused ? t('hero.play') : t('hero.pause')}
                     aria-pressed={userPaused}
                     onClick={() => setUserPaused((v) => !v)}
                 >

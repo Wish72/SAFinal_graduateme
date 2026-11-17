@@ -30,7 +30,7 @@ public sealed record SubstituteSnapshot(int CourseId, string CourseName, bool Ru
 /// <summary>必修要求。</summary>
 public sealed record RequiredCourseSnapshot(
     string Code, int CourseId, string CourseName, decimal Credits, string Category, string? ListedTerm,
-    IReadOnlyList<SubstituteSnapshot> Substitutes);
+    IReadOnlyList<SubstituteSnapshot> Substitutes, string? CourseNameEn = null);
 
 public sealed record ThresholdSnapshot(
     int Id, string Key, string Name, ThresholdKind Kind, decimal? TargetValue, string? Unit,
@@ -47,7 +47,8 @@ public sealed record RuleSnapshot(
 
 /// <summary>學生的一筆修課紀錄。</summary>
 public sealed record EnrollmentSnapshot(
-    int Id, int CourseId, string CourseName, decimal Credits, string Term, CourseStatus Status, DeclaredCategory? DeclaredCategory);
+    int Id, int CourseId, string CourseName, decimal Credits, string Term, CourseStatus Status, DeclaredCategory? DeclaredCategory,
+    string? CourseNameEn = null);
 
 /// <summary>學生的一筆門檻紀錄。</summary>
 public sealed record ThresholdRecordSnapshot(int RequirementId, decimal? Value, ThresholdRecordStatus Status);
@@ -56,7 +57,7 @@ public sealed record ThresholdRecordSnapshot(int RequirementId, decimal? Value, 
 
 #region 輸出（JSON 形狀見 ARCHITECTURE 第 4 節 GET /api/progress）
 
-public sealed record CreditItem(int EnrollmentId, string CourseName, decimal Credits, string Term, string? Reason, string? Note);
+public sealed record CreditItem(int EnrollmentId, string CourseName, string? CourseNameEn, decimal Credits, string Term, string? Reason, string? Note);
 
 public sealed record CreditSub(string Key, string Name, decimal Required, decimal Confirmed, string State, string? Note);
 
@@ -79,7 +80,7 @@ public sealed record CreditProgress(CreditTotal Total, IReadOnlyList<CategoryPro
 public sealed record SubstituteUsed(string CourseName, string Basis);
 
 public sealed record RequiredItem(
-    string Code, string CourseName, decimal Credits, string? ListedTerm, string Category, string State,
+    string Code, string CourseName, string? CourseNameEn, decimal Credits, string? ListedTerm, string Category, string State,
     int? EnrollmentId, string? Term, SubstituteUsed? ViaSubstitute, string? Note);
 
 public sealed record ThresholdProgress(

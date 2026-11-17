@@ -1,15 +1,17 @@
+import { t } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/authContext';
 import ChatWidget from '../chat/ChatWidget';
 import { IconChevron, IconMenu, IconX } from '../ui/Icons';
+import DisplayControls from './DisplayControls';
 import './shell.css';
 
 const NAV = [
-    { to: '/planner', label: '預選排課' },
-    { to: '/progress', label: '學分進度' },
-    { to: '/enrollments', label: '修課紀錄' },
-    { to: '/thresholds', label: '門檻紀錄' },
+    { to: '/planner', label: t('nav.planner') },
+    { to: '/progress', label: t('nav.progress') },
+    { to: '/enrollments', label: t('nav.enrollments') },
+    { to: '/thresholds', label: t('nav.thresholds') },
 ];
 
 export default function AppShell() {
@@ -48,21 +50,21 @@ export default function AppShell() {
 
     return (
         <div className="sh">
-            <a className="sh-skip" href="#main">跳到主要內容</a>
+            <a className="sh-skip" href="#main">{t('nav.skip')}</a>
             <header className="sh-bar">
                 <div className="sh-bar-in">
-                    <Link to="/" className="sh-brand" onClick={closeAll}>長庚畢業進度</Link>
+                    <Link to="/" className="sh-brand" onClick={closeAll}>{t('app.brand')}</Link>
 
                     <button
                         type="button" className="ui-iconbtn sh-toggle"
-                        aria-label={menuOpen ? '關閉選單' : '開啟選單'} aria-expanded={menuOpen} aria-controls="sh-menu"
+                        aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')} aria-expanded={menuOpen} aria-controls="sh-menu"
                         onClick={() => setMenuOpen(o => !o)}
                     >
                         {menuOpen ? <IconX /> : <IconMenu />}
                     </button>
 
                     <div id="sh-menu" className={`sh-menu ${menuOpen ? 'sh-menu--open' : ''}`}>
-                        <nav className="sh-nav" aria-label="主要導覽">
+                        <nav className="sh-nav" aria-label={t('nav.main')}>
                             {NAV.map(n => (
                                 <NavLink
                                     key={n.to} to={n.to} onClick={closeAll}
@@ -73,6 +75,8 @@ export default function AppShell() {
                             ))}
                         </nav>
 
+                        <div className="sh-tools">
+                        <DisplayControls />
                         <div className="sh-account">
                             {loading ? null : user ? (
                                 <div className="sh-user" ref={userRef}>
@@ -86,17 +90,18 @@ export default function AppShell() {
                                     </button>
                                     <div className="sh-user-label num">{user.studentNo}</div>
                                     <div className={`sh-pop ${userOpen ? 'sh-pop--open' : ''}`}>
-                                        <NavLink to="/profile" className="sh-pop-item" onClick={closeAll}>基本資料</NavLink>
-                                        <NavLink to="/settings" className="sh-pop-item" onClick={closeAll}>帳號設定</NavLink>
-                                        <button type="button" className="sh-pop-item" onClick={onLogout}>登出</button>
+                                        <NavLink to="/profile" className="sh-pop-item" onClick={closeAll}>{t('nav.profile')}</NavLink>
+                                        <NavLink to="/settings" className="sh-pop-item" onClick={closeAll}>{t('nav.settings')}</NavLink>
+                                        <button type="button" className="sh-pop-item" onClick={onLogout}>{t('nav.logout')}</button>
                                     </div>
                                 </div>
                             ) : (
                                 <div className="sh-auth">
-                                    <Link to="/login" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={closeAll}>登入</Link>
-                                    <Link to="/register" className="ui-btn ui-btn--primary ui-btn--sm" onClick={closeAll}>註冊</Link>
+                                    <Link to="/login" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={closeAll}>{t('nav.login')}</Link>
+                                    <Link to="/register" className="ui-btn ui-btn--primary ui-btn--sm" onClick={closeAll}>{t('nav.register')}</Link>
                                 </div>
                             )}
+                        </div>
                         </div>
                     </div>
                 </div>

@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { IconX } from './Icons';
 
@@ -37,7 +38,7 @@ export default function Dialog({ title, onClose, children, wide }: Props) {
             <div className="ui-dialog-inner">
                 <div className="ui-dialog-head">
                     <h2 id={titleId}>{title}</h2>
-                    <button type="button" className="ui-iconbtn" aria-label="關閉" onClick={onClose}>
+                    <button type="button" className="ui-iconbtn" aria-label={t('common.close')} onClick={onClose}>
                         <IconX />
                     </button>
                 </div>

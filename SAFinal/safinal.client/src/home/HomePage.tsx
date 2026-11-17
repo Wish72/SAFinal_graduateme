@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import CountUp from './CountUp';
@@ -62,16 +63,16 @@ function Feature({ variant, id, title, lead, points, vignette, cta, note }: Feat
 }
 
 const STATS = [
-    { n: 128, unit: '學分', label: '畢業總學分' },
-    { n: 22, unit: '個', label: '學系／學制科目表' },
-    { n: 2090, unit: '班', label: '115-1 開課班級' },
-    { n: 89, unit: '條', label: '三份法規條文' },
+    { n: 128, unit: t('home.stat.credits.unit'), label: t('home.stat.credits.label') },
+    { n: 22, unit: t('home.stat.curricula.unit'), label: t('home.stat.curricula.label') },
+    { n: 2090, unit: t('home.stat.sections.unit'), label: t('home.stat.sections.label') },
+    { n: 89, unit: t('home.stat.articles.unit'), label: t('home.stat.articles.label') },
 ];
 
 function Stats() {
     const { ref, inView } = useInView<HTMLElement>({ once: true, threshold: 0.2 });
     return (
-        <section ref={ref} className={`home-stats${inView ? ' is-in' : ''}`} aria-label="資料來源">
+        <section ref={ref} className={`home-stats${inView ? ' is-in' : ''}`} aria-label={t('home.stats.aria')}>
             <div className="home-wrap">
                 <ul className="home-stat-list">
                     {STATS.map((s, i) => (
@@ -84,7 +85,7 @@ function Stats() {
                         </li>
                     ))}
                 </ul>
-                <p className="home-stat-src">資料來自學校公開的科目表、課程查詢與法規，沒有另外加工或估算。</p>
+                <p className="home-stat-src">{t('home.stats.src')}</p>
             </div>
         </section>
     );
@@ -96,20 +97,20 @@ export default function HomePage() {
             <section className="home-hero" aria-labelledby="home-h1">
                 <div className="home-wrap home-hero-grid">
                     <div className="home-hero-copy">
-                        <p className="home-kicker">長庚大學 大學部畢業學分試算</p>
+                        <p className="home-kicker">{t('home.kicker')}</p>
                         <h1 id="home-h1" className="home-title">
-                            <span className="home-title-l">離畢業，</span>
-                            <span className="home-title-l home-title-hi">還差多少？</span>
+                            <span className="home-title-l">{t('home.title1')}</span>
+                            <span className="home-title-l home-title-hi">{t('home.title2')}</span>
                         </h1>
                         <p className="home-sub">
-                            填好修課紀錄，依入學年度的科目表算出每一類學分、每一門必修的進度。資訊不夠的項目，標成「待確認」，不亂猜。
+                            {t('home.lede')}
                         </p>
                         <div className="home-cta">
                             <Link to="/progress" className="home-btn home-btn-primary">
-                                查看我的畢業進度
+                                {t('home.cta1')}
                             </Link>
                             <Link to="/planner" className="home-btn home-btn-ghost">
-                                先排排看下學期
+                                {t('home.cta2')}
                             </Link>
                         </div>
                     </div>
@@ -120,30 +121,30 @@ export default function HomePage() {
             <Feature
                 variant="a"
                 id="home-progress"
-                title="待確認，就說待確認"
-                lead="資訊不足的項目不會被硬算成已修，也不會被當成沒修。每一類學分都拆成「要求、已確認、尚缺、待確認」，逐門必修也各有狀態。"
-                points={['依入學年度套用對應的必選修科目表', '已收錄 22 個學系／學制，畢業門檻一併列出']}
+                title={t('home.f1.title')}
+                lead={t('home.f1.lead')}
+                points={[t('home.f1.p1'), t('home.f1.p2')]}
                 vignette={<VignetteProgress />}
-                cta={{ to: '/progress', label: '填修課紀錄，看畢業進度' }}
-                note="需要登入。"
+                cta={{ to: '/progress', label: t('home.f1.cta') }}
+                note={t('home.f1.note')}
             />
 
             <Feature
                 variant="b"
                 id="home-planner"
-                title="衝堂，直接換"
-                lead="把課從清單拖進週課表。撞到同一時段，新的會直接換掉舊的，已選學分即時加總。換錯了，按一下復原。"
-                points={['最新學期 115-1，共 2,090 個開課班級', '預選結果只存在你的瀏覽器，不用登入']}
+                title={t('home.f2.title')}
+                lead={t('home.f2.lead')}
+                points={[t('home.f2.p1'), t('home.f2.p2')]}
                 vignette={<VignettePlanner />}
-                cta={{ to: '/planner', label: '去排下學期的課表' }}
+                cta={{ to: '/planner', label: t('home.f2.cta') }}
             />
 
             <Feature
                 variant="c"
                 id="home-chat"
-                title="每個答案，都有條號"
-                lead="課業諮詢依學則、選課實施辦法、抵免學分辦法回答，每則回答附上條號出處。規定裡查不到的，就直接說查不到。"
-                points={['三份法規，共 89 條', '不用登入，頁面右下角的對話按鈕就能開始問']}
+                title={t('home.f3.title')}
+                lead={t('home.f3.lead')}
+                points={[t('home.f3.p1'), t('home.f3.p2')]}
                 vignette={<VignetteChat />}
             />
 
@@ -151,8 +152,8 @@ export default function HomePage() {
 
             <footer className="home-foot">
                 <div className="home-wrap">
-                    <p className="home-foot-main">試算結果僅供參考，正式畢業資格由學校審核。</p>
-                    <p className="home-foot-sub">不串接校務系統，資料由你自己填寫。</p>
+                    <p className="home-foot-main">{t('home.foot1')}</p>
+                    <p className="home-foot-sub">{t('home.foot2')}</p>
                 </div>
             </footer>
         </main>

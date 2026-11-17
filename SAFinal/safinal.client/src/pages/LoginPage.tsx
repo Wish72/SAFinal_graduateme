@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { ApiError } from '../api/client';
@@ -39,11 +40,11 @@ export default function LoginPage() {
         } catch (err) {
             if (err instanceof ApiError && err.status === 403 && err.code === 'unverified') {
                 setUnverified(true);
-                setError('請先到學校信箱完成驗證');
+                setError(t('login.unverified'));
             } else if (err instanceof ApiError && err.status === 401) {
-                setError('帳號或密碼錯誤');
+                setError(t('login.wrong'));
             } else {
-                setError(err instanceof ApiError ? err.message : '登入失敗，請稍後再試');
+                setError(err instanceof ApiError ? err.message : t('login.failed'));
             }
         } finally {
             setBusy(false);
@@ -55,10 +56,10 @@ export default function LoginPage() {
         setResendMsg('');
         try {
             const r = await authApi.resend(studentNo.trim().toUpperCase());
-            setResendMsg(r.message || '驗證信已重新寄出');
+            setResendMsg(r.message || t('common.resendOk'));
             setDevUrl(r.devVerifyUrl ?? '');
         } catch (err) {
-            setResendMsg(err instanceof ApiError ? err.message : '重寄失敗，請稍後再試');
+            setResendMsg(err instanceof ApiError ? err.message : t('common.resendFailed'));
         } finally {
             setResendBusy(false);
         }
@@ -66,12 +67,12 @@ export default function LoginPage() {
 
     return (
         <div className="au">
-            <h1>登入</h1>
-            <p className="au-lede">用學號與密碼登入，查看自己的畢業進度。</p>
+            <h1>{t('login.title')}</h1>
+            <p className="au-lede">{t('login.lede')}</p>
             {notice && <p className="ui-formok" role="status" style={{ marginBottom: 'var(--s-4)' }}>{notice}</p>}
 
             <form className="au-form" onSubmit={onSubmit} noValidate>
-                <Field label="學號">
+                <Field label={t('common.studentNo')}>
                     {p => (
                         <input
                             {...p} className="ui-input num" autoComplete="username" autoCapitalize="characters"
@@ -79,7 +80,7 @@ export default function LoginPage() {
                         />
                     )}
                 </Field>
-                <Field label="密碼">
+                <Field label={t('common.password')}>
                     {p => (
                         <input
                             {...p} className="ui-input" type="password" autoComplete="current-password"
@@ -92,13 +93,13 @@ export default function LoginPage() {
                     {error && <p className="ui-formerror" role="alert">{error}</p>}
                 </div>
 
-                <Button type="submit" variant="primary" loading={busy} disabled={!studentNo.trim() || !password}>登入</Button>
+                <Button type="submit" variant="primary" loading={busy} disabled={!studentNo.trim() || !password}>{t('login.submit')}</Button>
             </form>
 
             {unverified && (
                 <div className="au-stack" style={{ marginTop: 'var(--s-4)' }}>
                     <Button variant="secondary" loading={resendBusy} onClick={onResend} disabled={!studentNo.trim()}>
-                        重寄驗證信
+                        {t('common.resendVerify')}
                     </Button>
                     <div aria-live="polite">
                         {resendMsg && <p className="ui-formnote">{resendMsg}</p>}
@@ -108,7 +109,7 @@ export default function LoginPage() {
             )}
 
             <p className="au-alt">
-                還沒有帳號？<Link className="ui-link" to="/register">註冊</Link>
+                {t('login.noAccount')}<Link className="ui-link" to="/register">{t('login.register')}</Link>
             </p>
         </div>
     );

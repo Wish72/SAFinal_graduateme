@@ -21,19 +21,32 @@ public class ThresholdRecordService(SAFinalContext db, CurriculumResolver resolv
     {
         var versionId = (await resolver.ResolveAsync(s, ct)).CurriculumVersionId;
         if (versionId is null) return [];
-        return await db.ThresholdRequirements.AsNoTracking()
+        return (await db.ThresholdRequirements.AsNoTracking()
             .Where(t => t.CurriculumVersionId == versionId).OrderBy(t => t.SortOrder).ThenBy(t => t.Id)
             .Select(t => new ThresholdRequirementDto(t.Id, t.Key, t.Name, t.Kind, t.TargetValue, t.Unit, t.Criterion,
                 t.SourceBasis, t.RuleConfirmed, t.PendingReason))
-            .ToListAsync(ct);
+            .ToListAsync(ct))
+            .Select(LocalizeReq).ToList();
     }
 
     public async Task<List<ThresholdRecordDto>> ListAsync(Student s, CancellationToken ct = default) =>
-        await db.StudentThresholdRecords.AsNoTracking()
+        (await db.StudentThresholdRecords.AsNoTracking()
             .Where(r => r.StudentId == s.Id)
             .OrderByDescending(r => r.OccurredOn).ThenByDescending(r => r.Id)
             .Select(ToDto)
-            .ToListAsync(ct);
+            .ToListAsync(ct)).Select(LocalizeRec).ToList();
+
+    /// <summary>資料庫裡的中文名稱、標準、依據與單位，依請求語言換成英文（中文時原樣）。</summary>
+    private static ThresholdRequirementDto LocalizeReq(ThresholdRequirementDto t) => t with
+    {
+        Name = Msg.DataOrSame(t.Name), Unit = Msg.Data(t.Unit), Criterion = Msg.DataOrSame(t.Criterion),
+        SourceBasis = Msg.DataOrSame(t.SourceBasis), PendingReason = Msg.Data(t.PendingReason),
+    };
+
+    private static ThresholdRecordDto LocalizeRec(ThresholdRecordDto r) => r with
+    {
+        RequirementName = Msg.DataOrSame(r.RequirementName), Unit = Msg.Data(r.Unit),
+    };
 
     public async Task<ThresholdRecordDto> CreateAsync(Student s, ThresholdRecordRequest req, CancellationToken ct = default)
     {
@@ -92,15 +105,15 @@ public class ThresholdRecordService(SAFinalContext db, CurriculumResolver resolv
     {
         // T-09：負數用專屬訊息
         if (req.Value is < 0)
-            throw ServiceException.Invalid("時數需為 0 以上", "value");
+            throw ServiceException.Invalid(Msg.T("時數需為 0 以上", "Hours must be 0 or more"), "value");
 
         var errors = new Dictionary<string, string>();
-        if (req.ThresholdRequirementId is null) errors["thresholdRequirementId"] = "請選擇門檻項目";
-        if (req.Status is null) errors["status"] = "請選擇狀態";
-        if (req.OccurredOn is null) errors["occurredOn"] = "請填寫日期";
-        if (req.Value is { } v && (v > MaxValue || decimal.Round(v, 1) != v)) errors["value"] = "數值最多一位小數，且不可超過 99999.9";
-        if (req.Note is { Length: > 200 }) errors["note"] = "備註最多 200 字";
-        if (errors.Count > 0) throw new ServiceException(400, "資料有誤，請檢查標示的欄位", null, errors);
+        if (req.ThresholdRequirementId is null) errors["thresholdRequirementId"] = Msg.T("請選擇門檻項目", "Please select a requirement");
+        if (req.Status is null) errors["status"] = Msg.T("請選擇狀態", "Please select a status");
+        if (req.OccurredOn is null) errors["occurredOn"] = Msg.T("請填寫日期", "Please enter a date");
+        if (req.Value is { } v && (v > MaxValue || decimal.Round(v, 1) != v)) errors["value"] = Msg.T("數值最多一位小數，且不可超過 99999.9", "Value can have at most one decimal place and cannot exceed 99999.9");
+        if (req.Note is { Length: > 200 }) errors["note"] = Msg.T("備註最多 200 字", "Note must be at most 200 characters");
+        if (errors.Count > 0) throw new ServiceException(400, Msg.T("資料有誤，請檢查標示的欄位", "Some fields are invalid. Please check the marked fields."), null, errors);
     }
 
     /// <summary>門檻紀錄只能掛在學生目前適用版本的門檻項目上。</summary>
@@ -109,11 +122,11 @@ public class ThresholdRecordService(SAFinalContext db, CurriculumResolver resolv
         var versionId = (await resolver.ResolveAsync(s, ct)).CurriculumVersionId;
         var ok = versionId is not null && await db.ThresholdRequirements
             .AnyAsync(t => t.Id == requirementId && t.CurriculumVersionId == versionId, ct);
-        if (!ok) throw ServiceException.Invalid("此門檻項目不適用於你目前的系所與入學年度", "thresholdRequirementId");
+        if (!ok) throw ServiceException.Invalid(Msg.T("此門檻項目不適用於你目前的系所與入學年度", "This requirement does not apply to your current department and admission year."), "thresholdRequirementId");
     }
 
     private async Task<ThresholdRecordDto> LoadDtoAsync(int id, CancellationToken ct) =>
-        await db.StudentThresholdRecords.AsNoTracking().Where(r => r.Id == id).Select(ToDto).FirstAsync(ct);
+        LocalizeRec(await db.StudentThresholdRecords.AsNoTracking().Where(r => r.Id == id).Select(ToDto).FirstAsync(ct));
 
     private static string? Clean(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 

@@ -80,6 +80,7 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
         {
             e.Property(x => x.Code).HasMaxLength(20);
             e.Property(x => x.Name).HasMaxLength(80);
+            e.Property(x => x.NameEn).HasMaxLength(200);
             e.HasIndex(x => new { x.Name, x.Credits, x.Origin }).IsUnique();
         });
 

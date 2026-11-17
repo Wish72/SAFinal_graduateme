@@ -1,7 +1,5 @@
 import type { Course, Slot } from './types';
 
-export const DAY_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
-
 /** 節次 1~13 的上課時間（長庚：每節 08:10 起、每節 50 分） */
 export const PERIODS = Array.from({ length: 13 }, (_, i) => {
     const h = 8 + i + (i >= 4 ? 1 : 0); // 第 5 節起跳過午休（12:10 無課）

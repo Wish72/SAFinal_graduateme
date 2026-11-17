@@ -121,6 +121,17 @@
 .home-title-l {
   display: block;
 }
+/* 英文字母比全形字寬：每行字數較多，字級縮小才維持兩行、不壓到右側圖形 */
+:lang(en) .home-title {
+  font-size: clamp(2.25rem, 0.9rem + 4.4vw, 4rem);
+  letter-spacing: -0.03em;
+}
+:lang(en) .home-title-l {
+  white-space: nowrap;
+}
+:lang(en) .home-kicker {
+  letter-spacing: 0.02em;
+}
 .home-title-hi {
   width: fit-content;
   text-decoration: underline;

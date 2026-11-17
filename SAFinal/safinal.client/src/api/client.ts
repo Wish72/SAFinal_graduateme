@@ -1,3 +1,5 @@
+import { lang, t } from '../i18n';
+
 export class ApiError extends Error {
     status: number;
     code?: string;
@@ -24,12 +26,13 @@ export async function api<T = void>(method: string, path: string, body?: unknown
             credentials: 'include',
             headers: {
                 Accept: 'application/json',
+                'Accept-Language': lang,
                 ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
             },
             body: body !== undefined ? JSON.stringify(body) : undefined,
         });
     } catch {
-        throw new ApiError(0, '無法連線到伺服器，請稍後再試');
+        throw new ApiError(0, t('api.offline'));
     }
 
     let data: unknown = null;
@@ -55,12 +58,12 @@ export async function api<T = void>(method: string, path: string, body?: unknown
 }
 
 function defaultMessage(status: number): string {
-    if (status === 401) return '請先登入';
-    if (status === 403) return '沒有權限執行這個操作';
-    if (status === 404) return '找不到資料';
-    if (status === 429) return '發問太頻繁，請稍後再試';
-    if (status >= 500) return '伺服器發生錯誤，請稍後再試';
-    return '操作失敗，請稍後再試';
+    if (status === 401) return t('api.401');
+    if (status === 403) return t('api.403');
+    if (status === 404) return t('api.404');
+    if (status === 429) return t('api.429');
+    if (status >= 500) return t('api.500');
+    return t('api.failed');
 }
 
 export const get = <T>(path: string) => api<T>('GET', path);

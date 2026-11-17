@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { RING_GOAL } from './heroGeo';
 
 /** 減少動態時的靜態合成畫面：圓環填好、課表排好、泡泡展開。 */
@@ -46,12 +47,12 @@ export default function HeroStatic() {
                 86
             </text>
             <text x={CX} y={CY + 26} textAnchor="middle" fontSize={13} className="home-svgtext home-fx-muted">
-                / 128 學分
+                {t('hero.of128')}
             </text>
             {[
-                { y: 62, label: '必修', w: 150 },
-                { y: 100, label: '選修', w: 100 },
-                { y: 138, label: '通識', w: 70 },
+                { y: 62, label: t('hero.required'), w: 150 },
+                { y: 100, label: t('hero.elective'), w: 100 },
+                { y: 138, label: t('hero.general'), w: 70 },
             ].map((b, i) => (
                 <g key={b.label}>
                     <text x={190} y={b.y - 6} fontSize={13} className="home-svgtext home-fx-ink">
@@ -62,7 +63,7 @@ export default function HeroStatic() {
                     {i === 2 && <rect x={190 + b.w} y={b.y} width={56} height={12} fill="url(#home-hatch-static)" />}
                     {i === 2 && (
                         <text x={440} y={b.y - 6} textAnchor="end" fontSize={13} className="home-svgtext home-fx-pending">
-                            待確認
+                            {t('hero.pending')}
                         </text>
                     )}
                 </g>
@@ -93,7 +94,7 @@ export default function HeroStatic() {
             <rect x={60} y={320} width={160} height={9} className="home-fx-strong" />
             <rect x={40} y={354} width={126} height={32} rx={8} strokeWidth={2.5} className="home-fx-amber home-sk-ink" />
             <text x={103} y={370} textAnchor="middle" dominantBaseline="central" fontSize={15} className="home-svgtext home-fx-onaccent">
-                學則 第13條
+                {t('hero.cite')}
             </text>
         </svg>
     );

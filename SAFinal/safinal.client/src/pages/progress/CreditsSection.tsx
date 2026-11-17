@@ -1,3 +1,5 @@
+import Rich from '../../i18n/Rich';
+import { courseLabel, t } from '../../i18n';
 import { Link } from 'react-router-dom';
 import type { CreditCategory, CreditItem, Progress } from '../../api/types';
 import { fmt } from '../../lib/format';
@@ -15,8 +17,8 @@ function Items({ title, items, showReason }: { title: string; items: CreditItem[
             <ul>
                 {items.map(i => (
                     <li key={`${i.enrollmentId}-${i.term}`}>
-                        <Link className="ui-link" to={`/enrollments#e${i.enrollmentId}`}>{i.courseName}</Link>
-                        <span className="pr-items-meta num">{i.term}・{fmt(i.credits)} 學分</span>
+                        <Link className="ui-link" to={`/enrollments#e${i.enrollmentId}`}>{courseLabel(i.courseName, i.courseNameEn)}</Link>
+                        <span className="pr-items-meta num">{t('credits.itemMeta', { term: i.term, credits: fmt(i.credits) })}</span>
                         {showReason && i.reason && <span className="pr-items-reason">{i.reason}</span>}
                     </li>
                 ))}
@@ -37,20 +39,20 @@ function Category({ c }: { c: CreditCategory }) {
                     <IconChevron className="pr-cat-chev" width={18} height={18} />
                 </div>
                 {!missingRule && c.required !== null && (
-                    <ProgressBar value={ratio} label={`${c.name}：已確認 ${fmt(c.confirmed)} 學分，要求 ${fmt(c.required)} 學分`} />
+                    <ProgressBar value={ratio} label={t('credits.barLabel', { name: c.name, confirmed: fmt(c.confirmed), required: fmt(c.required) })} />
                 )}
                 <dl className="pr-stats">
                     {!missingRule && (
-                        <div><dt>要求</dt><dd className="num">{fmt(c.required)}</dd></div>
+                        <div><dt>{t('credits.required')}</dt><dd className="num">{fmt(c.required)}</dd></div>
                     )}
-                    <div><dt>已確認</dt><dd className="num">{fmt(c.confirmed)}</dd></div>
+                    <div><dt>{t('credits.confirmed')}</dt><dd className="num">{fmt(c.confirmed)}</dd></div>
                     {!missingRule && (
-                        <div><dt>尚缺</dt><dd className="num">{fmt(c.missing)}</dd></div>
+                        <div><dt>{t('credits.missing')}</dt><dd className="num">{fmt(c.missing)}</dd></div>
                     )}
-                    <div><dt>待確認</dt><dd className="num">{fmt(c.pending)}</dd></div>
+                    <div><dt>{t('credits.pending')}</dt><dd className="num">{fmt(c.pending)}</dd></div>
                 </dl>
-                {missingRule && <p className="pr-cat-note">規則未取得：還沒有這個類別的學分要求，無法判定。</p>}
-                {c.inProgress > 0 && <p className="pr-cat-note">修習中 <span className="num">{fmt(c.inProgress)}</span> 學分，尚未計入已確認。</p>}
+                {missingRule && <p className="pr-cat-note">{t('credits.ruleMissing')}</p>}
+                {c.inProgress > 0 && <p className="pr-cat-note"><Rich k="credits.inProgressNote" parts={{ n: <span className="num">{fmt(c.inProgress)}</span> }} /></p>}
             </summary>
 
             <div className="pr-cat-body">
@@ -69,11 +71,11 @@ function Category({ c }: { c: CreditCategory }) {
                         ))}
                     </div>
                 )}
-                <Items title="採計的課" items={c.counted} />
-                <Items title="不採計的課" items={c.notCounted} showReason />
-                <Items title="待確認的課" items={c.pendingItems} showReason />
+                <Items title={t('credits.counted')} items={c.counted} />
+                <Items title={t('credits.notCounted')} items={c.notCounted} showReason />
+                <Items title={t('credits.pendingItems')} items={c.pendingItems} showReason />
                 {c.counted.length + c.notCounted.length + c.pendingItems.length === 0 && c.sub.length === 0 && c.notes.length === 0 && (
-                    <p className="ui-sub">這個類別還沒有相關的修課紀錄。</p>
+                    <p className="ui-sub">{t('credits.noRecords')}</p>
                 )}
             </div>
         </details>
@@ -81,27 +83,39 @@ function Category({ c }: { c: CreditCategory }) {
 }
 
 export default function CreditsSection({ credits }: { credits: Credits }) {
-    const t = credits.total;
+    const tot = credits.total;
     const un = credits.uncategorized;
     return (
         <section className="pr-section" aria-labelledby="pr-credits">
-            <h2 id="pr-credits" className="pr-h2">學分</h2>
+            <h2 id="pr-credits" className="pr-h2">{t('credits.title')}</h2>
 
             <div className="pr-total">
                 <ProgressRing
-                    value={t.required ? t.confirmed / t.required : 0}
-                    label={`總學分：已確認 ${fmt(t.confirmed)}，要求 ${fmt(t.required)}`}
+                    value={tot.required ? tot.confirmed / tot.required : 0}
+                    label={t('credits.ringLabel', { confirmed: fmt(tot.confirmed), required: fmt(tot.required) })}
                 >
-                    <span className="pr-ring-main num">{fmt(t.confirmed)}</span>
-                    <span className="pr-ring-sub num">/ {fmt(t.required)}</span>
+                    <span className="pr-ring-main num">{fmt(tot.confirmed)}</span>
+                    <span className="pr-ring-sub num">/ {fmt(tot.required)}</span>
                 </ProgressRing>
                 <div>
                     <p className="pr-total-line">
-                        已確認 <strong className="num">{fmt(t.confirmed)}</strong> 學分，畢業要求 <span className="num">{fmt(t.required)}</span>，
-                        尚缺 <strong className="num">{fmt(t.missing)}</strong>
+                        <Rich
+                            k="credits.totalLine"
+                            parts={{
+                                confirmed: <strong className="num">{fmt(tot.confirmed)}</strong>,
+                                required: <span className="num">{fmt(tot.required)}</span>,
+                                missing: <strong className="num">{fmt(tot.missing)}</strong>,
+                            }}
+                        />
                     </p>
                     <p className="ui-sub">
-                        待確認 <span className="num">{fmt(t.pending)}</span> 學分・修習中 <span className="num">{fmt(t.inProgress)}</span> 學分（這兩項不計入已確認）
+                        <Rich
+                            k="credits.totalSub"
+                            parts={{
+                                pending: <span className="num">{fmt(tot.pending)}</span>,
+                                inProgress: <span className="num">{fmt(tot.inProgress)}</span>,
+                            }}
+                        />
                     </p>
                 </div>
             </div>
@@ -112,9 +126,9 @@ export default function CreditsSection({ credits }: { credits: Credits }) {
 
             {(un.notCounted.length > 0 || un.pendingItems.length > 0) && (
                 <div className="pr-uncat">
-                    <h3>不屬於任何類別的紀錄</h3>
-                    <Items title="不採計" items={un.notCounted} showReason />
-                    <Items title="待確認" items={un.pendingItems} showReason />
+                    <h3>{t('credits.uncatTitle')}</h3>
+                    <Items title={t('credits.uncatNot')} items={un.notCounted} showReason />
+                    <Items title={t('credits.pending')} items={un.pendingItems} showReason />
                 </div>
             )}
         </section>

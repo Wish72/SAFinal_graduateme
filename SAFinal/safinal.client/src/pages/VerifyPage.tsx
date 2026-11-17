@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ApiError } from '../api/client';
@@ -29,12 +30,12 @@ export default function VerifyPage() {
 
     return (
         <div className="au">
-            {status === 'loading' && <p role="status" className="ui-loading">驗證中…</p>}
+            {status === 'loading' && <p role="status" className="ui-loading">{t('verify.loading')}</p>}
             {status === 'ok' && (
                 <div role="status">
-                    <h1 className="au-ok-title">信箱驗證完成</h1>
-                    <p style={{ marginBottom: 'var(--s-5)' }}>帳號已啟用，現在可以登入。</p>
-                    <Link to="/login" className={btnClass('primary')}>前往登入</Link>
+                    <h1 className="au-ok-title">{t('verify.okTitle')}</h1>
+                    <p style={{ marginBottom: 'var(--s-5)' }}>{t('verify.okBody')}</p>
+                    <Link to="/login" className={btnClass('primary')}>{t('common.goLogin')}</Link>
                 </div>
             )}
             {status === 'failed' && <Failed />}
@@ -54,10 +55,10 @@ function Failed() {
         setMsg('');
         try {
             const r = await authApi.resend(studentNo.trim().toUpperCase());
-            setMsg(r.message || '若該學號已註冊且尚未驗證，驗證信已重新寄出');
+            setMsg(r.message || t('verify.resendOk'));
             setDevUrl(r.devVerifyUrl ?? '');
         } catch (err) {
-            setMsg(err instanceof ApiError ? err.message : '重寄失敗，請稍後再試');
+            setMsg(err instanceof ApiError ? err.message : t('common.resendFailed'));
         } finally {
             setBusy(false);
         }
@@ -65,10 +66,10 @@ function Failed() {
 
     return (
         <div>
-            <h1 className="au-ok-title">連結已失效</h1>
-            <p className="au-lede">驗證連結只能使用一次、24 小時內有效。輸入學號，重新寄一封驗證信。</p>
+            <h1 className="au-ok-title">{t('verify.failedTitle')}</h1>
+            <p className="au-lede">{t('verify.failedLede')}</p>
             <form className="au-form" onSubmit={onSubmit} noValidate>
-                <Field label="學號">
+                <Field label={t('common.studentNo')}>
                     {p => (
                         <input
                             {...p} className="ui-input num" autoCapitalize="characters"
@@ -76,11 +77,11 @@ function Failed() {
                         />
                     )}
                 </Field>
-                <Button type="submit" variant="primary" loading={busy} disabled={!studentNo.trim()}>重寄驗證信</Button>
+                <Button type="submit" variant="primary" loading={busy} disabled={!studentNo.trim()}>{t('common.resendVerify')}</Button>
             </form>
             <div aria-live="polite" style={{ marginTop: 'var(--s-3)' }}>{msg && <p className="ui-formnote">{msg}</p>}</div>
             {devUrl && <DevVerifyBox url={devUrl} />}
-            <p className="au-alt">已經驗證過了？<Link className="ui-link" to="/login">前往登入</Link></p>
+            <p className="au-alt">{t('verify.already')}<Link className="ui-link" to="/login">{t('common.goLogin')}</Link></p>
         </div>
     );
 }

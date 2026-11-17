@@ -100,6 +100,10 @@
         color: var(--muted);
         font-size: 0.8125rem;
     }
+    /* 英文標籤後面用一般空白，不用全形空白 */
+    :lang(en) .rc-table td[data-label]::before {
+        content: attr(data-label) '\00a0\00a0';
+    }
     .rc-table td.rc-cell-main {
         grid-column: 1 / -1;
         font-size: 1rem;

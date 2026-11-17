@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { createTimeline } from './timeline';
 import { useTimelineStage } from './useTimelineStage';
 
@@ -23,10 +24,10 @@ function arc(a0: number, a1: number) {
 }
 
 const ROWS = [
-    { label: '已完成', cls: 'done' },
-    { label: '已完成', cls: 'done' },
-    { label: '待確認', cls: 'pending' },
-    { label: '尚缺', cls: 'notdone' },
+    { label: t('vig.done'), cls: 'done' },
+    { label: t('vig.done'), cls: 'done' },
+    { label: t('hero.pending'), cls: 'pending' },
+    { label: t('vig.missing'), cls: 'notdone' },
 ] as const;
 
 function build(root: HTMLElement) {
@@ -74,11 +75,11 @@ export default function VignetteProgress() {
                     <g data-t="lg">
                         <rect x={26} y={176} width={12} height={12} className="home-fx-amber" />
                         <text x={44} y={187} fontSize={12} className="home-svgtext home-fx-ink">
-                            已確認
+                            {t('vig.confirmed')}
                         </text>
                         <rect x={96} y={176} width={12} height={12} fill="url(#home-hatch-vp)" />
                         <text x={114} y={187} fontSize={12} className="home-svgtext home-fx-pending">
-                            待確認
+                            {t('hero.pending')}
                         </text>
                     </g>
                     {ROWS.map((r, i) => {
