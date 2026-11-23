@@ -1,4 +1,5 @@
 using SAFinal.Server.Models;
+using SAFinal.Server.Services.Common;
 
 namespace SAFinal.Server.Services.Progress;
 
@@ -9,6 +10,8 @@ public static class CreditProgressCalculator
 {
     public const string InDeptKey = "in_dept";
     public const string OtherDeptKey = "other_dept";
+    /// <summary>領域學分子條件在 sub[] 的 key 前綴：domain:&lt;領域&gt;。</summary>
+    public const string DomainKeyPrefix = "domain:";
 
     // 原因文字依請求語言產生（Msg）；用屬性而不是常數，測試仍可用 CreditProgressCalculator.ReasonFailed 比對
     public static string ReasonFailed => Msg.T("未通過", "Not passed");
@@ -16,8 +19,8 @@ public static class CreditProgressCalculator
     public static string ReasonRetake => Msg.T("重修採計規則待註冊組確認", "Retake counting rule pending confirmation by the Registrar");
     public static string ReasonOverCap => Msg.T("超過他系承認上限", "Exceeds the other-department credit cap");
     public static string ReasonPeMilitary => Msg.T("體育／全民國防不計入畢業學分", "Physical education / national defense education do not count toward graduation credits");
+    public static string ReasonLegacyCategory => Msg.T("舊類別紀錄，不計入畢業學分", "Legacy category record; does not count toward graduation credits");
     public static string ReasonNoCategory => Msg.T("未分類：不在適用科目表內，也未宣告類別", "Uncategorized: not in the applicable curriculum and no category declared");
-    public static string ReasonOtherCategory => Msg.T("宣告為「其他」，無法判定是否採計", "Declared as \"Other\"; cannot determine whether it counts");
     public static string ReasonCapMissing => Msg.T("他系選修承認上限的規則未取得", "The rule for the other-department elective cap is not available");
     public static string ReasonCategoryNotInVersion => Msg.T("課程的類別不在適用科目表的類別內，待確認", "The course's category is not in the applicable curriculum; pending confirmation");
 
@@ -41,15 +44,18 @@ public static class CreditProgressCalculator
     // 課程落在哪裡：列出的類別之一、他系選修（併入系選修）、不採計（體育／全民國防）、未分類
     private enum SlotKind { Category, OtherDept, Excluded, Unclassified }
 
-    private sealed record Slot(SlotKind Kind, string Category, bool Confirmed, string? PendingReason);
+    private sealed record Slot(SlotKind Kind, string Category, bool Confirmed, string? PendingReason, string? Domain = null);
 
     private sealed class Bucket
     {
-        public decimal Confirmed, InDept, InProgress;
+        public decimal Confirmed, InDept, InProgress, ExtraPending;
+        /// <summary>系選修：各選修領域的已確認學分（只計本系、已通過、課程採計規則已確認），給領域子條件用。</summary>
+        public readonly Dictionary<string, decimal> DomainConfirmed = [];
         public readonly List<CreditItem> Counted = [], NotCounted = [], Pending = [];
     }
 
-    public static CreditProgress Calculate(RuleSnapshot rules, IReadOnlyList<EnrollmentSnapshot> enrollments)
+    /// <param name="general">通識計算結果（來自全校共同頁的紀錄）；null 代表沒有任何通識紀錄。通識學分只來自這裡，修課紀錄不產生通識學分。</param>
+    public static CreditProgress Calculate(RuleSnapshot rules, IReadOnlyList<EnrollmentSnapshot> enrollments, GeneralEdResult? general = null)
     {
         var categories = CategoriesFor(rules);
         var buckets = categories.ToDictionary(c => c, _ => new Bucket());
@@ -76,12 +82,20 @@ public static class CreditProgressCalculator
                     (pending ? buckets[CreditCategories.DeptElective].Pending : buckets[CreditCategories.DeptElective].NotCounted).Add(Item(e, reason));
                     break;
                 case SlotKind.Excluded:
-                    uncatNotCounted.Add(Item(e, reason == ReasonFailed ? ReasonFailed : ReasonPeMilitary));
+                    uncatNotCounted.Add(Item(e, reason == ReasonFailed ? ReasonFailed : slot.PendingReason ?? ReasonPeMilitary));
                     break;
                 default:
                     (pending ? uncatPending : uncatNotCounted).Add(Item(e, reason));
                     break;
             }
+        }
+
+        if (general is not null)
+        {
+            var geBucket = buckets[CreditCategories.GeneralEd];
+            geBucket.Confirmed = general.Confirmed;
+            geBucket.InProgress = general.InProgress;
+            geBucket.ExtraPending = general.Pending;
         }
 
         var seenPassed = new HashSet<int>();
@@ -118,17 +132,21 @@ public static class CreditProgressCalculator
                         case SlotKind.Category:
                             buckets[slot.Category].Confirmed += e.Credits;
                             buckets[slot.Category].Counted.Add(Item(e));
-                            if (slot.Category == CreditCategories.DeptElective) buckets[slot.Category].InDept += e.Credits;
+                            if (slot.Category == CreditCategories.DeptElective)
+                            {
+                                buckets[slot.Category].InDept += e.Credits;
+                                if (slot.Domain is not null)
+                                    buckets[slot.Category].DomainConfirmed[slot.Domain] = buckets[slot.Category].DomainConfirmed.GetValueOrDefault(slot.Domain) + e.Credits;
+                            }
                             break;
                         case SlotKind.OtherDept:
                             otherPool.Add(e);
                             break;
                         case SlotKind.Excluded:
-                            uncatNotCounted.Add(Item(e, ReasonPeMilitary));
+                            uncatNotCounted.Add(Item(e, slot.PendingReason ?? ReasonPeMilitary));
                             break;
                         default:
-                            uncatPending.Add(Item(e, Msg.Data(slot.PendingReason)
-                                ?? (e.DeclaredCategory == DeclaredCategory.Other ? ReasonOtherCategory : ReasonNoCategory)));
+                            uncatPending.Add(Item(e, Msg.Data(slot.PendingReason) ?? ReasonNoCategory));
                             break;
                     }
                     break;
@@ -184,7 +202,8 @@ public static class CreditProgressCalculator
                 (rules.Completeness == Completeness.RequiredOnly && key is CreditCategories.DeptElective or CreditCategories.GeneralEd);
             decimal? required = ruleMissing ? null : req!.MinCredits;
             decimal? missing = required is null ? null : Math.Max(0, required.Value - b.Confirmed);
-            var pendingCredits = b.Pending.Sum(i => i.Credits);
+            var pendingCredits = b.Pending.Sum(i => i.Credits) + b.ExtraPending;
+            var useGeneral = key == CreditCategories.GeneralEd && general is not null;
 
             var notes = new List<string>();
             if (!ruleMissing && !string.IsNullOrWhiteSpace(req!.Notes)) notes.Add(Msg.Data(req.Notes)!);
@@ -209,7 +228,27 @@ public static class CreditProgressCalculator
             else
             {
                 var inDeptOk = key != CreditCategories.DeptElective || req.InDeptMinCredits is null || b.InDept >= req.InDeptMinCredits;
-                state = b.Confirmed >= req.MinCredits && inDeptOk ? JudgeStates.Done : JudgeStates.NotDone;
+                // 領域學分子條件（只有系選修有）：每個都要達成
+                var unmetSubs = key != CreditCategories.DeptElective ? new List<SubRequirementSnapshot>() : (req.SubRequirements ?? [])
+                    .Where(s => b.DomainConfirmed.GetValueOrDefault(s.Domain) < s.MinCredits).ToList();
+                state = b.Confirmed >= req.MinCredits && inDeptOk && unmetSubs.Count == 0 && (!useGeneral || general!.AllDone) ? JudgeStates.Done : JudgeStates.NotDone;
+                foreach (var u in unmetSubs)
+                {
+                    var lack = TermOrder.Fmt(u.MinCredits - b.DomainConfirmed.GetValueOrDefault(u.Domain));
+                    notes.Add(Msg.T($"{u.Domain}尚缺 {lack} 學分", $"{Msg.DataOrSame(u.Domain)} is short by {lack} credits"));
+                }
+                if (useGeneral && general!.Required != req.MinCredits)
+                {
+                    // 科目表的通識要求與通識課程架構各子項合計不一致：不自行選邊，待確認（已確認學分照算）
+                    state = JudgeStates.Pending;
+                    notes.Add(Msg.T($"科目表 {TermOrder.Fmt(req.MinCredits)} 學分與通識課程架構 {TermOrder.Fmt(general.Required)} 學分不一致，待通識中心確認",
+                        $"The curriculum table's {TermOrder.Fmt(req.MinCredits)} credits do not match the general education framework's {TermOrder.Fmt(general.Required)} credits; pending confirmation by the General Education Center"));
+                }
+                else if (useGeneral && state == JudgeStates.NotDone)
+                {
+                    foreach (var g in general!.Groups.Where(g => g.State != JudgeStates.Done && g.Notes.Count > 0))
+                        notes.Add($"{g.Name}：{string.Join(Msg.T("；", "; "), g.Notes)}");
+                }
                 if (state == JudgeStates.NotDone && pendingCredits > 0)
                     notes.Add(Msg.T($"另有 {TermOrder.Fmt(pendingCredits)} 學分待確認，確認後可能影響判定。", $"{TermOrder.Fmt(pendingCredits)} more credits are pending confirmation and may affect the result once confirmed."));
             }
@@ -226,10 +265,19 @@ public static class CreditProgressCalculator
                     var note = otherPoolTotal > c ? Msg.T($"已修 {TermOrder.Fmt(otherPoolTotal)}，最多承認 {TermOrder.Fmt(c)}", $"{TermOrder.Fmt(otherPoolTotal)} taken; at most {TermOrder.Fmt(c)} recognized") : null;
                     sub.Add(new CreditSub(OtherDeptKey, Msg.T("他系選修承認", "Other-department electives (recognized cap)"), c, otherRecognized, SubState(otherRecognized >= c), note));
                 }
+                // 領域學分子條件：key＝domain:<領域>，狀態沿用既有規則（類別待確認或規則未取得時沿用類別狀態）
+                foreach (var sr in req.SubRequirements ?? [])
+                {
+                    var done = b.DomainConfirmed.GetValueOrDefault(sr.Domain);
+                    sub.Add(new CreditSub(DomainKeyPrefix + sr.Domain, Msg.T($"{sr.Domain}至少", $"{Msg.DataOrSame(sr.Domain)} (minimum)"), sr.MinCredits, done, SubState(done >= sr.MinCredits), null));
+                }
             }
 
+            var subItems = useGeneral
+                ? general!.Groups.Select(g => new GeSubItem(g.Key, g.Name, g.Required, g.Confirmed, g.InProgress, g.Pending, g.State, g.Notes)).ToList()
+                : [];
             list.Add(new CategoryProgress(key, req is null ? DefaultName(key) : Msg.DataOrSame(req.Name), state, required, b.Confirmed, missing,
-                pendingCredits, b.InProgress, notes, sub, b.Counted, b.NotCounted, b.Pending));
+                pendingCredits, b.InProgress, notes, sub, b.Counted, b.NotCounted, b.Pending, subItems));
         }
 
         // 步驟 6：總學分 = 各類別已確認學分直接相加（每筆修課只落在一類，不會重複）
@@ -248,19 +296,20 @@ public static class CreditProgressCalculator
     /// <summary>步驟 3：版本內的採計規則優先；沒有就看學生宣告的類別。</summary>
     private static Slot Classify(RuleSnapshot rules, string[] categories, EnrollmentSnapshot e)
     {
-        if (rules.Classifications.TryGetValue(e.CourseId, out var c) && AllCategories.Contains(c.Category))
+        if (rules.Classifications.TryGetValue(e.CourseId, out var c) && AllCategories.Contains(c.Category) && c.Category != CreditCategories.GeneralEd)
         {
             // 資料不一致：課程被分到這個版本沒有列出的類別 → 未分類待確認，不建立隱藏的類別
             return categories.Contains(c.Category)
-                ? new Slot(SlotKind.Category, c.Category, c.RuleConfirmed, c.PendingReason)
+                ? new Slot(SlotKind.Category, c.Category, c.RuleConfirmed, c.PendingReason, c.Domain)
                 : new Slot(SlotKind.Unclassified, "", true, ReasonCategoryNotInVersion);
         }
 
         return e.DeclaredCategory switch
         {
-            DeclaredCategory.GeneralEd => new Slot(SlotKind.Category, CreditCategories.GeneralEd, true, null),
             DeclaredCategory.OtherDept => new Slot(SlotKind.OtherDept, CreditCategories.DeptElective, true, null),
-            DeclaredCategory.PhysicalEd or DeclaredCategory.Military => new Slot(SlotKind.Excluded, "", true, null),
+            DeclaredCategory.PhysicalEd or DeclaredCategory.Military => new Slot(SlotKind.Excluded, "", true, ReasonPeMilitary),
+            // 改版前留下的通識（正常情況下已轉入全校共同頁）與其他類別：不計入畢業學分，只能刪除
+            DeclaredCategory.GeneralEd or DeclaredCategory.Other => new Slot(SlotKind.Excluded, "", true, ReasonLegacyCategory),
             _ => new Slot(SlotKind.Unclassified, "", true, null),
         };
     }

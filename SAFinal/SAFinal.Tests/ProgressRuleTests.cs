@@ -115,7 +115,7 @@ public class ProgressRuleTests
     {
         var set = ImRuleSet.Load(113);
         var rules = set.Rules with { RulesConfirmed = false };
-        var e = new Scn(set).Add("資料結構", "113-1").Add("行銷管理", "113-1").Ext("通識A", 2, "113-1", DeclaredCategory.GeneralEd).Build();
+        var e = new Scn(set).Add("資料結構", "113-1").Add("行銷管理", "113-1").Build();
 
         var r = CreditProgressCalculator.Calculate(rules, e);
         Assert.All(r.Categories, c =>
@@ -126,7 +126,7 @@ public class ProgressRuleTests
         Assert.All(Cat(r, CreditCategories.DeptElective).Sub, s => Assert.Equal(S.Pending, s.State));
         Assert.Equal(3m, Cat(r, CreditCategories.DeptRequired).Confirmed);
         Assert.Equal(3m, Cat(r, CreditCategories.DeptElective).Confirmed);
-        Assert.Equal(8m, r.Total.Confirmed);
+        Assert.Equal(6m, r.Total.Confirmed);
     }
 
     [Fact]
@@ -145,7 +145,7 @@ public class ProgressRuleTests
     {
         var set = ImRuleSet.Load(113);
         var rules = set.Rules with { Completeness = Completeness.RequiredOnly };
-        var e = new Scn(set).Add("資料結構", "113-1").Add("行銷管理", "113-1").Ext("通識A", 2, "113-1", DeclaredCategory.GeneralEd).Build();
+        var e = new Scn(set).Add("資料結構", "113-1").Add("行銷管理", "113-1").Build();
 
         var r = CreditProgressCalculator.Calculate(rules, e);
         foreach (var key in new[] { CreditCategories.DeptElective, CreditCategories.GeneralEd })
@@ -176,10 +176,25 @@ public class ProgressRuleTests
     [Fact]
     public void 類別規則未確認時帶出原因()
     {
-        var r = CreditProgressCalculator.Calculate(ImRuleSet.Load(114).Rules, []);
-        var ge = Cat(r, CreditCategories.GeneralEd);
+        // 114、115 版通識已改為確認（24 學分）；這裡用一份把通識標為未確認的規則驗證「帶出 pendingReason」的行為
+        var rules = ImRuleSet.Load(114).Rules;
+        var unconfirmed = rules with
+        {
+            CreditRequirements = rules.CreditRequirements
+                .Select(c => c.Category == CreditCategories.GeneralEd ? c with { RuleConfirmed = false, PendingReason = "通識各領域學分待通識中心規定確認" } : c)
+                .ToList(),
+        };
+        var ge = Cat(CreditProgressCalculator.Calculate(unconfirmed, []), CreditCategories.GeneralEd);
         Assert.Equal(S.Pending, ge.State);
         Assert.Contains("通識各領域學分待通識中心規定確認", ge.Notes);
+    }
+
+    [Fact]
+    public void 通識規則已確認_114版沒有紀錄時為未完成_要求24()
+    {
+        var ge = Cat(CreditProgressCalculator.Calculate(ImRuleSet.Load(114).Rules, []), CreditCategories.GeneralEd);
+        Assert.Equal(S.NotDone, ge.State);
+        Assert.Equal(24m, ge.Required);
     }
 
     #endregion
@@ -188,7 +203,7 @@ public class ProgressRuleTests
 
     private static RuleSnapshot MgmtRules(IReadOnlyList<SubstituteSnapshot> subs, bool confirmed = true) =>
         new(confirmed, Completeness.Full, [], new Dictionary<int, CourseClassification>(),
-            [new RequiredCourseSnapshot("R-10", 10, "管理學", 3, CreditCategories.DeptRequired, "二上", subs)], []);
+            [new RequiredCourseSnapshot("R-10", 10, "管理學", 3, CreditCategories.DeptRequired, "二上", subs)]);
 
     private static EnrollmentSnapshot Enr(int id, int courseId, string name, CourseStatus status, string term = "112-1") =>
         new(id, courseId, name, 3, term, status, null);
@@ -256,79 +271,5 @@ public class ProgressRuleTests
 
     #endregion
 
-    #region T-05 門檻
-
-    private static List<ThresholdProgress> Eval(int year, params ThresholdRecordSnapshot[] records) =>
-        ThresholdEvaluator.Evaluate(ImRuleSet.Load(year).Rules.Thresholds, records);
-
-    private static int IdOf(int year, string key) => ImRuleSet.Load(year).Rules.Thresholds.Single(t => t.Key == key).Id;
-
-    [Fact]
-    public void T05_英文門檻規則未確認_已有紀錄仍pending且註明待語文中心規定()
-    {
-        var english = IdOf(114, "english");
-        var t = Eval(114, new ThresholdRecordSnapshot(english, 700, ThresholdRecordStatus.Completed)).Single(x => x.RequirementId == english);
-        Assert.Equal(S.Pending, t.State);
-        Assert.Equal("待語文中心規定", t.Basis);
-        Assert.Equal(1, t.RecordCount);
-        Assert.Equal("已填 1 筆紀錄；規定尚未確認", t.Detail);
-    }
-
-    [Fact]
-    public void T05_體育四學期_三筆未完成尚缺一_四筆完成()
-    {
-        var pe = IdOf(114, "physical_ed");
-        ThresholdRecordSnapshot Rec() => new(pe, null, ThresholdRecordStatus.Completed);
-
-        var three = Eval(114, Rec(), Rec(), Rec()).Single(x => x.RequirementId == pe);
-        Assert.Equal(S.NotDone, three.State);
-        Assert.Equal(1m, three.Shortfall);
-        Assert.Equal("學期", three.Unit);
-
-        var four = Eval(114, Rec(), Rec(), Rec(), Rec()).Single(x => x.RequirementId == pe);
-        Assert.Equal(S.Done, four.State);
-        Assert.Null(four.Shortfall);
-    }
-
-    [Fact]
-    public void 門檻_尚未確認的紀錄在未達標時為pending_進行中不計入()
-    {
-        var pe = IdOf(113, "physical_ed");
-        var t = Eval(113,
-            new(pe, null, ThresholdRecordStatus.Completed), new(pe, null, ThresholdRecordStatus.Completed),
-            new(pe, null, ThresholdRecordStatus.Unconfirmed), new(pe, null, ThresholdRecordStatus.InProgress))
-            .Single(x => x.RequirementId == pe);
-        Assert.Equal(S.Pending, t.State);
-        Assert.Equal(2m, t.Shortfall);
-        Assert.Equal(4, t.RecordCount);
-    }
-
-    [Fact]
-    public void 門檻_已確認的時數與旗標類型()
-    {
-        ThresholdSnapshot Hours() => new(1, "service", "服務學習", ThresholdKind.Hours, 20, "小時", "20 小時", "依據", true, null);
-        ThresholdSnapshot Flag() => new(2, "flag", "報告", ThresholdKind.Flag, null, null, "完成報告", "依據", true, null);
-
-        var hours = ThresholdEvaluator.Evaluate([Hours()], [new(1, 12.5m, ThresholdRecordStatus.Completed), new(1, 8, ThresholdRecordStatus.Completed)]);
-        Assert.Equal(S.Done, hours.Single().State);
-
-        var short1 = ThresholdEvaluator.Evaluate([Hours()], [new(1, 12.5m, ThresholdRecordStatus.Completed)]);
-        Assert.Equal(S.NotDone, short1.Single().State);
-        Assert.Equal(7.5m, short1.Single().Shortfall);
-
-        Assert.Equal(S.NotDone, ThresholdEvaluator.Evaluate([Flag()], []).Single().State);
-        Assert.Equal(S.Done, ThresholdEvaluator.Evaluate([Flag()], [new(2, null, ThresholdRecordStatus.Completed)]).Single().State);
-        Assert.Equal(S.Pending, ThresholdEvaluator.Evaluate([Flag()], [new(2, null, ThresholdRecordStatus.Unconfirmed)]).Single().State);
-    }
-
-    [Fact]
-    public void 門檻_規則未確認且沒有紀錄也是pending()
-    {
-        var t = Eval(112).Single(x => x.RequirementId == IdOf(112, "service_learning"));
-        Assert.Equal(S.Pending, t.State);
-        Assert.Equal("待學務處規定", t.Basis);
-        Assert.Equal(0, t.RecordCount);
-    }
-
-    #endregion
+    // T-05 門檻判定（體育、深耕、英檢）見 CommonRuleTests。
 }

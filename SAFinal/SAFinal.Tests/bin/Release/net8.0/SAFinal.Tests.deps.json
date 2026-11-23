@@ -8,6 +8,8 @@
     ".NETCoreApp,Version=v8.0": {
       "SAFinal.Tests/1.0.0": {
         "dependencies": {
+          "Microsoft.AspNetCore.TestHost": "8.0.11",
+          "Microsoft.EntityFrameworkCore.InMemory": "8.0.34",
           "Microsoft.NET.Test.Sdk": "17.11.1",
           "SAFinal.Server": "1.0.0",
           "xunit": "2.9.2"
@@ -79,6 +81,14 @@
           "lib/net8.0/Microsoft.AspNetCore.SpaProxy.dll": {
             "assemblyVersion": "8.0.34.0",
             "fileVersion": "8.0.3426.52311"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.TestHost/8.0.11": {
+        "runtime": {
+          "lib/net8.0/Microsoft.AspNetCore.TestHost.dll": {
+            "assemblyVersion": "8.0.11.0",
+            "fileVersion": "8.0.1124.52116"
           }
         }
       },
@@ -173,6 +183,17 @@
       "Microsoft.EntityFrameworkCore.Abstractions/8.0.34": {
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
+            "assemblyVersion": "8.0.34.0",
+            "fileVersion": "8.0.3426.52216"
+          }
+        }
+      },
+      "Microsoft.EntityFrameworkCore.InMemory/8.0.34": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "8.0.34"
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.EntityFrameworkCore.InMemory.dll": {
             "assemblyVersion": "8.0.34.0",
             "fileVersion": "8.0.3426.52216"
           }
@@ -954,6 +975,13 @@
       "path": "microsoft.aspnetcore.spaproxy/8.0.34",
       "hashPath": "microsoft.aspnetcore.spaproxy.8.0.34.nupkg.sha512"
     },
+    "Microsoft.AspNetCore.TestHost/8.0.11": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-A+Thv9ygVYbHV7yRwgT431An4UmW7F0Sv6GfZRMF+4W7WH8GIXeEnidasT+Q+0tT+rwAkNka020HdsTZzfxdYA==",
+      "path": "microsoft.aspnetcore.testhost/8.0.11",
+      "hashPath": "microsoft.aspnetcore.testhost.8.0.11.nupkg.sha512"
+    },
     "Microsoft.Bcl.AsyncInterfaces/1.1.1": {
       "type": "package",
       "serviceable": true,
@@ -995,6 +1023,13 @@
       "sha512": "sha512-6koYnn3pRTZhEXKgsyiqwC6QifD/ZjchemuUbK3yz9gxSRpCcVz7NNu8D3yy6GIJv6bgPKR7kGZAdjyFmAuSEQ==",
       "path": "microsoft.entityframeworkcore.abstractions/8.0.34",
       "hashPath": "microsoft.entityframeworkcore.abstractions.8.0.34.nupkg.sha512"
+    },
+    "Microsoft.EntityFrameworkCore.InMemory/8.0.34": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-kHP4zUctTaZw2Oj8fPGsPE/3EaHMJN1YCFf35dqrgB0ezzWKSBoLKXAw4pebN546ybAs5e7O905vC9UlfXilqg==",
+      "path": "microsoft.entityframeworkcore.inmemory/8.0.34",
+      "hashPath": "microsoft.entityframeworkcore.inmemory.8.0.34.nupkg.sha512"
     },
     "Microsoft.EntityFrameworkCore.Relational/8.0.34": {
       "type": "package",

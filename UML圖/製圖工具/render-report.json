@@ -46,10 +46,10 @@
       "file": "02-3_活動圖_學分採計.png",
       "width": 1940,
       "nativeWidth": 1839.5,
-      "nativeHeight": 2451.5,
+      "nativeHeight": 2480,
       "renderedWidth": 1836,
       "pixelWidth": 3880,
-      "pixelHeight": 5542,
+      "pixelHeight": 5599,
       "textWarnings": []
     },
     {
@@ -115,11 +115,11 @@
     {
       "file": "03_類別圖_領域模型.png",
       "width": 2200,
-      "nativeWidth": 3441.416748046875,
+      "nativeWidth": 3821.71875,
       "nativeHeight": 2430.75,
       "renderedWidth": 2096,
       "pixelWidth": 4400,
-      "pixelHeight": 3609,
+      "pixelHeight": 3315,
       "textWarnings": []
     },
     {
@@ -143,13 +143,23 @@
       "textWarnings": []
     },
     {
+      "file": "04-3_循序圖_新增修課紀錄.png",
+      "width": 1968,
+      "nativeWidth": 1868,
+      "nativeHeight": 2211,
+      "renderedWidth": 1864,
+      "pixelWidth": 3936,
+      "pixelHeight": 5061,
+      "textWarnings": []
+    },
+    {
       "file": "05_部署圖_建議部署方案.png",
       "width": 2200,
       "nativeWidth": 2455.515625,
-      "nativeHeight": 831.5,
+      "nativeHeight": 860,
       "renderedWidth": 2096,
       "pixelWidth": 4400,
-      "pixelHeight": 2068,
+      "pixelHeight": 2117,
       "textWarnings": []
     },
     {
@@ -160,6 +170,16 @@
       "renderedWidth": 1393,
       "pixelWidth": 2994,
       "pixelHeight": 2440,
+      "textWarnings": []
+    },
+    {
+      "file": "07_元件圖_系統元件.png",
+      "width": 2200,
+      "nativeWidth": 3512.034423828125,
+      "nativeHeight": 419.5,
+      "renderedWidth": 2096,
+      "pixelWidth": 4400,
+      "pixelHeight": 1149,
       "textWarnings": []
     }
   ]

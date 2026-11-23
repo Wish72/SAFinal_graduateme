@@ -1,0 +1,38 @@
+flowchart LR
+accTitle: 元件圖－畢業進度檢視系統
+accDescr: 系統拆成五個元件。前端提供學生畫面，需要 REST API；Web API 提供 /api 端點並處理登入與本人識別，需要業務規則服務；業務規則服務提供帳號、修課紀錄、全校共同與畢業進度判定，需要資料存取、寄信與 LLM 介面；資料存取元件以 EF Core 連到 SQL Server 並匯入種子資料；外部介接元件實作寄信與 LLM 用戶端。
+
+subgraph fe ["«component» ① 前端 safinal.client（React 19＋Vite）"]
+  feP(["提供：學生畫面<br/>/progress、/enrollments、/common、/planner、聊天框"])
+end
+subgraph api ["«component» ② Web API（Controllers＋Identity Cookie）"]
+  apiP(["提供：REST /api/auth、/api/enrollments、/api/common、/api/progress、/api/chat、/api/courses"])
+end
+subgraph svc ["«component» ③ 業務規則服務（Services）"]
+  svcP(["提供：帳號與驗證、修課紀錄 CRUD、全校共同、適用版本判定、學分／必修／門檻判定、法規檢索"])
+end
+subgraph data ["«component» ④ 資料存取（EF Core＋種子資料）"]
+  dataP(["提供：SAFinalContext 資料表、migrate＋seed"])
+end
+subgraph ext ["«component» ⑤ 外部介接"]
+  extP(["提供：IEmailSender（SMTP／開發信箱）、ILlmClient（OpenAI 相容／Anthropic）"])
+end
+sql[("«database» SQL Server")]
+mail["«外部» 寄信服務 SMTP"]
+llm["«外部» 學校 AI 服務"]
+
+fe -->|需要：REST JSON／Cookie| api
+api -->|需要：服務方法| svc
+svc -->|需要：資料表| data
+svc -->|需要：IEmailSender、ILlmClient| ext
+data -->|SQL 連線| sql
+ext -->|SMTP| mail
+ext -->|HTTPS| llm
+
+classDef iface fill:#ffffff,stroke:#416b95,color:#172c43
+class feP,apiP,svcP,dataP,extP iface
+style fe fill:#eef5fc,stroke:#416b95,color:#172c43
+style api fill:#eef5fc,stroke:#416b95,color:#172c43
+style svc fill:#eaf6f3,stroke:#28796d,color:#123e38
+style data fill:#f6f4fb,stroke:#82669f,color:#47365e
+style ext fill:#fdf6ea,stroke:#b5893b,color:#573c13

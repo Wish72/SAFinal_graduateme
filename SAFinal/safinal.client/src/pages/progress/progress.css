@@ -142,6 +142,14 @@
     gap: var(--s-1) var(--s-3);
     font-size: 0.9375rem;
 }
+.pr-sub-name {
+    min-width: 3.5em;
+    font-weight: 600;
+    color: var(--text-h);
+}
+.pr-sub-link {
+    font-size: 0.875rem;
+}
 .pr-sub-note {
     flex-basis: 100%;
     font-size: 0.8125rem;
@@ -252,4 +260,31 @@
 :lang(en) .pr-th-key {
     min-width: 6.5em;
     padding-right: var(--s-2);
+}
+
+/* 門檻分項 */
+.pr-th-items {
+    list-style: none;
+    margin: var(--s-2) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-1);
+}
+.pr-th-items li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-1) var(--s-3);
+    padding: 0;
+    border: 0;
+    font-size: 0.9375rem;
+}
+.pr-th-item-name {
+    font-weight: 600;
+    color: var(--text-h);
+}
+.pr-th-item-note {
+    flex-basis: 100%;
+    font-size: 0.8125rem;
+    color: var(--muted);
 }

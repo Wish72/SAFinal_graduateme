@@ -1,0 +1,402 @@
+using Microsoft.AspNetCore.Hosting;
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using SAFinal.Server.Models;
+using SAFinal.Server.Services.Seeding;
+using Xunit;
+
+namespace SAFinal.Tests;
+
+/// <summary>任務 2.2：種子程式載入 common-rules.json、不再匯入門檻，且可重複執行不產生重複資料（EF InMemory，不經 Migrate）。</summary>
+public class SeederTests
+{
+    private sealed class ListLogger : ILogger<DbSeeder>
+    {
+        public List<(LogLevel Level, string Text)> Entries { get; } = [];
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
+            Entries.Add((logLevel, formatter(state, exception) + (exception is null ? "" : " " + exception)));
+    }
+
+    private sealed class TestEnv : IHostEnvironment
+    {
+        public string ApplicationName { get; set; } = "t";
+        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
+        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
+        public string EnvironmentName { get; set; } = "Testing";
+    }
+
+    [Fact]
+    public async Task 重跑兩次種子不報錯_資料不重複_全校共同規則已載入_不再有門檻資料表()
+    {
+        var db = new SAFinalContext(new DbContextOptionsBuilder<SAFinalContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .ConfigureWarnings(w => w.Ignore(InMemoryEventId.TransactionIgnoredWarning)).Options);
+        var log = new ListLogger();
+        var seeder = new DbSeeder(db, new TestEnv(), new ConfigurationBuilder().Build(), log);
+
+        await seeder.SeedAsync();
+        var counts1 = Counts(db);
+        await seeder.SeedAsync();
+        var counts2 = Counts(db);
+
+        Assert.Equal(counts1, counts2);
+        Assert.True(counts1.GetValueOrDefault("CreditRequirements") > 0);
+        Assert.Empty(log.Entries.Where(e => e.Level >= LogLevel.Error));
+        Assert.Contains(log.Entries, e => e.Text.Contains("全校共同規則") && e.Text.Contains("ge-112") && e.Text.Contains("ge-114"));
+        // 資管 114、115 的通識要求改為 24 並已確認；四個版本都沒有門檻要求
+        var ge = db.CreditRequirements.Where(r => r.Category == CreditCategories.GeneralEd && r.CurriculumVersion.Department == "資訊管理學系")
+            .Select(r => new { r.CurriculumVersion.DocumentYear, r.MinCredits, r.RuleConfirmed }).ToList();
+        Assert.Contains(ge, g => g is { DocumentYear: 114, MinCredits: 24, RuleConfirmed: true });
+        Assert.Contains(ge, g => g is { DocumentYear: 115, MinCredits: 24, RuleConfirmed: true });
+        Assert.DoesNotContain(db.Model.GetEntityTypes(), t => t.ClrType.Name.Contains("Threshold"));
+    }
+
+    #region 科目表規則檔匯入（任務 2.1、2.2）
+
+    /// <summary>建立測試用種子目錄（複製必要的真實種子檔，再放入測試規則檔）與資料庫、種子程式。</summary>
+    private sealed class Rig
+    {
+        public required SAFinalContext Db { get; init; }
+        public required DbSeeder Seeder { get; init; }
+        public required ListLogger Log { get; init; }
+        public required string SeedDir { get; init; }
+
+        public void WriteRule(string fileName, CurriculumRuleFile file) =>
+            File.WriteAllText(Path.Combine(SeedDir, fileName), JsonSerializer.Serialize(file, CurriculumRuleFile.JsonOptions));
+    }
+
+    private static Rig NewRig(bool realIm = false, params (string FileName, CurriculumRuleFile File)[] rules)
+    {
+        var root = Path.Combine(Path.GetTempPath(), "safinal-seed-" + Guid.NewGuid().ToString("N"));
+        var seedDir = Path.Combine(root, "Data", "Seed");
+        Directory.CreateDirectory(seedDir);
+        var real = Path.Combine(AppContext.BaseDirectory, "Data", "Seed");
+        foreach (var f in new[] { "curriculum-sources.json", "student-id-dept-codes.json", "common-rules.json", "course-names-en.json" })
+            File.Copy(Path.Combine(real, f), Path.Combine(seedDir, f));
+        if (realIm) File.Copy(Path.Combine(real, "curriculum-im.json"), Path.Combine(seedDir, "curriculum-im.json"));
+
+        var db = new SAFinalContext(new DbContextOptionsBuilder<SAFinalContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .ConfigureWarnings(w => w.Ignore(InMemoryEventId.TransactionIgnoredWarning)).Options);
+        var log = new ListLogger();
+        var rig = new Rig
+        {
+            Db = db, Log = log, SeedDir = seedDir,
+            Seeder = new DbSeeder(db, new TestEnv { ContentRootPath = root }, new ConfigurationBuilder().Build(), log),
+        };
+        foreach (var (name, file) in rules) rig.WriteRule(name, file);
+        return rig;
+    }
+
+    /// <summary>合法的最小規則檔：總 10＝系必修 3＋系選修 4（本系 2＋他系 2）＋通識 3。</summary>
+    private static CurriculumRuleFile MiniFile(string dept = "工商管理學系", int year = 115, Action<CurriculumRuleVersion>? tweak = null)
+    {
+        var v = new CurriculumRuleVersion
+        {
+            DocumentYear = year,
+            CreditRequirements =
+            [
+                new() { Category = "total", Name = "畢業總學分", MinCredits = 10 },
+                new() { Category = "dept_required", Name = "系必修", MinCredits = 3 },
+                new() { Category = "dept_elective", Name = "系選修", MinCredits = 4, InDeptMinCredits = 2, OtherDeptCap = 2, Notes = "原始備註" },
+                new() { Category = "general_ed", Name = "通識", MinCredits = 3 },
+            ],
+            RequiredCourses = [new() { Code = "R-01", Category = "dept_required", Name = "測試必修", Credits = 3, ListedTerm = "一上" }],
+            Electives = [new() { Name = "測試選修甲", Credits = 2, Domain = "測試領域", ListedTerm = "二上" }],
+        };
+        tweak?.Invoke(v);
+        return new CurriculumRuleFile { Department = dept, Versions = [v] };
+    }
+
+    private static CurriculumVersion Version(SAFinalContext db, string dept, int year) =>
+        db.CurriculumVersions.Single(v => v.Department == dept && v.DocumentYear == year && v.Program == "學士班" && v.Track == null && v.Status == VersionStatus.Current);
+
+    private static string Signature(SAFinalContext db, int versionId) => string.Join("|",
+        db.CreditRequirements.Where(r => r.CurriculumVersionId == versionId).OrderBy(r => r.Id)
+            .Select(r => $"{r.Id}:{r.Category}:{r.MinCredits}:{r.InDeptMinCredits}:{r.OtherDeptCap}:{r.RuleConfirmed}:{r.PendingReason}:{r.Notes}")
+            .Concat(db.RequiredCourseRequirements.Where(r => r.CurriculumVersionId == versionId).OrderBy(r => r.Id).Select(r => $"R{r.Id}:{r.Code}:{r.CourseId}"))
+            .Concat(db.CourseCreditRules.Where(r => r.CreditRequirement.CurriculumVersionId == versionId).OrderBy(r => r.Id).Select(r => $"C{r.Id}:{r.CourseId}:{r.CreditRequirementId}:{r.RuleConfirmed}")));
+
+    [Fact]
+    public async Task 全新資料庫匯入_資管四份已核對_各類數字與規則檔相同()
+    {
+        var rig = NewRig(realIm: true);
+        await rig.Seeder.SeedAsync();
+
+        Assert.DoesNotContain(rig.Log.Entries, e => e.Level >= LogLevel.Error);
+        Assert.Contains(rig.Log.Entries, e => e.Text.Contains("規則：資訊管理學系") && e.Text.Contains("匯入完成"));
+        var file = CurriculumRuleFile.Load(Path.Combine(rig.SeedDir, "curriculum-im.json"));
+        Assert.Equal(4, file.Versions.Count);
+        foreach (var jv in file.Versions)
+        {
+            var v = Version(rig.Db, "資訊管理學系", jv.DocumentYear);
+            Assert.True(v.RulesConfirmed);
+            var reqs = rig.Db.CreditRequirements.Where(r => r.CurriculumVersionId == v.Id).ToList();
+            Assert.Equal(jv.CreditRequirements.Count, reqs.Count);
+            foreach (var c in jv.CreditRequirements)
+            {
+                var r = reqs.Single(x => x.Category == c.Category);
+                Assert.Equal((c.MinCredits, c.InDeptMinCredits, c.OtherDeptCap, c.RuleConfirmed), (r.MinCredits, r.InDeptMinCredits, r.OtherDeptCap, r.RuleConfirmed));
+            }
+            Assert.Equal(jv.RequiredCourses.Count, rig.Db.RequiredCourseRequirements.Count(r => r.CurriculumVersionId == v.Id));
+        }
+        // 修改前的已知數字（資管 112：128＝12＋49＋39＋28；114：系選修 43＝本系 31＋他系上限 12）
+        var v112 = Version(rig.Db, "資訊管理學系", 112);
+        Assert.Equal(new decimal[] { 128, 12, 49, 39, 28 },
+            new[] { "total", "college_required", "dept_required", "dept_elective", "general_ed" }
+                .Select(c => rig.Db.CreditRequirements.Single(r => r.CurriculumVersionId == v112.Id && r.Category == c).MinCredits).ToArray());
+        var el114 = rig.Db.CreditRequirements.Single(r => r.CurriculumVersionId == Version(rig.Db, "資訊管理學系", 114).Id && r.Category == "dept_elective");
+        Assert.Equal((43m, 31m, 12m), (el114.MinCredits, el114.InDeptMinCredits!.Value, el114.OtherDeptCap!.Value));
+        // 沒有規則檔的系所維持沒有規則
+        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "工商管理學系"));
+        Assert.False(rig.Db.CourseSubstitutionRules.Any());
+    }
+
+    [Fact]
+    public async Task 已有資管規則的資料庫_加入新規則檔後補匯入_資管不變()
+    {
+        var rig = NewRig(realIm: true);
+        await rig.Seeder.SeedAsync();
+        var imIds = rig.Db.CurriculumVersions.Where(v => v.Department == "資訊管理學系").Select(v => v.Id).ToList();
+        var before = imIds.Select(id => Signature(rig.Db, id)).ToList();
+        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "工商管理學系"));
+
+        rig.WriteRule("curriculum-ba.json", MiniFile());
+        await rig.Seeder.SeedAsync();
+
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        Assert.Equal(4, rig.Db.CreditRequirements.Count(r => r.CurriculumVersionId == ba.Id));
+        Assert.Equal(1, rig.Db.RequiredCourseRequirements.Count(r => r.CurriculumVersionId == ba.Id));
+        Assert.False(ba.RulesConfirmed);
+        Assert.Equal(before, imIds.Select(id => Signature(rig.Db, id)).ToList());   // 規則列的 Id 與內容完全沒動
+        Assert.All(rig.Db.CurriculumVersions.Where(v => v.Department == "資訊管理學系"), v => Assert.True(v.RulesConfirmed));
+    }
+
+    [Fact]
+    public async Task 未核對版本修改規則檔後重跑會更新_學生修課紀錄不變()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", MiniFile()));
+        await rig.Seeder.SeedAsync();
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        var courseA = rig.Db.Courses.Single(c => c.Name == "測試選修甲");
+        rig.Db.Users.Add(new Student { Id = "s1", UserName = "B1140001", Department = "工商管理學系", AdmissionYear = 115, DeptCode = "01" });
+        rig.Db.Enrollments.Add(new Enrollment { StudentId = "s1", CourseId = courseA.Id, Term = "115-1", Status = CourseStatus.Passed });
+        await rig.Db.SaveChangesAsync();
+        var enrollmentId = rig.Db.Enrollments.Single().Id;
+
+        // 修正規則檔：選修課改名、系選修拆分與備註改變（仍自洽）
+        rig.WriteRule("curriculum-ba.json", MiniFile(tweak: v =>
+        {
+            var el = v.CreditRequirements.Single(c => c.Category == "dept_elective");
+            el.InDeptMinCredits = 3;
+            el.OtherDeptCap = 1;
+            el.Notes = "修正後備註";
+            v.Electives = [new() { Name = "測試選修乙", Credits = 2, Domain = "測試領域" }];
+        }));
+        await rig.Seeder.SeedAsync();
+
+        var after = rig.Db.CreditRequirements.Single(r => r.CurriculumVersionId == ba.Id && r.Category == "dept_elective");
+        Assert.Equal((3m, 1m, "修正後備註"), (after.InDeptMinCredits, after.OtherDeptCap, after.Notes));
+        Assert.Equal(4, rig.Db.CreditRequirements.Count(r => r.CurriculumVersionId == ba.Id));        // 沒有重複列
+        Assert.Equal(1, rig.Db.RequiredCourseRequirements.Count(r => r.CurriculumVersionId == ba.Id));
+        var rules = rig.Db.CourseCreditRules.Where(r => r.CreditRequirement.CurriculumVersionId == ba.Id).Select(r => r.Course.Name).ToList();
+        Assert.Contains("測試選修乙", rules);
+        Assert.DoesNotContain("測試選修甲", rules);
+        // 學生修課紀錄與課程都還在
+        var e = rig.Db.Enrollments.Single();
+        Assert.Equal((enrollmentId, courseA.Id, "115-1"), (e.Id, e.CourseId, e.Term));
+        Assert.True(rig.Db.Courses.Any(c => c.Id == courseA.Id && c.Name == "測試選修甲"));
+        Assert.False(Version(rig.Db, "工商管理學系", 115).RulesConfirmed);
+    }
+
+    [Fact]
+    public async Task 已核對版本修改規則檔後重跑不變()
+    {
+        CurriculumRuleFile Reviewed(string notes) => MiniFile(tweak: v =>
+        {
+            v.RulesConfirmed = true; v.ReviewedBy = "組員甲"; v.ReviewedOn = new DateOnly(2026, 11, 16);
+            v.CreditRequirements.Single(c => c.Category == "dept_elective").Notes = notes;
+        });
+        var rig = NewRig(rules: ("curriculum-ba.json", Reviewed("核對時的備註")));
+        await rig.Seeder.SeedAsync();
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        Assert.True(ba.RulesConfirmed);
+        var before = Signature(rig.Db, ba.Id);
+
+        rig.WriteRule("curriculum-ba.json", Reviewed("被改動的備註"));
+        await rig.Seeder.SeedAsync();
+
+        Assert.Equal(before, Signature(rig.Db, ba.Id));
+        Assert.Equal("核對時的備註", rig.Db.CreditRequirements.Single(r => r.CurriculumVersionId == ba.Id && r.Category == "dept_elective").Notes);
+        Assert.True(Version(rig.Db, "工商管理學系", 115).RulesConfirmed);
+    }
+
+    [Theory]
+    [InlineData(null, "2026-11-16")]
+    [InlineData("組員甲", null)]
+    [InlineData(" ", "2026-11-16")]
+    public async Task 標已核對但缺核對者或日期_維持未核對並有警告(string? by, string? on)
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", MiniFile(year: 113, tweak: v =>
+        {
+            v.RulesConfirmed = true; v.ReviewedBy = by; v.ReviewedOn = on is null ? null : DateOnly.Parse(on);
+        })));
+        await rig.Seeder.SeedAsync();
+
+        var ba = Version(rig.Db, "工商管理學系", 113);
+        Assert.False(ba.RulesConfirmed);
+        Assert.Equal(4, rig.Db.CreditRequirements.Count(r => r.CurriculumVersionId == ba.Id));   // 規則照常匯入
+        Assert.Contains(rig.Log.Entries, e => e.Level == LogLevel.Warning && e.Text.Contains("維持未核對") && e.Text.Contains("113"));
+        Assert.DoesNotContain(rig.Log.Entries, e => e.Level >= LogLevel.Error);
+    }
+
+    [Fact]
+    public async Task 自洽檢查失敗的系所整批不匯入_其他系所照常()
+    {
+        var bad = MiniFile(dept: "工商管理學系", year: 115);
+        bad.Versions.Add(MiniFile(dept: "工商管理學系", year: 114, tweak: v =>
+            v.CreditRequirements.Single(c => c.Category == "total").MinCredits = 28).Versions[0]);   // 114 的總學分對不起來
+        var rig = NewRig(rules:
+        [
+            ("curriculum-ba.json", bad),
+            ("curriculum-id.json", MiniFile(dept: "工業設計學系", year: 114)),
+        ]);
+        await rig.Seeder.SeedAsync();
+
+        // 工商：115 本身沒問題，也因為同檔的 114 有錯而整批不匯入
+        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "工商管理學系"));
+        Assert.False(rig.Db.RequiredCourseRequirements.Any(r => r.CurriculumVersion.Department == "工商管理學系"));
+        Assert.Contains(rig.Log.Entries, e => e.Level == LogLevel.Error && e.Text.Contains("工商管理學系") && e.Text.Contains("114") && e.Text.Contains("不符"));
+        // 工設：照常匯入
+        Assert.Equal(4, rig.Db.CreditRequirements.Count(r => r.CurriculumVersion.Department == "工業設計學系"));
+    }
+
+    [Fact]
+    public async Task 重跑種子規則列不重複_未核對版本重建後數量相同()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", MiniFile()));
+        await rig.Seeder.SeedAsync();
+        var c1 = Counts(rig.Db);
+        await rig.Seeder.SeedAsync();
+        await rig.Seeder.SeedAsync();
+        Assert.Equal(c1, Counts(rig.Db));
+    }
+
+    [Fact]
+    public async Task 替代規則_已確認建替代加同類別採計_未確認只建替代規則()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", MiniFile(tweak: v =>
+        {
+            // 系必修 6＝R-01 3＋R-02 3；總 13＝6＋4＋3
+            v.CreditRequirements.Single(c => c.Category == "total").MinCredits = 13;
+            v.CreditRequirements.Single(c => c.Category == "dept_required").MinCredits = 6;
+            v.RequiredCourses.Add(new() { Code = "R-02", Category = "dept_required", Name = "測試必修二", Credits = 3, ListedTerm = "一下" });
+            v.Substitutions =
+            [
+                new() { RequiredCode = "R-01", Name = "替代課甲", Credits = 3, Basis = "科目表備註 4：擇一", RuleConfirmed = true },
+                new() { RequiredCode = "R-02", Name = "替代課乙", Credits = 3, Basis = "須同時修畢兩門", RuleConfirmed = false },
+            ];
+            v.Electives = [new() { Name = "待確認選修", Credits = 2, RuleConfirmed = false, PendingReason = "子條件待確認" }, new() { Name = "一般選修", Credits = 2 }];
+        })));
+        await rig.Seeder.SeedAsync();
+
+        Assert.DoesNotContain(rig.Log.Entries, e => e.Level >= LogLevel.Error);
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        var subs = rig.Db.CourseSubstitutionRules.Where(s => s.RequiredCourseRequirement.CurriculumVersionId == ba.Id)
+            .Select(s => new { Required = s.RequiredCourseRequirement.Code, Sub = s.SubstituteCourse.Name, s.RuleConfirmed, s.SourceBasis }).ToList();
+        Assert.Equal(2, subs.Count);
+        Assert.Contains(subs, s => s is { Required: "R-01", Sub: "替代課甲", RuleConfirmed: true, SourceBasis: "科目表備註 4：擇一" });
+        Assert.Contains(subs, s => s is { Required: "R-02", Sub: "替代課乙", RuleConfirmed: false, SourceBasis: "須同時修畢兩門" });
+
+        var rules = rig.Db.CourseCreditRules.Where(r => r.CreditRequirement.CurriculumVersionId == ba.Id)
+            .Select(r => new { r.Course.Name, r.CreditRequirement.Category, r.RuleConfirmed, r.PendingReason }).ToList();
+        // 已確認的替代課：另建與被替代必修同類別（系必修）的採計規則
+        Assert.Contains(rules, r => r is { Name: "替代課甲", Category: "dept_required", RuleConfirmed: true });
+        // 未確認的替代課：不建任何必修類別的採計規則
+        Assert.DoesNotContain(rules, r => r.Name == "替代課乙");
+        // 選修的確認狀態與原因
+        Assert.Contains(rules, r => r is { Name: "待確認選修", Category: "dept_elective", RuleConfirmed: false, PendingReason: "子條件待確認" });
+        Assert.Contains(rules, r => r is { Name: "一般選修", Category: "dept_elective", RuleConfirmed: true, PendingReason: null });
+        // 必修本身仍各有採計規則
+        Assert.Contains(rules, r => r is { Name: "測試必修", Category: "dept_required", RuleConfirmed: true });
+    }
+
+    [Fact]
+    public async Task 領域子條件_匯入時建立_未核對版本重匯後換成新的不重複()
+    {
+        CurriculumRuleFile File2(decimal min) => MiniFile(tweak: v =>
+        {
+            v.Electives = [new() { Name = "領域課甲", Credits = 2, Domain = "甲領域" }, new() { Name = "領域課乙", Credits = 2, Domain = "甲領域" }];
+            v.CreditRequirements.Single(c => c.Category == "dept_elective").SubRequirements = [new() { Domain = "甲領域", MinCredits = min }];
+        });
+        var rig = NewRig(rules: ("curriculum-ba.json", File2(2)));
+        await rig.Seeder.SeedAsync();
+
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        var subs = rig.Db.CreditSubRequirements.Where(s => s.CreditRequirement.CurriculumVersionId == ba.Id).ToList();
+        var sub = Assert.Single(subs);
+        Assert.Equal(("甲領域", 2m, "dept_elective"), (sub.Domain, sub.MinCredits, rig.Db.CreditRequirements.Single(r => r.Id == sub.CreditRequirementId).Category));
+
+        // 修正規則檔後重跑：舊子條件被明確刪除、換成新值，沒有殘留或重複
+        rig.WriteRule("curriculum-ba.json", File2(1));
+        await rig.Seeder.SeedAsync();
+        await rig.Seeder.SeedAsync();
+        var after = Assert.Single(rig.Db.CreditSubRequirements.Where(s => s.CreditRequirement.CurriculumVersionId == ba.Id).ToList());
+        Assert.Equal(1m, after.MinCredits);
+        Assert.Equal(1, rig.Db.CreditSubRequirements.Count());
+    }
+
+    [Fact]
+    public async Task 子條件指向不存在的領域_整份規則檔不匯入()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", MiniFile(tweak: v =>
+            v.CreditRequirements.Single(c => c.Category == "dept_elective").SubRequirements = [new() { Domain = "系管理五選二", MinCredits = 1 }])));
+        await rig.Seeder.SeedAsync();
+
+        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "工商管理學系"));
+        Assert.False(rig.Db.CreditSubRequirements.Any());
+        Assert.Contains(rig.Log.Entries, e => e.Level == LogLevel.Error && e.Text.Contains("系管理五選二") && e.Text.Contains("沒有出現"));
+    }
+
+    [Fact]
+    public async Task consistencyException_匯入後對不起來的類別為待確認_原因為說明()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", MiniFile(tweak: v =>
+        {
+            v.ConsistencyException = "原始科目表總學分標示與各類合計不同";
+            v.CreditRequirements.Single(c => c.Category == "total").MinCredits = 12;
+        })));
+        await rig.Seeder.SeedAsync();
+
+        Assert.DoesNotContain(rig.Log.Entries, e => e.Level >= LogLevel.Error);
+        Assert.Contains(rig.Log.Entries, e => e.Level == LogLevel.Warning && e.Text.Contains("consistencyException"));
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        var reqs = rig.Db.CreditRequirements.Where(r => r.CurriculumVersionId == ba.Id).ToDictionary(r => r.Category);
+        Assert.False(reqs["total"].RuleConfirmed);
+        Assert.Equal("原始科目表總學分標示與各類合計不同", reqs["total"].PendingReason);
+        Assert.True(reqs["dept_required"].RuleConfirmed);
+        Assert.True(reqs["dept_elective"].RuleConfirmed);
+    }
+
+    #endregion
+
+    private static Dictionary<string, int> Counts(SAFinalContext db) => new()
+    {
+        ["StudentIdDeptCodes"] = db.StudentIdDeptCodes.Count(),
+        ["CurriculumVersions"] = db.CurriculumVersions.Count(),
+        ["CurriculumAssignments"] = db.CurriculumAssignments.Count(),
+        ["CreditRequirements"] = db.CreditRequirements.Count(),
+        ["RequiredCourseRequirements"] = db.RequiredCourseRequirements.Count(),
+        ["CourseCreditRules"] = db.CourseCreditRules.Count(),
+        ["CourseSubstitutionRules"] = db.CourseSubstitutionRules.Count(),
+        ["Courses"] = db.Courses.Count(),
+        ["RegulationArticles"] = db.RegulationArticles.Count(),
+    };
+}

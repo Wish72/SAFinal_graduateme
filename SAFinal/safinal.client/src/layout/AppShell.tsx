@@ -11,7 +11,7 @@ const NAV = [
     { to: '/planner', label: t('nav.planner') },
     { to: '/progress', label: t('nav.progress') },
     { to: '/enrollments', label: t('nav.enrollments') },
-    { to: '/thresholds', label: t('nav.thresholds') },
+    { to: '/common', label: t('nav.common') },
 ];
 
 export default function AppShell() {

@@ -9,6 +9,7 @@ using SAFinal.Server.Models;
 using SAFinal.Server.Services;
 using SAFinal.Server.Services.Chat;
 using SAFinal.Server.Services.Progress;
+using SAFinal.Server.Services.Common;
 using SAFinal.Server.Services.Seeding;
 
 namespace SAFinal.Server
@@ -96,7 +97,8 @@ namespace SAFinal.Server
             builder.Services.AddScoped<CurriculumResolver>();
             builder.Services.AddScoped<CurriculumCourseService>();
             builder.Services.AddScoped<EnrollmentService>();
-            builder.Services.AddScoped<ThresholdRecordService>();
+            builder.Services.AddSingleton<CommonRulesProvider>();
+            builder.Services.AddScoped<CommonService>();
             builder.Services.AddScoped<ProgressService>();
 
             // 課業諮詢（FR-09）：條文索引與限流是單例；LLM 金鑰放使用者祕密或環境變數 CGU_AIR_API__ApiKey，沒有就走摘錄模式

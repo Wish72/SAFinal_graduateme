@@ -4,9 +4,9 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react
 import { Link, useLocation } from 'react-router-dom';
 import { ApiError, fieldError } from '../api/client';
 import { enrollmentApi, metaApi } from '../api/resources';
-import type { CourseStatus, CurriculumCourse, DeclaredCategory, Enrollment } from '../api/types';
+import type { CourseStatus, CurriculumCourse, Enrollment } from '../api/types';
 import {
-    CATEGORY_LABEL, CATEGORY_ORDER, STATUS_LABEL, STATUS_ORDER,
+    CATEGORY_LABEL, STATUS_LABEL, STATUS_ORDER,
     currentAcademicYear, fmt, splitTerm, termLabel,
 } from '../lib/format';
 import Button from '../ui/Button';
@@ -135,14 +135,19 @@ export default function EnrollmentsPage() {
                             <tr key={e.id} id={`e${e.id}`} className={hl === String(e.id) ? 'rc-row-hl' : ''}>
                                 <td className="rc-cell-main"><span className="rc-name">{courseLabel(e.courseName, e.courseNameEn)}</span></td>
                                 <td className="ui-right num" data-label={t('enr.credits')}>{fmt(e.credits)}</td>
-                                <td data-label={t('enr.category')}>{categoryOf(e)}</td>
+                                <td data-label={t('enr.category')}>
+                                    {categoryOf(e)}
+                                    {e.legacyCategory && <span className="rc-sub">{t('enr.legacy')}</span>}
+                                </td>
                                 <td data-label={t('enr.term')}><span className="num">{e.term}</span></td>
                                 <td><CourseStatusBadge status={e.status} /></td>
                                 <td className="rc-cell-actions">
                                     <div className="rc-actions">
-                                        <button type="button" className="ui-iconbtn" aria-label={t('enr.editAria', { name: courseLabel(e.courseName, e.courseNameEn) })} onClick={() => setForm({ editing: e })}>
-                                            <IconPencil />
-                                        </button>
+                                        {!e.legacyCategory && (
+                                            <button type="button" className="ui-iconbtn" aria-label={t('enr.editAria', { name: courseLabel(e.courseName, e.courseNameEn) })} onClick={() => setForm({ editing: e })}>
+                                                <IconPencil />
+                                            </button>
+                                        )}
                                         <button type="button" className="ui-iconbtn" aria-label={t('enr.deleteAria', { name: courseLabel(e.courseName, e.courseNameEn) })} onClick={() => { setDelError(''); setDeleting(e); }}>
                                             <IconTrash />
                                         </button>
@@ -202,11 +207,9 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
     const [courseId, setCourseId] = useState<number | null>(null);
     const [name, setName] = useState('');
     const [credits, setCredits] = useState('');
-    const [category, setCategory] = useState<DeclaredCategory>('GeneralEd');
     const [year, setYear] = useState(initTerm.year);
     const [sem, setSem] = useState<'1' | '2' | 'S'>(initTerm.sem);
     const [status, setStatus] = useState<CourseStatus>(editing?.status ?? 'Passed');
-    const [editCategory, setEditCategory] = useState<DeclaredCategory>(editing?.declaredCategory ?? 'GeneralEd');
     const [errs, setErrs] = useState<Record<string, string>>({});
     const [formError, setFormError] = useState('');
     const [busy, setBusy] = useState(false);
@@ -233,15 +236,12 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
         setBusy(true);
         try {
             if (editing) {
-                await enrollmentApi.update(editing.id, {
-                    term, status,
-                    // 後端每筆都有 courseId；自填課的判斷依據是有沒有宣告類別。PUT 是整筆取代，所以一定要帶回去。
-                    declaredCategory: editing.declaredCategory !== null ? editCategory : undefined,
-                });
+                // 自填課程的類別固定為他系選修，不能修改，所以只送學期與狀態
+                await enrollmentApi.update(editing.id, { term, status });
                 await onSaved(t('enr.updated'));
             } else {
                 await enrollmentApi.create(custom
-                    ? { custom: { name: name.trim(), credits: Number(credits), category }, term, status }
+                    ? { custom: { name: name.trim(), credits: Number(credits) }, term, status }
                     : { courseId: courseId!, term, status });
                 await onSaved(t('enr.added'));
             }
@@ -255,7 +255,7 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                     const mapped: Record<string, string> = {};
                     const pairs: [string, string[]][] = [
                         ['courseId', ['courseId']], ['name', ['name']], ['credits', ['credits']],
-                        ['category', ['category', 'declaredCategory']], ['term', ['term']], ['status', ['status']],
+                        ['term', ['term']], ['status', ['status']],
                     ];
                     for (const [k, names] of pairs) {
                         const m = fieldError(err.errors, ...names);
@@ -294,6 +294,12 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                             </div>
                         </fieldset>
 
+                        {custom && (
+                            <p className="ui-formnote">
+                                <Rich k="enr.customNote" parts={{ link: <Link className="ui-link" to="/common">{t('enr.customLink')}</Link> }} />
+                            </p>
+                        )}
+
                         {!custom ? (
                             <Field label={t('enr.course')} error={errs.courseId}>
                                 {p => <CoursePicker courses={courses} value={courseId} onChange={setCourseId} control={p} />}
@@ -312,27 +318,10 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                                             />
                                         )}
                                     </Field>
-                                    <Field label={t('enr.category')} error={errs.category}>
-                                        {p => (
-                                            <select {...p} className="ui-select" value={category} onChange={e => setCategory(e.target.value as DeclaredCategory)}>
-                                                {CATEGORY_ORDER.map(c => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
-                                            </select>
-                                        )}
-                                    </Field>
                                 </div>
                             </>
                         )}
                     </>
-                )}
-
-                {isEdit && editing.declaredCategory !== null && (
-                    <Field label={t('enr.category')} error={errs.category}>
-                        {p => (
-                            <select {...p} className="ui-select" value={editCategory} onChange={e => setEditCategory(e.target.value as DeclaredCategory)}>
-                                {CATEGORY_ORDER.map(c => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
-                            </select>
-                        )}
-                    </Field>
                 )}
 
                 <div className="ui-row">

@@ -7,7 +7,6 @@ C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末�
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\Data\Seed\regulations.json
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\Data\Seed\student-id-dept-codes.json
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\SAFinal.Server.staticwebassets.endpoints.json
-C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\SAFinal.Server.exe
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\SAFinal.Server.deps.json
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\SAFinal.Server.runtimeconfig.json
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\SAFinal.Server.dll
@@ -159,3 +158,9 @@ C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末�
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\obj\Release\net8.0\ref\SAFinal.Server.dll
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\Data\Seed\course-names-en.json
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\Data\Seed\dept-names-en.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\Data\Seed\common-rules.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\SAFinal.Server.exe
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\Data\Seed\curriculum-ba.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\Data\Seed\curriculum-dfin.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\Data\Seed\curriculum-hcm.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Release\net8.0\Data\Seed\curriculum-id.json

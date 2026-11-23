@@ -1,0 +1,1639 @@
+{
+  "department": "數位金融科技學系",
+  "versions": [
+    {
+      "documentYear": 112,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 56,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 32,
+          "inDeptMinCredits": 20,
+          "otherDeptCap": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少20學分，管院共構選修課程「平台策略」得認列為系選修學分；另選修他系課程至多承認12學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。外系(所)課程與本系選修課程名稱相同者，得至外系(所)修習並認列為本系選修學分；名稱不同但課程內容相近者，經系主任審查同意得認列為本系選修學分。修讀資產管理研究所碩士班課程，其課程學分得認列為系選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 28,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程 29 學分，人工智慧語言與產業應用抵免多元－運算思維領域人工智慧概論 1 學分後共 28 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "企業概論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "金融科技導論",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "會計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "經濟學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "Python程式設計",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "財務數學",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "資料結構",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "財務管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "貨幣銀行學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "資本市場與投資",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "金融資料探勘與機器學習",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "理財機器人",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "金融數位轉型",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "數位金融工作坊-套利交易",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "財務金融深度學習",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "金融數位行銷",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "數位金融工作坊-金融創新",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "金融科技APP(1)：開發",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "數位金融創新模式",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "法遵科技與風險管理",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "金融科技APP(2)：專題",
+          "credits": 3,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "財務報表分析",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "金融創新實務演講",
+          "credits": 1,
+          "domain": "財務金融領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "財務理論與評價",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際金融與投資",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數量方法與應用",
+          "credits": 3,
+          "domain": "財務數量領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "衍生性金融商品",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務最佳化與模擬",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務計算專題",
+          "credits": 2,
+          "domain": "財務工程領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "大數據分析方法",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "物聯網概論",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "演算法",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "行動裝置應用程式設計",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "區塊鏈技術基礎與應用",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "程式交易演算",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "金融產業實習(1)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "金融產業實習(2)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位金融專題實作",
+          "credits": 2,
+          "domain": "金融科技領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "domain": "管院共構選修",
+          "listedTerm": "三下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二下"
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "documentYear": 113,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 56,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 32,
+          "inDeptMinCredits": 20,
+          "otherDeptCap": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少20學分，管院共構選修課程「平台策略」得認列為系選修學分；另選修他系課程至多承認12學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。外系(所)課程與本系選修課程名稱相同者，得至外系(所)修習並認列為本系選修學分；名稱不同但課程內容相近者，經系主任審查同意得認列為本系選修學分。修讀資產管理研究所碩士班課程，其課程學分得認列為系選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 28,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程 29 學分，人工智慧語言與產業應用抵免多元－運算思維領域人工智慧概論 1 學分後共 28 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "金融市場與機構",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "金融科技導論",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "會計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "經濟學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "Python程式設計",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "財務數學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "資料結構",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "財務管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "貨幣銀行學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "資本市場與投資",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "金融資料探勘與機器學習",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "理財機器人",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "金融數位轉型",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "數位金融工作坊-套利交易",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "財務金融深度學習",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "金融數位行銷",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "數位金融工作坊-金融創新",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "金融科技APP(1)：開發",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "數位金融創新模式",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "法遵科技與風險管理",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "金融科技APP(2)：專題",
+          "credits": 3,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "企業概論",
+          "credits": 2,
+          "domain": "財務金融領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "永續金融導論",
+          "credits": 2,
+          "domain": "財務金融領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "財務報表分析",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "金融創新實務演講",
+          "credits": 1,
+          "domain": "財務金融領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "財務理論與評價",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際金融與投資",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數量方法與應用",
+          "credits": 3,
+          "domain": "財務數量領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "資料庫管理",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "衍生性金融商品",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務最佳化與模擬",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務計算專題",
+          "credits": 2,
+          "domain": "財務工程領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊管理導論",
+          "credits": 2,
+          "domain": "金融科技領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "資訊安全",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "大數據分析方法",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "程式設計(1)",
+          "credits": 4,
+          "domain": "金融科技領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "網頁程式設計(1)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "物聯網概論",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "演算法",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "行動裝置應用程式設計",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "區塊鏈技術基礎與應用",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "程式交易演算",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "金融產業實習(1)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "金融產業實習(2)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位金融專題實作",
+          "credits": 2,
+          "domain": "金融科技領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "domain": "管院共構選修",
+          "listedTerm": "三下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二下"
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "documentYear": 114,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 56,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 36,
+          "inDeptMinCredits": 20,
+          "otherDeptCap": 16,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少20學分，管院共構選修課程「平台策略」得認列為系選修學分；另選修他系課程至多承認16學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。外系(所)課程與本系選修課程名稱相同者，得至外系(所)修習並認列為本系選修學分；名稱不同但課程內容相近者，經系主任審查同意得認列為本系選修學分。修讀資產管理研究所碩士班課程，其課程學分得認列為系選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 24,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分。25 學分含管院共構抵免之人工智慧概論 1 學分，扣除後為 24 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "金融市場與機構",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "金融科技導論",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "會計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "經濟學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "Python程式設計",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "財務數學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "資料結構",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "財務管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "貨幣銀行學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "資本市場與投資",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "金融資料探勘與機器學習",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "理財機器人",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "金融數位轉型",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "數位金融工作坊-套利交易",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "財務金融深度學習",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "金融數位行銷",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "數位金融工作坊-金融創新",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "金融科技APP(1)：開發",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "數位金融創新模式",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "法遵科技與風險管理",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "金融科技APP(2)：專題",
+          "credits": 3,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "企業概論",
+          "credits": 2,
+          "domain": "財務金融領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "永續金融導論",
+          "credits": 2,
+          "domain": "財務金融領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "財務報表分析",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "金融創新實務演講",
+          "credits": 1,
+          "domain": "財務金融領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "財務理論與評價",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際金融與投資",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數量方法與應用",
+          "credits": 3,
+          "domain": "財務數量領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "資料庫管理",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "衍生性金融商品",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務最佳化與模擬",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務計算專題",
+          "credits": 2,
+          "domain": "財務工程領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊管理導論",
+          "credits": 2,
+          "domain": "金融科技領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "資訊安全",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "程式設計(1)",
+          "credits": 4,
+          "domain": "金融科技領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "大數據分析方法",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網頁程式設計(1)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "物聯網概論",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "演算法",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "行動裝置應用程式設計",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "區塊鏈技術基礎與應用",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "程式交易演算",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "金融產業實習(1)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "金融產業實習(2)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位金融專題實作",
+          "credits": 2,
+          "domain": "金融科技領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "domain": "管院共構選修",
+          "listedTerm": "三下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二下"
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "documentYear": 115,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 56,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 36,
+          "inDeptMinCredits": 20,
+          "otherDeptCap": 16,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少20學分，管院共構選修課程「平台策略」得認列為系選修學分；另選修他系課程至多承認16學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。外系(所)課程與本系選修課程名稱相同者，得至外系(所)修習並認列為本系選修學分；名稱不同但課程內容相近者，經系主任審查同意得認列為本系選修學分。修讀資產管理研究所碩士班課程，其課程學分得認列為系選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 24,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分。25 學分含管院共構抵免之人工智慧概論 1 學分，扣除後為 24 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "金融市場與機構",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "金融科技導論",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "會計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "經濟學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "Python程式設計",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "財務數學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "資料結構",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "財務管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "貨幣銀行學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "資本市場與投資",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "區塊鏈技術基礎與應用",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "理財機器人",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "金融數位轉型",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "數位金融工作坊-套利交易",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "財務金融深度學習",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "金融數位行銷",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "數位金融工作坊-金融創新",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "金融科技APP(1)：開發",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "數位金融創新模式",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "法遵科技與風險管理",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "金融科技APP(2)：專題",
+          "credits": 3,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "企業概論",
+          "credits": 2,
+          "domain": "財務金融領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "永續金融導論",
+          "credits": 2,
+          "domain": "財務金融領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "財務報表分析",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "金融創新實務演講",
+          "credits": 1,
+          "domain": "財務金融領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "財務理論與評價",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際金融與投資",
+          "credits": 3,
+          "domain": "財務金融領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數量方法與應用",
+          "credits": 3,
+          "domain": "財務數量領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "資料庫管理",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "衍生性金融商品",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務最佳化與模擬",
+          "credits": 3,
+          "domain": "財務工程領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務計算專題",
+          "credits": 2,
+          "domain": "財務工程領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資料科學與AI應用",
+          "credits": 2,
+          "domain": "金融科技領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "程式設計(1)",
+          "credits": 4,
+          "domain": "金融科技領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "大數據分析方法",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網頁程式設計(1)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "物聯網概論",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "演算法",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "行動裝置應用程式設計",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "金融資料探勘與機器學習",
+          "credits": 2,
+          "domain": "金融科技領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "程式交易演算",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "資訊安全",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "金融產業實習(1)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "金融產業實習(2)",
+          "credits": 3,
+          "domain": "金融科技領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位金融專題實作",
+          "credits": 2,
+          "domain": "金融科技領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "domain": "管院共構選修",
+          "listedTerm": "三下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二下"
+        }
+      ],
+      "substitutions": []
+    }
+  ]
+}

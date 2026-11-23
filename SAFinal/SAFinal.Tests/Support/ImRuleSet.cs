@@ -1,6 +1,7 @@
 using System.Text.Json;
 using SAFinal.Server.Models;
 using SAFinal.Server.Services;
+using SAFinal.Server.Services.Common;
 using SAFinal.Server.Services.Progress;
 
 namespace SAFinal.Tests.Support;
@@ -60,13 +61,7 @@ public sealed class ImRuleSet
             classes.TryAdd(Course(Str(e, "name"), Dec(e, "credits")),
                 new CourseClassification(CreditCategories.DeptElective, names[CreditCategories.DeptElective], false, "管院共構選修是否列入本系選修，待系辦確認"));
 
-        var thresholds = new List<ThresholdSnapshot>();
-        var tid = 1;
-        foreach (var t in v.GetProperty("thresholds").EnumerateArray())
-            thresholds.Add(new ThresholdSnapshot(tid++, Str(t, "key"), Str(t, "name"), Enum.Parse<ThresholdKind>(Str(t, "kind")),
-                OptDec(t, "targetValue"), OptStr(t, "unit"), Str(t, "criterion"), Str(t, "sourceBasis"), Confirmed(t), OptStr(t, "pendingReason")));
-
-        set.Rules = new RuleSnapshot(true, Completeness.Full, credits, classes, required, thresholds);
+        set.Rules = new RuleSnapshot(true, Completeness.Full, credits, classes, required);
         return set;
     }
 
@@ -113,4 +108,50 @@ public sealed class Scn(ImRuleSet rules)
     }
 
     public IReadOnlyList<EnrollmentSnapshot> Build() => _list;
+
+    #region 全校共同（通識）：與修課紀錄分開，來自 GeneralEdRecord 與 CommonItemState
+
+    private readonly List<GeRecordSnapshot> _ge = [];
+    private readonly Dictionary<string, ItemSnapshot> _items = [];
+    private int _geId;
+
+    /// <summary>學院（預設管理學院＝資管系）。</summary>
+    public string? College { get; set; } = "管理學院";
+
+    /// <summary>深耕學園是否已完成（新制全人 1 學分跟隨它）。</summary>
+    public bool ShengengDone { get; set; }
+
+    /// <summary>通識核心／多元的一筆紀錄（自填形式：直接給領域、課名、學分）。</summary>
+    public Scn Ge(string group, string? domain, string name, decimal credits, CommonStatus status = CommonStatus.Passed)
+    {
+        _ge.Add(new GeRecordSnapshot(++_geId, group, domain, null, name, credits, status));
+        return this;
+    }
+
+    public Scn Core(string domain, string name, CommonStatus status = CommonStatus.Passed) => Ge("core", domain, name, 3, status);
+    public Scn Div(string domain, string name, decimal credits = 2, CommonStatus status = CommonStatus.Passed) => Ge("diverse", domain, name, credits, status);
+
+    /// <summary>通識英文三門課的勾選（english_a／english_b／english_rw）。</summary>
+    public Scn English(CommonStatus status = CommonStatus.Passed, params string[] keys)
+    {
+        foreach (var k in keys) _items[k] = new ItemSnapshot(k, status, null, null);
+        return this;
+    }
+
+    public Scn Item(string key, CommonStatus? status = null, decimal? value = null, string? detailJson = null)
+    {
+        _items[key] = new ItemSnapshot(key, status, value, detailJson);
+        return this;
+    }
+
+    private readonly CommonRulesProvider _provider = new(Path.Combine(AppContext.BaseDirectory, "Data", "Seed", "common-rules.json"));
+
+    public RuleSet CommonRules => _provider.ForAdmissionYear(rules.Year);
+
+    public CommonInput CommonInput() => new(_ge, _items, College,
+        _list.Where(e => e.Status == CourseStatus.Passed).Select(e => e.CourseName).ToHashSet());
+
+    public GeneralEdResult GeneralEd(bool shengengDone = false) => GeneralEdEvaluator.Evaluate(CommonRules, CommonInput(), shengengDone);
+
+    #endregion
 }

@@ -36,7 +36,7 @@ public class CollegeCoreCategoryTests
         };
         List<RequiredCourseSnapshot> required =
             [new("R-01", DeptRequiredCourse, "工程數學", 3, CreditCategories.DeptRequired, "二上", [])];
-        return new RuleSnapshot(withRequirements, withRequirements ? Completeness.Full : Completeness.RequiredOnly, credits, classes, required, []);
+        return new RuleSnapshot(withRequirements, withRequirements ? Completeness.Full : Completeness.RequiredOnly, credits, classes, required);
     }
 
     private static EnrollmentSnapshot E(int id, int courseId, string name, decimal credits, string term,
@@ -57,7 +57,7 @@ public class CollegeCoreCategoryTests
     [Fact]
     public void 規則尚未建置的版本也不出現共構必修()
     {
-        // 非資管系所目前沒有任何學分要求：三類都是規則未取得，但不得出現「管院共構必修」
+        // 規則範圍外的系所（沒有規則檔，例如資訊工程學系）沒有任何學分要求：三類都是規則未取得，但不得出現「管院共構必修」
         var r = CreditProgressCalculator.Calculate(NoCollegeCore(withRequirements: false), []);
 
         Assert.Equal(3, r.Categories.Count);

@@ -34,7 +34,7 @@ public sealed record Applicability(
 }
 
 /// <summary>課程在某版本內被採計到哪一類（來自 CourseCreditRule，沒有就看必修要求）。</summary>
-public sealed record CourseClassification(string Category, string CategoryName, bool RuleConfirmed, string? PendingReason);
+public sealed record CourseClassification(string Category, string CategoryName, bool RuleConfirmed, string? PendingReason, string? Domain = null);
 
 /// <summary>FR-02、BR-04、BR-05：依（系所、學制、修讀方式、入學年度）找適用的規則版本。</summary>
 public class CurriculumResolver(SAFinalContext db)
@@ -137,14 +137,16 @@ public class CurriculumResolver(SAFinalContext db)
                 r.CreditRequirement.Category,
                 r.CreditRequirement.Name,
                 r.CreditRequirement.SortOrder,
-                RuleConfirmed = r.RuleConfirmed && r.CreditRequirement.RuleConfirmed,
-                PendingReason = r.PendingReason ?? r.CreditRequirement.PendingReason,
+                // 只取課程本身的採計規則；類別規則未確認只影響類別狀態（學分照算）
+                RuleConfirmed = r.RuleConfirmed,
+                PendingReason = r.PendingReason,
+                r.Domain,
             }).ToListAsync(ct);
 
         foreach (var g in rules.GroupBy(r => r.CourseId))
         {
             var best = g.OrderBy(r => CategoryPriority(r.Category)).ThenBy(r => r.SortOrder).First();
-            result[g.Key] = new CourseClassification(best.Category, best.Name, best.RuleConfirmed, best.PendingReason);
+            result[g.Key] = new CourseClassification(best.Category, best.Name, best.RuleConfirmed, best.PendingReason, best.Domain);
         }
 
         var names = await db.CreditRequirements.AsNoTracking()

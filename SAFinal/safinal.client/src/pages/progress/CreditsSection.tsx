@@ -31,7 +31,7 @@ function Category({ c }: { c: CreditCategory }) {
     const missingRule = c.state === 'rule_missing';
     const ratio = c.required ? c.confirmed / c.required : 0;
     return (
-        <details className="pr-cat">
+        <details className="pr-cat" open={c.subItems.length > 0 || undefined}>
             <summary>
                 <div className="pr-cat-head">
                     <span className="pr-cat-name">{c.name}</span>
@@ -59,6 +59,21 @@ function Category({ c }: { c: CreditCategory }) {
                 {c.notes.length > 0 && (
                     <ul className="pr-cat-notes">{c.notes.map(n => <li key={n}>{n}</li>)}</ul>
                 )}
+                {c.subItems.length > 0 && (
+                    <div className="pr-sub" aria-label={t('credits.subTitle')} role="group">
+                        {c.subItems.map(s => (
+                            <div key={s.key} className="pr-sub-row">
+                                <span className="pr-sub-name">{s.name}</span>
+                                <span className="num">{fmt(s.confirmed)} / {fmt(s.required)}</span>
+                                <StatusBadge state={s.state} />
+                                {s.inProgress > 0 && <span className="pr-items-meta num">{t('credits.subInProgress', { n: fmt(s.inProgress) })}</span>}
+                                {s.pending > 0 && <span className="pr-items-meta num">{t('credits.subPending', { n: fmt(s.pending) })}</span>}
+                                {s.notes.length > 0 && <span className="pr-sub-note">{s.notes.join('；')}</span>}
+                            </div>
+                        ))}
+                        <Link className="ui-link pr-sub-link" to="/common#cm-english">{t('credits.subManage')}</Link>
+                    </div>
+                )}
                 {c.sub.length > 0 && (
                     <div className="pr-sub">
                         {c.sub.map(s => (
@@ -74,7 +89,7 @@ function Category({ c }: { c: CreditCategory }) {
                 <Items title={t('credits.counted')} items={c.counted} />
                 <Items title={t('credits.notCounted')} items={c.notCounted} showReason />
                 <Items title={t('credits.pendingItems')} items={c.pendingItems} showReason />
-                {c.counted.length + c.notCounted.length + c.pendingItems.length === 0 && c.sub.length === 0 && c.notes.length === 0 && (
+                {c.counted.length + c.notCounted.length + c.pendingItems.length === 0 && c.sub.length === 0 && c.subItems.length === 0 && c.notes.length === 0 && (
                     <p className="ui-sub">{t('credits.noRecords')}</p>
                 )}
             </div>

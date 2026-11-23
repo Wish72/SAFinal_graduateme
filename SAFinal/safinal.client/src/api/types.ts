@@ -1,7 +1,6 @@
 export type CourseStatus = 'InProgress' | 'Passed' | 'Failed' | 'Unconfirmed';
 export type DeclaredCategory = 'GeneralEd' | 'OtherDept' | 'PhysicalEd' | 'Military' | 'Other';
-export type ThresholdKind = 'Hours' | 'Count' | 'Score' | 'Flag';
-export type ThresholdRecordStatus = 'Completed' | 'InProgress' | 'Unconfirmed';
+export type CommonStatus = 'InProgress' | 'Passed' | 'Waived';
 export type JudgeState = 'done' | 'not_done' | 'pending' | 'rule_missing';
 
 export interface Me {
@@ -86,10 +85,12 @@ export interface Enrollment {
     category: string | null;
     categoryName: string | null;
     updatedAt: string;
+    /** 改版前留下的非他系選修自填類別：不計入畢業學分，只能刪除 */
+    legacyCategory?: boolean;
 }
 export interface EnrollmentCreate {
     courseId?: number;
-    custom?: { name: string; credits: number; category: DeclaredCategory };
+    custom?: { name: string; credits: number };
     term: string;
     status: CourseStatus;
 }
@@ -97,38 +98,6 @@ export interface EnrollmentUpdate {
     term: string;
     status: CourseStatus;
     declaredCategory?: DeclaredCategory;
-}
-
-export interface ThresholdRequirement {
-    id: number;
-    key: string;
-    name: string;
-    kind: ThresholdKind;
-    targetValue: number | null;
-    unit: string | null;
-    criterion: string | null;
-    sourceBasis: string | null;
-    ruleConfirmed: boolean;
-    pendingReason: string | null;
-}
-export interface ThresholdRecord {
-    id: number;
-    thresholdRequirementId: number;
-    requirementName: string;
-    kind: ThresholdKind;
-    unit: string | null;
-    value: number | null;
-    status: ThresholdRecordStatus;
-    occurredOn: string;
-    note: string | null;
-    updatedAt: string;
-}
-export interface ThresholdRecordInput {
-    thresholdRequirementId: number;
-    value?: number | null;
-    status: ThresholdRecordStatus;
-    occurredOn: string;
-    note?: string;
 }
 
 export interface CreditItem {
@@ -147,6 +116,16 @@ export interface CreditSub {
     state: JudgeState;
     note?: string | null;
 }
+export interface GeSubItem {
+    key: 'holistic' | 'english' | 'core' | 'diverse';
+    name: string;
+    required: number;
+    confirmed: number;
+    inProgress: number;
+    pending: number;
+    state: JudgeState;
+    notes: string[];
+}
 export interface CreditCategory {
     key: string;
     name: string;
@@ -161,6 +140,7 @@ export interface CreditCategory {
     counted: CreditItem[];
     notCounted: CreditItem[];
     pendingItems: CreditItem[];
+    subItems: GeSubItem[];
 }
 export interface CreditTotal {
     required: number;
@@ -182,15 +162,32 @@ export interface RequiredItem {
     viaSubstitute: unknown;
     note: string | null;
 }
+export interface ThresholdItem {
+    name: string;
+    current: number | null;
+    target: number | null;
+    unit: string | null;
+    state: JudgeState;
+    note: string | null;
+}
 export interface ThresholdProgress {
-    requirementId: number;
+    key: 'physical_ed' | 'shengeng' | 'english_test';
     name: string;
     state: JudgeState;
     basis: string | null;
     detail: string | null;
     shortfall: number | null;
     unit: string | null;
-    recordCount: number;
+    items: ThresholdItem[];
+}
+export interface RuleVersion {
+    key: string;
+    name: string;
+    document: string;
+    version: string | null;
+    url: string | null;
+    retrievedOn: string;
+    applies: string | null;
 }
 export interface Progress {
     applicability: Applicability;
@@ -201,6 +198,7 @@ export interface Progress {
     };
     required: RequiredItem[] | null;
     thresholds: ThresholdProgress[] | null;
+    ruleVersion: RuleVersion | null;
 }
 
 export interface Citation {
@@ -217,3 +215,130 @@ export interface ChatResponse {
     disclaimer: string;
     regulations: { name: string; amended: string }[];
 }
+
+/* ---------- 全校共同（GET /api/common） ---------- */
+export interface RuleSource {
+    document: string;
+    version: string | null;
+    url: string | null;
+    retrievedOn: string;
+    applies: string | null;
+    providedBy: string | null;
+}
+export interface GeDomain {
+    name: string;
+    nameEn: string | null;
+    required: number | null;
+    counted: number;
+    total: number;
+    inProgress: number;
+    courseCount: number;
+    done: boolean;
+    note: string | null;
+}
+export interface GeWaiver {
+    college: string;
+    courseName: string;
+    grantsCourseName: string;
+    domain: string;
+    credits: number;
+    established: boolean;
+}
+export interface GeEnglishCourse {
+    key: string;
+    name: string;
+    credits: number;
+    status: CommonStatus | null;
+}
+export interface GeGroup {
+    key: 'holistic' | 'english' | 'core' | 'diverse';
+    name: string;
+    required: number;
+    confirmed: number;
+    inProgress: number;
+    pending: number;
+    state: JudgeState;
+    notes: string[];
+    domains: GeDomain[];
+    minDomains: number | null;
+    domainCount: number | null;
+    domainMinCourses: number | null;
+    frameworkRequired: number | null;
+    frameworkConfirmed: number | null;
+    waiver: GeWaiver | null;
+    courses: GeEnglishCourse[];
+}
+export interface CatalogEntry {
+    key: string;
+    group: 'core' | 'diverse';
+    domain: string;
+    domainEn: string | null;
+    name: string;
+    credits: number;
+    selectable: boolean;
+    excludedReason: string | null;
+    recordId: number | null;
+}
+export interface CommonCourse {
+    id: number;
+    group: 'core' | 'diverse';
+    domain: string | null;
+    domainEn: string | null;
+    catalogKey: string | null;
+    name: string;
+    credits: number;
+    status: CommonStatus;
+    needsDomain: boolean;
+    updatedAt: string;
+}
+export interface CommonItem {
+    key: string;
+    status: CommonStatus | null;
+    value: number | null;
+    detail: Record<string, unknown> | null;
+    updatedAt: string;
+}
+export interface ShengengForm {
+    mode: 'hours' | 'score';
+    itemKey: string;
+    source: RuleSource;
+    publicAffairsMin: number | null;
+    serviceMin: number | null;
+    artCap: number | null;
+    humanitiesCap: number | null;
+    artTotalMin: number | null;
+    minScore: number | null;
+    maxScore: number | null;
+    minTimesEach: number | null;
+    categories: { key: string; name: string }[];
+}
+export interface EnglishMethod {
+    key: string;
+    type: 'min_score' | 'flag' | 'peili' | 'review';
+    name: string;
+    min: number | null;
+    unit: string | null;
+    article: string;
+    parts: { key: string; name: string; min: number; group: string }[];
+    groups: { key: string; name: string; min: number }[];
+}
+export interface Common {
+    ruleSet: { key: string; name: string; admissionYearFrom: number | null; admissionYearTo: number | null; source: RuleSource };
+    student: { department: string; college: string | null; admissionYear: number };
+    generalEd: { ruleSetKey: string; groups: GeGroup[]; required: number; confirmed: number; inProgress: number; pending: number; allDone: boolean };
+    catalog: CatalogEntry[];
+    courses: CommonCourse[];
+    items: CommonItem[];
+    physicalEd: { required: number; basis: string; semesters: { key: string; name: string }[] };
+    shengeng: ShengengForm;
+    englishTest: { source: RuleSource; methods: EnglishMethod[] };
+    thresholds: ThresholdProgress[];
+}
+export interface CommonItemInput {
+    status?: CommonStatus;
+    value?: number;
+    detail?: Record<string, unknown>;
+}
+export type CommonCourseCreate =
+    | { catalogKey: string; status: CommonStatus }
+    | { group: 'core' | 'diverse'; domain: string; name: string; credits: number; status: CommonStatus };

@@ -11,11 +11,12 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
     public DbSet<Course> Courses => Set<Course>();
     public DbSet<Enrollment> Enrollments => Set<Enrollment>();
     public DbSet<CreditRequirement> CreditRequirements => Set<CreditRequirement>();
+    public DbSet<CreditSubRequirement> CreditSubRequirements => Set<CreditSubRequirement>();
     public DbSet<CourseCreditRule> CourseCreditRules => Set<CourseCreditRule>();
     public DbSet<RequiredCourseRequirement> RequiredCourseRequirements => Set<RequiredCourseRequirement>();
     public DbSet<CourseSubstitutionRule> CourseSubstitutionRules => Set<CourseSubstitutionRule>();
-    public DbSet<ThresholdRequirement> ThresholdRequirements => Set<ThresholdRequirement>();
-    public DbSet<StudentThresholdRecord> StudentThresholdRecords => Set<StudentThresholdRecord>();
+    public DbSet<GeneralEdRecord> GeneralEdRecords => Set<GeneralEdRecord>();
+    public DbSet<CommonItemState> CommonItemStates => Set<CommonItemState>();
     public DbSet<RegulationArticle> RegulationArticles => Set<RegulationArticle>();
     public DbSet<CourseSection> CourseSections => Set<CourseSection>();
     public DbSet<ClassMeeting> ClassMeetings => Set<ClassMeeting>();
@@ -43,7 +44,8 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
             e.HasOne(x => x.DeptCodeRef).WithMany().HasForeignKey(x => x.DeptCode).OnDelete(DeleteBehavior.Restrict);
             // 組合關係：刪除帳號時串聯刪除本人的修課與門檻紀錄（FR-11、BR-09④）。
             e.HasMany(x => x.Enrollments).WithOne(x => x.Student).HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
-            e.HasMany(x => x.ThresholdRecords).WithOne(x => x.Student).HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasMany(x => x.GeneralEdRecords).WithOne(x => x.Student).HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasMany(x => x.CommonItemStates).WithOne(x => x.Student).HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
         });
 
         b.Entity<StudentIdDeptCode>(e =>
@@ -110,6 +112,13 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
             e.HasOne(x => x.Course).WithMany().HasForeignKey(x => x.CourseId).OnDelete(DeleteBehavior.Restrict);
         });
 
+        b.Entity<CreditSubRequirement>(e =>
+        {
+            e.Property(x => x.Domain).HasMaxLength(40);
+            e.HasIndex(x => new { x.CreditRequirementId, x.Domain }).IsUnique();
+            e.HasOne(x => x.CreditRequirement).WithMany(r => r.SubRequirements).HasForeignKey(x => x.CreditRequirementId).OnDelete(DeleteBehavior.Cascade);
+        });
+
         b.Entity<RequiredCourseRequirement>(e =>
         {
             e.Property(x => x.Code).HasMaxLength(10);
@@ -127,21 +136,22 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
             e.HasOne(x => x.SubstituteCourse).WithMany().HasForeignKey(x => x.SubstituteCourseId).OnDelete(DeleteBehavior.Restrict);
         });
 
-        b.Entity<ThresholdRequirement>(e =>
+        b.Entity<GeneralEdRecord>(e =>
         {
-            e.Property(x => x.Key).HasMaxLength(30);
-            e.Property(x => x.Name).HasMaxLength(40);
-            e.Property(x => x.Unit).HasMaxLength(10);
-            e.HasIndex(x => new { x.CurriculumVersionId, x.Key }).IsUnique();
-            e.HasOne(x => x.CurriculumVersion).WithMany(v => v.Thresholds).HasForeignKey(x => x.CurriculumVersionId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.Group).HasMaxLength(10);
+            e.Property(x => x.Domain).HasMaxLength(20);
+            e.Property(x => x.CatalogKey).HasMaxLength(120);
+            e.Property(x => x.Name).HasMaxLength(80);
+            // 同學生同課名只能登錄一次
+            e.HasIndex(x => new { x.StudentId, x.Name }).IsUnique();
+            e.ToTable(t => t.HasCheckConstraint("CK_GeneralEdRecord_Credits_Positive", "[Credits] > 0"));
         });
 
-        b.Entity<StudentThresholdRecord>(e =>
+        b.Entity<CommonItemState>(e =>
         {
-            e.Property(x => x.Source).HasMaxLength(20);
-            e.Property(x => x.Note).HasMaxLength(200);
-            e.HasOne(x => x.ThresholdRequirement).WithMany().HasForeignKey(x => x.ThresholdRequirementId).OnDelete(DeleteBehavior.Restrict);
-            e.ToTable(t => t.HasCheckConstraint("CK_ThresholdRecord_Value_NonNegative", "[Value] IS NULL OR [Value] >= 0"));
+            e.HasKey(x => new { x.StudentId, x.Key });
+            e.Property(x => x.Key).HasMaxLength(30);
+            e.ToTable(t => t.HasCheckConstraint("CK_CommonItemState_Value_NonNegative", "[Value] IS NULL OR [Value] >= 0"));
         });
 
         b.Entity<RegulationArticle>(e =>

@@ -2,7 +2,7 @@ import { del, get, post, put } from './client';
 import type {
     Applicability, ChatResponse, CurriculumCourse, DepartmentMeta, Enrollment, EnrollmentCreate,
     EnrollmentUpdate, Me, Progress, ProfileInput, RegisterResult, ResendResult,
-    ThresholdRecord, ThresholdRecordInput, ThresholdRequirement,
+    Common, CommonCourse, CommonCourseCreate, CommonItem, CommonItemInput, CommonStatus,
 } from './types';
 
 export const authApi = {
@@ -33,12 +33,13 @@ export const enrollmentApi = {
     remove: (id: number) => del(`/api/enrollments/${id}`),
 };
 
-export const thresholdApi = {
-    requirements: () => get<ThresholdRequirement[]>('/api/thresholds/requirements'),
-    records: () => get<ThresholdRecord[]>('/api/threshold-records'),
-    create: (b: ThresholdRecordInput) => post<ThresholdRecord>('/api/threshold-records', b),
-    update: (id: number, b: ThresholdRecordInput) => put<ThresholdRecord>(`/api/threshold-records/${id}`, b),
-    remove: (id: number) => del(`/api/threshold-records/${id}`),
+export const commonApi = {
+    get: () => get<Common>('/api/common'),
+    putItem: (key: string, b: CommonItemInput) => put<CommonItem>(`/api/common/items/${key}`, b),
+    clearItem: (key: string) => del(`/api/common/items/${key}`),
+    addCourse: (b: CommonCourseCreate) => post<CommonCourse>('/api/common/courses', b),
+    updateCourse: (id: number, b: { status: CommonStatus; domain?: string }) => put<CommonCourse>(`/api/common/courses/${id}`, b),
+    removeCourse: (id: number) => del(`/api/common/courses/${id}`),
 };
 
 export const progressApi = {

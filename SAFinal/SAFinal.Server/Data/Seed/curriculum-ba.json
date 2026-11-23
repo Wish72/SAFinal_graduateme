@@ -1,0 +1,1685 @@
+{
+  "department": "工商管理學系",
+  "versions": [
+    {
+      "documentYear": 112,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 40,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "企業實習課程排在三下升四上暑假進行2個月，不修企業實習課程者，需修創新創業實務講座2學分及策略管理3學分為替代科目。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 48,
+          "inDeptMinCredits": 24,
+          "otherDeptCap": 24,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少24學分，限本系(大學部)開設的課程才可認列，『平台策略』可至管院修課，其學分得列入系選修學分；另選修他系課程至多承認24學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 28,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分後，共28學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "數位商業模式概論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "管理數學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "經濟學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "會計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "財務管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "行銷管理",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "管理科學模式",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "資訊管理",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "生產與作業管理",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "人力資源管理",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "職場倫理與溝通",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "管理專題研討",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "企業實習",
+          "credits": 5,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "domain": "管院共構選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "資料視覺化與溝通",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "數位金融科技",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料結構與演算法",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "數位行銷分析與優化",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "資料庫管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "大數據應用與電子商務",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資料庫程式規劃",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "組織行為",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "投資學",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "管理會計",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "衍生性金融商品",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人力資源與數據分析",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智能決策支援與管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "專題研究",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "商業智慧與顧客關係管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新創業實務講座",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "策略管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "創意思考",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "創業家精神",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "全球產業分析",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "社群網路經營",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "消費者行為",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "創新設計思考",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "民法",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "商事法",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "創業專題(一)",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "創業專題(二)",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創業財務",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "資料科學",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "工程經濟",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "供應鏈管理",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "決策分析",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "作業研究",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智慧工廠",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "服務業管理",
+          "credits": 2,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        }
+      ],
+      "substitutions": [
+        {
+          "requiredCode": "R-19",
+          "name": "創新創業實務講座",
+          "credits": 2,
+          "basis": "科目表備註 8：不修企業實習者須同時修畢創新創業實務講座及策略管理",
+          "ruleConfirmed": false
+        },
+        {
+          "requiredCode": "R-19",
+          "name": "策略管理",
+          "credits": 3,
+          "basis": "科目表備註 8：不修企業實習者須同時修畢創新創業實務講座及策略管理",
+          "ruleConfirmed": false
+        }
+      ]
+    },
+    {
+      "documentYear": 113,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 37,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 51,
+          "inDeptMinCredits": 24,
+          "otherDeptCap": 27,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少24學分，限本系(大學部)開設的課程才可認列，『平台策略』可至管院修課，其學分得列入系選修學分；另選修他系課程至多承認27學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。實習相關課程共5學分(管理專題研討1學分，企業實習4學分)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 28,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分後，共28學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "數位商業模式概論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "管理數學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "經濟學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "會計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "財務管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "行銷管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "管理科學模式",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "資訊管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "生產與作業管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "人力資源管理",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "職場倫理與溝通",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "domain": "管院共構選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "資料視覺化與溝通",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "資料結構與演算法",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料庫管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "大數據應用與電子商務",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資料庫程式規劃",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "組織行為",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "投資學",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "管理專題研討",
+          "credits": 1,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "管理會計",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "衍生性金融商品",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位行銷分析與優化",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人力資源與數據分析",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智能決策支援與管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "企業實習",
+          "credits": 4,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題研究",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "商業智慧與顧客關係管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新創業實務講座",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "策略管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "創意思考",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "創業家精神",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "全球產業分析",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "社群網路經營",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "消費者行為",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "創新設計思考",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "民法",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "商事法",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "創業專題(一)",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "創業專題(二)",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創業財務",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "資料科學",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "工程經濟",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "供應鏈管理",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "決策分析",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "作業研究",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智慧工廠",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "服務業管理",
+          "credits": 2,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "documentYear": 114,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 37,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 55,
+          "inDeptMinCredits": 28,
+          "otherDeptCap": 27,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少28學分，限本系(大學部)開設的課程才可認列，『平台策略』可至管院修課，其學分得列入系選修學分；另選修他系課程至多承認27學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。實習相關課程共5學分(管理專題研討1學分，企業實習4學分)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 24,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分後，共24學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "數位商業模式概論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "管理數學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "經濟學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "會計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "財務管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "行銷管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "管理科學模式",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "資訊管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "生產與作業管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "人力資源管理",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "職場倫理與溝通",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "domain": "管院共構選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "企業概論",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "資料結構與演算法",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料庫管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "資料視覺化與溝通",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "組織行為",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "大數據應用與電子商務",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資料庫程式規劃",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "投資學",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "管理專題研討",
+          "credits": 1,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "管理會計",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "衍生性金融商品",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位行銷分析與優化",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人力資源與數據分析",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智能決策支援與管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "企業實習",
+          "credits": 4,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題研究",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "商業智慧與顧客關係管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新創業實務講座",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "策略管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "創意思考",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "全球產業分析",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "社群網路經營",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "創業家精神",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "消費者行為",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "創新設計思考",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "民法",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "商事法",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "創業專題(一)",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "創業專題(二)",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創業財務",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "工程經濟",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "資料科學",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "供應鏈管理",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "決策分析",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "作業研究",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智慧工廠",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "服務業管理",
+          "credits": 2,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二上"
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "documentYear": 115,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 33,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 59,
+          "inDeptMinCredits": 32,
+          "otherDeptCap": 27,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少32學分，限本系(大學部)開設的課程才可認列，『平台策略』可至管院修課，其學分得列入系選修學分；另選修他系課程至多承認27學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。實習相關課程共5學分(管理專題研討1學分，企業實習4學分)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 24,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分後，共24學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "管理數學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "經濟學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "會計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "行銷管理",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "財務管理",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "管理科學模式",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "資訊管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "營運管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "人力資源管理",
+          "credits": 3,
+          "listedTerm": "三上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "domain": "管院共構選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "企業概論",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "數位商業模式概論",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "資料庫管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "資料視覺化與溝通",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "組織行為",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "大數據應用與電子商務",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資料庫程式規劃",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "投資學",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "管理專題研討",
+          "credits": 1,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "職場倫理與溝通",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "管理會計",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "衍生性金融商品",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位行銷分析與優化",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人力資源與數據分析",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智能決策支援與管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "企業實習",
+          "credits": 4,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題研究",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "商業智慧與顧客關係管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新創業實務講座",
+          "credits": 2,
+          "domain": "數智商務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "策略管理",
+          "credits": 3,
+          "domain": "數智商務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "創意思考",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "全球產業分析",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "社群網路經營",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "創業家精神",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "消費者行為",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "創新設計思考",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "民法",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "商事法",
+          "credits": 3,
+          "domain": "工商創業領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "創業財務",
+          "credits": 2,
+          "domain": "工商創業領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "工程經濟",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "資料科學",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "供應鏈管理",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "決策分析",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "作業研究",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智慧工廠",
+          "credits": 3,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "服務業管理",
+          "credits": 2,
+          "domain": "工業管理領域",
+          "listedTerm": "三下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二上"
+        }
+      ],
+      "substitutions": []
+    }
+  ]
+}

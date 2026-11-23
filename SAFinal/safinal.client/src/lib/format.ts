@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import type { CourseStatus, DeclaredCategory, ThresholdRecordStatus } from '../api/types';
+import type { CommonStatus, CourseStatus, DeclaredCategory } from '../api/types';
 
 /** 學分原樣顯示（12.5 就是 12.5），只去掉浮點誤差 */
 export function fmt(n: number | null | undefined): string {
@@ -24,11 +24,12 @@ export const CATEGORY_LABEL: Record<DeclaredCategory, string> = {
 };
 export const CATEGORY_ORDER = Object.keys(CATEGORY_LABEL) as DeclaredCategory[];
 
-export const RECORD_STATUS_LABEL: Record<ThresholdRecordStatus, string> = {
-    Completed: t('record.Completed'),
-    InProgress: t('record.InProgress'),
-    Unconfirmed: t('record.Unconfirmed'),
+export const COMMON_STATUS_LABEL: Record<CommonStatus, string> = {
+    InProgress: t('status.InProgress'),
+    Passed: t('status.Passed'),
+    Waived: t('status.Waived'),
 };
+export const COMMON_STATUS_ORDER: CommonStatus[] = ['InProgress', 'Passed', 'Waived'];
 
 export function termLabel(term: string): string {
     const m = /^(\d{3})-([12S])$/.exec(term);

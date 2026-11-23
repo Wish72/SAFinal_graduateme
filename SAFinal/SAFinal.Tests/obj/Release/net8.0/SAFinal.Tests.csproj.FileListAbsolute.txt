@@ -9,7 +9,6 @@ C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末�
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\Data\Seed\curriculum-sources.json
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\Data\Seed\student-id-dept-codes.json
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\SAFinal.Server.staticwebassets.endpoints.json
-C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\SAFinal.Server.exe
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\testhost.exe
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\xunit.runner.visualstudio.testadapter.dll
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\xunit.runner.reporters.netcoreapp10.dll
@@ -169,3 +168,7 @@ C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末�
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\obj\Release\net8.0\ref\SAFinal.Tests.dll
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\Data\Seed\dept-names-en.json
 C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\Data\Seed\course-names-en.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\Data\Seed\common-rules.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\Microsoft.EntityFrameworkCore.InMemory.dll
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\SAFinal.Server.exe
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Tests\bin\Release\net8.0\Microsoft.AspNetCore.TestHost.dll

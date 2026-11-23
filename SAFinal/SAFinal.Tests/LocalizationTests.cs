@@ -114,25 +114,35 @@ public class LocalizationTests
         Assert.Null(TestCulture.En(() => Msg.Data(null)));
     }
 
+    /// <summary>Data/Seed 下所有規則檔（curriculum-*.json，不含 curriculum-sources.json）。</summary>
+    private static List<string> RuleFiles() =>
+        CurriculumRuleFile.FindAll(Path.Combine(AppContext.BaseDirectory, "Data", "Seed"));
+
     [Fact]
-    public void curriculum_im的所有顯示文字都有英文對照_課名除外()
+    public void 所有curriculum規則檔的顯示文字都有英文對照_課名除外()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Data", "Seed", "curriculum-im.json");
-        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var files = RuleFiles();
+        Assert.NotEmpty(files);
         var texts = new HashSet<string>();
         void Add(JsonElement e, string p)
         {
             if (e.TryGetProperty(p, out var x) && x.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(x.GetString()))
                 texts.Add(x.GetString()!);
         }
-        foreach (var v in doc.RootElement.GetProperty("versions").EnumerateArray())
+        foreach (var path in files)
         {
-            foreach (var c in v.GetProperty("creditRequirements").EnumerateArray()) { Add(c, "name"); Add(c, "notes"); Add(c, "pendingReason"); }
-            foreach (var r in v.GetProperty("requiredCourses").EnumerateArray()) Add(r, "listedTerm");
-            foreach (var key in new[] { "electives", "collegeElectives" })
-                foreach (var e in v.GetProperty(key).EnumerateArray()) { Add(e, "domain"); Add(e, "listedTerm"); }
-            foreach (var t in v.GetProperty("thresholds").EnumerateArray())
-                foreach (var p in new[] { "name", "unit", "criterion", "sourceBasis", "pendingReason" }) Add(t, p);
+            using var doc = JsonDocument.Parse(File.ReadAllText(path));
+            foreach (var v in doc.RootElement.GetProperty("versions").EnumerateArray())
+            {
+                // consistencyException 會成為類別的待確認原因，也是顯示給學生的文字
+                Add(v, "consistencyException");
+                foreach (var c in v.GetProperty("creditRequirements").EnumerateArray()) { Add(c, "name"); Add(c, "notes"); Add(c, "pendingReason"); }
+                foreach (var r in v.GetProperty("requiredCourses").EnumerateArray()) Add(r, "listedTerm");
+                foreach (var key in new[] { "electives", "collegeElectives" })
+                    foreach (var e in v.GetProperty(key).EnumerateArray()) { Add(e, "domain"); Add(e, "listedTerm"); Add(e, "pendingReason"); }
+                if (v.TryGetProperty("substitutions", out var subs))
+                    foreach (var s in subs.EnumerateArray()) Add(s, "basis");
+            }
         }
         // DbSeeder 寫死的待確認原因
         texts.Add("管院共構選修是否列入本系選修，待系辦確認");
@@ -248,9 +258,10 @@ public class LocalizationTests
         // 課程名稱不翻譯：中文名維持原樣
         Assert.Equal(zhReq.Select(r => r.CourseName), enReq.Select(r => r.CourseName));
 
-        var zhTh = ThresholdEvaluator.Evaluate(set.Rules.Thresholds, []);
-        var enTh = TestCulture.En(() => ThresholdEvaluator.Evaluate(set.Rules.Thresholds, []));
-        Assert.Equal(zhTh.Select(t => (t.RequirementId, t.State, t.Shortfall)), enTh.Select(t => (t.RequirementId, t.State, t.Shortfall)));
+        var scn = new Scn(set);
+        var zhTh = ThresholdEvaluator.Evaluate(scn.CommonRules, scn.CommonInput());
+        var enTh = TestCulture.En(() => ThresholdEvaluator.Evaluate(scn.CommonRules, scn.CommonInput()));
+        Assert.Equal(zhTh.Select(t => (t.Key, t.State, t.Shortfall)), enTh.Select(t => (t.Key, t.State, t.Shortfall)));
         Assert.All(enTh, t => Assert.DoesNotContain(t.Name, c => c is >= '一' and <= '鿿' or '（'));
     }
 
@@ -316,20 +327,27 @@ public class LocalizationTests
     }
 
     [Fact]
-    public void 資管科目表課程_英文課名對得到的比例()
+    public void 各規則檔科目表課程_英文課名對得到的比例()
     {
         var map = Names();
-        var path = Path.Combine(AppContext.BaseDirectory, "Data", "Seed", "curriculum-im.json");
-        using var doc = JsonDocument.Parse(File.ReadAllText(path));
-        var names = new HashSet<string>();
-        foreach (var v in doc.RootElement.GetProperty("versions").EnumerateArray())
-            foreach (var key in new[] { "requiredCourses", "electives", "collegeElectives" })
-                foreach (var c in v.GetProperty(key).EnumerateArray())
-                    names.Add(c.GetProperty("name").GetString()!.Trim());
+        var files = RuleFiles();
+        Assert.NotEmpty(files);
+        foreach (var path in files)
+        {
+            using var doc = JsonDocument.Parse(File.ReadAllText(path));
+            var names = new HashSet<string>();
+            foreach (var v in doc.RootElement.GetProperty("versions").EnumerateArray())
+            {
+                foreach (var key in new[] { "requiredCourses", "electives", "collegeElectives", "substitutions" })
+                    if (v.TryGetProperty(key, out var list))
+                        foreach (var c in list.EnumerateArray())
+                            names.Add(c.GetProperty("name").GetString()!.Trim());
+            }
 
-        var hit = names.Count(n => map.English(n) is not null);
-        // 目前 82／89；下限放寬一點，避免日後重抓對照檔時因課名變動而失敗，但要能發現對照檔壞掉
-        Assert.True(hit * 100 / names.Count >= 80, $"資管科目表只對到 {hit}／{names.Count} 門課的英文名");
+            var hit = names.Count(n => map.English(n) is not null);
+            // 資管目前 82／89；下限放寬一點，避免日後重抓對照檔時因課名變動而失敗，但要能發現對照檔壞掉
+            Assert.True(hit * 100 / names.Count >= 80, $"{Path.GetFileName(path)} 只對到 {hit}／{names.Count} 門課的英文名");
+        }
     }
 
     #endregion

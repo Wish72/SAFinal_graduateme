@@ -24,10 +24,8 @@ public enum TextSource { Native, Ocr }
 /// <summary>適用對照的來源方式（BR-04②）</summary>
 public enum AssignmentSource { Official, CarriedOver }
 
-/// <summary>門檻的判定方式</summary>
-public enum ThresholdKind { Hours, Count, Score, Flag }
-
-public enum ThresholdRecordStatus { Completed, InProgress, Unconfirmed }
+/// <summary>全校共同項目的登錄狀態：修習中（只用於通識課程）、已通過、已抵免。沒有紀錄代表未完成。</summary>
+public enum CommonStatus { InProgress, Passed, Waived }
 
 /// <summary>課程來源：科目表建置，或學生新增修課紀錄時自填（通識、他系課）。</summary>
 public enum CourseOrigin { Curriculum, SelfReported }
@@ -56,7 +54,8 @@ public class Student : IdentityUser
     public DateTimeOffset CreatedAt { get; set; }
 
     public List<Enrollment> Enrollments { get; set; } = [];
-    public List<StudentThresholdRecord> ThresholdRecords { get; set; } = [];
+    public List<GeneralEdRecord> GeneralEdRecords { get; set; } = [];
+    public List<CommonItemState> CommonItemStates { get; set; } = [];
 }
 
 /// <summary>學號系所代碼 StudentIdDeptCode（BR-08③）</summary>
@@ -95,7 +94,6 @@ public class CurriculumVersion
 
     public List<CreditRequirement> CreditRequirements { get; set; } = [];
     public List<RequiredCourseRequirement> RequiredCourses { get; set; } = [];
-    public List<ThresholdRequirement> Thresholds { get; set; } = [];
 }
 
 /// <summary>適用對照 CurriculumAssignment（BR-04）：系所＋學制＋修讀方式＋入學年度 → 版本。</summary>
@@ -167,6 +165,18 @@ public class CreditRequirement
     public int SortOrder { get; set; }
 
     public List<CourseCreditRule> CourseRules { get; set; } = [];
+    public List<CreditSubRequirement> SubRequirements { get; set; } = [];
+}
+
+/// <summary>學分要求的領域學分子條件：某選修領域（對應 CourseCreditRule.Domain）的已確認學分至少 MinCredits（例如醫管系選修的「系管理四選二」至少 6 學分）。隨學分要求刪除。</summary>
+public class CreditSubRequirement
+{
+    public int Id { get; set; }
+    public int CreditRequirementId { get; set; }
+    public CreditRequirement CreditRequirement { get; set; } = null!;
+    public string Domain { get; set; } = "";
+    public decimal MinCredits { get; set; }
+    public int SortOrder { get; set; }
 }
 
 public static class CreditCategories
@@ -227,41 +237,36 @@ public class CourseSubstitutionRule
     public bool RuleConfirmed { get; set; }
 }
 
-/// <summary>畢業門檻要求 ThresholdRequirement</summary>
-public class ThresholdRequirement
-{
-    public int Id { get; set; }
-    public int CurriculumVersionId { get; set; }
-    public CurriculumVersion CurriculumVersion { get; set; } = null!;
-    /// <summary>english／service_learning／physical_ed</summary>
-    public string Key { get; set; } = "";
-    public string Name { get; set; } = "";
-    public ThresholdKind Kind { get; set; }
-    /// <summary>Hours／Count 的達成值；規定未取得時為 null</summary>
-    public decimal? TargetValue { get; set; }
-    public string? Unit { get; set; }
-    /// <summary>判定標準（文字）</summary>
-    public string Criterion { get; set; } = "";
-    public string SourceBasis { get; set; } = "";
-    public bool RuleConfirmed { get; set; }
-    public string? PendingReason { get; set; }
-    public int SortOrder { get; set; }
-}
-
-/// <summary>學生門檻紀錄 StudentThresholdRecord</summary>
-public class StudentThresholdRecord
+/// <summary>通識核心與多元的逐門紀錄（全校共同頁）。同學生同課名唯一；Domain 為空只出現在轉移來的舊紀錄。</summary>
+public class GeneralEdRecord
 {
     public int Id { get; set; }
     public string StudentId { get; set; } = "";
     public Student Student { get; set; } = null!;
-    public int ThresholdRequirementId { get; set; }
-    public ThresholdRequirement ThresholdRequirement { get; set; } = null!;
-    /// <summary>數值或時數（可空；Flag 類型不需要）。不得為負（T-09）。</summary>
+    /// <summary>core／diverse</summary>
+    public string Group { get; set; } = "";
+    /// <summary>領域名稱；空＝未指定（待確認）</summary>
+    public string? Domain { get; set; }
+    /// <summary>common-rules.json 課程清單的 key；自填課為 null</summary>
+    public string? CatalogKey { get; set; }
+    public string Name { get; set; } = "";
+    public decimal Credits { get; set; }
+    public CommonStatus Status { get; set; }
+    public DateTimeOffset UpdatedAt { get; set; }
+}
+
+/// <summary>全校共同項目的狀態：每個學生每個 Key 一列。Key：english_a／english_b／english_rw、pe_1～pe_4、shengeng_hours、shengeng_score、english_test。</summary>
+public class CommonItemState
+{
+    public string StudentId { get; set; } = "";
+    public Student Student { get; set; } = null!;
+    public string Key { get; set; } = "";
+    /// <summary>勾選式項目（英文三門、體育四學期）使用；沒有列代表未完成。</summary>
+    public CommonStatus? Status { get; set; }
+    /// <summary>shengeng_score 的總分</summary>
     public decimal? Value { get; set; }
-    public ThresholdRecordStatus Status { get; set; }
-    public DateOnly OccurredOn { get; set; }
-    public string? Note { get; set; }
-    public string Source { get; set; } = "學生自填";
+    /// <summary>其餘內容（JSON），形狀依 Key，見 ARCHITECTURE</summary>
+    public string? DetailJson { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
 }
 

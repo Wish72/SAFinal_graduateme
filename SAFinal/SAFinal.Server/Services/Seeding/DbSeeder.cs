@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using SAFinal.Server.Models;
+using SAFinal.Server.Services.Common;
 
 namespace SAFinal.Server.Services.Seeding;
 
@@ -33,11 +34,20 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
     public async Task RunAsync()
     {
         await db.Database.MigrateAsync();
+        await SeedAsync();
+    }
 
+    /// <summary>匯入種子資料（不含 Migrate，測試用 InMemory 資料庫時直接呼叫）。可重複執行。</summary>
+    public async Task SeedAsync()
+    {
         await Step("學號系所代碼", () => db.StudentIdDeptCodes.AnyAsync(), SeedDeptCodesAsync);
         await Step("科目表版本與適用對照", () => db.CurriculumVersions.AnyAsync(), SeedCurriculumAsync);
-        // 資管規則：版本已存在但還沒有任何學分要求時才匯入，檔案晚出現也能在下次啟動補上
-        await Step("資管系規則", () => db.CreditRequirements.AnyAsync(r => r.CurriculumVersion.Department == ImDepartment), SeedImRulesAsync);
+        // 科目表規則：Data/Seed 下每個 curriculum-*.json 一個步驟（依檔名排序）、每次啟動都執行；
+        // 未核對版本依規則檔重匯、已核對版本不動，一系失敗不影響其他系
+        foreach (var path in CurriculumRuleFile.FindAll(SeedDir))
+            await Step("規則：" + PeekDepartment(path), () => Task.FromResult(false), () => SeedDepartmentRulesAsync(path));
+        // 全校共同規則（common-rules.json）不進資料庫：每次啟動載入並驗證，格式錯誤時記錄錯誤（頁面第一次使用時才會失敗）
+        await Step("全校共同規則", () => Task.FromResult(false), SeedCommonRulesAsync);
         // 英文課名：每次啟動都檢查（便宜），讓既有課程也補上；對照檔更新後重啟即可同步
         await Step("英文課名", () => Task.FromResult(false), SeedCourseNamesEnAsync);
         await Step("法規條文", () => db.RegulationArticles.AnyAsync(), SeedRegulationsAsync);
@@ -217,78 +227,32 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
 
     #endregion
 
-    #region 資管系規則（curriculum-im.json）
+    #region 科目表規則檔（curriculum-*.json；規則見 ARCHITECTURE 2.2）
 
-    private const string ImDepartment = "資訊管理學系";
     private const string CollegeElectivePending = "管院共構選修是否列入本系選修，待系辦確認";
 
-    private sealed class ImFile
+    /// <summary>讀出規則檔的系所名稱（步驟名稱用）；讀不出來時退回檔名，錯誤留給匯入步驟記錄。</summary>
+    private static string PeekDepartment(string path)
     {
-        public string Department { get; set; } = ImDepartment;
-        public List<ImVersion> Versions { get; set; } = [];
+        try { return CurriculumRuleFile.Load(path).Department is { Length: > 0 } d ? d : Path.GetFileNameWithoutExtension(path); }
+        catch { return Path.GetFileNameWithoutExtension(path); }
     }
 
-    private sealed class ImVersion
+    /// <summary>
+    /// 匯入一份規則檔（design 決策 2）：每次啟動都執行。匯入前先做自洽檢查，任一版本有錯就丟例外（整批不匯入）。
+    /// 版本已核對 → 不動；未核對 → 明確刪除現有規則後依規則檔重建。Course 以（課名, 學分）共用且不刪除，學生修課紀錄不受影響。
+    /// </summary>
+    private async Task<string?> SeedDepartmentRulesAsync(string path)
     {
-        public int DocumentYear { get; set; }
-        public List<ImCredit> CreditRequirements { get; set; } = [];
-        public List<ImRequired> RequiredCourses { get; set; } = [];
-        public List<ImElective> Electives { get; set; } = [];
-        public List<ImElective> CollegeElectives { get; set; } = [];
-        public List<ImThreshold> Thresholds { get; set; } = [];
-    }
+        var file = CurriculumRuleFile.Load(path);
+        var fileName = Path.GetFileName(path);
 
-    private sealed class ImCredit
-    {
-        public string Category { get; set; } = "";
-        public string Name { get; set; } = "";
-        public decimal MinCredits { get; set; }
-        public decimal? InDeptMinCredits { get; set; }
-        public decimal? OtherDeptCap { get; set; }
-        public string? Notes { get; set; }
-        public bool RuleConfirmed { get; set; } = true;
-        public string? PendingReason { get; set; }
-    }
-
-    private sealed class ImRequired
-    {
-        public string Code { get; set; } = "";
-        public string Category { get; set; } = "";
-        public string Name { get; set; } = "";
-        public decimal Credits { get; set; }
-        public string? ListedTerm { get; set; }
-    }
-
-    private sealed class ImElective
-    {
-        public string Name { get; set; } = "";
-        public decimal Credits { get; set; }
-        public string? Domain { get; set; }
-        public string? ListedTerm { get; set; }
-    }
-
-    private sealed class ImThreshold
-    {
-        public string Key { get; set; } = "";
-        public string Name { get; set; } = "";
-        public ThresholdKind Kind { get; set; }
-        public decimal? TargetValue { get; set; }
-        public string? Unit { get; set; }
-        public string Criterion { get; set; } = "";
-        public string SourceBasis { get; set; } = "";
-        public bool RuleConfirmed { get; set; }
-        public string? PendingReason { get; set; }
-    }
-
-    private async Task<string?> SeedImRulesAsync()
-    {
-        var path = Path.Combine(SeedDir, "curriculum-im.json");
-        var file = await ReadAsync<ImFile>(path);
-        if (file is null)
-        {
-            log.LogWarning("找不到 {Path}，略過資管系規則；檔案出現後下次啟動會補匯入", path);
-            return null;
-        }
+        // 自洽檢查：先檢查整個檔案，有任何錯誤就整批不匯入
+        var checks = CurriculumRuleValidator.ValidateFile(file);
+        foreach (var w in checks.SelectMany(c => c.Result.Warnings)) log.LogWarning("{File}：{Warning}", fileName, w);
+        var errors = checks.SelectMany(c => c.Result.Errors).ToList();
+        if (errors.Count > 0)
+            throw new InvalidOperationException($"{fileName} 自洽檢查失敗，{file.Department}整份規則不匯入：" + string.Join("；", errors));
 
         var versions = await db.CurriculumVersions
             .Where(v => v.Department == file.Department && v.Program == "學士班" && v.Track == null && v.Status == VersionStatus.Current)
@@ -307,22 +271,40 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
             return c;
         }
 
-        int nReq = 0, nRequired = 0, nRules = 0, nThreshold = 0, nVersions = 0;
-        foreach (var jv in file.Versions)
+        int nReq = 0, nRequired = 0, nRules = 0, nSubst = 0, nVersions = 0, nSkipped = 0;
+        foreach (var (jv, check) in file.Versions.Zip(checks.Select(c => c.Result)))
         {
             var version = versions.FirstOrDefault(v => v.DocumentYear == jv.DocumentYear);
-            if (version is null) { log.LogWarning("curriculum-im.json 的 {Year} 年度在資料庫找不到對應版本，略過", jv.DocumentYear); continue; }
+            if (version is null) { log.LogWarning("{File} 的 {Year} 年度在資料庫找不到對應版本，略過", fileName, jv.DocumentYear); continue; }
+            // 已核對的版本不被規則檔覆寫
+            if (version.RulesConfirmed) { nSkipped++; log.LogInformation("{Dept} {Year} 學年度已核對，規則不動", file.Department, jv.DocumentYear); continue; }
+
+            // 未核對：明確刪除現有規則與子資料（不依賴 cascade），再重建
+            var vid = version.Id;
+            db.CourseSubstitutionRules.RemoveRange(db.CourseSubstitutionRules.Where(s => s.RequiredCourseRequirement.CurriculumVersionId == vid));
+            db.CourseCreditRules.RemoveRange(db.CourseCreditRules.Where(r => r.CreditRequirement.CurriculumVersionId == vid));
+            db.RequiredCourseRequirements.RemoveRange(db.RequiredCourseRequirements.Where(r => r.CurriculumVersionId == vid));
+            db.CreditSubRequirements.RemoveRange(db.CreditSubRequirements.Where(s => s.CreditRequirement.CurriculumVersionId == vid));
+            db.CreditRequirements.RemoveRange(db.CreditRequirements.Where(r => r.CurriculumVersionId == vid));
+            await db.SaveChangesAsync();
 
             var reqs = new Dictionary<string, CreditRequirement>();
             var order = 0;
             foreach (var c in jv.CreditRequirements)
             {
+                // consistencyException：原始文件數字對不起來的類別列為待確認
+                var inconsistent = check.InconsistentCategories.Contains(c.Category) && c.RuleConfirmed;
                 var req = new CreditRequirement
                 {
                     CurriculumVersion = version, Category = c.Category, Name = c.Name, MinCredits = c.MinCredits,
                     InDeptMinCredits = c.InDeptMinCredits, OtherDeptCap = c.OtherDeptCap, Notes = c.Notes,
-                    RuleConfirmed = c.RuleConfirmed, PendingReason = c.PendingReason, SortOrder = order++,
+                    RuleConfirmed = c.RuleConfirmed && !inconsistent,
+                    PendingReason = inconsistent ? jv.ConsistencyException : c.PendingReason,
+                    SortOrder = order++,
                 };
+                var subOrder = 0;
+                foreach (var sr in c.SubRequirements)
+                    req.SubRequirements.Add(new CreditSubRequirement { Domain = sr.Domain, MinCredits = sr.MinCredits, SortOrder = subOrder++ });
                 reqs[c.Category] = req;
                 db.CreditRequirements.Add(req);
                 nReq++;
@@ -346,46 +328,69 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
                 nRules++;
             }
 
+            var requiredByCode = new Dictionary<string, RequiredCourseRequirement>();
             foreach (var r in jv.RequiredCourses)
             {
                 var course = GetCourse(r.Name, r.Credits);
-                db.RequiredCourseRequirements.Add(new RequiredCourseRequirement
+                var rr = new RequiredCourseRequirement
                 {
                     CurriculumVersion = version, Code = r.Code, Course = course, Category = r.Category, ListedTerm = r.ListedTerm,
-                });
+                };
+                db.RequiredCourseRequirements.Add(rr);
+                requiredByCode[r.Code] = rr;
                 nRequired++;
                 // 必修課也建立所屬類別的採計規則，讓它能被歸類（FR-05）
                 AddRule(r.Category, course, null, r.ListedTerm, true, null);
             }
             foreach (var e in jv.Electives)
-                AddRule(CreditCategories.DeptElective, GetCourse(e.Name, e.Credits), e.Domain, e.ListedTerm, true, null);
+                AddRule(CreditCategories.DeptElective, GetCourse(e.Name, e.Credits), e.Domain, e.ListedTerm, e.RuleConfirmed, e.RuleConfirmed ? null : e.PendingReason);
             // BR-03②：管院共構的選修是否算本系選修尚未確認
             foreach (var e in jv.CollegeElectives)
                 AddRule(CreditCategories.DeptElective, GetCourse(e.Name, e.Credits), e.Domain, e.ListedTerm, false, CollegeElectivePending);
 
-            order = 0;
-            foreach (var t in jv.Thresholds)
+            // 科目表本身寫明的替代規則（design 決策 3）。已確認：替代課視同必修，另建同類別採計規則；
+            // 未確認：只建替代規則（待確認），不建必修類別的採計規則
+            foreach (var s in jv.Substitutions)
             {
-                // 體育：科目表備註大一、大二必修，目標 4 學期（ARCHITECTURE 2.2）；來源檔沒帶目標值時補上
-                var target = t.TargetValue;
-                var unit = t.Unit;
-                if (t.Key == "physical_ed" && t.Kind == ThresholdKind.Count && target is null) { target = 4; unit ??= "學期"; }
-                db.ThresholdRequirements.Add(new ThresholdRequirement
+                var rr = requiredByCode[s.RequiredCode];   // 自洽檢查已確認存在
+                var sub = GetCourse(s.Name, s.Credits);
+                db.CourseSubstitutionRules.Add(new CourseSubstitutionRule
                 {
-                    CurriculumVersion = version, Key = t.Key, Name = t.Name, Kind = t.Kind, TargetValue = target, Unit = unit,
-                    Criterion = t.Criterion, SourceBasis = t.SourceBasis, RuleConfirmed = t.RuleConfirmed,
-                    PendingReason = t.PendingReason, SortOrder = order++,
+                    RequiredCourseRequirement = rr, SubstituteCourse = sub, SourceBasis = s.Basis, RuleConfirmed = s.RuleConfirmed,
                 });
-                nThreshold++;
+                nSubst++;
+                if (s.RuleConfirmed) AddRule(rr.Category, sub, null, rr.ListedTerm, true, null);
             }
 
-            // BR-05③：資管四份已結構化並核對
-            version.RulesConfirmed = true;
+            // BR-05③：已核對、核對者、核對日期三項齊全才算已核對
+            if (jv.RulesConfirmed && !jv.IsFullyReviewed)
+                log.LogWarning("{Dept} {Year} 學年度標為已核對但缺核對者或核對日期，維持未核對", file.Department, jv.DocumentYear);
+            version.RulesConfirmed = jv.IsFullyReviewed;
             nVersions++;
         }
 
         await db.SaveChangesAsync();
-        return $"版本 {nVersions} 份、學分要求 {nReq}、必修 {nRequired}、採計規則 {nRules}、門檻 {nThreshold}、課程 {courseCache.Count}";
+        return $"版本 {nVersions} 份（已核對略過 {nSkipped} 份）、學分要求 {nReq}、必修 {nRequired}、採計規則 {nRules}、替代規則 {nSubst}、課程 {courseCache.Count}";
+    }
+
+    #endregion
+
+    #region 全校共同規則（common-rules.json）
+
+    /// <summary>載入並檢查 common-rules.json：每組規則集都要有通識群組、課程清單與三種門檻；唯讀、可重複執行，不寫資料庫。</summary>
+    private Task<string?> SeedCommonRulesAsync()
+    {
+        var path = Path.Combine(SeedDir, "common-rules.json");
+        if (!File.Exists(path)) { log.LogWarning("找不到 {Path}，全校共同頁將無法使用", path); return Task.FromResult<string?>(null); }
+        var file = CommonRulesProvider.LoadFile(path);
+        foreach (var r in file.RuleSets)
+        {
+            if (r.GeneralEd.Groups.Count == 0 || r.GeneralEd.Catalog.Count == 0 || r.Thresholds.EnglishTest.Methods.Count == 0)
+                throw new InvalidOperationException($"規則集 {r.Key} 內容不完整");
+            var dup = r.GeneralEd.Catalog.GroupBy(c => c.Name).FirstOrDefault(g => g.Count() > 1);
+            if (dup is not null) throw new InvalidOperationException($"規則集 {r.Key} 的課程清單有重複課名：{dup.Key}");
+        }
+        return Task.FromResult<string?>("規則集 " + string.Join("、", file.RuleSets.Select(r => $"{r.Key}（課程 {r.GeneralEd.Catalog.Count}）")));
     }
 
     #endregion

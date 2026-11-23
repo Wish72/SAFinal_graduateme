@@ -3,6 +3,9 @@
   "versions": [
     {
       "documentYear": 112,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
       "creditRequirements": [
         {
           "category": "total",
@@ -584,46 +587,14 @@
           "name": "平台策略",
           "credits": 3,
           "listedTerm": "三下"
-        }
-      ],
-      "thresholds": [
-        {
-          "key": "english",
-          "name": "英文畢業門檻",
-          "kind": "Score",
-          "targetValue": null,
-          "unit": null,
-          "criterion": "須達校訂英文畢業門檻標準",
-          "sourceBasis": "科目表備註：本校訂有英文畢業門檻，請詳見語文中心規定",
-          "ruleConfirmed": false,
-          "pendingReason": "待語文中心規定"
-        },
-        {
-          "key": "physical_ed",
-          "name": "體育（大一、大二必修）",
-          "kind": "Count",
-          "targetValue": 4,
-          "unit": "學期",
-          "criterion": "大一、大二共 4 學期體育通過（0 學分）",
-          "sourceBasis": "科目表備註：體育大一、大二必修 0 學分",
-          "ruleConfirmed": true,
-          "pendingReason": null
-        },
-        {
-          "key": "service_learning",
-          "name": "深耕學園",
-          "kind": "Hours",
-          "targetValue": null,
-          "unit": "小時",
-          "criterion": "依學務處深耕學園規定",
-          "sourceBasis": "科目表列為必修 0 學分，詳見學務處說明",
-          "ruleConfirmed": false,
-          "pendingReason": "待學務處規定"
         }
       ]
     },
     {
       "documentYear": 113,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
       "creditRequirements": [
         {
           "category": "total",
@@ -1206,45 +1177,13 @@
           "credits": 3,
           "listedTerm": "三下"
         }
-      ],
-      "thresholds": [
-        {
-          "key": "english",
-          "name": "英文畢業門檻",
-          "kind": "Score",
-          "targetValue": null,
-          "unit": null,
-          "criterion": "須達校訂英文畢業門檻標準",
-          "sourceBasis": "科目表備註：本校訂有英文畢業門檻，請詳見語文中心規定",
-          "ruleConfirmed": false,
-          "pendingReason": "待語文中心規定"
-        },
-        {
-          "key": "physical_ed",
-          "name": "體育（大一、大二必修）",
-          "kind": "Count",
-          "targetValue": 4,
-          "unit": "學期",
-          "criterion": "大一、大二共 4 學期體育通過（0 學分）",
-          "sourceBasis": "科目表備註：體育大一、大二必修 0 學分",
-          "ruleConfirmed": true,
-          "pendingReason": null
-        },
-        {
-          "key": "service_learning",
-          "name": "深耕學園",
-          "kind": "Hours",
-          "targetValue": null,
-          "unit": "小時",
-          "criterion": "依學務處深耕學園規定",
-          "sourceBasis": "科目表列為必修 0 學分，詳見學務處說明",
-          "ruleConfirmed": false,
-          "pendingReason": "待學務處規定"
-        }
       ]
     },
     {
       "documentYear": 114,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
       "creditRequirements": [
         {
           "category": "total",
@@ -1280,10 +1219,10 @@
         {
           "category": "general_ed",
           "name": "通識",
-          "minCredits": 25,
-          "ruleConfirmed": false,
-          "pendingReason": "通識各領域學分待通識中心規定確認",
-          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分。"
+          "minCredits": 24,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分。25 學分含管院共構抵免之人工智慧概論 1 學分，扣除後為 24 學分。"
         }
       ],
       "requiredCourses": [
@@ -1827,45 +1766,13 @@
           "credits": 3,
           "listedTerm": "三下"
         }
-      ],
-      "thresholds": [
-        {
-          "key": "english",
-          "name": "英文畢業門檻",
-          "kind": "Score",
-          "targetValue": null,
-          "unit": null,
-          "criterion": "須達校訂英文畢業門檻標準",
-          "sourceBasis": "科目表備註：本校訂有英文畢業門檻，請詳見語文中心規定",
-          "ruleConfirmed": false,
-          "pendingReason": "待語文中心規定"
-        },
-        {
-          "key": "physical_ed",
-          "name": "體育（大一、大二必修）",
-          "kind": "Count",
-          "targetValue": 4,
-          "unit": "學期",
-          "criterion": "大一、大二共 4 學期體育通過（0 學分）",
-          "sourceBasis": "科目表備註：體育大一、大二必修 0 學分",
-          "ruleConfirmed": true,
-          "pendingReason": null
-        },
-        {
-          "key": "service_learning",
-          "name": "深耕學園",
-          "kind": "Hours",
-          "targetValue": null,
-          "unit": "小時",
-          "criterion": "依學務處深耕學園規定",
-          "sourceBasis": "本年度科目表未列此項，但不能據此判定免除",
-          "ruleConfirmed": false,
-          "pendingReason": "待學務處規定"
-        }
       ]
     },
     {
       "documentYear": 115,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
       "creditRequirements": [
         {
           "category": "total",
@@ -1901,10 +1808,10 @@
         {
           "category": "general_ed",
           "name": "通識",
-          "minCredits": 25,
-          "ruleConfirmed": false,
-          "pendingReason": "通識各領域學分待通識中心規定確認",
-          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分。"
+          "minCredits": 24,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分。25 學分含管院共構抵免之人工智慧概論 1 學分，扣除後為 24 學分。"
         }
       ],
       "requiredCourses": [
@@ -2441,41 +2348,6 @@
           "name": "平台策略",
           "credits": 3,
           "listedTerm": "三下"
-        }
-      ],
-      "thresholds": [
-        {
-          "key": "english",
-          "name": "英文畢業門檻",
-          "kind": "Score",
-          "targetValue": null,
-          "unit": null,
-          "criterion": "須達校訂英文畢業門檻標準",
-          "sourceBasis": "科目表備註：本校訂有英文畢業門檻，請詳見語文中心規定",
-          "ruleConfirmed": false,
-          "pendingReason": "待語文中心規定"
-        },
-        {
-          "key": "physical_ed",
-          "name": "體育（大一、大二必修）",
-          "kind": "Count",
-          "targetValue": 4,
-          "unit": "學期",
-          "criterion": "大一、大二共 4 學期體育通過（0 學分）",
-          "sourceBasis": "科目表備註：體育大一、大二必修 0 學分",
-          "ruleConfirmed": true,
-          "pendingReason": null
-        },
-        {
-          "key": "service_learning",
-          "name": "深耕學園",
-          "kind": "Hours",
-          "targetValue": null,
-          "unit": "小時",
-          "criterion": "依學務處深耕學園規定",
-          "sourceBasis": "本年度科目表未列此項，但不能據此判定免除",
-          "ruleConfirmed": false,
-          "pendingReason": "待學務處規定"
         }
       ]
     }

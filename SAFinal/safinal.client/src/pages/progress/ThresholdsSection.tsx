@@ -1,23 +1,32 @@
-import Rich from '../../i18n/Rich';
 import { t } from '../../i18n';
 import { Link } from 'react-router-dom';
-import type { ThresholdProgress } from '../../api/types';
+import type { RuleVersion, ThresholdProgress } from '../../api/types';
 import { fmt } from '../../lib/format';
 import StatusBadge from '../../ui/StatusBadge';
 
-export default function ThresholdsSection({ items }: { items: ThresholdProgress[] }) {
+export default function ThresholdsSection({ items, ruleVersion }: { items: ThresholdProgress[]; ruleVersion?: RuleVersion | null }) {
     return (
         <section className="pr-section" aria-labelledby="pr-thresholds">
             <div className="pr-section-head">
                 <h2 id="pr-thresholds" className="pr-h2">{t('thresholds.title')}</h2>
-                <Link className="ui-link" to="/thresholds">{t('thresholds.manage')}</Link>
+                <Link className="ui-link" to="/common#cm-pe">{t('thresholds.manage')}</Link>
             </div>
+            {ruleVersion && (
+                <p className="ui-sub pr-sec-sub">
+                    {t('thresholds.ruleVersion', {
+                        name: ruleVersion.name,
+                        doc: ruleVersion.document,
+                        version: ruleVersion.version ? t('cm.sourceVersion', { v: ruleVersion.version }) : '',
+                        date: ruleVersion.retrievedOn,
+                    })}
+                </p>
+            )}
             {items.length === 0 ? (
                 <p className="th-empty">{t('thresholds.none')}</p>
             ) : (
                 <ul className="pr-th">
                     {items.map(th => (
-                        <li key={th.requirementId}>
+                        <li key={th.key}>
                             <div className="pr-th-head">
                                 <span className="pr-th-name">{th.name}</span>
                                 <StatusBadge state={th.state} />
@@ -30,7 +39,21 @@ export default function ThresholdsSection({ items }: { items: ThresholdProgress[
                                     <span className="num">{fmt(th.shortfall)}</span>{th.unit ? ` ${th.unit}` : ''}
                                 </p>
                             )}
-                            <p className="pr-th-line pr-th-count"><Rich k="thresholds.records" parts={{ n: <span className="num">{th.recordCount}</span> }} /></p>
+                            {th.items.length > 0 && (
+                                <ul className="pr-th-items" aria-label={t('thresholds.itemsTitle')}>
+                                    {th.items.map(i => (
+                                        <li key={i.name}>
+                                            <span className="pr-th-item-name">{i.name}</span>
+                                            <span className="num pr-th-item-val">
+                                                {i.current === null ? t('thresholds.unfilled') : fmt(i.current)}
+                                                {i.target !== null && ` / ${fmt(i.target)}`}{i.unit ? ` ${i.unit}` : ''}
+                                            </span>
+                                            <StatusBadge state={i.state} />
+                                            {i.note && <span className="pr-th-item-note">{i.note}</span>}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                         </li>
                     ))}
                 </ul>

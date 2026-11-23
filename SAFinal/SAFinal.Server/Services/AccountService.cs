@@ -144,7 +144,7 @@ public class AccountService(
 
     public async Task<AccountSummary> GetSummaryAsync(Student s) => new(
         await db.Enrollments.CountAsync(e => e.StudentId == s.Id),
-        await db.StudentThresholdRecords.CountAsync(r => r.StudentId == s.Id));
+        await db.CommonItemStates.CountAsync(r => r.StudentId == s.Id) + await db.GeneralEdRecords.CountAsync(r => r.StudentId == s.Id));
 
     /// <summary>FR-11、BR-09④：驗密碼後在同一交易刪除帳號與本人紀錄（資料庫串聯刪除）。</summary>
     public async Task DeleteAccountAsync(Student s, string? password, bool acknowledge)

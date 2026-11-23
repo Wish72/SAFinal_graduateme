@@ -194,6 +194,37 @@ namespace SAFinal.Server.Migrations
                     b.ToTable("ClassMeetings");
                 });
 
+            modelBuilder.Entity("SAFinal.Server.Models.CommonItemState", b =>
+                {
+                    b.Property<string>("StudentId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Key")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("DetailJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Status")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<decimal?>("Value")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("decimal(6,1)");
+
+                    b.HasKey("StudentId", "Key");
+
+                    b.ToTable("CommonItemStates", t =>
+                        {
+                            t.HasCheckConstraint("CK_CommonItemState_Value_NonNegative", "[Value] IS NULL OR [Value] >= 0");
+                        });
+                });
+
             modelBuilder.Entity("SAFinal.Server.Models.Course", b =>
                 {
                     b.Property<int>("Id")
@@ -432,6 +463,37 @@ namespace SAFinal.Server.Migrations
                     b.ToTable("CreditRequirements");
                 });
 
+            modelBuilder.Entity("SAFinal.Server.Models.CreditSubRequirement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CreditRequirementId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Domain")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<decimal>("MinCredits")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("decimal(6,1)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreditRequirementId", "Domain")
+                        .IsUnique();
+
+                    b.ToTable("CreditSubRequirements");
+                });
+
             modelBuilder.Entity("SAFinal.Server.Models.CurriculumAssignment", b =>
                 {
                     b.Property<int>("Id")
@@ -601,6 +663,59 @@ namespace SAFinal.Server.Migrations
                         .IsUnique();
 
                     b.ToTable("Enrollments");
+                });
+
+            modelBuilder.Entity("SAFinal.Server.Models.GeneralEdRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CatalogKey")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<decimal>("Credits")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("decimal(6,1)");
+
+                    b.Property<string>("Domain")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Group")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("StudentId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("GeneralEdRecords", t =>
+                        {
+                            t.HasCheckConstraint("CK_GeneralEdRecord_Credits_Positive", "[Credits] > 0");
+                        });
                 });
 
             modelBuilder.Entity("SAFinal.Server.Models.RegulationArticle", b =>
@@ -822,116 +937,6 @@ namespace SAFinal.Server.Migrations
                     b.ToTable("StudentIdDeptCodes");
                 });
 
-            modelBuilder.Entity("SAFinal.Server.Models.StudentThresholdRecord", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Note")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateOnly>("OccurredOn")
-                        .HasColumnType("date");
-
-                    b.Property<string>("Source")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<string>("StudentId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("ThresholdRequirementId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTimeOffset>("UpdatedAt")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<decimal?>("Value")
-                        .HasPrecision(6, 1)
-                        .HasColumnType("decimal(6,1)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("StudentId");
-
-                    b.HasIndex("ThresholdRequirementId");
-
-                    b.ToTable("StudentThresholdRecords", t =>
-                        {
-                            t.HasCheckConstraint("CK_ThresholdRecord_Value_NonNegative", "[Value] IS NULL OR [Value] >= 0");
-                        });
-                });
-
-            modelBuilder.Entity("SAFinal.Server.Models.ThresholdRequirement", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Criterion")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("CurriculumVersionId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Key")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
-
-                    b.Property<string>("Kind")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(40)
-                        .HasColumnType("nvarchar(40)");
-
-                    b.Property<string>("PendingReason")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("RuleConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("SortOrder")
-                        .HasColumnType("int");
-
-                    b.Property<string>("SourceBasis")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<decimal?>("TargetValue")
-                        .HasPrecision(6, 1)
-                        .HasColumnType("decimal(6,1)");
-
-                    b.Property<string>("Unit")
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CurriculumVersionId", "Key")
-                        .IsUnique();
-
-                    b.ToTable("ThresholdRequirements");
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -994,6 +999,17 @@ namespace SAFinal.Server.Migrations
                     b.Navigation("CourseSection");
                 });
 
+            modelBuilder.Entity("SAFinal.Server.Models.CommonItemState", b =>
+                {
+                    b.HasOne("SAFinal.Server.Models.Student", "Student")
+                        .WithMany("CommonItemStates")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("SAFinal.Server.Models.CourseCreditRule", b =>
                 {
                     b.HasOne("SAFinal.Server.Models.Course", "Course")
@@ -1043,6 +1059,17 @@ namespace SAFinal.Server.Migrations
                     b.Navigation("CurriculumVersion");
                 });
 
+            modelBuilder.Entity("SAFinal.Server.Models.CreditSubRequirement", b =>
+                {
+                    b.HasOne("SAFinal.Server.Models.CreditRequirement", "CreditRequirement")
+                        .WithMany("SubRequirements")
+                        .HasForeignKey("CreditRequirementId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreditRequirement");
+                });
+
             modelBuilder.Entity("SAFinal.Server.Models.CurriculumAssignment", b =>
                 {
                     b.HasOne("SAFinal.Server.Models.CurriculumVersion", "CurriculumVersion")
@@ -1069,6 +1096,17 @@ namespace SAFinal.Server.Migrations
                         .IsRequired();
 
                     b.Navigation("Course");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("SAFinal.Server.Models.GeneralEdRecord", b =>
+                {
+                    b.HasOne("SAFinal.Server.Models.Student", "Student")
+                        .WithMany("GeneralEdRecords")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Student");
                 });
@@ -1103,36 +1141,6 @@ namespace SAFinal.Server.Migrations
                     b.Navigation("DeptCodeRef");
                 });
 
-            modelBuilder.Entity("SAFinal.Server.Models.StudentThresholdRecord", b =>
-                {
-                    b.HasOne("SAFinal.Server.Models.Student", "Student")
-                        .WithMany("ThresholdRecords")
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("SAFinal.Server.Models.ThresholdRequirement", "ThresholdRequirement")
-                        .WithMany()
-                        .HasForeignKey("ThresholdRequirementId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Student");
-
-                    b.Navigation("ThresholdRequirement");
-                });
-
-            modelBuilder.Entity("SAFinal.Server.Models.ThresholdRequirement", b =>
-                {
-                    b.HasOne("SAFinal.Server.Models.CurriculumVersion", "CurriculumVersion")
-                        .WithMany("Thresholds")
-                        .HasForeignKey("CurriculumVersionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("CurriculumVersion");
-                });
-
             modelBuilder.Entity("SAFinal.Server.Models.CourseSection", b =>
                 {
                     b.Navigation("Meetings");
@@ -1141,6 +1149,8 @@ namespace SAFinal.Server.Migrations
             modelBuilder.Entity("SAFinal.Server.Models.CreditRequirement", b =>
                 {
                     b.Navigation("CourseRules");
+
+                    b.Navigation("SubRequirements");
                 });
 
             modelBuilder.Entity("SAFinal.Server.Models.CurriculumVersion", b =>
@@ -1148,8 +1158,6 @@ namespace SAFinal.Server.Migrations
                     b.Navigation("CreditRequirements");
 
                     b.Navigation("RequiredCourses");
-
-                    b.Navigation("Thresholds");
                 });
 
             modelBuilder.Entity("SAFinal.Server.Models.RequiredCourseRequirement", b =>
@@ -1159,9 +1167,11 @@ namespace SAFinal.Server.Migrations
 
             modelBuilder.Entity("SAFinal.Server.Models.Student", b =>
                 {
+                    b.Navigation("CommonItemStates");
+
                     b.Navigation("Enrollments");
 
-                    b.Navigation("ThresholdRecords");
+                    b.Navigation("GeneralEdRecords");
                 });
 #pragma warning restore 612, 618
         }

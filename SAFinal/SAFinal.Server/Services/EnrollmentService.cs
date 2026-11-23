@@ -4,16 +4,19 @@ using SAFinal.Server.Models;
 
 namespace SAFinal.Server.Services;
 
-public sealed record CustomCourseRequest(string? Name, decimal? Credits, DeclaredCategory? Category);
+/// <summary>自填課程一律是他系選修：Category 可省略，帶其他類別會被拒絕（enrollment-records 規格）。</summary>
+public sealed record CustomCourseRequest(string? Name, decimal? Credits, DeclaredCategory? Category = null);
 public sealed record EnrollmentCreateRequest(int? CourseId, CustomCourseRequest? Custom, string? Term, CourseStatus? Status);
 public sealed record EnrollmentUpdateRequest(string? Term, CourseStatus? Status, DeclaredCategory? DeclaredCategory);
 
 public sealed record EnrollmentDto(int Id, int CourseId, string CourseName, string? CourseNameEn, decimal Credits, string Term, CourseStatus Status,
-    DeclaredCategory? DeclaredCategory, string? Category, string? CategoryName, DateTimeOffset UpdatedAt);
+    DeclaredCategory? DeclaredCategory, string? Category, string? CategoryName, DateTimeOffset UpdatedAt, bool LegacyCategory = false);
 
 /// <summary>修課紀錄的驗證與 CRUD（FR-03、FR-04、QR-02、T-02、T-07）。</summary>
 public partial class EnrollmentService(SAFinalContext db, CurriculumResolver resolver, TimeProvider clock)
 {
+    public static string OnlyOtherDeptMessage => Msg.T("自填課程只能是他系選修", "A custom course can only be an other-department elective");
+    public static string LegacyReadOnlyMessage => Msg.T("舊類別的紀錄只能刪除，不能修改", "A record with a legacy category can only be deleted, not edited");
     private static string DuplicateMessage => Msg.T("同課程同學期已有紀錄", "A record for this course in this term already exists.");
 
     [GeneratedRegex(@"^\d{3}-[12S]$", RegexOptions.CultureInvariant)]
@@ -30,6 +33,10 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
 
     public async Task<EnrollmentDto> CreateAsync(Student s, EnrollmentCreateRequest req, CancellationToken ct = default)
     {
+        // 自填課程一律是他系選修；其他類別（通識、體育等）不能由此登錄
+        if (req.Custom?.Category is { } cat && cat != DeclaredCategory.OtherDept)
+            throw ServiceException.Invalid(OnlyOtherDeptMessage, "custom.category");
+
         var errors = new Dictionary<string, string>();
         ValidateTerm(req.Term, errors);
         if (req.Status is null) errors["status"] = Msg.T("請選擇修課狀態", "Please select a course status");
@@ -50,7 +57,7 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         else
         {
             course = await FindOrCreateSelfReportedAsync(req.Custom!.Name!.Trim(), req.Custom.Credits!.Value, ct);
-            declared = req.Custom.Category;
+            declared = DeclaredCategory.OtherDept;
         }
 
         // T-02：先查再存；真正的保證是唯一索引，同時送出時由下面的 catch 接住
@@ -77,6 +84,10 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
     public async Task<EnrollmentDto> UpdateAsync(Student s, int id, EnrollmentUpdateRequest req, CancellationToken ct = default)
     {
         var enrollment = await GetOwnedAsync(s, id, ct);
+        // 舊類別（改版前的體育、全民國防、其他、通識）只能刪除；自填課程的類別不能修改
+        if (IsLegacy(enrollment.DeclaredCategory)) throw new ServiceException(400, LegacyReadOnlyMessage, "legacy_category");
+        if (req.DeclaredCategory is { } newCat && newCat != enrollment.DeclaredCategory)
+            throw ServiceException.Invalid(Msg.T("自填課程的類別不能修改", "The category of a custom course cannot be changed"), "declaredCategory");
 
         var errors = new Dictionary<string, string>();
         ValidateTerm(req.Term, errors);
@@ -89,7 +100,6 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
 
         enrollment.Term = term;
         enrollment.Status = req.Status!.Value;
-        enrollment.DeclaredCategory = req.DeclaredCategory;
         enrollment.UpdatedAt = clock.GetUtcNow();
         try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateException) { throw new ServiceException(409, DuplicateMessage); }
@@ -129,7 +139,6 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         else if (c.Credits < 0 || c.Credits > 30 || c.Credits * 2 % 1 != 0)
             errors["custom.credits"] = Msg.T("學分需為 0～30，且為 0.5 的倍數", "Credits must be between 0 and 30, in multiples of 0.5");
 
-        if (c.Category is null) errors["custom.category"] = Msg.T("請選擇課程類別", "Please select a course category");
     }
 
     /// <summary>以 名稱＋學分＋Origin=SelfReported 找或建課程；同時建立時靠唯一索引收斂。</summary>
@@ -159,6 +168,9 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         return await resolver.GetClassificationsAsync(applicability.CurriculumVersionId, ct);
     }
 
+    /// <summary>改版前留下的非他系選修自填類別（體育、全民國防、其他、通識）：只能刪除。</summary>
+    public static bool IsLegacy(DeclaredCategory? d) => d is DeclaredCategory.GeneralEd or DeclaredCategory.PhysicalEd or DeclaredCategory.Military or DeclaredCategory.Other;
+
     /// <summary>類別：適用版本的採計規則優先；沒有就用學生宣告的類別；都沒有為 null。</summary>
     private static EnrollmentDto ToDto(Enrollment e, Dictionary<int, CourseClassification> classes)
     {
@@ -173,7 +185,7 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
             (category, categoryName) = DeclaredCategories.Describe(d);
         }
         return new EnrollmentDto(e.Id, e.CourseId, e.Course.Name, e.Course.NameEn, e.Course.Credits, e.Term, e.Status,
-            e.DeclaredCategory, category, categoryName, e.UpdatedAt);
+            e.DeclaredCategory, category, categoryName, e.UpdatedAt, IsLegacy(e.DeclaredCategory));
     }
 }
 

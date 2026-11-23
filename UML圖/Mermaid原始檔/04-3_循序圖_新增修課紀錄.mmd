@@ -1,0 +1,60 @@
+sequenceDiagram
+accTitle: 循序圖－新增修課紀錄
+accDescr: 學生在修課紀錄頁送出新增；控制器先確認登入身分，再請學生物件執行 addEnrollment。學生物件先檢查必填與學期格式，再逐筆以 Course.isSameCourse 比對本人同學期紀錄，這是限制 C1 的檢查點；重複時拒絕。通過後建立修課紀錄並存入資料庫，資料庫的唯一索引在同時送出時再擋一次。成功後列表多一筆。
+autonumber
+
+actor student as 學生
+participant page as :修課紀錄頁
+participant ctrl as :EnrollmentsController
+participant s as s:Student
+participant c as c:Course
+participant e as e:Enrollment
+participant db@{ "type": "database" } as :專題資料庫
+
+student->>page: 選課程、修課學期、修課狀態並按送出
+page->>ctrl: POST /api/enrollments
+ctrl->>ctrl: 取得登入者
+alt 尚未登入
+  ctrl-->>page: 401
+  page-->>student: 導向登入頁
+else 已登入
+  ctrl->>s: addEnrollment(課程, 學期, 狀態)
+  activate s
+  s->>s: 檢查必填與學期格式（如 113-1）
+  alt 必填未填或格式錯（E2）
+    s-->>ctrl: 拒絕：標出缺少的欄位
+    ctrl-->>page: 400 與欄位錯誤
+    page-->>student: 標出欄位，回到表單
+  else 欄位齊全
+    rect rgb(255, 243, 214)
+      Note over s,c: ★ 規則檢查點 C1：（學生, 課程, 修課學期）唯一
+      loop 本人同學期的每一筆修課紀錄
+        s->>c: isSameCourse(課程)
+        c-->>s: true／false
+      end
+    end
+    alt 已有同課同學期紀錄（E1）
+      s-->>ctrl: 拒絕：同課程同學期已有紀錄
+      ctrl-->>page: 409
+      page-->>student: 顯示「同課程同學期已有紀錄」，筆數不變
+    else 沒有重複
+      s->>e: «create» 修課紀錄(課程, 學期, 狀態)
+      s->>db: 儲存（交易）
+      rect rgb(255, 243, 214)
+        Note over db: ★ 唯一索引再擋一次 C1（兩次同時送出）
+      end
+      alt 唯一索引衝突或儲存失敗（E3）
+        db-->>s: 失敗，整筆還原
+        s-->>ctrl: 拒絕
+        ctrl-->>page: 409 或 500
+        page-->>student: 顯示錯誤，原有資料不變
+      else 儲存成功
+        db-->>s: 已儲存
+        s-->>ctrl: 新的修課紀錄
+        ctrl-->>page: 201 修課紀錄
+        page-->>student: 列表多一筆，進度下次查詢時重算
+      end
+    end
+  end
+  deactivate s
+end
