@@ -274,6 +274,9 @@ namespace SAFinal.Server.Migrations
                     b.Property<string>("Condition")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("CountsAsOtherDept")
+                        .HasColumnType("bit");
+
                     b.Property<int>("CourseId")
                         .HasColumnType("int");
 
@@ -293,6 +296,10 @@ namespace SAFinal.Server.Migrations
 
                     b.Property<bool>("RuleConfirmed")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Tags")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -474,21 +481,31 @@ namespace SAFinal.Server.Migrations
                     b.Property<int>("CreditRequirementId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Domain")
+                    b.Property<string>("Domains")
                         .IsRequired()
-                        .HasMaxLength(40)
-                        .HasColumnType("nvarchar(40)");
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("MinCredits")
+                    b.Property<int?>("MinCourses")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("MinCredits")
                         .HasPrecision(6, 1)
                         .HasColumnType("decimal(6,1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<int>("Pick")
+                        .HasColumnType("int");
 
                     b.Property<int>("SortOrder")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CreditRequirementId", "Domain")
+                    b.HasIndex("CreditRequirementId", "Name")
                         .IsUnique();
 
                     b.ToTable("CreditSubRequirements");
@@ -1066,6 +1083,35 @@ namespace SAFinal.Server.Migrations
                         .HasForeignKey("CreditRequirementId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.OwnsMany("SAFinal.Server.Models.SubRequirementCap", "Caps", b1 =>
+                        {
+                            b1.Property<int>("CreditSubRequirementId")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int");
+
+                            b1.Property<string>("Domain")
+                                .IsRequired()
+                                .HasMaxLength(40)
+                                .HasColumnType("nvarchar(40)");
+
+                            b1.Property<int>("MaxCourses")
+                                .HasColumnType("int");
+
+                            b1.HasKey("CreditSubRequirementId", "Id");
+
+                            b1.ToTable("CreditSubRequirements");
+
+                            b1.ToJson("Caps");
+
+                            b1.WithOwner()
+                                .HasForeignKey("CreditSubRequirementId");
+                        });
+
+                    b.Navigation("Caps");
 
                     b.Navigation("CreditRequirement");
                 });

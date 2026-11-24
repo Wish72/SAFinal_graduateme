@@ -168,15 +168,37 @@ public class CreditRequirement
     public List<CreditSubRequirement> SubRequirements { get; set; } = [];
 }
 
-/// <summary>學分要求的領域學分子條件：某選修領域（對應 CourseCreditRule.Domain）的已確認學分至少 MinCredits（例如醫管系選修的「系管理四選二」至少 6 學分）。隨學分要求刪除。</summary>
+/// <summary>
+/// 學分要求的選修限制條件（隨學分要求刪除）。三種寫法共用同一張表：
+/// 單一領域至少 X 學分（Domains 一個、Pick＝1、有 MinCredits，例如醫管「系管理四選二」至少 6 學分）；
+/// 領域任選（有 MinCredits，Domains 多個或 Pick＞1，例如「四大領域任選二，各至少 12 學分」）；
+/// 門數條件（有 MinCourses，Caps 可限制某標記最多計入幾門）。
+/// </summary>
 public class CreditSubRequirement
 {
     public int Id { get; set; }
     public int CreditRequirementId { get; set; }
     public CreditRequirement CreditRequirement { get; set; } = null!;
-    public string Domain { get; set; } = "";
-    public decimal MinCredits { get; set; }
+    /// <summary>條件名稱（同一學分要求內不重複），例如「系管理四選二至少」。</summary>
+    public string Name { get; set; } = "";
+    /// <summary>條件池：對應 CourseCreditRule 的 Domain 或 Tags 的標記。</summary>
+    public List<string> Domains { get; set; } = [];
+    /// <summary>領域任選時，Domains 中至少要有幾個領域各達 MinCredits；預設 1。</summary>
+    public int Pick { get; set; } = 1;
+    /// <summary>每個領域至少的已確認學分；有值為學分條件。</summary>
+    public decimal? MinCredits { get; set; }
+    /// <summary>池中標記的課程至少幾門；有值為門數條件。</summary>
+    public int? MinCourses { get; set; }
+    /// <summary>門數條件中，某標記最多計入的門數。</summary>
+    public List<SubRequirementCap> Caps { get; set; } = [];
     public int SortOrder { get; set; }
+}
+
+/// <summary>門數條件的計入上限：標記 Domain 的課程最多計入 MaxCourses 門。以 JSON 欄位存在 CreditSubRequirement 內。</summary>
+public class SubRequirementCap
+{
+    public string Domain { get; set; } = "";
+    public int MaxCourses { get; set; }
 }
 
 public static class CreditCategories
@@ -198,6 +220,10 @@ public class CourseCreditRule
     public Course Course { get; set; } = null!;
     /// <summary>選修領域（年度脈絡），例如「資訊技術領域」</summary>
     public string? Domain { get; set; }
+    /// <summary>第二個以後的領域或標記（課程同時屬於多個領域、或帶有「＋實驗課」這類標記）；限制條件判定用，標記集合 = {Domain} ∪ Tags。</summary>
+    public List<string> Tags { get; set; } = [];
+    /// <summary>true：這門課以他系選修計算（學院共構選修列入他系的版本），與他系課程共用承認上限。</summary>
+    public bool CountsAsOtherDept { get; set; }
     /// <summary>表列學年學期，例如「一上」</summary>
     public string? ListedTerm { get; set; }
     public string? Condition { get; set; }

@@ -33,8 +33,12 @@ public sealed record Applicability(
     [JsonIgnore] public bool IsOk => State == ApplicabilityStates.Ok;
 }
 
-/// <summary>課程在某版本內被採計到哪一類（來自 CourseCreditRule，沒有就看必修要求）。</summary>
-public sealed record CourseClassification(string Category, string CategoryName, bool RuleConfirmed, string? PendingReason, string? Domain = null);
+/// <summary>
+/// 課程在某版本內被採計到哪一類（來自 CourseCreditRule，沒有就看必修要求）。
+/// Tags 是第二個以後的領域或標記（標記集合 = {Domain} ∪ Tags）；CountsAsOtherDept 為 true 的課以他系選修計算。
+/// </summary>
+public sealed record CourseClassification(string Category, string CategoryName, bool RuleConfirmed, string? PendingReason, string? Domain = null,
+    IReadOnlyList<string>? Tags = null, bool CountsAsOtherDept = false);
 
 /// <summary>FR-02、BR-04、BR-05：依（系所、學制、修讀方式、入學年度）找適用的規則版本。</summary>
 public class CurriculumResolver(SAFinalContext db)
@@ -141,12 +145,14 @@ public class CurriculumResolver(SAFinalContext db)
                 RuleConfirmed = r.RuleConfirmed,
                 PendingReason = r.PendingReason,
                 r.Domain,
+                r.Tags,
+                r.CountsAsOtherDept,
             }).ToListAsync(ct);
 
         foreach (var g in rules.GroupBy(r => r.CourseId))
         {
             var best = g.OrderBy(r => CategoryPriority(r.Category)).ThenBy(r => r.SortOrder).First();
-            result[g.Key] = new CourseClassification(best.Category, best.Name, best.RuleConfirmed, best.PendingReason, best.Domain);
+            result[g.Key] = new CourseClassification(best.Category, best.Name, best.RuleConfirmed, best.PendingReason, best.Domain, best.Tags, best.CountsAsOtherDept);
         }
 
         var names = await db.CreditRequirements.AsNoTracking()

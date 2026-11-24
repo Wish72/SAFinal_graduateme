@@ -1,0 +1,2355 @@
+{
+  "department": "資訊管理學系",
+  "versions": [
+    {
+      "documentYear": 112,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 49,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 39,
+          "inDeptMinCredits": 27,
+          "otherDeptCap": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少27學分，資管所開設之選修課程得列入本系選修學分；另選修他系課程至多承認12學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 28,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程 29 學分，人工智慧語言與產業應用抵免多元－運算思維領域人工智慧概論 1 學分後共 28 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "計算機概論",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "程式設計(1)",
+          "credits": 4,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "程式設計(2)",
+          "credits": 4,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "管理學",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "溝通技巧與表達",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "資料結構",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "電腦網路",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "資料庫管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "網頁程式設計(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "系統分析與設計",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "管理資訊系統",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "資訊倫理與法律",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "畢業專題(1)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "畢業專題(2)",
+          "credits": 3,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "資訊管理專題實作(1)",
+          "credits": 1,
+          "domain": "產業實務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "校外實習",
+          "credits": 3,
+          "domain": "產業實務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資訊管理專題實作(2)",
+          "credits": 1,
+          "domain": "產業實務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "企業實習",
+          "credits": 6,
+          "domain": "產業實務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "台塑企業實習",
+          "credits": 9,
+          "domain": "產業實務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊管理導論",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "行銷管理",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "生產與作業管理",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "物聯網概論",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路行銷",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "人力資源管理",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "物流與供應鏈管理",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "電子商務",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務管理",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "程式交易",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專案管理",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "顧客關係管理與商業智慧",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "大數據應用與電子商務",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "企業資源規劃",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "管理科學",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "知識管理",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位行銷",
+          "credits": 2,
+          "domain": "資訊管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "服務科學與管理",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位轉型全球觀點",
+          "credits": 2,
+          "domain": "資訊管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "精實供應鏈管理",
+          "credits": 3,
+          "domain": "資訊管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊技術實務",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "資訊科技專業詞彙",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "C語言程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "行動裝置應用程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路系統管理實務",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "視窗程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網頁程式設計(2)",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "作業系統",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "企業網站開發",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "醫療資訊交換實務",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫療資訊系統分析",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "銀行金融資訊系統實務",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "銀行金融資訊系統分析",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "資訊安全導論",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資訊系統稽核與管理",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "區塊鏈實務與應用",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路安全",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網路攻防技術與應用",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "醫療系統安全",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位鑑識",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "應用統計學",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料視覺化",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "雲端機器學習",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據擷取與應用",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智能機器互動設計",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據程式案例研析",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據處理基礎",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "資訊科技使用者調查法",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "大數據分析方法",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資料庫程式規劃",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "非關聯式資料庫",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "網頁與文字探勘",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人工智慧之提示工程應用與分析",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數據管理工具研析",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "數據創新與智能互動專題",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "大數據處理與分析技術",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "四上"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "listedTerm": "三下"
+        }
+      ]
+    },
+    {
+      "documentYear": 113,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 49,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 39,
+          "inDeptMinCredits": 27,
+          "otherDeptCap": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少27學分，資管所開設之選修課程得列入本系選修學分；另選修他系課程至多承認12學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 28,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程 29 學分，人工智慧語言與產業應用抵免多元－運算思維領域人工智慧概論 1 學分後共 28 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "計算機概論",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "程式設計(1)",
+          "credits": 4,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "程式設計(2)",
+          "credits": 4,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "管理學",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "溝通技巧與表達",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "資料結構",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "電腦網路",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "資料庫管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "網頁程式設計(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "系統分析與設計",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "管理資訊系統",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "資訊倫理與法律",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "畢業專題(1)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "畢業專題(2)",
+          "credits": 3,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "資訊管理專題實作(1)",
+          "credits": 1,
+          "domain": "產業實務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "校外實習",
+          "credits": 3,
+          "domain": "產業實務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資訊管理專題實作(2)",
+          "credits": 1,
+          "domain": "產業實務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "企業實習",
+          "credits": 6,
+          "domain": "產業實務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "台塑企業實習",
+          "credits": 9,
+          "domain": "產業實務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊管理導論",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "行銷管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "生產與作業管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "物聯網概論",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路行銷",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "人力資源管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "物流與供應鏈管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "電子商務",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "程式交易",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專案管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "顧客關係管理與商業智慧",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "大數據應用與電子商務",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "企業資源規劃",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "管理科學",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "知識管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位行銷",
+          "credits": 2,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "服務科學與管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位轉型全球觀點",
+          "credits": 2,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "精實供應鏈管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊技術實務",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "資訊科技專業詞彙",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "C語言程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "行動裝置應用程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路系統管理實務",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "視窗程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網頁程式設計(2)",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "作業系統",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "企業網站開發",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "醫療資訊交換實務",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫療資訊系統分析",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "銀行金融資訊系統實務",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "銀行金融資訊系統分析",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "資訊安全導論",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資訊系統稽核與管理",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "區塊鏈實務與應用",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路安全",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網路攻防技術與應用",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "醫療系統安全",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位鑑識",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "應用統計學",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料視覺化",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "雲端機器學習",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據擷取與應用",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智能機器互動設計",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據程式案例研析",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據處理基礎",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "資訊科技使用者調查法",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "大數據分析方法",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資料庫程式規劃",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "非關聯式資料庫",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "網頁與文字探勘",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人工智慧之提示工程應用與分析",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數據管理工具研析",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "數據創新與智能互動專題",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "大數據處理與分析技術",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "四上"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "listedTerm": "三下"
+        }
+      ]
+    },
+    {
+      "documentYear": 114,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 49,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 43,
+          "inDeptMinCredits": 31,
+          "otherDeptCap": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少31學分，資管所開設之選修課程得列入本系選修學分；另選修他系課程至多承認12學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 24,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分。25 學分含管院共構抵免之人工智慧概論 1 學分，扣除後為 24 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "計算機概論",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "程式設計(1)",
+          "credits": 4,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "程式設計(2)",
+          "credits": 4,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "企業概論",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "商業溝通",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "資料結構",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "電腦網路",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "資料庫管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "網頁程式設計(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "系統分析與設計",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "管理資訊系統",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "資訊倫理與法律",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "畢業專題(1)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "畢業專題(2)",
+          "credits": 3,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "資訊管理專題實作(1)",
+          "credits": 1,
+          "domain": "產業實務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "校外實習",
+          "credits": 3,
+          "domain": "產業實務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資訊管理專題實作(2)",
+          "credits": 1,
+          "domain": "產業實務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "企業實習",
+          "credits": 6,
+          "domain": "產業實務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "台塑企業實習",
+          "credits": 9,
+          "domain": "產業實務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊管理導論",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "行銷管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "生產與作業管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "物聯網概論",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路行銷",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "人力資源管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "物流與供應鏈管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "電子商務",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "程式交易",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專案管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "顧客關係管理與商業智慧",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "大數據應用與電子商務",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "企業資源規劃",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "管理科學",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "知識管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位行銷",
+          "credits": 2,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "服務科學與管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位轉型全球觀點",
+          "credits": 2,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "精實供應鏈管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊技術實務",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "資訊科技專業詞彙",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "C語言程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "行動裝置應用程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路系統管理實務",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "視窗程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網頁程式設計(2)",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "作業系統",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "企業網站開發",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "醫療資訊交換實務",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫療資訊系統分析",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "銀行金融資訊系統實務",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "銀行金融資訊系統分析",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "資訊安全導論",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資訊系統稽核與管理",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "區塊鏈實務與應用",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路安全",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網路攻防技術與應用",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "醫療系統安全",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位鑑識",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "應用統計學",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料視覺化",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "雲端機器學習",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據擷取與應用",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智能機器互動設計",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據程式案例研析",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據處理基礎",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "資訊科技使用者調查法",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "大數據分析方法",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資料庫程式規劃",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "非關聯式資料庫",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "網頁與文字探勘",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人工智慧之提示工程應用與分析",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數據管理工具研析",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "數據創新與智能互動專題",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "大數據處理與分析技術",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "四上"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "listedTerm": "三下"
+        }
+      ]
+    },
+    {
+      "documentYear": 115,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "college_required",
+          "name": "管院共構必修",
+          "minCredits": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 49,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 43,
+          "inDeptMinCredits": 31,
+          "otherDeptCap": 12,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少31學分，資管所開設之選修課程得列入本系選修學分；另選修他系課程至多承認12學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 24,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分，其中管院共構必修「人工智慧語言與產業應用」逕為抵免多元-運算思維領域「人工智慧概論」1學分。25 學分含管院共構抵免之人工智慧概論 1 學分，扣除後為 24 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "college_required",
+          "name": "人工智慧語言與產業應用",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "college_required",
+          "name": "統計學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "college_required",
+          "name": "會計學(1)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "college_required",
+          "name": "經濟學(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "計算機概論",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "程式設計(1)",
+          "credits": 4,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "程式設計(2)",
+          "credits": 4,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "微積分",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "統計學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "企業概論",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "商業溝通",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "資料結構",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "電腦網路",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "資料庫管理",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "網頁程式設計(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "系統分析與設計",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "管理資訊系統",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "資訊倫理與法律",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "畢業專題(1)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "畢業專題(2)",
+          "credits": 3,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "資訊管理專題實作(1)",
+          "credits": 1,
+          "domain": "產業實務領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "校外實習",
+          "credits": 3,
+          "domain": "產業實務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資訊管理專題實作(2)",
+          "credits": 1,
+          "domain": "產業實務領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "企業實習",
+          "credits": 6,
+          "domain": "產業實務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "台塑企業實習",
+          "credits": 9,
+          "domain": "產業實務領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊管理導論",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "行銷管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "生產與作業管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "物聯網概論",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路行銷",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "人力資源管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "物流與供應鏈管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "電子商務",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "財務管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "程式交易",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專案管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "顧客關係管理與商業智慧",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "大數據應用與電子商務",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "企業資源規劃",
+          "credits": 3,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "管理科學",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "知識管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位行銷",
+          "credits": 2,
+          "domain": "企業資訊應用領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "服務科學與管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位轉型全球觀點",
+          "credits": 2,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "精實供應鏈管理",
+          "credits": 3,
+          "domain": "企業管理領域",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "資訊技術實務",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "資訊科技專業詞彙",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "C語言程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "行動裝置應用程式設計",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路系統管理實務",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網頁程式設計(2)",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "作業系統",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "企業網站開發",
+          "credits": 3,
+          "domain": "資訊技術領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "醫療資訊交換實務",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫療資訊系統分析",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "銀行金融資訊系統實務",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "銀行金融資訊系統分析",
+          "credits": 0.5,
+          "domain": "資訊技術領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "資訊安全導論",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資訊系統稽核與管理",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "區塊鏈實務與應用",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "網路安全",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網路攻防技術與應用",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "醫療系統安全",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位鑑識",
+          "credits": 3,
+          "domain": "資通訊安全領域",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "應用統計學",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料視覺化",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "雲端機器學習",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據擷取與應用",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智能機器互動設計",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據程式案例研析",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "數據處理基礎",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "資訊科技使用者調查法",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "大數據分析方法",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "資料庫程式規劃",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "非關聯式資料庫",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "網頁與文字探勘",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人工智慧之提示工程應用與分析",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數據管理工具研析",
+          "credits": 2,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "數據創新與智能互動專題",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "大數據處理與分析技術",
+          "credits": 3,
+          "domain": "數據創新與智能互動領域",
+          "listedTerm": "四上"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "實用英文(一)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(一)：聽與說",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "name": "實用英文(二)：閱讀與寫作",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "實用英文(二)：聽與說",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "name": "綠色經濟學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "name": "平台策略",
+          "credits": 3,
+          "listedTerm": "三下"
+        }
+      ]
+    }
+  ]
+}

@@ -29,10 +29,12 @@ public class ProgressService(SAFinalContext db, CurriculumResolver resolver, Com
             var credits = await db.CreditRequirements.AsNoTracking()
                 .Where(r => r.CurriculumVersionId == versionId && (r.ApplicableTrack == null || r.ApplicableTrack == track))
                 .OrderBy(r => r.SortOrder)
-                .Select(r => new CreditRequirementSnapshot(r.Category, r.Name, r.MinCredits, r.InDeptMinCredits, r.OtherDeptCap,
-                    r.Notes, r.RuleConfirmed, r.PendingReason,
-                    r.SubRequirements.OrderBy(x => x.SortOrder).Select(x => new SubRequirementSnapshot(x.Domain, x.MinCredits)).ToList()))
+                .Include(r => r.SubRequirements)
                 .ToListAsync(ct);
+            var creditSnapshots = credits.Select(r => new CreditRequirementSnapshot(r.Category, r.Name, r.MinCredits, r.InDeptMinCredits, r.OtherDeptCap,
+                r.Notes, r.RuleConfirmed, r.PendingReason,
+                r.SubRequirements.OrderBy(x => x.SortOrder).Select(x => new SubRequirementSnapshot(
+                    x.Name, x.Domains, x.Pick, x.MinCredits, x.MinCourses, x.Caps.Select(c => new SubCapSnapshot(c.Domain, c.MaxCourses)).ToList())).ToList())).ToList();
 
             var classifications = await resolver.GetClassificationsAsync(versionId, ct);
 
@@ -62,7 +64,7 @@ public class ProgressService(SAFinalContext db, CurriculumResolver resolver, Com
             var shengengDone = thresholds.Single(t => t.Key == ThresholdEvaluator.ShengengKey).State == JudgeStates.Done;
             var general = GeneralEdEvaluator.Evaluate(ruleSet, input, shengengDone);
 
-            var rules = new RuleSnapshot(version.RulesConfirmed, version.Completeness, credits, classifications, required);
+            var rules = new RuleSnapshot(version.RulesConfirmed, version.Completeness, creditSnapshots, classifications, required);
             return new ProgressResponse(
                 applicability,
                 CreditProgressCalculator.Calculate(rules, enrollments, general),

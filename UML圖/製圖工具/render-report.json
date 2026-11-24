@@ -44,12 +44,12 @@
     },
     {
       "file": "02-3_活動圖_學分採計.png",
-      "width": 1940,
-      "nativeWidth": 1839.5,
-      "nativeHeight": 2480,
-      "renderedWidth": 1836,
-      "pixelWidth": 3880,
-      "pixelHeight": 5599,
+      "width": 1938,
+      "nativeWidth": 1837.125,
+      "nativeHeight": 2451.5,
+      "renderedWidth": 1834,
+      "pixelWidth": 3876,
+      "pixelHeight": 5543,
       "textWarnings": []
     },
     {
@@ -115,11 +115,11 @@
     {
       "file": "03_類別圖_領域模型.png",
       "width": 2200,
-      "nativeWidth": 3821.71875,
-      "nativeHeight": 2430.75,
+      "nativeWidth": 3910.515625,
+      "nativeHeight": 2439.25,
       "renderedWidth": 2096,
       "pixelWidth": 4400,
-      "pixelHeight": 3315,
+      "pixelHeight": 3263,
       "textWarnings": []
     },
     {

@@ -19,8 +19,20 @@ public static class JudgeStates
 
 #region 輸入快照
 
-/// <summary>領域學分子條件：該選修領域的已確認學分至少 MinCredits。</summary>
-public sealed record SubRequirementSnapshot(string Domain, decimal MinCredits);
+/// <summary>門數條件的計入上限：標記 Domain 的課程最多計入 MaxCourses 門。</summary>
+public sealed record SubCapSnapshot(string Domain, int MaxCourses);
+
+/// <summary>
+/// 選修限制條件。有 MinCredits＝學分條件（Domains 一個且 Pick＝1 為單一領域至少 X 學分；否則為領域任選，至少 Pick 個領域各達 MinCredits）；
+/// 有 MinCourses＝門數條件（池中標記的課程至少 MinCourses 門，Caps 限制某標記最多計入的門數）。
+/// </summary>
+public sealed record SubRequirementSnapshot(
+    string Name, IReadOnlyList<string> Domains, int Pick, decimal? MinCredits, int? MinCourses, IReadOnlyList<SubCapSnapshot> Caps)
+{
+    /// <summary>單一領域至少 X 學分的簡便寫法（醫管既有條件）。</summary>
+    public SubRequirementSnapshot(string domain, decimal minCredits)
+        : this(domain + "至少", [domain], 1, minCredits, null, []) { }
+}
 
 /// <summary>學分要求（一個類別一筆）。</summary>
 public sealed record CreditRequirementSnapshot(

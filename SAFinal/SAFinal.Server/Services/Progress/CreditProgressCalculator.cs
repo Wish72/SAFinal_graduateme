@@ -10,8 +10,8 @@ public static class CreditProgressCalculator
 {
     public const string InDeptKey = "in_dept";
     public const string OtherDeptKey = "other_dept";
-    /// <summary>領域學分子條件在 sub[] 的 key 前綴：domain:&lt;領域&gt;。</summary>
-    public const string DomainKeyPrefix = "domain:";
+    /// <summary>單一領域至少 X 學分的條件在 sub[] 的 key 前綴：domain:&lt;領域&gt;。領域任選是 pick:&lt;名稱&gt;、門數條件是 count:&lt;名稱&gt;。</summary>
+    public const string DomainKeyPrefix = SubRequirementEvaluator.DomainKeyPrefix;
 
     // 原因文字依請求語言產生（Msg）；用屬性而不是常數，測試仍可用 CreditProgressCalculator.ReasonFailed 比對
     public static string ReasonFailed => Msg.T("未通過", "Not passed");
@@ -44,13 +44,13 @@ public static class CreditProgressCalculator
     // 課程落在哪裡：列出的類別之一、他系選修（併入系選修）、不採計（體育／全民國防）、未分類
     private enum SlotKind { Category, OtherDept, Excluded, Unclassified }
 
-    private sealed record Slot(SlotKind Kind, string Category, bool Confirmed, string? PendingReason, string? Domain = null);
+    private sealed record Slot(SlotKind Kind, string Category, bool Confirmed, string? PendingReason, string? Domain = null, IReadOnlyList<string>? Tags = null);
 
     private sealed class Bucket
     {
         public decimal Confirmed, InDept, InProgress, ExtraPending;
-        /// <summary>系選修：各選修領域的已確認學分（只計本系、已通過、課程採計規則已確認），給領域子條件用。</summary>
-        public readonly Dictionary<string, decimal> DomainConfirmed = [];
+        /// <summary>系選修：選修限制條件的候選課程（只含本系、已通過且去重保留、課程採計規則已確認）。</summary>
+        public readonly List<SubCandidate> Candidates = [];
         public readonly List<CreditItem> Counted = [], NotCounted = [], Pending = [];
     }
 
@@ -135,8 +135,10 @@ public static class CreditProgressCalculator
                             if (slot.Category == CreditCategories.DeptElective)
                             {
                                 buckets[slot.Category].InDept += e.Credits;
-                                if (slot.Domain is not null)
-                                    buckets[slot.Category].DomainConfirmed[slot.Domain] = buckets[slot.Category].DomainConfirmed.GetValueOrDefault(slot.Domain) + e.Credits;
+                                // 標記集合 = {Domain} ∪ Tags
+                                var tags = new HashSet<string>(slot.Tags ?? []);
+                                if (slot.Domain is not null) tags.Add(slot.Domain);
+                                buckets[slot.Category].Candidates.Add(new SubCandidate(e.CourseName, e.Credits, tags));
                             }
                             break;
                         case SlotKind.OtherDept:
@@ -205,6 +207,11 @@ public static class CreditProgressCalculator
             var pendingCredits = b.Pending.Sum(i => i.Credits) + b.ExtraPending;
             var useGeneral = key == CreditCategories.GeneralEd && general is not null;
 
+            // 選修限制條件的判定（只有系選修有）；沒有版本規則時沒有條件
+            var subEvals = key == CreditCategories.DeptElective && req is not null
+                ? SubRequirementEvaluator.Evaluate(req.SubRequirements ?? [], b.Candidates)
+                : [];
+
             var notes = new List<string>();
             if (!ruleMissing && !string.IsNullOrWhiteSpace(req!.Notes)) notes.Add(Msg.Data(req.Notes)!);
 
@@ -228,15 +235,10 @@ public static class CreditProgressCalculator
             else
             {
                 var inDeptOk = key != CreditCategories.DeptElective || req.InDeptMinCredits is null || b.InDept >= req.InDeptMinCredits;
-                // 領域學分子條件（只有系選修有）：每個都要達成
-                var unmetSubs = key != CreditCategories.DeptElective ? new List<SubRequirementSnapshot>() : (req.SubRequirements ?? [])
-                    .Where(s => b.DomainConfirmed.GetValueOrDefault(s.Domain) < s.MinCredits).ToList();
+                // 選修限制條件（只有系選修有）：每個都要達成
+                var unmetSubs = subEvals.Where(x => !x.Met).ToList();
                 state = b.Confirmed >= req.MinCredits && inDeptOk && unmetSubs.Count == 0 && (!useGeneral || general!.AllDone) ? JudgeStates.Done : JudgeStates.NotDone;
-                foreach (var u in unmetSubs)
-                {
-                    var lack = TermOrder.Fmt(u.MinCredits - b.DomainConfirmed.GetValueOrDefault(u.Domain));
-                    notes.Add(Msg.T($"{u.Domain}尚缺 {lack} 學分", $"{Msg.DataOrSame(u.Domain)} is short by {lack} credits"));
-                }
+                foreach (var u in unmetSubs) notes.Add(u.CategoryNote!);
                 if (useGeneral && general!.Required != req.MinCredits)
                 {
                     // 科目表的通識要求與通識課程架構各子項合計不一致：不自行選邊，待確認（已確認學分照算）
@@ -265,12 +267,9 @@ public static class CreditProgressCalculator
                     var note = otherPoolTotal > c ? Msg.T($"已修 {TermOrder.Fmt(otherPoolTotal)}，最多承認 {TermOrder.Fmt(c)}", $"{TermOrder.Fmt(otherPoolTotal)} taken; at most {TermOrder.Fmt(c)} recognized") : null;
                     sub.Add(new CreditSub(OtherDeptKey, Msg.T("他系選修承認", "Other-department electives (recognized cap)"), c, otherRecognized, SubState(otherRecognized >= c), note));
                 }
-                // 領域學分子條件：key＝domain:<領域>，狀態沿用既有規則（類別待確認或規則未取得時沿用類別狀態）
-                foreach (var sr in req.SubRequirements ?? [])
-                {
-                    var done = b.DomainConfirmed.GetValueOrDefault(sr.Domain);
-                    sub.Add(new CreditSub(DomainKeyPrefix + sr.Domain, Msg.T($"{sr.Domain}至少", $"{Msg.DataOrSame(sr.Domain)} (minimum)"), sr.MinCredits, done, SubState(done >= sr.MinCredits), null));
-                }
+                // 選修限制條件：key＝domain:<領域>／pick:<名稱>／count:<名稱>；狀態沿用既有規則（類別待確認或規則未取得時沿用類別狀態）
+                foreach (var x in subEvals)
+                    sub.Add(new CreditSub(x.Key, x.Name, x.Required, x.Confirmed, SubState(x.Met), x.Note));
             }
 
             var subItems = useGeneral
@@ -300,7 +299,10 @@ public static class CreditProgressCalculator
         {
             // 資料不一致：課程被分到這個版本沒有列出的類別 → 未分類待確認，不建立隱藏的類別
             return categories.Contains(c.Category)
-                ? new Slot(SlotKind.Category, c.Category, c.RuleConfirmed, c.PendingReason, c.Domain)
+                ? (c is { CountsAsOtherDept: true, Category: CreditCategories.DeptElective }
+                    // 學院共構列入他系：以他系選修計算，與學生自填的他系課共用承認上限
+                    ? new Slot(SlotKind.OtherDept, CreditCategories.DeptElective, true, null)
+                    : new Slot(SlotKind.Category, c.Category, c.RuleConfirmed, c.PendingReason, c.Domain, c.Tags))
                 : new Slot(SlotKind.Unclassified, "", true, ReasonCategoryNotInVersion);
         }
 

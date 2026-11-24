@@ -230,6 +230,8 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
     #region 科目表規則檔（curriculum-*.json；規則見 ARCHITECTURE 2.2）
 
     private const string CollegeElectivePending = "管院共構選修是否列入本系選修，待系辦確認";
+    /// <summary>學院共構選修列入他系時，採計規則的領域（新增課程清單的分組名稱）。</summary>
+    private const string CollegeSharedDomain = "工學院共構選修";
 
     /// <summary>讀出規則檔的系所名稱（步驟名稱用）；讀不出來時退回檔名，錯誤留給匯入步驟記錄。</summary>
     private static string PeekDepartment(string path)
@@ -304,7 +306,13 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
                 };
                 var subOrder = 0;
                 foreach (var sr in c.SubRequirements)
-                    req.SubRequirements.Add(new CreditSubRequirement { Domain = sr.Domain, MinCredits = sr.MinCredits, SortOrder = subOrder++ });
+                    req.SubRequirements.Add(new CreditSubRequirement
+                    {
+                        Name = sr.EffectiveName, Domains = [.. sr.EffectiveDomains], Pick = sr.Pick,
+                        MinCredits = sr.MinCredits, MinCourses = sr.MinCourses,
+                        Caps = sr.Caps.Select(x => new SubRequirementCap { Domain = x.Domain, MaxCourses = x.MaxCourses }).ToList(),
+                        SortOrder = subOrder++,
+                    });
                 reqs[c.Category] = req;
                 db.CreditRequirements.Add(req);
                 nReq++;
@@ -312,7 +320,8 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
 
             // 同一版本內同一課在同一類只建一筆規則（唯一索引：CreditRequirementId＋CourseId）
             var ruled = new HashSet<(string Category, Course Course)>();
-            void AddRule(string category, Course course, string? domain, string? term, bool confirmed, string? pending)
+            void AddRule(string category, Course course, string? domain, string? term, bool confirmed, string? pending,
+                IReadOnlyList<string>? tags = null, bool countsAsOtherDept = false)
             {
                 if (!reqs.TryGetValue(category, out var req))
                 {
@@ -324,6 +333,7 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
                 {
                     CreditRequirement = req, Course = course, Domain = domain, ListedTerm = term,
                     RuleConfirmed = confirmed, PendingReason = pending,
+                    Tags = tags is null ? [] : [.. tags], CountsAsOtherDept = countsAsOtherDept,
                 });
                 nRules++;
             }
@@ -342,11 +352,26 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
                 // 必修課也建立所屬類別的採計規則，讓它能被歸類（FR-05）
                 AddRule(r.Category, course, null, r.ListedTerm, true, null);
             }
-            foreach (var e in jv.Electives)
-                AddRule(CreditCategories.DeptElective, GetCourse(e.Name, e.Credits), e.Domain, e.ListedTerm, e.RuleConfirmed, e.RuleConfirmed ? null : e.PendingReason);
-            // BR-03②：管院共構的選修是否算本系選修尚未確認
+            // 同版本同名同學分的重複選修合併成一筆（PDF 上同一門課出現在兩個領域區塊時）：Domain 取第一筆，
+            // 其餘筆的 domain 與所有 tags 併入 Tags（去重，排除與 Domain 相同者）；有任一筆未確認就視為未確認
+            foreach (var g in jv.Electives.GroupBy(e => (Name: e.Name.Trim(), e.Credits)))
+            {
+                var first = g.First();
+                var tags = g.SelectMany(e => new[] { e.Domain }.Concat(e.Tags))
+                    .Where(t => !string.IsNullOrWhiteSpace(t) && t != first.Domain).Select(t => t!).Distinct().ToList();
+                var unconfirmed = g.FirstOrDefault(e => !e.RuleConfirmed);
+                AddRule(CreditCategories.DeptElective, GetCourse(first.Name, first.Credits), first.Domain, first.ListedTerm,
+                    unconfirmed is null, unconfirmed?.PendingReason, tags);
+            }
+            // 學院共構選修：pending（預設，管院）＝列入系選修的待確認（BR-03②）；
+            // otherDept（工學院寫明列入他系）＝已確認的系選修採計規則，以他系選修計算並與他系課程共用承認上限
+            var collegeAsOtherDept = jv.CollegeElectivesCountAs == CollegeElectivesModes.OtherDept;
             foreach (var e in jv.CollegeElectives)
-                AddRule(CreditCategories.DeptElective, GetCourse(e.Name, e.Credits), e.Domain, e.ListedTerm, false, CollegeElectivePending);
+            {
+                var course = GetCourse(e.Name, e.Credits);
+                if (collegeAsOtherDept) AddRule(CreditCategories.DeptElective, course, CollegeSharedDomain, e.ListedTerm, true, null, countsAsOtherDept: true);
+                else AddRule(CreditCategories.DeptElective, course, e.Domain, e.ListedTerm, false, CollegeElectivePending);
+            }
 
             // 科目表本身寫明的替代規則（design 決策 3）。已確認：替代課視同必修，另建同類別採計規則；
             // 未確認：只建替代規則（待確認），不建必修類別的採計規則

@@ -44,8 +44,13 @@ public sealed class CurriculumRuleVersion
     public List<RuleCreditRequirement> CreditRequirements { get; set; } = [];
     public List<RuleRequiredCourse> RequiredCourses { get; set; } = [];
     public List<RuleElective> Electives { get; set; } = [];
-    /// <summary>管院共構區塊的選修：一律列入系選修的待確認（BR-03②）。</summary>
+    /// <summary>學院共構區塊的選修；如何採計見 <see cref="CollegeElectivesCountAs"/>。</summary>
     public List<RuleElective> CollegeElectives { get; set; } = [];
+    /// <summary>
+    /// 學院共構選修的採計方式：pending（預設，管院）＝列入系選修的待確認（BR-03②）；
+    /// otherDept（工學院寫明列入他系選修）＝以他系選修計算，與他系課程共用承認上限。
+    /// </summary>
+    public string CollegeElectivesCountAs { get; set; } = CollegeElectivesModes.Pending;
     public List<RuleSubstitution> Substitutions { get; set; } = [];
 
     /// <summary>核對三項（已核對、核對者、日期）是否齊全。</summary>
@@ -63,15 +68,49 @@ public sealed class RuleCreditRequirement
     public string? Notes { get; set; }
     public bool RuleConfirmed { get; set; } = true;
     public string? PendingReason { get; set; }
-    /// <summary>領域學分子條件（目前只允許放在 dept_elective）。</summary>
+    /// <summary>選修限制條件（目前只允許放在 dept_elective）。</summary>
     public List<RuleSubRequirement> SubRequirements { get; set; } = [];
 }
 
-/// <summary>某選修領域（對應 electives[].domain）的已確認學分至少 MinCredits。</summary>
+/// <summary>collegeElectivesCount 的合法值。</summary>
+public static class CollegeElectivesModes
+{
+    public const string Pending = "pending";
+    public const string OtherDept = "otherDept";
+}
+
+/// <summary>
+/// 選修限制條件，三種寫法：
+/// 舊寫法 {domain, minCredits}＝單一領域至少 X 學分（Name 預設「&lt;領域&gt;至少」、Domains＝[domain]、Pick＝1）；
+/// 領域任選 {name, domains, pick, minCredits}；門數條件 {name, domains, minCourses, caps}。
+/// </summary>
 public sealed class RuleSubRequirement
 {
+    /// <summary>舊寫法的單一領域；有值時視為 Domains＝[Domain]。</summary>
+    public string? Domain { get; set; }
+    public string? Name { get; set; }
+    public List<string> Domains { get; set; } = [];
+    public int Pick { get; set; } = 1;
+    public decimal? MinCredits { get; set; }
+    public int? MinCourses { get; set; }
+    public List<RuleCap> Caps { get; set; } = [];
+
+    /// <summary>實際的條件池：Domains 有值就用它，否則退回舊寫法的 Domain。</summary>
+    [JsonIgnore]
+    public IReadOnlyList<string> EffectiveDomains =>
+        Domains.Count > 0 ? Domains : !string.IsNullOrWhiteSpace(Domain) ? [Domain] : [];
+
+    /// <summary>實際的條件名稱：沒寫 name 時，只有單一領域的條件可用「&lt;領域&gt;至少」，多領域條件必須寫 name（否則為空字串，自洽檢查會擋下）。</summary>
+    [JsonIgnore]
+    public string EffectiveName =>
+        !string.IsNullOrWhiteSpace(Name) ? Name : EffectiveDomains.Count == 1 ? EffectiveDomains[0] + "至少" : "";
+}
+
+/// <summary>門數條件的計入上限：標記 Domain 的課程最多計入 MaxCourses 門。</summary>
+public sealed class RuleCap
+{
     public string Domain { get; set; } = "";
-    public decimal MinCredits { get; set; }
+    public int MaxCourses { get; set; }
 }
 
 public sealed class RuleRequiredCourse
@@ -88,6 +127,8 @@ public sealed class RuleElective
     public string Name { get; set; } = "";
     public decimal Credits { get; set; }
     public string? Domain { get; set; }
+    /// <summary>第二個以後的領域或標記；課程的標記集合 = {Domain} ∪ Tags（限制條件判定用）。</summary>
+    public List<string> Tags { get; set; } = [];
     public string? ListedTerm { get; set; }
     /// <summary>預設已確認；false 時對應的採計規則為待確認，原因取 PendingReason。</summary>
     public bool RuleConfirmed { get; set; } = true;

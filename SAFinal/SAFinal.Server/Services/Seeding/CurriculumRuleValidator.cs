@@ -73,25 +73,72 @@ public static class CurriculumRuleValidator
                 Numeric(g.Key, $"「{g.Key}」的必修課學分合計 {sum} 與該類要求 {req.MinCredits} 不符");
         }
 
-        // 領域學分子條件：只能在系選修、領域要出現在選修課程中、該領域課程學分夠、不可超過本系下限
+        // 學院共構選修的採計方式只有兩種
+        if (v.CollegeElectivesCountAs is not (CollegeElectivesModes.Pending or CollegeElectivesModes.OtherDept))
+            errors.Add($"{tag}：collegeElectivesCountAs「{v.CollegeElectivesCountAs}」只能是 {CollegeElectivesModes.Pending} 或 {CollegeElectivesModes.OtherDept}");
+
+        // 選修清單：同名同學分的重複列出合併（標記取聯集）；同名不同學分報錯
+        var courses = new Dictionary<string, (decimal Credits, HashSet<string> Tags)>();
+        foreach (var e in v.Electives)
+        {
+            var tags = ElectiveTags(e);
+            if (courses.TryGetValue(e.Name, out var seen))
+            {
+                if (seen.Credits != e.Credits)
+                    errors.Add($"{tag}：選修「{e.Name}」同名但學分不同（{TermFmt(seen.Credits)}／{TermFmt(e.Credits)}）");
+                seen.Tags.UnionWith(tags);
+                warnings.Add($"{tag}：選修「{e.Name}」重複列出，已合併標記");
+            }
+            else courses[e.Name] = (e.Credits, tags);
+        }
+        var allTags = courses.Values.SelectMany(c => c.Tags).ToHashSet();
+
+        // 選修限制條件：只能在系選修；名稱不重複；領域或標記要出現在選修清單；在清單內必須可能達成；領域任選不超過本系下限
         foreach (var c in v.CreditRequirements.Where(c => c.SubRequirements.Count > 0))
         {
             if (c.Category != CreditCategories.DeptElective)
             {
-                errors.Add($"{tag}：領域子條件只能放在系選修（dept_elective），不能放在「{c.Category}」");
+                errors.Add($"{tag}：選修限制條件只能放在系選修（dept_elective），不能放在「{c.Category}」");
                 continue;
             }
-            foreach (var g in c.SubRequirements.GroupBy(s => s.Domain).Where(g => g.Count() > 1))
-                errors.Add($"{tag}：系選修的領域子條件「{g.Key}」重複");
+            var names = new HashSet<string>();
             foreach (var s in c.SubRequirements)
             {
-                var domainCredits = v.Electives.Where(e => e.Domain == s.Domain).Sum(e => e.Credits);
-                if (!v.Electives.Any(e => e.Domain == s.Domain))
-                    errors.Add($"{tag}：子條件的領域「{s.Domain}」沒有出現在同版本的選修課程中");
-                else if (domainCredits < s.MinCredits)
-                    errors.Add($"{tag}：子條件「{s.Domain}」要求 {s.MinCredits} 學分，但該領域課程學分合計只有 {domainCredits}，永遠達不到");
-                if (c.InDeptMinCredits is { } inDeptMin && s.MinCredits > inDeptMin)
-                    errors.Add($"{tag}：子條件「{s.Domain}」的 {s.MinCredits} 學分大於本系選修下限 {inDeptMin}");
+                var name = s.EffectiveName;
+                var pool = s.EffectiveDomains;
+                if (string.IsNullOrWhiteSpace(name)) { errors.Add($"{tag}：系選修有限制條件沒有名稱（多領域條件必須寫 name）"); continue; }
+                if (!names.Add(name)) errors.Add($"{tag}：系選修的限制條件名稱「{name}」重複");
+                if (pool.Count == 0) { errors.Add($"{tag}：限制條件「{name}」沒有指定領域"); continue; }
+
+                var missing = pool.Where(d => !allTags.Contains(d)).ToList();
+                foreach (var d in missing)
+                    errors.Add($"{tag}：限制條件「{name}」的領域或標記「{d}」沒有出現在同版本的選修課程中");
+                if (s.MinCredits is null && s.MinCourses is null)
+                    errors.Add($"{tag}：限制條件「{name}」沒有 minCredits 也沒有 minCourses，至少要有一項");
+                if (s.Pick < 1) errors.Add($"{tag}：限制條件「{name}」的 pick {s.Pick} 必須至少 1");
+                if (s.Pick > pool.Count) errors.Add($"{tag}：限制條件「{name}」的 pick {s.Pick} 大於領域數 {pool.Count}");
+                if (missing.Count > 0) continue;
+
+                if (s.MinCredits is { } minCredits)
+                {
+                    // 至少 pick 個領域，其清單內課程學分合計要達 minCredits
+                    var reachable = pool.Count(d => courses.Values.Where(x => x.Tags.Contains(d)).Sum(x => x.Credits) >= minCredits);
+                    if (reachable < s.Pick)
+                        errors.Add($"{tag}：限制條件「{name}」要求 {s.Pick} 個領域各至少 {TermFmt(minCredits)} 學分，但選修清單內只有 {reachable} 個領域達得到，永遠達不到");
+                    if (c.InDeptMinCredits is { } inDeptMin && s.Pick * minCredits > inDeptMin)
+                        errors.Add(s.Pick == 1
+                            ? $"{tag}：限制條件「{name}」的 {TermFmt(minCredits)} 學分大於本系選修下限 {TermFmt(inDeptMin)}"
+                            : $"{tag}：限制條件「{name}」{s.Pick}×{TermFmt(minCredits)} 超過本系選修下限 {TermFmt(inDeptMin)}");
+                }
+                if (s.MinCourses is { } minCourses)
+                {
+                    var caps = s.Caps.GroupBy(x => x.Domain).ToDictionary(g => g.Key, g => g.Last().MaxCourses);
+                    foreach (var d in caps.Keys.Where(d => !pool.Contains(d)))
+                        errors.Add($"{tag}：限制條件「{name}」計入上限的標記「{d}」不在條件的領域中");
+                    var counted = CountableCourses(courses.Values.Select(x => x.Tags), pool, caps);
+                    if (counted < minCourses)
+                        errors.Add($"{tag}：限制條件「{name}」要求 {minCourses} 門，但選修清單內扣除計入上限後只有 {counted} 門，條件在選修清單內無法達成");
+                }
             }
         }
 
@@ -110,6 +157,36 @@ public static class CurriculumRuleValidator
 
         return new RuleValidation(errors, warnings, inconsistent);
     }
+
+    /// <summary>選修的標記集合：{Domain} ∪ Tags。</summary>
+    public static HashSet<string> ElectiveTags(RuleElective e)
+    {
+        var tags = new HashSet<string>();
+        if (!string.IsNullOrWhiteSpace(e.Domain)) tags.Add(e.Domain);
+        foreach (var t in e.Tags.Where(t => !string.IsNullOrWhiteSpace(t))) tags.Add(t);
+        return tags;
+    }
+
+    /// <summary>
+    /// 門數條件在清單內最多可計入的門數：課程有任一不受上限的池內標記就算 1 門；
+    /// 只有受上限標記時，該標記已計入的門數未滿上限才算（與計算器的門數規則一致）。
+    /// </summary>
+    private static int CountableCourses(IEnumerable<HashSet<string>> courseTags, IReadOnlyList<string> pool, IReadOnlyDictionary<string, int> caps)
+    {
+        int count = 0;
+        var capUsed = new Dictionary<string, int>();
+        foreach (var tags in courseTags)
+        {
+            var hit = pool.Where(tags.Contains).ToList();
+            if (hit.Count == 0) continue;
+            if (hit.Any(d => !caps.ContainsKey(d))) { count++; continue; }
+            var d0 = hit[0];
+            if (capUsed.GetValueOrDefault(d0) < caps[d0]) { capUsed[d0] = capUsed.GetValueOrDefault(d0) + 1; count++; }
+        }
+        return count;
+    }
+
+    private static string TermFmt(decimal v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
 
     /// <summary>檢查整個檔案的每個版本；回傳每個版本的結果。</summary>
     public static List<(int Year, RuleValidation Result)> ValidateFile(CurriculumRuleFile file) =>

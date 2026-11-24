@@ -114,8 +114,10 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
 
         b.Entity<CreditSubRequirement>(e =>
         {
-            e.Property(x => x.Domain).HasMaxLength(40);
-            e.HasIndex(x => new { x.CreditRequirementId, x.Domain }).IsUnique();
+            e.Property(x => x.Name).HasMaxLength(60);
+            // Domains：EF Core 8 基本型別集合（SQL Server 存成 JSON 字串）；Caps：擁有型別，同樣以 JSON 欄位存放
+            e.OwnsMany(x => x.Caps, cb => { cb.ToJson(); cb.Property(c => c.Domain).HasMaxLength(40); });
+            e.HasIndex(x => new { x.CreditRequirementId, x.Name }).IsUnique();
             e.HasOne(x => x.CreditRequirement).WithMany(r => r.SubRequirements).HasForeignKey(x => x.CreditRequirementId).OnDelete(DeleteBehavior.Cascade);
         });
 

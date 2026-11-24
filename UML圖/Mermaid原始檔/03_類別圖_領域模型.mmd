@@ -1,7 +1,7 @@
 classDiagram
 direction TB
 accTitle: 領域類別圖 v02－畢業進度檢視系統
-accDescr: 依第 3 週學習單修訂：每個類別補上操作，核心七個類別（學生、修課紀錄、課程、適用對照、畢業規則版本、學分要求、必修要求）以深色標示，並以附註寫出八條 { } 限制 C1～C8，分別對應 FR-03、FR-05、BR-01、BR-02、BR-03、BR-04、BR-05、BR-08、BR-09 與 T-09。115-11-23 新增領域子條件 CreditSubRequirement（例如醫管系選修含系管理四選二至少 6 學分）。其餘屬性與關聯沿用 v01。
+accDescr: 依第 3 週學習單修訂：每個類別補上操作，核心七個類別（學生、修課紀錄、課程、適用對照、畢業規則版本、學分要求、必修要求）以深色標示，並以附註寫出八條 { } 限制 C1～C8，分別對應 FR-03、FR-05、BR-01、BR-02、BR-03、BR-04、BR-05、BR-08、BR-09 與 T-09。115-11-23 新增領域子條件 CreditSubRequirement（例如醫管系選修含系管理四選二至少 6 學分）；同日擴充為選修限制條件，涵蓋領域任選（資工四大領域任選二各 12 學分）、門數條件與計入上限（電機＋選修實驗課至少 4 門），課程採計規則加上多領域標記與「列入他系選修」（工學院共構選修）。其餘屬性與關聯沿用 v01。
 
 class Student["學生 Student"] {
   +string 學號
@@ -83,13 +83,19 @@ class CreditRequirement["學分要求 CreditRequirement"] {
   +bool 規則已確認
   +evaluate(修課紀錄[]) 學分結果
 }
-class CreditSubRequirement["領域子條件 CreditSubRequirement"] {
-  +string 領域
-  +decimal 最低學分
-  +evaluate(已確認課程[]) 子條件結果
+class CreditSubRequirement["選修限制條件 CreditSubRequirement"] {
+  +string 名稱
+  +string[] 領域或標記清單
+  +int 任選數
+  +decimal 每領域最低學分（可空）
+  +int 最低門數（可空）
+  +計入上限[] 各標記最多計入門數
+  +evaluate(已確認本系課程[]) 條件結果
 }
 class CourseCreditRule["課程採計規則 CourseCreditRule"] {
   +string 採計條件
+  +string[] 領域與標記
+  +bool 列入他系選修
   +bool 規則已確認
   +classify(修課紀錄) 學分類別
 }
@@ -154,7 +160,7 @@ RequiredCourseRequirement "1" -- "0..*" CourseSubstitutionRule : 可用替代規
 Course "1" -- "0..*" CourseSubstitutionRule : 替代課程
 CurriculumVersion "1" -- "0..*" CreditRequirement : 定義
 CreditRequirement "1" -- "0..*" CourseCreditRule : 採計依據
-CreditRequirement "1" *-- "0..*" CreditSubRequirement : 子條件
+CreditRequirement "1" *-- "0..*" CreditSubRequirement : 限制條件
 Course "1" -- "0..*" CourseCreditRule : 可依不同年度分類
 CurriculumVersion "1" -- "0..*" ThresholdRequirement : 定義
 ThresholdRequirement "1" -- "0..*" StudentThresholdRecord : 對應紀錄
@@ -164,11 +170,11 @@ CourseSection "1" *-- "0..*" ClassMeeting : 上課時段
 PlannedTimetable "0..*" -- "0..*" CourseSection : 排入
 
 note for Enrollment "C1 {（學生, 課程, 修課學期）唯一}<br/>FR-03、T-02"
-note for CreditRequirement "C2 {系選修 ＝ 本系選修 ＋ min(他系選修, 版本的他系承認上限)；<br/>通識、體育、全民國防不計入他系承認學分}　BR-02<br/>C5 {規則已確認 ＝ false ⇒ 判定 ＝ 待確認}　BR-03"
+note for CreditRequirement "C2 {系選修 ＝ 本系選修 ＋ min(他系選修, 版本的他系承認上限)；<br/>他系選修含列入他系的學院共構選修；<br/>通識、體育、全民國防不計入他系承認學分}　BR-02<br/>C5 {規則已確認 ＝ false ⇒ 判定 ＝ 待確認}　BR-03"
 note for CurriculumAssignment "C3 {每組（系所, 學制, 修讀方式, 入學年度）<br/>只對應一份版本，且版本狀態 ＝ 現行}<br/>BR-04、BR-05①"
 note for Student "C4 {學號 唯一 ∧ 學號符合 B＋7 碼<br/>∧ 系所代碼 ∈ 學號系所代碼}　BR-08、BR-09①<br/>C6 {帳號狀態 ＝ 待驗證 ∧ 現在 ＞ 驗證期限<br/>⇒ 帳號可刪除}　BR-09③"
 note for StudentThresholdRecord "C7 {數值或時數 ＝ 空值 ∨ 數值或時數 ≥ 0}<br/>FR-07、T-09"
-note for CreditSubRequirement "C8 {類別判定已完成 ⇒ 每個子條件的<br/>領域已確認學分 ≥ 最低學分}　FR-05、BR-01"
+note for CreditSubRequirement "C8 {類別判定已完成 ⇒ 每個限制條件達成；<br/>多領域課程在同一條件只計入一個領域}　FR-05、BR-01"
 
 
 

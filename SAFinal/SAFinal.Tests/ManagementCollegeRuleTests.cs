@@ -1,17 +1,11 @@
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Diagnostics;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.FileProviders;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging.Abstractions;
 using SAFinal.Server.Models;
 using SAFinal.Server.Services;
-using SAFinal.Server.Services.Common;
 using SAFinal.Server.Services.Progress;
 using SAFinal.Server.Services.Seeding;
 using SAFinal.Tests.Support;
 using Xunit;
+using Rig = SAFinal.Tests.Support.RealSeedRig;
 using S = SAFinal.Server.Services.Progress.JudgeStates;
 
 namespace SAFinal.Tests;
@@ -25,136 +19,71 @@ public class ManagementCollegeRuleTests
 {
     private const string Ba = "工商管理學系", Dfin = "數位金融科技學系", Hcm = "醫務管理學系", Id = "工業設計學系", Im = "資訊管理學系";
 
-    private sealed class TestEnv : IHostEnvironment
-    {
-        public string ApplicationName { get; set; } = "t";
-        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
-        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
-        public string EnvironmentName { get; set; } = "Testing";
-    }
-
-    /// <summary>實際規則檔匯入後的資料庫與服務。種子目錄只複製必要檔案（不含法規與開課班級，加快速度）。</summary>
-    private sealed class Rig
-    {
-        public SAFinalContext Db { get; }
-        public ProgressService Progress { get; }
-        public CurriculumCourseService Courses { get; }
-        private int _n;
-
-        public Rig()
-        {
-            var real = Path.Combine(AppContext.BaseDirectory, "Data", "Seed");
-            var root = Path.Combine(Path.GetTempPath(), "safinal-mc-" + Guid.NewGuid().ToString("N"));
-            var seedDir = Path.Combine(root, "Data", "Seed");
-            Directory.CreateDirectory(seedDir);
-            foreach (var f in new[] { "curriculum-sources.json", "student-id-dept-codes.json", "common-rules.json", "course-names-en.json" })
-                File.Copy(Path.Combine(real, f), Path.Combine(seedDir, f));
-            foreach (var f in CurriculumRuleFile.FindAll(real)) File.Copy(f, Path.Combine(seedDir, Path.GetFileName(f)));
-
-            Db = new SAFinalContext(new DbContextOptionsBuilder<SAFinalContext>().UseInMemoryDatabase(Guid.NewGuid().ToString())
-                .ConfigureWarnings(w => w.Ignore(InMemoryEventId.TransactionIgnoredWarning)).Options);
-            new DbSeeder(Db, new TestEnv { ContentRootPath = root }, new ConfigurationBuilder().Build(), NullLogger<DbSeeder>.Instance)
-                .SeedAsync().GetAwaiter().GetResult();
-
-            var resolver = new CurriculumResolver(Db);
-            var common = new CommonService(Db, new CommonRulesProvider(Path.Combine(seedDir, "common-rules.json")), TimeProvider.System);
-            Progress = new ProgressService(Db, resolver, common, NullLogger<ProgressService>.Instance);
-            Courses = new CurriculumCourseService(Db, resolver);
-        }
-
-        /// <summary>把該系該年度的現行全系版本標為已核對（模擬核對完成）。</summary>
-        public void Confirm(string dept, int documentYear)
-        {
-            var v = Db.CurriculumVersions.Single(x => x.Department == dept && x.DocumentYear == documentYear && x.Program == "學士班" && x.Track == null && x.Status == VersionStatus.Current);
-            v.RulesConfirmed = true;
-            Db.SaveChanges();
-        }
-
-        public Student Student(string dept, int admissionYear)
-        {
-            var code = Db.StudentIdDeptCodes.First(c => c.Department == dept).Code;
-            var s = new Student { Id = "s" + ++_n, UserName = "B" + _n, Department = dept, Program = "學士班", AdmissionYear = admissionYear, DeptCode = code };
-            Db.Users.Add(s);
-            Db.SaveChanges();
-            return s;
-        }
-
-        /// <summary>學生通過一門版本內（採計規則、必修、替代課）的課；找不到再退回任何同名科目表課程。</summary>
-        public void Pass(Student s, params string[] names)
-        {
-            var vid = Db.CurriculumAssignments.Include(a => a.CurriculumVersion)
-                .Single(a => a.Department == s.Department && a.AdmissionYear == s.AdmissionYear).CurriculumVersionId;
-            foreach (var name in names)
-            {
-                var course = Db.CourseCreditRules.Where(r => r.CreditRequirement.CurriculumVersionId == vid && r.Course.Name == name).Select(r => r.Course).FirstOrDefault()
-                             ?? Db.CourseSubstitutionRules.Where(r => r.RequiredCourseRequirement.CurriculumVersionId == vid && r.SubstituteCourse.Name == name).Select(r => r.SubstituteCourse).FirstOrDefault()
-                             ?? Db.Courses.First(c => c.Name == name && c.Origin == CourseOrigin.Curriculum);
-                Db.Enrollments.Add(new Enrollment { StudentId = s.Id, CourseId = course.Id, Term = "115-1", Status = CourseStatus.Passed });
-            }
-            Db.SaveChanges();
-        }
-
-        /// <summary>學生修習中的課（版本內）。</summary>
-        public void Take(Student s, string name)
-        {
-            var vid = Db.CurriculumAssignments.Single(a => a.Department == s.Department && a.AdmissionYear == s.AdmissionYear).CurriculumVersionId;
-            var course = Db.CourseCreditRules.Where(r => r.CreditRequirement.CurriculumVersionId == vid && r.Course.Name == name).Select(r => r.Course).First();
-            Db.Enrollments.Add(new Enrollment { StudentId = s.Id, CourseId = course.Id, Term = "115-2", Status = CourseStatus.InProgress });
-            Db.SaveChanges();
-        }
-
-        /// <summary>學生自填的他系課（宣告為他系選修）。</summary>
-        public void PassOtherDept(Student s, params decimal[] credits)
-        {
-            foreach (var c in credits)
-            {
-                var course = new Course { Name = $"他系課{++_n}", Credits = c, Origin = CourseOrigin.SelfReported };
-                Db.Courses.Add(course);
-                Db.SaveChanges();
-                Db.Enrollments.Add(new Enrollment { StudentId = s.Id, CourseId = course.Id, Term = "115-1", Status = CourseStatus.Passed, DeclaredCategory = DeclaredCategory.OtherDept });
-            }
-            Db.SaveChanges();
-        }
-    }
-
     private static async Task<CreditProgress> Credits(Rig rig, Student s) => (await rig.Progress.GetAsync(s)).Credits!;
     private static CategoryProgress Cat(CreditProgress p, string key) => p.Categories.Single(c => c.Key == key);
 
     #region 規則範圍（tasks 2.3）
 
+    private const string Ee = "電機工程學系", Ele = "電子工程學系", Me = "機械工程學系", Csie = "資訊工程學系",
+        Cme = "化工與材料工程學系", Bme = "生物醫學工程學系", Ai = "人工智慧學系";
+
+    /// <summary>有規則的 12 個系與各自匯入的入學年度（change add-engineering-and-ai-curriculum-rules，tasks 11.1）。</summary>
+    private static readonly (string Dept, int[] Years)[] Scope =
+    [
+        (Im, [112, 113, 114, 115]), (Ba, [112, 113, 114, 115]), (Id, [112, 113, 114]), (Hcm, [112, 113, 114, 115]), (Dfin, [112, 113, 114, 115]),
+        (Ee, [112, 113, 114, 115]), (Ele, [112, 113]), (Me, [112, 113, 114]), (Csie, [112, 113, 114, 115]),
+        (Cme, [112, 113, 114, 115]), (Bme, [112, 113, 114, 115]), (Ai, [112, 113, 114, 115]),
+    ];
+
     [Fact]
-    public void 規則範圍_只有資管工商工設醫管數金五系有學分要求_其他系所沒有()
+    public void 規則範圍_十二系有學分要求_醫學院各系沒有()
     {
         var rig = new Rig();
-        var depts = rig.Db.CreditRequirements.Select(r => r.CurriculumVersion.Department).Distinct().OrderBy(d => d).ToList();
-        Assert.Equal(new[] { Ba, Dfin, Hcm, Id, Im }.Order().ToList(), depts);
-        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "資訊工程學系"));
-        Assert.True(rig.Db.CurriculumVersions.Any(v => v.Department == "資訊工程學系"));   // 該系有版本，只是沒有規則
+        var depts = rig.Db.CreditRequirements.Select(r => r.CurriculumVersion.Department).Distinct().ToList();
+        Assert.Equal(Scope.Select(x => x.Dept).Order(StringComparer.Ordinal).ToList(), depts.Order(StringComparer.Ordinal).ToList());
 
-        // 規則檔的每個版本都匯入：資管、工商、數金、醫管 112～115，工設 112～114
-        foreach (var (dept, years) in new[] { (Im, new[] { 112, 113, 114, 115 }), (Ba, new[] { 112, 113, 114, 115 }), (Dfin, new[] { 112, 113, 114, 115 }),
-                     (Hcm, new[] { 112, 113, 114, 115 }), (Id, new[] { 112, 113, 114 }) })
-            foreach (var y in years)
-                Assert.Equal(5, rig.Db.CreditRequirements.Count(r => r.CurriculumVersion.Department == dept && r.CurriculumVersion.DocumentYear == y));
+        // 醫學院各系（例如護理學系）有科目表版本，只是沒有規則
+        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "護理學系"));
+        Assert.True(rig.Db.CurriculumVersions.Any(v => v.Department == "護理學系"));
 
-        // 實際規則檔：資管已核對，新整理的四系都是未核對（待組員核對）
+        // 規則檔的每個版本都匯入，每版本的類別數依規則檔（各系不同）
+        var dir = Path.Combine(AppContext.BaseDirectory, "Data", "Seed");
+        var files = CurriculumRuleFile.FindAll(dir).Select(CurriculumRuleFile.Load).ToDictionary(f => f.Department);
+        foreach (var (dept, years) in Scope)
+        {
+            Assert.Equal(years, files[dept].Versions.Select(v => v.DocumentYear).Order().ToArray());
+            foreach (var v in files[dept].Versions)
+            {
+                var count = rig.Db.CreditRequirements.Count(r => r.CurriculumVersion.Department == dept && r.CurriculumVersion.DocumentYear == v.DocumentYear);
+                Assert.True(count > 0, $"{dept} {v.DocumentYear} 沒有學分要求");
+                Assert.Equal(v.CreditRequirements.Count, count);
+            }
+        }
+
+        // 實際規則檔：資管已核對，其餘十一系都是未核對（待組員核對）
         Assert.All(rig.Db.CurriculumVersions.Where(v => v.Department == Im && v.Track == null), v => Assert.True(v.RulesConfirmed));
-        Assert.All(rig.Db.CurriculumVersions.Where(v => new[] { Ba, Dfin, Hcm, Id }.Contains(v.Department)), v => Assert.False(v.RulesConfirmed));
+        var others = Scope.Select(x => x.Dept).Where(d => d != Im).ToArray();
+        Assert.All(rig.Db.CurriculumVersions.Where(v => others.Contains(v.Department)), v => Assert.False(v.RulesConfirmed));
     }
 
     [Fact]
     public void 建置輸出包含全部規則檔()
     {
         var dir = Path.Combine(AppContext.BaseDirectory, "Data", "Seed");
-        var names = CurriculumRuleFile.FindAll(dir).Select(Path.GetFileName).ToList();
-        Assert.Equal(new[] { "curriculum-ba.json", "curriculum-dfin.json", "curriculum-hcm.json", "curriculum-id.json", "curriculum-im.json" }, names);
+        var names = CurriculumRuleFile.FindAll(dir).Select(Path.GetFileName).Order(StringComparer.Ordinal).ToList();
+        Assert.Equal(12, names.Count);
+        Assert.Equal(new[]
+        {
+            "curriculum-ai.json", "curriculum-ba.json", "curriculum-bme.json", "curriculum-cme.json", "curriculum-csie.json", "curriculum-dfin.json",
+            "curriculum-ee.json", "curriculum-ele.json", "curriculum-hcm.json", "curriculum-id.json", "curriculum-im.json", "curriculum-me.json",
+        }, names);
     }
 
     [Fact]
     public async Task 範圍外的系所學分進度仍是規則未取得()
     {
         var rig = new Rig();
-        var s = rig.Student("資訊工程學系", 114);
+        var s = rig.Student("護理學系", 114);
         var p = await Credits(rig, s);
         Assert.All(p.Categories, c => Assert.Equal(S.RuleMissing, c.State));
         Assert.Empty(await rig.Courses.GetCoursesAsync(s));

@@ -342,7 +342,12 @@ public class SeederTests
         var ba = Version(rig.Db, "工商管理學系", 115);
         var subs = rig.Db.CreditSubRequirements.Where(s => s.CreditRequirement.CurriculumVersionId == ba.Id).ToList();
         var sub = Assert.Single(subs);
-        Assert.Equal(("甲領域", 2m, "dept_elective"), (sub.Domain, sub.MinCredits, rig.Db.CreditRequirements.Single(r => r.Id == sub.CreditRequirementId).Category));
+        // 舊寫法 {domain, minCredits} 轉成 Name＝<領域>至少、Domains＝[領域]、Pick＝1
+        Assert.Equal(("甲領域至少", 1, 2m, "dept_elective"),
+            (sub.Name, sub.Pick, sub.MinCredits, rig.Db.CreditRequirements.Single(r => r.Id == sub.CreditRequirementId).Category));
+        Assert.Equal(["甲領域"], sub.Domains);
+        Assert.Null(sub.MinCourses);
+        Assert.Empty(sub.Caps);
 
         // 修正規則檔後重跑：舊子條件被明確刪除、換成新值，沒有殘留或重複
         rig.WriteRule("curriculum-ba.json", File2(1));
@@ -351,6 +356,122 @@ public class SeederTests
         var after = Assert.Single(rig.Db.CreditSubRequirements.Where(s => s.CreditRequirement.CurriculumVersionId == ba.Id).ToList());
         Assert.Equal(1m, after.MinCredits);
         Assert.Equal(1, rig.Db.CreditSubRequirements.Count());
+    }
+
+    /// <summary>含新寫法限制條件與重複選修的規則檔：系選修 4＝本系 2＋他系 2。</summary>
+    private static CurriculumRuleFile NewStyleFile(Action<CurriculumRuleVersion>? tweak = null) => MiniFile(tweak: v =>
+    {
+        v.Electives =
+        [
+            new() { Name = "合併課", Credits = 2, Domain = "甲領域", ListedTerm = "二上" },
+            new() { Name = "合併課", Credits = 2, Domain = "乙領域", Tags = ["丙標記", "甲領域"] },   // 同名同學分：併入第一筆
+            new() { Name = "單領域課", Credits = 2, Domain = "乙領域", Tags = ["乙領域", "丁標記"] },   // 標記裡與 Domain 相同者排除
+        ];
+        var el = v.CreditRequirements.Single(c => c.Category == "dept_elective");
+        el.SubRequirements =
+        [
+            new() { Name = "甲乙任選一", Domains = ["甲領域", "乙領域"], Pick = 1, MinCredits = 2 },
+            new() { Name = "標記課數", Domains = ["丙標記", "丁標記"], MinCourses = 2, Caps = [new() { Domain = "丁標記", MaxCourses = 1 }] },
+        ];
+        tweak?.Invoke(v);
+    });
+
+    [Fact]
+    public async Task 限制條件新欄位匯入_領域任選與門數條件的名稱領域任選數學分門數上限都存下來()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", NewStyleFile()));
+        await rig.Seeder.SeedAsync();
+
+        Assert.DoesNotContain(rig.Log.Entries, e => e.Level >= LogLevel.Error);
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        var subs = rig.Db.CreditSubRequirements.Where(s => s.CreditRequirement.CurriculumVersionId == ba.Id).OrderBy(s => s.SortOrder).ToList();
+        Assert.Equal(2, subs.Count);
+        var pick = subs[0];
+        Assert.Equal(("甲乙任選一", 1, 2m, 0), (pick.Name, pick.Pick, pick.MinCredits, pick.SortOrder));
+        Assert.Equal(["甲領域", "乙領域"], pick.Domains);
+        Assert.Null(pick.MinCourses);
+        var count = subs[1];
+        Assert.Equal(("標記課數", 1, 2, 1), (count.Name, count.Pick, count.MinCourses, count.SortOrder));
+        Assert.Null(count.MinCredits);
+        var cap = Assert.Single(count.Caps);
+        Assert.Equal(("丁標記", 1), (cap.Domain, cap.MaxCourses));
+    }
+
+    [Fact]
+    public async Task 同版本同名同學分的重複選修合併成一筆_Domain取第一筆_其餘領域與標記併入Tags去重()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", NewStyleFile()));
+        await rig.Seeder.SeedAsync();
+
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        var rules = rig.Db.CourseCreditRules.Include(r => r.Course).Where(r => r.CreditRequirement.CurriculumVersionId == ba.Id && r.CreditRequirement.Category == "dept_elective").ToList();
+        Assert.Equal(2, rules.Count);   // 合併課一筆、單領域課一筆，不會建出兩筆規則
+        var merged = rules.Single(r => r.Course.Name == "合併課");
+        Assert.Equal(("甲領域", "二上"), (merged.Domain, merged.ListedTerm));
+        Assert.Equal(["乙領域", "丙標記"], merged.Tags);                // 第二筆的 domain 與 tags，去重並排除與 Domain 相同的「甲領域」
+        Assert.False(merged.CountsAsOtherDept);
+        var single = rules.Single(r => r.Course.Name == "單領域課");
+        Assert.Equal("乙領域", single.Domain);
+        Assert.Equal(["丁標記"], single.Tags);
+        Assert.Equal(1, rig.Db.Courses.Count(c => c.Name == "合併課"));
+    }
+
+    [Fact]
+    public async Task 同名不同學分的選修_自洽檢查失敗_整份規則檔不匯入()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", NewStyleFile(v => v.Electives.Add(new() { Name = "合併課", Credits = 3, Domain = "甲領域" }))));
+        await rig.Seeder.SeedAsync();
+
+        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "工商管理學系"));
+        Assert.Contains(rig.Log.Entries, e => e.Level == LogLevel.Error && e.Text.Contains("合併課") && e.Text.Contains("學分不同"));
+    }
+
+    [Fact]
+    public async Task 學院共構選修_預設pending建為待確認_otherDept建為列入他系的已確認採計規則()
+    {
+        CurriculumRuleFile File3(string? mode) => MiniFile(tweak: v =>
+        {
+            v.CollegeElectives = [new() { Name = "學院共構課", Credits = 2, ListedTerm = "二下" }];
+            if (mode is not null) v.CollegeElectivesCountAs = mode;
+        });
+        var pendingRig = NewRig(rules: ("curriculum-ba.json", File3(null)));   // 省略＝pending（管院）
+        await pendingRig.Seeder.SeedAsync();
+        var p = pendingRig.Db.CourseCreditRules.Include(r => r.CreditRequirement).Single(r => r.Course.Name == "學院共構課");
+        Assert.Equal(("dept_elective", false, "管院共構選修是否列入本系選修，待系辦確認", false), (p.CreditRequirement.Category, p.RuleConfirmed, p.PendingReason, p.CountsAsOtherDept));
+
+        var otherRig = NewRig(rules: ("curriculum-ba.json", File3(CollegeElectivesModes.OtherDept)));
+        await otherRig.Seeder.SeedAsync();
+        Assert.DoesNotContain(otherRig.Log.Entries, e => e.Level >= LogLevel.Error);
+        var o = otherRig.Db.CourseCreditRules.Include(r => r.CreditRequirement).Single(r => r.Course.Name == "學院共構課");
+        Assert.Equal(("dept_elective", true, null, true, "工學院共構選修", "二下"),
+            (o.CreditRequirement.Category, o.RuleConfirmed, o.PendingReason, o.CountsAsOtherDept, o.Domain, o.ListedTerm));
+    }
+
+    [Fact]
+    public async Task 未核對版本改規則檔後重跑_新欄位一併刪除重建_沒有殘留()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", NewStyleFile(v => v.CollegeElectives = [new() { Name = "學院共構課", Credits = 2 }])));
+        await rig.Seeder.SeedAsync();
+        Assert.Equal(2, rig.Db.CreditSubRequirements.Count());
+
+        // 改回只有單一領域條件、學院共構改為 otherDept、合併課改成單領域
+        rig.WriteRule("curriculum-ba.json", MiniFile(tweak: v =>
+        {
+            v.Electives = [new() { Name = "合併課", Credits = 2, Domain = "丙領域" }];
+            v.CreditRequirements.Single(c => c.Category == "dept_elective").SubRequirements = [new() { Domain = "丙領域", MinCredits = 2 }];
+            v.CollegeElectives = [new() { Name = "學院共構課", Credits = 2 }];
+            v.CollegeElectivesCountAs = CollegeElectivesModes.OtherDept;
+        }));
+        await rig.Seeder.SeedAsync();
+        await rig.Seeder.SeedAsync();
+
+        var sub = Assert.Single(rig.Db.CreditSubRequirements.ToList());
+        Assert.Equal("丙領域至少", sub.Name);
+        Assert.Equal(["丙領域"], sub.Domains);
+        var merged = rig.Db.CourseCreditRules.Single(r => r.Course.Name == "合併課");
+        Assert.Equal("丙領域", merged.Domain);
+        Assert.Empty(merged.Tags);
+        Assert.True(rig.Db.CourseCreditRules.Single(r => r.Course.Name == "學院共構課").CountsAsOtherDept);
     }
 
     [Fact]

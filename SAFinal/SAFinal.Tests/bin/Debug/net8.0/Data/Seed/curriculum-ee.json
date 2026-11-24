@@ -1,0 +1,3240 @@
+{
+  "department": "電機工程學系",
+  "versions": [
+    {
+      "documentYear": 112,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 133,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 60,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修60學分，皆為專業必修(不含體育大一、大二必修0學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 44,
+          "inDeptMinCredits": 38,
+          "otherDeptCap": 6,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "subRequirements": [
+            {
+              "name": "＋選修實驗課",
+              "domains": [
+                "＋實驗課",
+                "實驗課（專題類）"
+              ],
+              "minCourses": 4,
+              "caps": [
+                {
+                  "domain": "實驗課（專題類）",
+                  "maxCourses": 1
+                }
+              ]
+            }
+          ],
+          "notes": "系選修至少38學分；另選修他系課程至多承認6學分(通識課程、體育及全民國防教育軍事訓練選修課程、重修課程及轉學(系)補修課程不予列入)。學生除必修之實驗課外，至少需選修4門以＋標示之實驗課；選修專題研究(1)及專題研究(2)得列入實驗課程1門計算。大學部學生可選修「嵌入式系統設計與實作」並用於抵修電機系學生畢業要求的選修實驗課程；課程名稱標記「*」者為大四與碩士班合開之科目。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "微積分(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "微積分(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通物理學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通物理學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "普通物理學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "普通物理學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "計算機概論",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "邏輯設計",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "計算機程式",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "邏輯設計實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "電機工程概論",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "電路學(1)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "工程數學(微分方程)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "工程數學(線性代數)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "電路學(2)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "電子學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "電子學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "訊號與系統",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "電子學實驗(1)",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "電子學實驗(2)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "電磁學(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "微處理機及實驗",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "實務專題(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "實務專題(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "電子學(3)",
+          "credits": 3,
+          "listedTerm": "三上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "工程概論",
+          "credits": 1,
+          "domain": "共同選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "機率與統計",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "通訊與網路"
+          ],
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料結構",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "硬體描述語言",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "物件導向程式設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "印刷電路板佈局",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "向量分析與複變函數",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "計算機組織",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "晶片設計"
+          ],
+          "listedTerm": "二下"
+        },
+        {
+          "name": "行動裝置程式設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "數值方法",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "離散數學",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "深度學習基礎概論",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "處理器設計與實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "物聯網導論",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電磁學(2)",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "深度學習實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "海外研習",
+          "credits": 1,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "專題研究(1)",
+          "credits": 1,
+          "domain": "共同選修",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題研究(2)",
+          "credits": 1,
+          "domain": "共同選修",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "校外實習",
+          "credits": 4,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "電子電路設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "軟硬體共同設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "實務案例及應用",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "最佳化方法",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "電力與控制"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "微感測器及感測電路設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "APP程式設計",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智慧感測與識別",
+          "credits": 3,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智慧感測器網路技術",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "新世代資通技術與IOT系統實驗",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "嵌入式系統設計與實作",
+          "credits": 4,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "通訊與IOT專題實務",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "資通訊網路基礎技術與應用",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "通訊原理",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "計算機網路",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網路安全概論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位通訊導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位訊號處理導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智慧物聯感測與實作",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課",
+            "電力與控制",
+            "晶片設計",
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "光纖通訊",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "無線網路",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位通訊",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "錯誤控制編碼",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位訊號處理",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "醫學電子"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位訊號處理實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課",
+            "醫學電子"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "隨機過程",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "無線接收機原理與應用",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "下世代通訊系統專論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "通訊系統模擬",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "行動通訊",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "光纖通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "下世代行動通訊應用導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "演算法",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "晶片設計"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "電機機械",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "控制工程",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "電力系統",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電機機械實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "控制工程實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電力電子學",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "微處理機應用及實驗",
+          "credits": 3,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課",
+            "晶片設計",
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "線性系統理論",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "電力電子學實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高等電力電子學",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "電力系統分析",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "配電工程",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位控制",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "FPGA系統設計實驗",
+          "credits": 1,
+          "domain": "晶片設計",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三上"
+        },
+        {
+          "name": "VLSI設計導論",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "數位積體電路設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "類比積體電路設計導論",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "IC設計實驗",
+          "credits": 1,
+          "domain": "晶片設計",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "VLSI系統設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "類比積體電路設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "低功率系統設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "AI晶片設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "醫學資訊概論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "醫學電子導論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電儀表學及實驗",
+          "credits": 3,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫學資訊系統",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位影像處理",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "光電工程概論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "光電實驗",
+          "credits": 1,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生醫光電技術",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "嵌入式系統與實驗",
+          "credits": 3,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "英語口說與報告(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "name": "英語口說與報告(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "documentYear": 113,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 133,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 60,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修60學分，皆為專業必修(不含體育大一、大二必修0學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 44,
+          "inDeptMinCredits": 38,
+          "otherDeptCap": 6,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "subRequirements": [
+            {
+              "name": "＋選修實驗課",
+              "domains": [
+                "＋實驗課",
+                "實驗課（專題類）"
+              ],
+              "minCourses": 4,
+              "caps": [
+                {
+                  "domain": "實驗課（專題類）",
+                  "maxCourses": 1
+                }
+              ]
+            }
+          ],
+          "notes": "系選修至少38學分；另選修他系課程至多承認6學分(通識課程、體育及全民國防教育軍事訓練選修課程、重修課程及轉學(系)補修課程不予列入)。學生除必修之實驗課外，至少需選修4門以＋標示之實驗課；選修專題研究(1)及專題研究(2)得列入實驗課程1門計算。大學部學生可選修「嵌入式系統設計與實作」並用於抵修電機系學生畢業要求的選修實驗課程；課程名稱標記「*」者為大四與碩士班合開之科目。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "微積分(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "微積分(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通物理學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通物理學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "普通物理學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "普通物理學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "計算機概論",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "邏輯設計",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "計算機程式",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "邏輯設計實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "電機工程概論",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "電路學(1)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "工程數學(微分方程)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "工程數學(線性代數)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "電路學(2)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "電子學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "電子學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "訊號與系統",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "電子學實驗(1)",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "電子學實驗(2)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "電磁學(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "微處理機及實驗",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "實務專題(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "實務專題(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "電子學(3)",
+          "credits": 3,
+          "listedTerm": "三上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "工程概論",
+          "credits": 1,
+          "domain": "共同選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "機率與統計",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "通訊與網路"
+          ],
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料結構",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "硬體描述語言",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "物件導向程式設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "印刷電路板佈局",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "向量分析與複變函數",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "計算機組織",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "晶片設計"
+          ],
+          "listedTerm": "二下"
+        },
+        {
+          "name": "行動裝置程式設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "數值方法",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "離散數學",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "深度學習基礎概論",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "處理器設計與實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "物聯網導論",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電磁學(2)",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "深度學習實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "海外研習",
+          "credits": 1,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "專題研究(1)",
+          "credits": 1,
+          "domain": "共同選修",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題研究(2)",
+          "credits": 1,
+          "domain": "共同選修",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "校外實習",
+          "credits": 4,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "電子電路設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "軟硬體共同設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "實務案例及應用",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "最佳化方法",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "電力與控制"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "微感測器及感測電路設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "軟硬體協同之人工智慧晶片設計與系統實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "APP程式設計",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智慧感測與識別",
+          "credits": 3,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智慧感測器網路技術",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "新世代資通技術與IOT系統實驗",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "嵌入式系統設計與實作",
+          "credits": 4,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "通訊與IOT專題實務",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "資通訊網路基礎技術與應用",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "通訊原理",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "計算機網路",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網路安全概論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位通訊導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位訊號處理導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智慧物聯感測與實作",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課",
+            "電力與控制",
+            "晶片設計",
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "光纖通訊",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "無線網路",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位通訊",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "錯誤控制編碼",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位訊號處理",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "醫學電子"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位訊號處理實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課",
+            "醫學電子"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "隨機過程",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "無線接收機原理與應用",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "下世代通訊系統專論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "通訊系統模擬",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "行動通訊",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "光纖通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "下世代行動通訊應用導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "演算法",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "晶片設計"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "電機機械",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "控制工程",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "電力系統",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電機機械實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "控制工程實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電力電子學",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "微處理機應用及實驗",
+          "credits": 3,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課",
+            "晶片設計",
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "線性系統理論",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "電力電子學實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高等電力電子學",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "電力系統分析",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "配電工程",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位控制",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "FPGA系統設計實驗",
+          "credits": 1,
+          "domain": "晶片設計",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三上"
+        },
+        {
+          "name": "VLSI設計導論",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "數位積體電路設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "類比積體電路設計導論",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "IC設計實驗",
+          "credits": 1,
+          "domain": "晶片設計",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "VLSI系統設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "類比積體電路設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "低功率系統設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "AI晶片設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "記憶體內運算晶片設計與實作",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "記憶體晶片電路設計與實驗",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "醫學資訊概論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "醫學電子導論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電儀表學及實驗",
+          "credits": 3,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫學資訊系統",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位影像處理",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "光電工程概論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "光電實驗",
+          "credits": 1,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生醫光電技術",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "嵌入式系統與實驗",
+          "credits": 3,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "英語口說與報告(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "name": "英語口說與報告(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "documentYear": 114,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 129,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 60,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修60學分，皆為專業必修(不含體育大一、大二必修0學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 44,
+          "inDeptMinCredits": 38,
+          "otherDeptCap": 6,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "subRequirements": [
+            {
+              "name": "＋選修實驗課",
+              "domains": [
+                "＋實驗課",
+                "實驗課（專題類）"
+              ],
+              "minCourses": 4,
+              "caps": [
+                {
+                  "domain": "實驗課（專題類）",
+                  "maxCourses": 1
+                }
+              ]
+            }
+          ],
+          "notes": "系選修至少38學分；另選修他系課程至多承認6學分(通識課程、體育及全民國防教育軍事訓練選修課程、重修課程及轉學(系)補修課程不予列入)。學生除必修之實驗課外，至少需選修4門以＋標示之實驗課；選修專題研究(1)、專題研究(2)及「嵌入式系統設計與實作」得列入實驗課程1門計算。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "微積分(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "微積分(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通物理學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通物理學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "普通物理學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "普通物理學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "計算機概論",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "邏輯設計",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "計算機程式",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "邏輯設計實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "電機工程概論",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "電路學(1)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "工程數學(微分方程)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "工程數學(線性代數)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "電路學(2)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "電子學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "電子學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "訊號與系統",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "電子學實驗(1)",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "電子學實驗(2)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "電磁學(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "微處理機及實驗",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "實務專題(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "實務專題(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "電子學(3)",
+          "credits": 3,
+          "listedTerm": "三上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "工程概論",
+          "credits": 1,
+          "domain": "共同選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "機率與統計",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "通訊與網路"
+          ],
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料結構",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "硬體描述語言",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "物件導向程式設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "印刷電路板佈局",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "向量分析與複變函數",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "計算機組織",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "晶片設計"
+          ],
+          "listedTerm": "二下"
+        },
+        {
+          "name": "行動裝置程式設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "數值方法",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "離散數學",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "深度學習基礎概論",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "處理器設計與實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "物聯網導論",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電磁學(2)",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "深度學習實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "海外研習",
+          "credits": 1,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "專題研究(1)",
+          "credits": 1,
+          "domain": "共同選修",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題研究(2)",
+          "credits": 1,
+          "domain": "共同選修",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "校外實習",
+          "credits": 4,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "電子電路設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "軟硬體共同設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "先進半導體設備",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "實務案例及應用",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "最佳化方法",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "電力與控制"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "微感測器及感測電路設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "軟硬體協同之人工智慧晶片設計與系統實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "APP程式設計",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智慧感測與識別",
+          "credits": 3,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智慧感測器網路技術",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "新世代資通技術與IOT系統實驗",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "嵌入式系統設計與實作",
+          "credits": 4,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "通訊與IOT專題實務",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "資通訊網路基礎技術與應用",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "通訊原理",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "計算機網路",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網路安全概論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位通訊導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位訊號處理導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智慧物聯感測與實作",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課",
+            "電力與控制",
+            "晶片設計",
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "光纖通訊",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "無線網路",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位通訊",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "錯誤控制編碼",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位訊號處理",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "醫學電子"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位訊號處理實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課",
+            "醫學電子"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "隨機過程",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "無線接收機原理與應用",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "下世代通訊系統專論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "通訊系統模擬",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "行動通訊",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "光纖通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "下世代行動通訊應用導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "演算法",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "晶片設計"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "電機機械",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "控制工程",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "電力系統",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電機機械實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "控制工程實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電力電子學",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "微處理機應用及實驗",
+          "credits": 3,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課",
+            "晶片設計",
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "線性系統理論",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "電力電子學實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高等電力電子學",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "電力系統分析",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "配電工程",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位控制",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "高等電力電子系統與實作",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "FPGA系統設計實驗",
+          "credits": 1,
+          "domain": "晶片設計",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三上"
+        },
+        {
+          "name": "VLSI設計導論",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "數位積體電路設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "類比積體電路設計導論",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "IC設計實驗",
+          "credits": 1,
+          "domain": "晶片設計",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "VLSI系統設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "類比積體電路設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "低功率系統設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "AI晶片設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "記憶體內運算晶片設計與實作",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "數位晶片設計自動合成與佈局繞線",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "記憶體晶片電路設計與實驗",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "醫學資訊概論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "醫學電子導論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電儀表學及實驗",
+          "credits": 3,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫學資訊系統",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位影像處理",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "光電工程概論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "光電實驗",
+          "credits": 1,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生醫光電技術",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "嵌入式系統與實驗",
+          "credits": 3,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "英語口說與報告(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "name": "英語口說與報告(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "documentYear": 115,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": "科目表寫畢業學分最低 133 學分，但必修 60、選修 44、通識 25 合計為 129；114 版相同的各類學分寫的是 129，疑為筆誤，待系辦確認",
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 133,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 60,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修60學分，皆為專業必修(不含體育大一、大二必修0學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 44,
+          "inDeptMinCredits": 38,
+          "otherDeptCap": 6,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "subRequirements": [
+            {
+              "name": "＋選修實驗課",
+              "domains": [
+                "＋實驗課",
+                "實驗課（專題類）"
+              ],
+              "minCourses": 4,
+              "caps": [
+                {
+                  "domain": "實驗課（專題類）",
+                  "maxCourses": 1
+                }
+              ]
+            }
+          ],
+          "notes": "系選修至少38學分；另選修他系課程至多承認6學分(通識課程、體育及全民國防教育軍事訓練選修課程、重修課程及轉學(系)補修課程不予列入)。學生除必修之實驗課外，至少需選修4門以＋標示之實驗課；選修專題研究(1)、專題研究(2)及「嵌入式系統設計與實作」得列入實驗課程1門計算。本系碩士班開設課程可認列為學士班選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "微積分(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "微積分(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通物理學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通物理學(2)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "普通物理學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "普通物理學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "計算機概論",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "邏輯設計",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "計算機程式",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "邏輯設計實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "電機工程概論",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "電路學(1)",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "工程數學(微分方程)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "工程數學(線性代數)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "電路學(2)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "電子學(1)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "電子學(2)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "訊號與系統",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "電子學實驗(1)",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "電子學實驗(2)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "電磁學(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "微處理機及實驗",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "實務專題(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "實務專題(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "電子學(3)",
+          "credits": 3,
+          "listedTerm": "三上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "工程概論",
+          "credits": 1,
+          "domain": "共同選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "機率與統計",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "通訊與網路"
+          ],
+          "listedTerm": "二上"
+        },
+        {
+          "name": "資料結構",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "硬體描述語言",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "物件導向程式設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "印刷電路板佈局",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "向量分析與複變函數",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "計算機組織",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "晶片設計"
+          ],
+          "listedTerm": "二下"
+        },
+        {
+          "name": "行動裝置程式設計",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "數值方法",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "離散數學",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "深度學習基礎概論",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "處理器設計與實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "物聯網導論",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電磁學(2)",
+          "credits": 3,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "深度學習實作",
+          "credits": 3,
+          "domain": "共同選修",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "海外研習",
+          "credits": 1,
+          "domain": "共同選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "專題研究(1)",
+          "credits": 1,
+          "domain": "共同選修",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題研究(2)",
+          "credits": 1,
+          "domain": "共同選修",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "校外實習",
+          "credits": 4,
+          "domain": "共同選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "企業實習",
+          "credits": 6,
+          "domain": "共同選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "APP程式設計",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智慧感測與識別",
+          "credits": 3,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "智慧感測器網路技術",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "二暑"
+        },
+        {
+          "name": "新世代資通技術與IOT系統實驗",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "嵌入式系統設計與實作",
+          "credits": 3,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "tags": [
+            "實驗課（專題類）"
+          ],
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "通訊與IOT專題實務",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "資通訊網路基礎技術與應用",
+          "credits": 2,
+          "domain": "智慧通訊與IoT系統應用技術學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "通訊原理",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "計算機網路",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網路安全概論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位通訊導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位訊號處理導論",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "智慧物聯感測與實作",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課",
+            "電力與控制",
+            "晶片設計",
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "數位通訊實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位訊號處理實驗",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課",
+            "醫學電子"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "無線接收機原理與應用",
+          "credits": 3,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "通訊系統模擬",
+          "credits": 1,
+          "domain": "通訊與網路",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四下"
+        },
+        {
+          "name": "電機機械",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "控制工程",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "電力系統",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電機機械實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "控制工程實驗",
+          "credits": 1,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電力電子學",
+          "credits": 3,
+          "domain": "電力與控制",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "微處理機應用及實驗",
+          "credits": 3,
+          "domain": "電力與控制",
+          "tags": [
+            "＋實驗課",
+            "晶片設計",
+            "醫學電子"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "FPGA系統設計實驗",
+          "credits": 1,
+          "domain": "晶片設計",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三上"
+        },
+        {
+          "name": "VLSI設計導論",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "數位積體電路設計",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "類比積體電路設計導論",
+          "credits": 3,
+          "domain": "晶片設計",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "IC設計實驗",
+          "credits": 1,
+          "domain": "晶片設計",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "三下"
+        },
+        {
+          "name": "醫學資訊概論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "醫學電子導論",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "電儀表學及實驗",
+          "credits": 3,
+          "domain": "醫學電子",
+          "tags": [
+            "＋實驗課"
+          ],
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫學資訊系統",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "數位訊號處理",
+          "credits": 3,
+          "domain": "醫學電子",
+          "listedTerm": "四上"
+        }
+      ],
+      "collegeElectives": [
+        {
+          "name": "英語口說與報告(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "name": "英語口說與報告(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "substitutions": []
+    }
+  ]
+}

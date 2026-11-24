@@ -129,6 +129,12 @@ public class LocalizationTests
             if (e.TryGetProperty(p, out var x) && x.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(x.GetString()))
                 texts.Add(x.GetString()!);
         }
+        void AddList(JsonElement e, string p)
+        {
+            if (e.TryGetProperty(p, out var x) && x.ValueKind == JsonValueKind.Array)
+                foreach (var t in x.EnumerateArray())
+                    if (t.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(t.GetString())) texts.Add(t.GetString()!);
+        }
         foreach (var path in files)
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(path));
@@ -136,16 +142,29 @@ public class LocalizationTests
             {
                 // consistencyException 會成為類別的待確認原因，也是顯示給學生的文字
                 Add(v, "consistencyException");
-                foreach (var c in v.GetProperty("creditRequirements").EnumerateArray()) { Add(c, "name"); Add(c, "notes"); Add(c, "pendingReason"); }
+                foreach (var c in v.GetProperty("creditRequirements").EnumerateArray())
+                {
+                    Add(c, "name"); Add(c, "notes"); Add(c, "pendingReason");
+                    // 選修限制條件的名稱、領域與計入上限的標記，會出現在條件明細與備註裡
+                    if (c.TryGetProperty("subRequirements", out var srs))
+                        foreach (var sr in srs.EnumerateArray())
+                        {
+                            Add(sr, "name"); Add(sr, "domain");
+                            AddList(sr, "domains");
+                            if (sr.TryGetProperty("caps", out var caps))
+                                foreach (var cap in caps.EnumerateArray()) Add(cap, "domain");
+                        }
+                }
                 foreach (var r in v.GetProperty("requiredCourses").EnumerateArray()) Add(r, "listedTerm");
                 foreach (var key in new[] { "electives", "collegeElectives" })
-                    foreach (var e in v.GetProperty(key).EnumerateArray()) { Add(e, "domain"); Add(e, "listedTerm"); Add(e, "pendingReason"); }
+                    foreach (var e in v.GetProperty(key).EnumerateArray()) { Add(e, "domain"); AddList(e, "tags"); Add(e, "listedTerm"); Add(e, "pendingReason"); }
                 if (v.TryGetProperty("substitutions", out var subs))
                     foreach (var s in subs.EnumerateArray()) Add(s, "basis");
             }
         }
         // DbSeeder 寫死的待確認原因
         texts.Add("管院共構選修是否列入本系選修，待系辦確認");
+        texts.Add("工學院共構選修");   // collegeElectivesCountAs＝otherDept 時採計規則的領域
 
         Assert.NotEmpty(texts);
         var missing = texts.Where(t => !DataLabelsEn.Table.ContainsKey(t.Trim())).ToList();

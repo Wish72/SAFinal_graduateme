@@ -99,9 +99,17 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 
 - 版本層新欄位：`rulesConfirmed`（預設 `false`）、`reviewedBy`、`reviewedOn`、`consistencyException`、`substitutions[]`。
 - `electives[]` 可選 `ruleConfirmed`（預設 `true`）與 `pendingReason`：`false` 時該課的 `CourseCreditRule` 為待確認並顯示原因。
-- `creditRequirements[].subRequirements`（可選，目前只允許放在 `dept_elective`）：`[{ "domain": "系管理四選二", "minCredits": 6 }]`，表示「該選修領域（對應 `electives[].domain`）的已確認學分至少 6 學分」，匯入為 `CreditSubRequirement`（欄位 `Id`、`CreditRequirementId`〔隨學分要求刪除〕、`Domain`、`MinCredits`、`SortOrder`，同一學分要求內領域唯一；migration `AddCreditSubRequirement`）。醫管四個版本使用它，由系統自動檢核，原文仍留在 `notes`。
-- `electives` → `CourseCreditRule` 掛在 `dept_elective`（本系選修）。
-- `collegeElectives`（管院共構區塊的選修）→ 掛在 `dept_elective`，但 `RuleConfirmed=false`、`PendingReason="管院共構選修是否列入本系選修，待系辦確認"`（BR-03②）。科目表明定可列入系選修者（例如工商、數金的平台策略）改列 `electives`。
+- `electives[]` 可選 `tags`（字串清單）：第二個以後的領域或標記。課程的**標記集合**＝`{domain} ∪ tags`，`domain` 仍是新增課程清單的分組名稱；一門課在 PDF 上出現在兩個領域區塊時只列一筆，第二個領域放進 `tags`，需要計入「實驗課」這類標記時也放 `tags`。種子程式遇到同版本**同名同學分**的重複 `electives` 時合併成一筆（`domain` 取第一筆，其餘筆的 `domain` 與所有 `tags` 併入 `Tags`，去重並排除與 `Domain` 相同者）；同名但學分不同，自洽檢查報錯。
+- `creditRequirements[].subRequirements`（選修限制條件，可選，目前只允許放在 `dept_elective`）匯入為 `CreditSubRequirement`，有三種寫法：
+  - **單一領域至少 X 學分**（舊寫法，照常可用）：`{ "domain": "系管理四選二", "minCredits": 6 }`。匯入時視為 `Name="系管理四選二至少"`、`Domains=["系管理四選二"]`、`Pick=1`。
+  - **領域任選**：`{ "name": "四大領域任選二", "domains": ["資訊系統設計", "資訊應用技術", "計算機網路技術", "人工智慧"], "pick": 2, "minCredits": 12 }`，表示至少 `pick` 個領域（`domains` 中的領域或標記）各達 `minCredits` 學分。`pick` 預設 1；多領域條件必須寫 `name`。
+  - **門數條件**：`{ "name": "＋選修實驗課", "domains": ["＋實驗課", "實驗課（專題類）"], "minCourses": 4, "caps": [{ "domain": "實驗課（專題類）", "maxCourses": 1 }] }`，表示池中標記的課程至少 `minCourses` 門，`caps` 限制某標記最多計入幾門。有 `minCourses` 的就是門數條件；一項條件同時有 `minCredits` 與 `minCourses` 時，學分與門數各出一項。
+  - `CreditSubRequirement` 欄位：`Id`、`CreditRequirementId`（隨學分要求刪除）、`Name`（nvarchar 60，同一學分要求內唯一）、`Domains`（字串清單，EF Core 8 基本型別集合，SQL Server 存成 JSON 字串）、`Pick`（預設 1）、`MinCredits?`、`MinCourses?`、`Caps`（`[{Domain, MaxCourses}]`，擁有型別，`ToJson()`）、`SortOrder`。migration `AddCreditSubRequirement` 建表、`ExtendSubRequirements` 擴充（見下）。醫管四個版本使用單一領域寫法，原文仍留在 `notes`。
+- `electives` → `CourseCreditRule` 掛在 `dept_elective`（本系選修）；`CourseCreditRule` 欄位 `Domain`、`Tags`（字串清單，預設空）、`CountsAsOtherDept`（bool，預設 false）、`ListedTerm`、`RuleConfirmed`、`PendingReason`。
+- `collegeElectivesCountAs`（版本層，字串，預設 `"pending"`）決定 `collegeElectives`（學院共構區塊的選修）怎麼建：
+  - `pending`（預設，管院）→ 掛在 `dept_elective`，但 `RuleConfirmed=false`、`PendingReason="管院共構選修是否列入本系選修，待系辦確認"`（BR-03②）。科目表明定可列入系選修者（例如工商、數金的平台策略）改列 `electives`。
+  - `otherDept`（工學院科目表寫明列入他系選修）→ 掛在 `dept_elective`，已確認（`RuleConfirmed=true`）、`CountsAsOtherDept=true`、`Domain="工學院共構選修"`。計算時以他系選修處理，與學生自填的他系課共用同一個承認上限（見 3.3 步驟 3、4）；新增課程清單照樣列出，分組名稱是「工學院共構選修」。
+- **migration `ExtendSubRequirements`**（排在 `AddCreditSubRequirement` 之後，只動 `CreditSubRequirements` 與 `CourseCreditRules`）：先新增 `Name`、`Domains`、`Pick`（預設 1）、`MinCourses`、`Caps`、`CourseCreditRules.Tags`／`CountsAsOtherDept`，`MinCredits` 改可為 null；再用 SQL 把既有資料轉成 `Name=Domain+N'至少'`、`Domains=["Domain"]`、`Pick=1`，才刪除 `Domain` 欄與舊唯一索引、建立 `(CreditRequirementId, Name)` 唯一索引。`Down` 反向（領域任選與門數條件無法轉回舊結構，會先刪除）。
 - 通識（資管）：112、113 `minCredits=28`（29 抵免 1 後）；114、115 `minCredits=24`（科目表標 25，含管院共構抵免之人工智慧概論 1 學分；該 1 學分已算在管院共構必修，扣除後 12＋49＋43＋24＝128）。四個版本都是 `ruleConfirmed=true`。**114、115 的 24 是依畢業總學分推算，不是通識中心的明文，須向系辦或通識中心確認**（`notes` 已註明）。
 - 各版本不再有 `thresholds`：體育、深耕學園、英文畢業門檻是全校規定，改由 `common-rules.json` 提供，依入學學年度（不是科目表版本）套用。
 
@@ -114,7 +122,7 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 5. `RulesConfirmed` 依 2.1 的核對欄位決定。
 6. `Course` 以（課名, 學分）共用、不刪除，學生修課紀錄（指向 `CourseId`）不受影響。
 
-**自洽檢查**（`CurriculumRuleValidator.Validate`，純函式，匯入與單元測試共用；`Data/Seed` 下每個規則檔的每個版本都要通過）：非 `total` 各類 `minCredits` 合計＝`total`；`dept_elective` 同時有 `inDeptMinCredits` 與 `otherDeptCap` 時 `minCredits`＝兩者相加；每個有 `requiredCourses` 的必修類別（`college_required`、`dept_required`）學分合計＝該類 `minCredits`（替代課不在 `requiredCourses`，擇一只算一門）；必修 `code` 不重複；`substitutions.requiredCode` 都存在；類別代號都是已知值；領域子條件只能放在 `dept_elective`、其 `domain` 必須出現在同版本 `electives` 的 `domain`、該領域課程學分合計 ≥ `minCredits`（否則永遠達不到）、`minCredits` ≤ `inDeptMinCredits`（有設時）。原始文件本身數字對不起來時，在版本填 `consistencyException` 說明：上述三項**數字**檢查降為警告（編號重複、替代指向不存在、類別代號不合法、領域子條件的錯誤仍是錯誤），種子程式把對不起來的類別設為 `ruleConfirmed=false`、`pendingReason`＝該說明。
+**自洽檢查**（`CurriculumRuleValidator.Validate`，純函式，匯入與單元測試共用；`Data/Seed` 下每個規則檔的每個版本都要通過）：非 `total` 各類 `minCredits` 合計＝`total`；`dept_elective` 同時有 `inDeptMinCredits` 與 `otherDeptCap` 時 `minCredits`＝兩者相加；每個有 `requiredCourses` 的必修類別（`college_required`、`dept_required`）學分合計＝該類 `minCredits`（替代課不在 `requiredCourses`，擇一只算一門）；必修 `code` 不重複；`substitutions.requiredCode` 都存在；類別代號都是已知值；`collegeElectivesCountAs` 只能是 `pending` 或 `otherDept`；選修限制條件只能放在 `dept_elective`。限制條件逐項檢查：名稱不重複（單一領域省略 `name` 時為「<領域>至少」，多領域必須寫 `name`）；引用的領域或標記必須出現在同版本 `electives` 的 `domain`／`tags`；`minCredits` 與 `minCourses` 至少一項；`pick` ≥ 1 且 ≤ 領域數；領域任選要在選修清單內至少有 `pick` 個領域的課程學分合計 ≥ `minCredits`（否則永遠達不到），且 `pick × minCredits` ≤ `inDeptMinCredits`（有設時）；門數條件的 `caps` 標記必須在 `domains` 中，且扣除計入上限後清單內可計入的課程門數 ≥ `minCourses`（否則條件在選修清單內無法達成）。選修清單中同名不同學分報錯，同名同學分的重複只警告並合併標記。原始文件本身數字對不起來時，在版本填 `consistencyException` 說明：上述三項**數字**檢查降為警告（編號重複、替代指向不存在、類別代號不合法、選修限制條件的錯誤仍是錯誤），種子程式把對不起來的類別設為 `ruleConfirmed=false`、`pendingReason`＝該說明。
 
 **科目表替代規則**（`substitutions[]` → `CourseSubstitutionRule`，`SourceBasis`＝`basis`）：
 
@@ -124,7 +132,7 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 
 **子條件分兩種**
 
-- 限制型（不滿足就不能畢業）：能寫成「某選修領域至少 X 學分」的（例如醫管「系選修含系管理四選二課程至少 6 學分」）建為 `subRequirements`，由系統自動檢核；寫不成這種形式的，該類別 `ruleConfirmed=false`，`pendingReason` 寫明條件與「系統未檢核」，類別待確認，已確認學分照算（見 3.3 步驟 3）。
+- 限制型（不滿足就不能畢業）：能寫成「某領域至少 X 學分」「指定領域中至少 K 個各達 X 學分」「指定標記的課程至少 N 門（可限制某標記最多計入幾門）」三種形式之一的（例如醫管「系選修含系管理四選二課程至少 6 學分」）建為 `subRequirements`，由系統自動檢核；寫不成這些形式的（例如依學生分組而不同的條件），該類別 `ruleConfirmed=false`，`pendingReason` 寫明條件與「系統未檢核」，類別待確認，已確認學分照算（見 3.3 步驟 3）。
 - 放寬型（多一種認列方式，例如碩士班課程得認列系選修）：只寫進 `notes`，狀態不變。
 
 ## 3. 業務邏輯
@@ -165,9 +173,13 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 
 1. 依狀態分流：`Passed` → 候選；`InProgress` → 只計入「修習中學分」；`Failed` → 不採計（原因：未通過）；`Unconfirmed` → 待確認（原因：修課狀態尚未確認）。
 2. 去重：同一門課有多筆 `Passed`，學期最早的一筆列入候選，其餘列入待確認（原因：重修採計規則待註冊組確認），不加學分。
-3. 分類：課程在版本內有 `CourseCreditRule` 或必修要求 → 該類別；課程本身的 `CourseCreditRule.RuleConfirmed=false` → 該課待確認並附 `PendingReason`（只看課程自己的規則；類別規則未確認只影響類別狀態，屬於該類別、課程規則已確認的學分照常計入已確認學分）。不在規則內 → 看 `DeclaredCategory`：`OtherDept` → 他系選修；`PhysicalEd`／`Military` → 不採計畢業學分（列入 `uncategorized.notCounted`，原因「體育／全民國防不計入畢業學分」）；改版前留下的 `GeneralEd`／`Other`（舊類別）→ 同樣列入 `uncategorized.notCounted`，原因「舊類別紀錄，不計入畢業學分」；未宣告 → 待確認（原因：未分類）。課程被分到版本沒有列出的類別（資料不一致）→ 列入未分類的待確認（原因：課程的類別不在適用科目表的類別內），不另建類別。**修課紀錄不產生通識學分**：通識學分只來自全校共同頁的紀錄（見 3.5）。
-4. 系選修 = 本系選修學分 + min(他系選修學分, `OtherDeptCap`)。子項「本系選修至少」「他系選修承認（已承認／上限）」各自回報。系選修若有領域子條件（`CreditSubRequirement`），每個子條件另成一項（`key`＝`domain:<領域>`），已確認學分只計入該領域中**本系、已通過、課程採計規則已確認**的課程（他系課程、修習中、待確認的學分都不算，BR-03）。超過上限的他系課列入 notCounted（原因：超過他系承認上限）。
-5. 各類別 `missing = max(0, required − confirmed)`；`state`：類別規則未確認 → `pending`；`confirmed ≥ required` 且本系選修達下限、所有領域子條件達成、沒有影響判定的待確認項 → `done`；否則 `not_done`。子條件未達時 `notes` 加「<領域>尚缺 X 學分」（英文 `<Domain> is short by X credits`）。
+3. 分類：課程在版本內有 `CourseCreditRule` 或必修要求 → 該類別；課程本身的 `CourseCreditRule.RuleConfirmed=false` → 該課待確認並附 `PendingReason`（只看課程自己的規則；類別規則未確認只影響類別狀態，屬於該類別、課程規則已確認的學分照常計入已確認學分）。`CourseCreditRule.CountsAsOtherDept=true` 的課（`collegeElectivesCountAs=otherDept` 的學院共構選修）→ 以他系選修處理（與下方學生宣告 `OtherDept` 的課相同，進他系承認上限）。不在規則內 → 看 `DeclaredCategory`：`OtherDept` → 他系選修；`PhysicalEd`／`Military` → 不採計畢業學分（列入 `uncategorized.notCounted`，原因「體育／全民國防不計入畢業學分」）；改版前留下的 `GeneralEd`／`Other`（舊類別）→ 同樣列入 `uncategorized.notCounted`，原因「舊類別紀錄，不計入畢業學分」；未宣告 → 待確認（原因：未分類）。課程被分到版本沒有列出的類別（資料不一致）→ 列入未分類的待確認（原因：課程的類別不在適用科目表的類別內），不另建類別。**修課紀錄不產生通識學分**：通識學分只來自全校共同頁的紀錄（見 3.5）。
+4. 系選修 = 本系選修學分 + min(他系選修學分, `OtherDeptCap`)。子項「本系選修至少」「他系選修承認（已承認／上限）」各自回報。他系選修學分包含學生宣告為他系的課與 `CountsAsOtherDept` 的學院共構選修，兩者依學期由早到晚共用同一個上限（例如上限 3：學院共構 2 學分＋他系 3 學分 → 承認 3，超過的 2 學分不採計）。超過上限的他系課列入 notCounted（原因：超過他系承認上限）。系選修若有選修限制條件（`CreditSubRequirement`），每個條件另成一項，判定規則如下（`SubRequirementEvaluator`）：
+   - **候選課程**：已通過且去重保留的那一筆、歸在 `dept_elective`、課程採計規則已確認、非他系（非 `CountsAsOtherDept`）的課；他系課程、修習中、待確認的學分都不算（BR-03）。每門課的標記集合＝`{Domain} ∪ Tags`。
+   - **單一領域至少 X 學分**（`Domains` 只有一個、`Pick=1`、有 `MinCredits`）：已確認學分＝標記含該領域的候選課程學分合計；`key`＝`domain:<領域>`，`name`＝「<領域>至少」，`required`／`confirmed` 是學分。
+   - **領域任選**（有 `MinCredits`，`Domains` 多個或 `Pick`>1）：只屬於池中一個領域的課固定計入該領域；同時屬於池中多個領域的課**只算進其中一個領域**，系統枚舉所有分配方式，目標依序是達標（≥ `MinCredits`）領域數最多、其次各領域 `min(已得學分, MinCredits)` 的總和最大。組合數超過 4096 改用貪婪法（學分大的課先放，逐門放進目前尚未達標且缺最多的領域），結果可能少算、不會多算。`key`＝`pick:<名稱>`，`required`＝`Pick`，`confirmed`＝達標領域數（最多顯示到 `Pick`）。條件的 `note` 列出各領域已確認學分，未達時加「還需 n 個領域達 X 學分；最接近：<領域> Y 學分，尚缺 Z 學分」。
+   - **門數條件**（有 `MinCourses`）：計算池中有標記的候選課程門數；一門課同時有受上限與不受上限標記時優先算進不受上限的；受上限標記最多計入 `MaxCourses` 門（依學期由早到晚）。`key`＝`count:<名稱>`，`required`＝`MinCourses`，`confirmed`＝計入的門數。未達時 `note` 寫「尚需 n 門」，有計入上限時加註「<標記>最多計入 m 門」。
+5. 各類別 `missing = max(0, required − confirmed)`；`state`：類別規則未確認 → `pending`；`confirmed ≥ required` 且本系選修達下限、所有選修限制條件達成、沒有影響判定的待確認項 → `done`；否則 `not_done`。限制條件的 `state` 沿用 `SubState`：版本未核對或類別規則未確認時為 `pending`，否則依是否達成為 `done`／`not_done`。每個未達的條件在類別 `notes` 加一行：單一領域為「<領域>尚缺 X 學分」（英文 `<Domain> is short by X credits`）；領域任選與門數條件為「<名稱>未達：<缺口說明>」（英文 `<Name> not met: …`，例如 `needs 1 more domain(s) with at least 12 credits`、`needs 1 more course(s)`）。
 6. 總學分 = 列出的各類別（學院共構必修〔有定義時〕、系必修、系選修、通識）的已確認學分直接相加（每筆修課或通識紀錄只會落在一類，不會重複）。學分全程 `decimal`，不四捨五入。
 7. 通識類別（`general_ed`）：已確認學分、修習中、待確認取自通識計算結果（3.5）；`state` 在版本規則判定之後再看：科目表通識要求（扣除抵免後）與通識架構各子項要求合計不相等 → `pending`，notes 註明「科目表 X 學分與通識課程架構 Y 學分不一致，待通識中心確認」（已確認學分照算）；否則已確認 ≥ 要求且**四個子項全部完成**才是 `done`，未完成時 notes 逐項列出未完成子項的缺口（例如「多元：還需要 1 個領域」）。`subItems[]` 逐項列出子項進度。
 
@@ -436,7 +448,7 @@ key 不在 `english_a`／`english_b`／`english_rw`／`pe_1`～`pe_4`／`shengen
 - `general_ed` 的 `subItems[]`：`{ key, name, required, confirmed, inProgress, pending, state, notes[] }`，`key` 為 `holistic`（只有 114 以後入學）、`english`、`core`、`diverse`；`required` 已扣除該學院的抵免學分，各子項 `confirmed` 加總＝類別的 `confirmed`（每個子項最多採計到 `required`）；通識的 `counted`／`notCounted`／`pendingItems` 為空（通識紀錄不是修課紀錄）。其他類別的 `subItems` 為 `[]`。
 - 類別的 `state` 優先順序：`rule_missing`（只有必修資料的版本的選修與通識、或版本沒有該類別的學分要求；`required`、`missing` 為 `null`，不輸出「0／○○」）→ `pending`（版本 `RulesConfirmed=false`，notes 含「規則尚未核對」；或類別規則未確認，notes 帶 `pendingReason`）→ `done`／`not_done`。`pending` 時已確認學分照算，`required`、`missing` 仍輸出。
 - `done` 的條件：已確認 ≥ 要求，且（系選修）本系選修 ≥ `inDeptMinCredits`。未達標但有待確認學分時仍是 `not_done`，notes 會註明「另有 X 學分待確認」。
-- `sub`：`in_dept` 為本系選修至少；`other_dept` 的 `required` 是承認上限（不是必修要求），`state` 只表示是否已用滿，沒用滿不代表缺學分。類別是 `pending`／`rule_missing` 時 sub 沿用同一個狀態。領域學分子條件的 `key` 為 `domain:<領域>`（例如 `domain:系管理四選二`），`name` 為「<領域>至少」（英文為領域英文對照加 `(minimum)`），`required` 是最低學分，`confirmed` 是該領域已確認學分，`state` 依既有規則（達成 `done`、未達 `not_done`）。
+- `sub`：`in_dept` 為本系選修至少；`other_dept` 的 `required` 是承認上限（不是必修要求），`state` 只表示是否已用滿，沒用滿不代表缺學分。類別是 `pending`／`rule_missing` 時 sub 沿用同一個狀態。選修限制條件各成一項，`key` 前綴表示種類：`domain:<領域>`（單一領域至少 X 學分，例如 `domain:系管理四選二`，`name` 為「<領域>至少」，英文為領域英文對照加 `(minimum)`，`required` 是最低學分，`confirmed` 是該領域已確認學分）；`pick:<名稱>`（領域任選，例如 `pick:四大領域任選二`，`required` 是要達標的領域數 `Pick`，`confirmed` 是目前達標的領域數，`note` 列出各領域已確認學分與缺口）；`count:<名稱>`（門數條件，例如 `count:＋選修實驗課`，`required` 是最低門數，`confirmed` 是計入的門數，受上限標記已依上限折算，`note` 在未達時寫「尚需 n 門」）。這三種的 `required`／`confirmed` 單位依 key 不同（學分、領域數、門數），前端不帶單位顯示，單位寫在 `name`／`note`；`state` 依既有規則（達成 `done`、未達 `not_done`）。
 - 學分項目 `{enrollmentId, courseName, courseNameEn, credits, term, reason, note}`（`counted`、`notCounted`、`pendingItems`、`uncategorized` 都是這個形狀；`required[]` 也有 `courseNameEn`）的 `reason`（不採計／待確認的原因）與 `note` 沒有內容時為 `null`。一門他系課跨過承認上限時，只承認到上限：`counted` 一筆（`credits`＝承認的學分、`note`＝「本課 4 學分，僅承認 3 學分」），超過的部分另列 `notCounted` 一筆。
 - 修課依學期由早到晚處理（`113-1` < `113-2` < `113-S` < `114-1`）。同課多筆 `Passed`：最早一筆採計，其餘待確認（「重修採計規則待註冊組確認」）。`InProgress` 只進 `inProgress`，不列入任何清單；`Failed` 列入所屬類別的 `notCounted`（「未通過」）。
 - 體育、全民國防（宣告類別）一律列入 `uncategorized.notCounted`（「體育／全民國防不計入畢業學分」）；宣告「其他」或沒有宣告且不在科目表內的，列入 `uncategorized.pendingItems`。

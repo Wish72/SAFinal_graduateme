@@ -204,6 +204,182 @@ public class CurriculumRuleValidatorTests
         Assert.Empty(CurriculumRuleValidator.Validate(v).Warnings);
     }
 
+    #region 選修限制條件（領域任選、門數條件、標記）
+
+    /// <summary>
+    /// 工學院式版本：系選修 33＝本系 30＋他系 3；領域「甲」「乙」各 12 學分、「丙」9 學分（「資料庫」屬甲並標乙）；
+    /// 「＋實驗課」3 門、「實驗課（專題類）」2 門。總 44＝3＋5＋33＋3。
+    /// </summary>
+    private static CurriculumRuleVersion Eng()
+    {
+        var v = Good();
+        v.CreditRequirements.Single(c => c.Category == "total").MinCredits = 44;
+        var el = v.CreditRequirements.Single(c => c.Category == "dept_elective");
+        (el.MinCredits, el.InDeptMinCredits, el.OtherDeptCap) = (33, 30, 3);
+        v.Electives =
+        [
+            .. Enumerable.Range(1, 3).Select(i => new RuleElective { Name = $"甲{i}", Credits = 3, Domain = "甲" }),
+            new() { Name = "資料庫", Credits = 3, Domain = "甲", Tags = ["乙"] },
+            .. Enumerable.Range(1, 3).Select(i => new RuleElective { Name = $"乙{i}", Credits = 3, Domain = "乙" }),
+            .. Enumerable.Range(1, 3).Select(i => new RuleElective { Name = $"丙{i}", Credits = 3, Domain = "丙" }),
+            .. Enumerable.Range(1, 3).Select(i => new RuleElective { Name = $"實驗{i}", Credits = 1, Domain = "＋實驗課" }),
+            .. Enumerable.Range(1, 2).Select(i => new RuleElective { Name = $"專題{i}", Credits = 3, Domain = "實驗課（專題類）" }),
+        ];
+        el.SubRequirements =
+        [
+            new() { Name = "甲乙丙任選二", Domains = ["甲", "乙", "丙"], Pick = 2, MinCredits = 12 },
+            new() { Name = "＋選修實驗課", Domains = ["＋實驗課", "實驗課（專題類）"], MinCourses = 4, Caps = [new() { Domain = "實驗課（專題類）", MaxCourses = 1 }] },
+        ];
+        return v;
+    }
+
+    private static RuleSubRequirement Sub0(CurriculumRuleVersion v) => v.CreditRequirements.Single(c => c.Category == "dept_elective").SubRequirements[0];
+    private static RuleSubRequirement Sub1(CurriculumRuleVersion v) => v.CreditRequirements.Single(c => c.Category == "dept_elective").SubRequirements[1];
+
+    [Fact]
+    public void 領域任選與門數條件合法_通過_重複選修同名同學分只警告並併入標記()
+    {
+        var v = Eng();
+        Assert.True(CurriculumRuleValidator.Validate(v).IsValid);
+
+        // 「資料庫」再列在乙領域：同名同學分，合併；乙不受影響
+        v.Electives.Add(new() { Name = "資料庫", Credits = 3, Domain = "乙" });
+        var r = CurriculumRuleValidator.Validate(v, "測試系");
+        Assert.True(r.IsValid);
+        Assert.Contains(r.Warnings, w => w.Contains("資料庫") && w.Contains("合併"));
+    }
+
+    [Fact]
+    public void 條件引用的領域或標記不在選修清單_錯誤()
+    {
+        var v = Eng();
+        Sub0(v).Domains = ["甲", "乙", "丁"];
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("丁") && e.Contains("沒有出現"));
+    }
+
+    [Fact]
+    public void pick大於領域數_錯誤()
+    {
+        var v = Eng();
+        Sub0(v).Pick = 4;
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("pick 4") && e.Contains("領域數 3"));
+    }
+
+    [Fact]
+    public void 領域任選_達得到學分的領域不足pick個_錯誤()
+    {
+        var v = Eng();
+        Sub0(v).MinCredits = 13;   // 甲、乙 12、丙 9：沒有任何領域達 13
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("甲乙丙任選二") && e.Contains("永遠達不到"));
+    }
+
+    [Fact]
+    public void 領域任選學分超過本系選修下限_錯誤()
+    {
+        var v = Eng();
+        // 至少三個領域各 12 學分：3×12＝36 超過本系下限 30（丙只有 9 學分，也同時達不到）
+        (Sub0(v).Pick, Sub0(v).MinCredits) = (3, 12);
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("3×12") && e.Contains("超過本系選修下限 30"));
+    }
+
+    [Fact]
+    public void 門數條件不可能達成_錯誤()
+    {
+        var v = Eng();
+        Sub1(v).MinCourses = 5;   // 實驗課 3 門＋專題類最多計入 1 門＝4
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("＋選修實驗課") && e.Contains("無法達成"));
+        Sub1(v).MinCourses = 4;
+        Sub1(v).Caps = [];         // 不設上限：5 門都算
+        Assert.True(CurriculumRuleValidator.Validate(v).IsValid);
+        Sub1(v).MinCourses = 6;
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("無法達成"));
+    }
+
+    [Fact]
+    public void minCredits與minCourses至少一項_錯誤()
+    {
+        var v = Eng();
+        (Sub1(v).MinCourses, Sub1(v).Caps) = (null, []);
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("minCredits") && e.Contains("minCourses"));
+    }
+
+    [Fact]
+    public void 計入上限的標記不在條件領域中_錯誤()
+    {
+        var v = Eng();
+        Sub1(v).Caps = [new() { Domain = "甲", MaxCourses = 1 }];
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("計入上限") && e.Contains("甲"));
+    }
+
+    [Fact]
+    public void 條件名稱重複_多領域條件缺名稱_錯誤()
+    {
+        var v = Eng();
+        Sub1(v).Name = "甲乙丙任選二";
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("名稱") && e.Contains("重複"));
+
+        var v2 = Eng();
+        Sub0(v2).Name = null;
+        Assert.Contains(CurriculumRuleValidator.Validate(v2).Errors, e => e.Contains("沒有名稱"));
+    }
+
+    [Fact]
+    public void 同名不同學分的選修_錯誤()
+    {
+        var v = Eng();
+        v.Electives.Add(new() { Name = "資料庫", Credits = 2, Domain = "丙" });
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("資料庫") && e.Contains("學分不同"));
+    }
+
+    [Fact]
+    public void collegeElectivesCountAs只能是pending或otherDept_錯誤()
+    {
+        var v = Good();
+        Assert.True(CurriculumRuleValidator.Validate(v).IsValid);
+        v.CollegeElectivesCountAs = CollegeElectivesModes.OtherDept;
+        Assert.True(CurriculumRuleValidator.Validate(v).IsValid);
+        v.CollegeElectivesCountAs = "counted";
+        Assert.Contains(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("collegeElectivesCountAs"));
+    }
+
+    [Fact]
+    public void 解析規則檔_新舊兩種寫法都能讀()
+    {
+        var file = CurriculumRuleFile.Parse("""
+        { "department": "測試系", "versions": [ {
+          "documentYear": 115,
+          "collegeElectivesCountAs": "otherDept",
+          "creditRequirements": [ { "category": "dept_elective", "name": "系選修", "minCredits": 39, "inDeptMinCredits": 30, "otherDeptCap": 9,
+            "subRequirements": [
+              { "domain": "系管理四選二", "minCredits": 6 },
+              { "name": "四大領域任選二", "domains": ["A", "B", "C"], "pick": 2, "minCredits": 12 },
+              { "name": "＋選修實驗課", "domains": ["＋實驗課", "專題"], "minCourses": 4, "caps": [ { "domain": "專題", "maxCourses": 1 } ] }
+            ] } ],
+          "electives": [ { "name": "資料庫系統設計", "credits": 3, "domain": "A", "tags": ["B"], "listedTerm": "二上" } ]
+        } ] }
+        """);
+        var v = file.Versions.Single();
+        Assert.Equal(CollegeElectivesModes.OtherDept, v.CollegeElectivesCountAs);
+        Assert.Equal(["B"], v.Electives[0].Tags);
+
+        var subs = v.CreditRequirements[0].SubRequirements;
+        // 舊寫法：Name 預設「<領域>至少」、Domains＝[領域]、Pick＝1
+        Assert.Equal(("系管理四選二至少", 1, 6m), (subs[0].EffectiveName, subs[0].Pick, subs[0].MinCredits));
+        Assert.Null(subs[0].MinCourses);
+        Assert.Equal(["系管理四選二"], subs[0].EffectiveDomains);
+        Assert.Equal(("四大領域任選二", 2, 12m), (subs[1].EffectiveName, subs[1].Pick, subs[1].MinCredits));
+        Assert.Equal(["A", "B", "C"], subs[1].EffectiveDomains);
+        Assert.Equal(("＋選修實驗課", 4), (subs[2].EffectiveName, subs[2].MinCourses));
+        var cap = Assert.Single(subs[2].Caps);
+        Assert.Equal(("專題", 1), (cap.Domain, cap.MaxCourses));
+
+        // 省略時行為與現在相同：預設 pending、沒有標記
+        var plain = CurriculumRuleFile.Parse("""{ "department": "測試系", "versions": [ { "documentYear": 115 } ] }""").Versions.Single();
+        Assert.Equal(CollegeElectivesModes.Pending, plain.CollegeElectivesCountAs);
+    }
+
+    #endregion
+
     /// <summary>任務 1.2：Data/Seed 下每個規則檔（curriculum-*.json，不含 curriculum-sources.json）的每個版本都通過自洽檢查。</summary>
     [Fact]
     public void 種子目錄下每個規則檔的每個版本都通過自洽檢查()

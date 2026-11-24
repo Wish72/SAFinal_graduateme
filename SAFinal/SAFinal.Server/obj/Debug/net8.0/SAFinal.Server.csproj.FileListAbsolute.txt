@@ -211,3 +211,14 @@ C:\Users\UsersFiles\AppData\Local\Temp\claude\9d9cb483db13059d\94950812-9463-4e2
 C:\Users\UsersFiles\AppData\Local\Temp\claude\9d9cb483db13059d\94950812-9463-4e2a-937c-f6b66d9688c8\scratchpad\testout\Data\Seed\curriculum-dfin.json
 C:\Users\UsersFiles\AppData\Local\Temp\claude\9d9cb483db13059d\94950812-9463-4e2a-937c-f6b66d9688c8\scratchpad\testout\Data\Seed\curriculum-hcm.json
 C:\Users\UsersFiles\AppData\Local\Temp\claude\9d9cb483db13059d\94950812-9463-4e2a-937c-f6b66d9688c8\scratchpad\testout\Data\Seed\curriculum-id.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-ba.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-dfin.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-hcm.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-id.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-ai.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-bme.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-cme.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-csie.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-ee.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-ele.json
+C:\Users\UsersFiles\OneDrive\College\長庚大學\系統分析與設計\期末專題\SAFinal\SAFinal.Server\bin\Debug\net8.0\Data\Seed\curriculum-me.json
