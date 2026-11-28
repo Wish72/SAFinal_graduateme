@@ -1,0 +1,3781 @@
+{
+  "department": "護理學系",
+  "versions": [
+    {
+      "documentYear": 112,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 129,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 84,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修84學分(含校外實習必修26學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 16,
+          "inDeptMinCredits": 12,
+          "otherDeptCap": 4,
+          "ruleConfirmed": false,
+          "pendingReason": "系選修課程依每學期公布之推薦選修課程一覽表，系統未收錄，系統未檢核",
+          "notes": "選修16學分：系選修至少12學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放三、四年級同學選修，可認列為學士班系選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "護理學導論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "人類發展學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "寄生蟲學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "微生物及免疫學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "微生物及免疫學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "基本護理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "基本護理學實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基本護理學實習",
+          "credits": 2,
+          "listedTerm": "二暑"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "藥理學實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "病態生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "身體檢查與評估實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "成人護理學",
+          "credits": 6,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "成人護理學實習",
+          "credits": 6,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "婦嬰護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "婦嬰護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "兒科護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "兒科護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "護理英文",
+          "credits": 2,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "社區衛生護理學",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "社區衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "精神衛生護理學",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "精神衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "護理研究概論",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "綜合選習(1)",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "綜合選習(2)",
+          "credits": 3,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "護理行政概論",
+          "credits": 2,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "有機化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "中醫護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "適應與心理健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "教學原理與方法",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公共衛生概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理史",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理的科學探索",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "寄生蟲學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "諮商理論與技術概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫療專業之團隊協作",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "營養學(含實驗)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老人護理",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "專題研究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際護理選習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生命倫理學概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "護理統計實務",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "人工智慧於健康照護的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "長期照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "護理過程",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "兒童與青少年健康議題",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "實證健康照護概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "急重症護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "護理行政概論實習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "跨文化國際交流",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "安寧照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人工智慧在健康照護研究的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人類性學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "進階臨床藥學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 113,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 129,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 84,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修84學分(含校外實習必修26學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 16,
+          "inDeptMinCredits": 12,
+          "otherDeptCap": 4,
+          "ruleConfirmed": false,
+          "pendingReason": "系選修課程依每學期公布之推薦選修課程一覽表，系統未收錄，系統未檢核",
+          "notes": "選修16學分：系選修至少12學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放三、四年級同學選修，可認列為學士班系選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "護理學導論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "人類發展學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "寄生蟲學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "微生物及免疫學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "微生物及免疫學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "基本護理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "基本護理學實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基本護理學實習",
+          "credits": 2,
+          "listedTerm": "二暑"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "藥理學實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "病態生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "身體檢查與評估實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "成人護理學",
+          "credits": 6,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "成人護理學實習",
+          "credits": 6,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "婦嬰護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "婦嬰護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "兒科護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "兒科護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "護理英文",
+          "credits": 2,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "社區衛生護理學",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "社區衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "精神衛生護理學",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "精神衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "護理研究概論",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "綜合選習(1)",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "綜合選習(2)",
+          "credits": 3,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "護理行政概論",
+          "credits": 2,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "有機化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "中醫護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "適應與心理健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "教學原理與方法",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公共衛生概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理史",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理的科學探索",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "身心中軸覺察與正念於護理運用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "寄生蟲學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "諮商理論與技術概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫療專業之團隊協作",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "營養學(含實驗)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老人護理",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "專題研究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際護理選習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生命倫理學概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "護理統計實務",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "人工智慧於健康照護的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "長期照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "護理過程",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "兒童與青少年健康議題",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "實證健康照護概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "急重症護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "護理行政概論實習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "跨文化國際交流",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "安寧照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人工智慧在健康照護研究的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人類性學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "進階臨床藥學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 114,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 129,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 84,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修84學分(含校外實習必修26學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 20,
+          "inDeptMinCredits": 16,
+          "otherDeptCap": 4,
+          "ruleConfirmed": false,
+          "pendingReason": "系選修課程依每學期公布之推薦選修課程一覽表，系統未收錄，系統未檢核",
+          "notes": "選修20學分：系選修至少16學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放三、四年級同學選修，可認列為學士班系選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "護理學導論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "人類發展學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "寄生蟲學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "微生物及免疫學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "微生物及免疫學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "基本護理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "基本護理學實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基本護理學實習",
+          "credits": 2,
+          "listedTerm": "二暑"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "藥理學實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "病態生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "身體檢查與評估實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "成人護理學",
+          "credits": 6,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "成人護理學實習",
+          "credits": 6,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "婦嬰護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "婦嬰護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "兒科護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "兒科護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "護理英文",
+          "credits": 2,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "社區衛生護理學",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "社區衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "精神衛生護理學",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "精神衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "護理研究概論",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "綜合選習(1)",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "綜合選習(2)",
+          "credits": 3,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "護理行政概論",
+          "credits": 2,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "有機化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "中醫護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "適應與心理健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "教學原理與方法",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公共衛生概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理史",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理的科學探索",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "身心中軸覺察與正念於護理運用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "寄生蟲學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "諮商理論與技術概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫療專業之團隊協作",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "營養學(含實驗)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "護理國際交流與臨床見習",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老人護理",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際護理選習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生命倫理學概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "護理統計實務",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "人工智慧於健康照護的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "長期照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "護理過程",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "兒童與青少年健康議題",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "實證健康照護概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "急重症護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "護理行政概論實習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "跨文化國際交流",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "安寧照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人工智慧在健康照護研究的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人類性學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "進階臨床藥學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 115,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 129,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 84,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修84學分(含校外實習必修26學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 20,
+          "inDeptMinCredits": 16,
+          "otherDeptCap": 4,
+          "ruleConfirmed": false,
+          "pendingReason": "系選修課程依每學期公布之推薦選修課程一覽表，系統未收錄，系統未檢核",
+          "notes": "選修20學分：系選修至少16學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放三、四年級同學選修，可認列為學士班系選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "護理學導論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "人類發展學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "寄生蟲學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "微生物及免疫學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "微生物及免疫學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "基本護理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "基本護理學實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基本護理學實習",
+          "credits": 2,
+          "listedTerm": "二暑"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "藥理學實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "病態生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "身體檢查與評估實驗",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "成人護理學",
+          "credits": 6,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "成人護理學實習",
+          "credits": 6,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "婦嬰護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "婦嬰護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "兒科護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "兒科護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "護理英文",
+          "credits": 2,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "社區衛生護理學",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "社區衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "精神衛生護理學",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "精神衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "四上、四下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "護理研究概論",
+          "credits": 2,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "綜合選習(1)",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "綜合選習(2)",
+          "credits": 3,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "護理行政概論",
+          "credits": 2,
+          "listedTerm": "四上"
+        }
+      ],
+      "electives": [
+        {
+          "name": "有機化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "中醫護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "適應與心理健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "教學原理與方法",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公共衛生概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理史",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理的科學探索",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "身心中軸覺察與正念於護理運用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "寄生蟲學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "諮商理論與技術概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫療專業之團隊協作",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "營養學(含實驗)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "護理國際交流與臨床見習",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老人護理",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際護理選習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生命倫理學概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "護理統計實務",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "長期照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "護理過程",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "兒童與青少年健康議題",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "實證健康照護概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "急重症護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "護理行政概論實習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "跨文化國際交流",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 112,
+      "program": "學士後",
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 88,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 83,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修83學分(含校外實習必修26學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 5,
+          "inDeptMinCredits": 1,
+          "otherDeptCap": 4,
+          "ruleConfirmed": false,
+          "pendingReason": "系選修課程依每學期公布之推薦選修課程一覽表，系統未收錄，系統未檢核",
+          "notes": "選修5學分：系選修至少1學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。一年級「普通生物學」學士後護理學系未開課，可至醫學院相關科系選修；選修生醫系之「普通生物學-基礎班」必須修畢上、下學期各2學分(共4學分)，才可抵修本系之「普通生物學」2學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "護理學導論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "基本護理學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "基本護理學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "基本護理學實習",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "藥理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "微生物及免疫學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "微生物及免疫學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "病態生理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "成人護理學",
+          "credits": 6,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "成人護理學實習",
+          "credits": 6,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "身體檢查與評估實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "寄生蟲學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "婦嬰護理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "婦嬰護理學實習",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "兒科護理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "兒科護理學實習",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "精神衛生護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "精神衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "護理行政概論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "綜合選習(1)",
+          "credits": 3,
+          "listedTerm": "二暑"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "護理研究概論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "護理專業問題研討",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "社區衛生護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "社區衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "綜合選習(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "教學原理與方法",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "有機化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "中醫護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "公共衛生概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理史",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "適應與心理健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "寄生蟲學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老人護理",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "生命倫理學概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "諮商理論與技術概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "國際護理選習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "人工智慧於健康照護的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "醫療專業之團隊協作",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "長期照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "護理過程",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "專題研究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "營養學(含實驗)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "兒童與青少年健康議題",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "實證健康照護概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "急重症護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "跨文化國際交流",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "安寧照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人工智慧在健康照護研究的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "進階臨床藥學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人類性學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 113,
+      "program": "學士後",
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 88,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 83,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修83學分(含校外實習必修26學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 5,
+          "inDeptMinCredits": 1,
+          "otherDeptCap": 4,
+          "ruleConfirmed": false,
+          "pendingReason": "系選修課程依每學期公布之推薦選修課程一覽表，系統未收錄，系統未檢核",
+          "notes": "選修5學分：系選修至少1學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。一年級「普通生物學」學士後護理學系未開課，可至醫學院相關科系選修；選修生醫系之「普通生物學-基礎班」必須修畢上、下學期各2學分(共4學分)，才可抵修本系之「普通生物學」2學分。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放二、三年級同學選修，可認列為學士後系選修學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "護理學導論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "基本護理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "基本護理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "基本護理學實習",
+          "credits": 2,
+          "listedTerm": "一暑"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "藥理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "微生物及免疫學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "微生物及免疫學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "病態生理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "成人護理學",
+          "credits": 6,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "成人護理學實習",
+          "credits": 6,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "身體檢查與評估實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "寄生蟲學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "婦嬰護理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "婦嬰護理學實習",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "兒科護理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "兒科護理學實習",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "精神衛生護理學",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "精神衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "護理行政概論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "綜合選習(1)",
+          "credits": 3,
+          "listedTerm": "二暑"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "護理研究概論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "護理專業問題研討",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "社區衛生護理學",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "社區衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "綜合選習(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "教學原理與方法",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "有機化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "中醫護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "公共衛生概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理史",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "適應與心理健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "寄生蟲學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老人護理",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "生命倫理學概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "諮商理論與技術概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "國際護理選習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "人工智慧於健康照護的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "醫療專業之團隊協作",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "長期照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "護理過程",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "專題研究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "營養學(含實驗)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "兒童與青少年健康議題",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "實證健康照護概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "急重症護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "跨文化國際交流",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "安寧照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人工智慧在健康照護研究的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "進階臨床藥學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人類性學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 114,
+      "program": "學士後",
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 88,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 83,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修83學分(含校外實習必修26學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 5,
+          "inDeptMinCredits": 1,
+          "otherDeptCap": 4,
+          "ruleConfirmed": false,
+          "pendingReason": "系選修課程依每學期公布之推薦選修課程一覽表，系統未收錄，系統未檢核",
+          "notes": "選修5學分：系選修至少1學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。一年級「普通生物學」學士後護理學系未開課，可至醫學院相關科系選修；選修生醫系之「普通生物學-基礎班」必須修畢上、下學期各2學分(共4學分)，才可抵修本系之「普通生物學」2學分。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放二、三年級同學選修，可認列為學士後系選修學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "護理學導論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "基本護理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "基本護理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "基本護理學實習",
+          "credits": 2,
+          "listedTerm": "一暑"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "藥理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "微生物及免疫學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "微生物及免疫學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "病態生理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "成人護理學",
+          "credits": 6,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "成人護理學實習",
+          "credits": 6,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "身體檢查與評估實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "寄生蟲學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "婦嬰護理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "婦嬰護理學實習",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "兒科護理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "兒科護理學實習",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "精神衛生護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "精神衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "護理行政概論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "綜合選習(1)",
+          "credits": 3,
+          "listedTerm": "二暑"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "護理研究概論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "護理專業問題研討",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "社區衛生護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "社區衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "綜合選習(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "教學原理與方法",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "有機化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "中醫護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "公共衛生概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理史",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "適應與心理健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "寄生蟲學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老人護理",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "生命倫理學概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "諮商理論與技術概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "國際護理選習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "護理國際交流與臨床見習",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "人工智慧於健康照護的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "醫療專業之團隊協作",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "長期照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "護理過程",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "專題研究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "營養學(含實驗)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "兒童與青少年健康議題",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "實證健康照護概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "急重症護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "跨文化國際交流",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "安寧照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人工智慧在健康照護研究的應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "進階臨床藥學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        },
+        {
+          "name": "人類性學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下",
+          "tags": [
+            "碩士班選修課程"
+          ]
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 115,
+      "program": "學士後",
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 88,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 83,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修83學分(含校外實習必修26學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 5,
+          "inDeptMinCredits": 1,
+          "otherDeptCap": 4,
+          "ruleConfirmed": false,
+          "pendingReason": "系選修課程依每學期公布之推薦選修課程一覽表，系統未收錄，系統未檢核",
+          "notes": "選修5學分：系選修至少1學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。一年級「普通生物學」學士後護理學系未開課，可至醫學院相關科系選修；選修生醫系之「普通生物學-基礎班」必須修畢上、下學期各2學分(共4學分)，才可抵修本系之「普通生物學」2學分。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放二、三年級同學選修，可認列為學士後系選修學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "護理學導論",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "基本護理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "基本護理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "基本護理學實習",
+          "credits": 2,
+          "listedTerm": "一暑"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "藥理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "微生物及免疫學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "微生物及免疫學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "病態生理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "成人護理學",
+          "credits": 6,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "成人護理學實習",
+          "credits": 6,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "身體檢查與評估實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "寄生蟲學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "婦嬰護理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "婦嬰護理學實習",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "兒科護理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "兒科護理學實習",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "精神衛生護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "精神衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "護理行政概論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "綜合選習(1)",
+          "credits": 3,
+          "listedTerm": "二暑"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "護理研究概論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "護理專業問題研討",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "社區衛生護理學",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "社區衛生護理學實習",
+          "credits": 3,
+          "listedTerm": "三上、三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "綜合選習(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "教學原理與方法",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "有機化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "中醫護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "公共衛生概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "護理史",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "適應與心理健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "寄生蟲學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老人護理",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "生命倫理學概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "諮商理論與技術概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "國際護理選習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "護理國際交流與臨床見習",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫療專業之團隊協作",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "長期照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "護理過程",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "專題研究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "營養學(含實驗)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "兒童與青少年健康議題",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "實證健康照護概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "急重症護理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "跨文化國際交流",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    }
+  ]
+}

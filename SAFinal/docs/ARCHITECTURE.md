@@ -53,17 +53,21 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 | `Seed/course-names-en.json` | `資料來源/課表/course-names-en.json`（`fetch_courses.py` 產生） | 中文課名 → 英文課名，填入 `Course.NameEn`（見 2.3） |
 | `Seed/dept-names-en.json` | `資料來源/課表/dept-names-en.json`（`fetch_courses.py` 產生） | 系所中文名（全名與簡稱）→ 英文名，`GET /api/meta/departments` 的 `nameEn` |
 
-`DbSeeder` 在啟動時執行 `Migrate()` 後匯入；每一類以「資料表為空才匯入」保持可重複執行（例外：「規則：<系所>」每個規則檔一個步驟、依檔名排序、每次啟動都執行，見 2.2；「英文課名」見 2.3，每次啟動都會補；「全校共同規則」只載入並檢查 `common-rules.json`，不寫資料庫）。
+`DbSeeder` 在啟動時執行 `Migrate()` 後匯入；每一類以「資料表為空才匯入」保持可重複執行（例外：「科目表版本與適用對照」每次啟動都補建缺少的版本與對照，見 2.1；「規則：<系所>」每個規則檔一個步驟、依檔名排序、每次啟動都執行，見 2.2；「英文課名」見 2.3，每次啟動都會補；「全校共同規則」只載入並檢查 `common-rules.json`，不寫資料庫）。
 
 ### 2.1 版本與適用對照的建置規則（BR-04、BR-05）
 
-- 每筆來源紀錄 → 一份 `CurriculumVersion`。`text_layer` 不是 `ok` → `TextSource=Ocr`。醫學系 → `Completeness=RequiredOnly`。
+- 每筆來源紀錄 → 一份 `CurriculumVersion`。`text_layer` 不是 `ok` → `TextSource=Ocr`。新建版本的 `Completeness` 一律先設為 `Full`（不再依系所寫死）；匯入未核對版本的規則檔時依規則內容調整，見 2.2。
 - `RulesConfirmed` 依規則檔的核對欄位決定：沒有規則檔的版本一律 `false`；有規則檔的版本，只有 `rulesConfirmed=true` 且 `reviewedBy`、`reviewedOn` 都有值才是 `true`，其餘（含標了已核對但缺核對者或日期，會記錄警告）都是 `false`。`false` 時畫面顯示「規則尚未核對」，所有類別與必修待確認（BR-05③）。
 - 職能治療 114：`114.4.11版` → `Superseded`；`115.4.10修訂版` → `Current`，`RevisedOn=2026-04-10`。
 - 護理學系（學士後）→ `Department=護理學系`、`Program=學士後`。
 - 中醫學系 → `StudyMode=單主修／雙主修` 各一份版本與對照。
 - 化材 114 分組表 → `Track=化學工程組／材料工程組` 的版本，不建立對照（對照指向全系表）。
-- 對照：每個（系所、學制、修讀方式、112～115）一筆，指向該年度 `Current` 的全系版本，`Source=Official`。
+- 對照：每個（系所、學制、修讀方式、來源紀錄中的入學年度）一筆，指向該年度 `Current` 的全系版本，`Source=Official`。支援年度完全由對照決定（解析器沒有寫死的年度範圍）：四年制 112～115，醫學系 110～115，中醫單主修與雙主修各 109～115。
+- **每次啟動補建（冪等）**：`SeedCurriculumAsync` 不再「資料庫沒有任何版本才執行」，而是每次啟動都比對來源紀錄，只新增缺少的項目，既有版本、對照與其上的規則、學生資料都不動。
+  - 版本以（系所、學制、修讀方式、分組、年度、版本標籤）為鍵；對照以（系所、學制、修讀方式、入學年度）為鍵。
+  - 新增版本所屬的群組（同系所＋學制＋修讀方式＋分組＋年度）重新判定 `Current`／`Superseded`（修訂日最新者為 `Current`）；既有對照若指向剛被取代的版本，改指向新的現行版，其餘既有對照不動。
+  - 空資料庫的結果與過去相同；已有資料的資料庫在來源紀錄新增年度（例如醫學系 110、111）後，下次啟動即補進版本與對照，不需要重建資料庫，也不需要 migration。啟動記錄會寫「新增版本 n 份、新增對照 m 筆」。
 - 沿用（`Source=CarriedOver`）：電子 114、115 → 113 版；機械 115 → 114 版；工設 115 → 114 版。來源紀錄中這幾筆沒有檔案（`text_layer` 為空字串）者不建版本。
 
 ### 2.2 規則檔（`curriculum-*.json`）形狀與匯入
@@ -75,6 +79,8 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
   "department": "資訊管理學系",
   "versions": [{
     "documentYear": 114,
+    "program": "學士班",               // 學制，預設學士班；只能是學士班或學士後
+    "studyMode": null,                 // 修讀方式，預設 null；只能是 null、單主修或雙主修
     "rulesConfirmed": true,            // 版本是否已核對，預設 false
     "reviewedBy": "核對者",            // 核對者（整理者以外的組員）
     "reviewedOn": "2026-11-16",        // 核對日期 yyyy-MM-dd
@@ -97,6 +103,7 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 
 **欄位**
 
+- `program`（預設 `學士班`，只能是 `學士班`、`學士後`）與 `studyMode`（預設 `null`，只能是 `null`、`單主修`、`雙主修`）：決定規則匯入到哪一份版本。中醫單主修與雙主修、護理學士班與學士後各自一個版本，同一檔內以（`program`、`studyMode`、`documentYear`）區分。規則檔的 `department` 對學士後仍寫系所全名（例如「護理學系」），資料庫版本的系所名稱已去掉「（學士後）」。
 - 版本層新欄位：`rulesConfirmed`（預設 `false`）、`reviewedBy`、`reviewedOn`、`consistencyException`、`substitutions[]`。
 - `electives[]` 可選 `ruleConfirmed`（預設 `true`）與 `pendingReason`：`false` 時該課的 `CourseCreditRule` 為待確認並顯示原因。
 - `electives[]` 可選 `tags`（字串清單）：第二個以後的領域或標記。課程的**標記集合**＝`{domain} ∪ tags`，`domain` 仍是新增課程清單的分組名稱；一門課在 PDF 上出現在兩個領域區塊時只列一筆，第二個領域放進 `tags`，需要計入「實驗課」這類標記時也放 `tags`。種子程式遇到同版本**同名同學分**的重複 `electives` 時合併成一筆（`domain` 取第一筆，其餘筆的 `domain` 與所有 `tags` 併入 `Tags`，去重並排除與 `Domain` 相同者）；同名但學分不同，自洽檢查報錯。
@@ -116,13 +123,13 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 **匯入（每次啟動、每個規則檔一個步驟 `規則：<系所>`，各自一個交易，一系失敗不影響其他系）**
 
 1. 先對整個檔案做自洽檢查；任一版本有錯誤 → 丟出例外，該系整份不匯入並記錄錯誤。
-2. 對檔內每個版本，找資料庫中同系所、學士班、全系表（`Track` 為空）、`Current`、同年度的版本；找不到 → 警告並略過該版本。
+2. 對檔內每個版本，找資料庫中同系所、同（`program`、`studyMode`）、全系表（`Track` 為空）、`Current`、同年度的版本；找不到 → 警告並略過該版本。
 3. 資料庫版本已是 `RulesConfirmed=true` → 不動（已核對不被覆寫）。
 4. 否則明確刪除該版本現有的學分要求、必修要求、課程採計規則與替代規則（不依賴 cascade），再依規則檔重建（未核對版本每次啟動重匯，核對時修正的內容重啟後生效）。規則列的 Id 會變，但 Id 不出現在任何 API 回應中。
-5. `RulesConfirmed` 依 2.1 的核對欄位決定。
+5. `RulesConfirmed` 依 2.1 的核對欄位決定。**資料完整度（`Completeness`）依規則內容決定**：版本的學分要求有 `dept_elective` → `Full`，只有必修類別 → `RequiredOnly`；只在匯入未核對版本時設定，已核對版本不動；沒有規則檔的版本維持建立時的 `Full`（各類別本來就顯示「規則未取得」）。既有資料庫中醫學系 112～115 的 `RequiredOnly` 會在下次匯入其未核對規則時改成 `Full`。
 6. `Course` 以（課名, 學分）共用、不刪除，學生修課紀錄（指向 `CourseId`）不受影響。
 
-**自洽檢查**（`CurriculumRuleValidator.Validate`，純函式，匯入與單元測試共用；`Data/Seed` 下每個規則檔的每個版本都要通過）：非 `total` 各類 `minCredits` 合計＝`total`；`dept_elective` 同時有 `inDeptMinCredits` 與 `otherDeptCap` 時 `minCredits`＝兩者相加；每個有 `requiredCourses` 的必修類別（`college_required`、`dept_required`）學分合計＝該類 `minCredits`（替代課不在 `requiredCourses`，擇一只算一門）；必修 `code` 不重複；`substitutions.requiredCode` 都存在；類別代號都是已知值；`collegeElectivesCountAs` 只能是 `pending` 或 `otherDept`；選修限制條件只能放在 `dept_elective`。限制條件逐項檢查：名稱不重複（單一領域省略 `name` 時為「<領域>至少」，多領域必須寫 `name`）；引用的領域或標記必須出現在同版本 `electives` 的 `domain`／`tags`；`minCredits` 與 `minCourses` 至少一項；`pick` ≥ 1 且 ≤ 領域數；領域任選要在選修清單內至少有 `pick` 個領域的課程學分合計 ≥ `minCredits`（否則永遠達不到），且 `pick × minCredits` ≤ `inDeptMinCredits`（有設時）；門數條件的 `caps` 標記必須在 `domains` 中，且扣除計入上限後清單內可計入的課程門數 ≥ `minCourses`（否則條件在選修清單內無法達成）。選修清單中同名不同學分報錯，同名同學分的重複只警告並合併標記。原始文件本身數字對不起來時，在版本填 `consistencyException` 說明：上述三項**數字**檢查降為警告（編號重複、替代指向不存在、類別代號不合法、選修限制條件的錯誤仍是錯誤），種子程式把對不起來的類別設為 `ruleConfirmed=false`、`pendingReason`＝該說明。
+**自洽檢查**（`CurriculumRuleValidator.Validate`，純函式，匯入與單元測試共用；`Data/Seed` 下每個規則檔的每個版本都要通過）：非 `total` 各類 `minCredits` 合計＝`total`；`dept_elective` 同時有 `inDeptMinCredits` 與 `otherDeptCap` 時 `minCredits`＝兩者相加；每個有 `requiredCourses` 的必修類別（`college_required`、`dept_required`）學分合計＝該類 `minCredits`（替代課不在 `requiredCourses`，擇一只算一門）；必修 `code` 不重複；`substitutions.requiredCode` 都存在；類別代號都是已知值；`collegeElectivesCountAs` 只能是 `pending` 或 `otherDept`；選修限制條件只能放在 `dept_elective`；`program` 只能是 `學士班`、`學士後`，`studyMode` 只能是空值、`單主修`、`雙主修`；同一檔內（`program`、`studyMode`、`documentYear`）不可重複（`ValidateFile` 對後出現的重複版本加錯誤，整份不匯入）。限制條件逐項檢查：名稱不重複（單一領域省略 `name` 時為「<領域>至少」，多領域必須寫 `name`）；引用的領域或標記必須出現在同版本 `electives` 的 `domain`／`tags`；`minCredits` 與 `minCourses` 至少一項；`pick` ≥ 1 且 ≤ 領域數；領域任選要在選修清單內至少有 `pick` 個領域的課程學分合計 ≥ `minCredits`（否則永遠達不到），且 `pick × minCredits` ≤ `inDeptMinCredits`（有設時）；門數條件的 `caps` 標記必須在 `domains` 中，且扣除計入上限後清單內可計入的課程門數 ≥ `minCourses`（否則條件在選修清單內無法達成）。選修清單中同名不同學分報錯，同名同學分的重複只警告並合併標記。原始文件本身數字對不起來時，在版本填 `consistencyException` 說明：上述三項**數字**檢查降為警告（編號重複、替代指向不存在、類別代號不合法、選修限制條件的錯誤仍是錯誤），種子程式把對不起來的類別設為 `ruleConfirmed=false`、`pendingReason`＝該說明。
 
 **科目表替代規則**（`substitutions[]` → `CourseSubstitutionRule`，`SourceBasis`＝`basis`）：
 
@@ -156,18 +163,24 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 
 | state | 條件 | 畫面 |
 |---|---|---|
-| `unsupported_year` | 入學年度不在 112～115 | 「尚未支援此年度」，不顯示任何判定 |
+| `unsupported_year` | 該系所該學制沒有此入學年度的對照，但其他年度有對照（沒有寫死的年度範圍） | 「尚未支援此年度」，不顯示任何判定；`notes` 加「本系目前提供 X～Y 學年度入學的科目表」（X、Y 取該系所該學制對照年度的最小與最大值，英文 `This department currently provides curriculum tables for admission years X to Y`） |
 | `need_study_mode` | 該系該學制的對照有修讀方式，而學生未選 | 全部待確認，提示先選修讀方式 |
-| `no_assignment` | 找不到對照 | 「尚未支援此系所或年度」 |
+| `no_assignment` | 該系所該學制完全沒有對照（或選了修讀方式卻找不到對應對照） | 「尚未支援此系所或年度」 |
 | `ok` | 找到 | 「適用：○○○學年度入學必選修科目表」；沿用時加「（沿用；系方未公告 ○○○ 年度）」 |
 
 `ok` 時另帶旗標：`rulesConfirmed`（false → 全部類別 pending，註明「規則尚未核對」）、`completeness`（RequiredOnly → 選修類別 `rule_missing`）、`needTrack`（該系該年度有分組版本而學生未選 → 註明分組要求待確認）、`versionLabel`／`revisedOn`。
+
+**頂端註記（`notes`）的項目**（`ok` 時依序）：沿用說明、規則尚未核對、只有必修資料、**畢業總學分待確認：<原因>**、分組說明。總學分註記的條件是版本的 `total` 類別 `RuleConfirmed=false`，原因取該類別的 `PendingReason`（英文用 `Msg.Data` 取譯文）：規則檔的 `consistencyException`（例如電機 115 的 133 與 129 不符）或規則檔在 `total` 寫明的學分以外畢業條件（例如須完成學程，系統無法檢核）都屬這種情況。`CreditTotal` 的形狀不變，各類別判定照常。
 
 ### 3.3 學分採計（FR-05、BR-01～03）— `CreditProgressCalculator`
 
 純函式：輸入版本規則＋學生修課紀錄，輸出各類別結果。
 
-類別依版本規則決定：系必修、系選修、通識固定列出；學院共構必修（`college_required`）只有在版本的 `CreditRequirement` 定義了這一類時才列出，名稱取自規則（資管系為「管院共構必修」）。並非每個系所都有學院共構必修，例如工學院的共構課程對學生而言是他系選修，依學生宣告採計。管理學院其他系所在規則建置前也不顯示共構必修，建置後類別會自動出現。
+類別清單（`CategoriesFor`）依版本規則決定，順序固定為學院共構必修、系必修、系選修、通識：
+
+- 版本有學分要求（`total` 以外至少一類）且 `Completeness=Full`：**只列規則中有要求的類別**，版本沒有的類別不顯示，也不計入各類合計。例如學士後護理沒有 `general_ed`，就不顯示通識，也不併入全校共同頁的通識學分；學院共構必修（`college_required`）沿用同一規則，版本有定義才列，名稱取自規則（資管系為「管院共構必修」）。工學院的共構課程對學生而言是他系選修，依學生宣告採計。
+- 版本沒有任何學分要求，或 `Completeness=RequiredOnly`：維持固定集合（系必修、系選修、通識，學院共構必修有定義才列），沒有要求的類別顯示「規則未取得」。
+- 學生自填的他系選修遇到版本沒有 `dept_elective` 時，列入未分類的待確認（原因：課程的類別不在適用科目表的類別內）。
 
 步驟：
 

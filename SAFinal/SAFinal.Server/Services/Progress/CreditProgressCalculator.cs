@@ -24,14 +24,20 @@ public static class CreditProgressCalculator
     public static string ReasonCapMissing => Msg.T("他系選修承認上限的規則未取得", "The rule for the other-department elective cap is not available");
     public static string ReasonCategoryNotInVersion => Msg.T("課程的類別不在適用科目表的類別內，待確認", "The course's category is not in the applicable curriculum; pending confirmation");
 
-    // 學院共構必修只有在版本規則定義了這一類時才列出（並非每個系所都有）；其餘三類固定列出
     private static readonly string[] AllCategories =
         [CreditCategories.CollegeRequired, CreditCategories.DeptRequired, CreditCategories.DeptElective, CreditCategories.GeneralEd];
 
-    private static string[] CategoriesFor(RuleSnapshot rules) =>
-        rules.CreditRequirements.Any(r => r.Category == CreditCategories.CollegeRequired)
+    // 版本有學分要求且完整度為 Full：只列規則中有要求的類別（照固定順序）；
+    // 沒有任何要求或只有必修資料：維持固定集合（學院共構必修只有版本定義了才列），讓「規則未取得」照常顯示
+    private static string[] CategoriesFor(RuleSnapshot rules)
+    {
+        var defined = rules.CreditRequirements.Select(r => r.Category).ToHashSet();
+        if (rules.Completeness == Completeness.Full && defined.Any(c => c != CreditCategories.Total))
+            return AllCategories.Where(defined.Contains).ToArray();
+        return defined.Contains(CreditCategories.CollegeRequired)
             ? AllCategories
             : AllCategories.Where(c => c != CreditCategories.CollegeRequired).ToArray();
+    }
 
     private static string DefaultName(string category) => category switch
     {
@@ -58,7 +64,8 @@ public static class CreditProgressCalculator
     public static CreditProgress Calculate(RuleSnapshot rules, IReadOnlyList<EnrollmentSnapshot> enrollments, GeneralEdResult? general = null)
     {
         var categories = CategoriesFor(rules);
-        var buckets = categories.ToDictionary(c => c, _ => new Bucket());
+        // 內部桶子涵蓋全部類別（避免版本沒有該類別時存取失敗）；只有 categories 內的類別會輸出
+        var buckets = AllCategories.ToDictionary(c => c, _ => new Bucket());
         var uncatNotCounted = new List<CreditItem>();
         var uncatPending = new List<CreditItem>();
         decimal uncatInProgress = 0;
@@ -90,7 +97,8 @@ public static class CreditProgressCalculator
             }
         }
 
-        if (general is not null)
+        // 版本沒有通識類別（例如學士後）時不顯示通識，也不併入全校共同的通識學分
+        if (general is not null && categories.Contains(CreditCategories.GeneralEd))
         {
             var geBucket = buckets[CreditCategories.GeneralEd];
             geBucket.Confirmed = general.Confirmed;
@@ -308,6 +316,9 @@ public static class CreditProgressCalculator
 
         return e.DeclaredCategory switch
         {
+            // 版本沒有系選修類別：他系選修無處採計，列為未分類待確認
+            DeclaredCategory.OtherDept when !categories.Contains(CreditCategories.DeptElective) =>
+                new Slot(SlotKind.Unclassified, "", true, ReasonCategoryNotInVersion),
             DeclaredCategory.OtherDept => new Slot(SlotKind.OtherDept, CreditCategories.DeptElective, true, null),
             DeclaredCategory.PhysicalEd or DeclaredCategory.Military => new Slot(SlotKind.Excluded, "", true, ReasonPeMilitary),
             // 改版前留下的通識（正常情況下已轉入全校共同頁）與其他類別：不計入畢業學分，只能刪除

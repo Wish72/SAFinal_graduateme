@@ -1,0 +1,2053 @@
+{
+  "department": "呼吸治療學系",
+  "versions": [
+    {
+      "documentYear": 112,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 130,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 88,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "必修88學分(含臨床實習18學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 13,
+          "inDeptMinCredits": 9,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少9學分；另選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。生物化學為系選修科目，列入畢業學分，至多承認4學分，可至醫學院相關系所選修(科目表該列未標示學分，故未列入系選修課程清單)。臨床醫學研究所呼吸暨重症照護組開設之「分子生物學」、「基本生物醫學實驗技術」、「心肺運動醫學」、「實證健康照護」可認列為系選修學分。體育為三、四年級選修，軍訓為二、三年級選修，選修之體育及軍訓不列入畢業總學分計算。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通生物學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "呼吸照護導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "普通生物學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "醫學倫理",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "基本照護技巧",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學(一)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學實驗(一)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "微生物免疫學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "微生物免疫學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "病理生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學(二)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學實驗(二)",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "心肺疾病學",
+          "credits": 4,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "呼吸器生理及臨床運用",
+          "credits": 4,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "呼吸器生理及臨床運用實驗",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "基本呼吸照護實習",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "肺影像攝影學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "研究導論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "臨床心肺檢驗監測學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "臨床心肺檢驗監測學實驗",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "呼吸照護專題研討",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "重症呼吸照護學",
+          "credits": 4,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "重症呼吸照護學實習",
+          "credits": 4,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "呼吸照護藥理學",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "長期呼吸照護學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "長期呼吸照護學實習",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "小兒呼吸照護學",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "小兒呼吸照護學實習",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "呼吸照護專題實作(1)",
+          "credits": 1,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "綜合臨床實習",
+          "credits": 6,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-42",
+          "category": "dept_required",
+          "name": "呼吸照護專題實作(2)",
+          "credits": 1,
+          "listedTerm": "四下"
+        }
+      ],
+      "substitutions": [],
+      "electives": [
+        {
+          "name": "科學、醫療技術與社會",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通心理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老人生理變化與疾病",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通化學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "微積分",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "初階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "進階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "健康保險制度",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "公衛概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "藥理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "睡眠醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "公共衛生學-預防醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "公共衛生學-環境醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "文獻研讀",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "機械通氣導論",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "胸腔醫學特論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "高齡健康照護與福利政策",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "SPSS軟體應用",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "海外實習",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "產業見習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫學心理學",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "流行疾病學導論",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "分子生物學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "基本生物醫學實驗技術",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "心肺運動醫學",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "實證健康照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        }
+      ],
+      "collegeElectives": []
+    },
+    {
+      "documentYear": 113,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 130,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 88,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "必修88學分(含臨床實習18學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 13,
+          "inDeptMinCredits": 9,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少9學分；另選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。生物化學為系選修科目，列入畢業學分，至多承認4學分，可至醫學院相關系所選修(科目表該列未標示學分，故未列入系選修課程清單)。臨床醫學研究所呼吸暨重症照護組開設之「分子生物學」、「基本生物醫學實驗技術」、「心肺運動醫學」、「實證健康照護」可認列為系選修學分。體育為三、四年級選修，軍訓為二、三年級選修，選修之體育及軍訓不列入畢業總學分計算。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通生物學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "呼吸照護導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "普通生物學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "醫學倫理",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "基本照護技巧",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學(一)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學實驗(一)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "微生物免疫學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "微生物免疫學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "病理生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學(二)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學實驗(二)",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "心肺疾病學",
+          "credits": 4,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "呼吸器生理及臨床運用",
+          "credits": 4,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "呼吸器生理及臨床運用實驗",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "基本呼吸照護實習",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "肺影像攝影學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "研究導論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "臨床心肺檢驗監測學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "臨床心肺檢驗監測學實驗",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "呼吸照護專題研討",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "重症呼吸照護學",
+          "credits": 4,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "重症呼吸照護學實習",
+          "credits": 4,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "呼吸照護藥理學",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "長期呼吸照護學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "長期呼吸照護學實習",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "小兒呼吸照護學",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "小兒呼吸照護學實習",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "呼吸照護專題實作(1)",
+          "credits": 1,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "綜合臨床實習",
+          "credits": 6,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-42",
+          "category": "dept_required",
+          "name": "呼吸照護專題實作(2)",
+          "credits": 1,
+          "listedTerm": "四下"
+        }
+      ],
+      "substitutions": [],
+      "electives": [
+        {
+          "name": "科學、醫療技術與社會",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通心理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老人生理變化與疾病",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通化學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "微積分",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "初階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "進階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "健康保險制度",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "公衛概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "藥理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "睡眠醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "公共衛生學-預防醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "公共衛生學-環境醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "文獻研讀",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "機械通氣導論",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "胸腔醫學特論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "高齡健康照護與福利政策",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "SPSS軟體應用",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "海外實習",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "產業見習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫學心理學",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "流行疾病學導論",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "分子生物學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "基本生物醫學實驗技術",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "心肺運動醫學",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "實證健康照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        }
+      ],
+      "collegeElectives": []
+    },
+    {
+      "documentYear": 114,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 130,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 88,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "必修88學分(含臨床實習18學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 17,
+          "inDeptMinCredits": 13,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少13學分；另選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。生物化學為系選修科目，列入畢業學分，至多承認4學分，可至醫學院相關系所選修(科目表該列未標示學分，故未列入系選修課程清單)。臨床醫學研究所呼吸暨重症照護組開設之「分子生物學」、「基本生物醫學實驗技術」、「心肺運動醫學」、「實證健康照護」可認列為系選修學分。體育為三、四年級選修，軍訓為二、三年級選修，選修之體育及軍訓不列入畢業總學分計算。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通生物學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "呼吸照護導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "普通生物學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "醫學倫理",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "基本照護技巧",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學(一)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學實驗(一)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "微生物免疫學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "微生物免疫學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "病理生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學(二)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學實驗(二)",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "心肺疾病學",
+          "credits": 4,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "呼吸器生理及臨床運用",
+          "credits": 4,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "呼吸器生理及臨床運用實驗",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "基本呼吸照護實習",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "肺影像攝影學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "研究導論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "呼吸照護專題研討(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "臨床心肺檢驗監測學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "臨床心肺檢驗監測學實驗",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "重症呼吸照護學",
+          "credits": 4,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "重症呼吸照護學實習",
+          "credits": 4,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "呼吸照護藥理學",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "長期呼吸照護學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "長期呼吸照護學實習",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "呼吸照護專題研討(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "小兒呼吸照護學",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "小兒呼吸照護學實習",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "呼吸照護專題實作(1)",
+          "credits": 1,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-42",
+          "category": "dept_required",
+          "name": "綜合臨床實習",
+          "credits": 6,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-43",
+          "category": "dept_required",
+          "name": "呼吸照護專題實作(2)",
+          "credits": 1,
+          "listedTerm": "四下"
+        }
+      ],
+      "substitutions": [],
+      "electives": [
+        {
+          "name": "科學、醫療技術與社會",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通心理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老人生理變化與疾病",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通化學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "微積分",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "初階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "進階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "健康保險制度",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "公共衛生學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "藥理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "睡眠醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "公共衛生學-預防醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "公共衛生學-環境醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "文獻研讀",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "機械通氣導論",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "胸腔醫學特論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "高齡健康照護與福利政策",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "SPSS軟體應用",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "海外實習",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "產業見習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "醫學心理學",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "流行疾病學導論",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "分子生物學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "基本生物醫學實驗技術",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "心肺運動醫學",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "實證健康照護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        }
+      ],
+      "collegeElectives": []
+    },
+    {
+      "documentYear": 115,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 130,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 88,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "必修88學分(含臨床實習18學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 17,
+          "inDeptMinCredits": 13,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少13學分；另選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。生物化學為系選修科目，列入畢業學分，至多承認4學分，可至醫學院相關系所選修(科目表該列未標示學分，故未列入系選修課程清單)。臨研所呼吸暨重症照護組碩士班課程可認列為本系學士班系選修學分。體育為三、四年級選修，軍訓為二、三年級選修，選修之體育及軍訓不列入畢業總學分計算。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通生物學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "呼吸照護導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "普通生物學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "解剖學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "醫學倫理",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "基本照護技巧",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "生理學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學(一)",
+          "credits": 3,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學實驗(一)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "微生物免疫學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "微生物免疫學實驗",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "病理生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "藥理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "身體檢查與評估",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學(二)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "基本呼吸照護及器材學實驗(二)",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "生物統計",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "心肺疾病學",
+          "credits": 4,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "呼吸器生理及臨床運用",
+          "credits": 4,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "呼吸器生理及臨床運用實驗",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "基本呼吸照護實習",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "肺影像攝影學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "研究導論",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "呼吸照護專題研討(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "臨床心肺檢驗監測學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "臨床心肺檢驗監測學實驗",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "重症呼吸照護學",
+          "credits": 4,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "重症呼吸照護學實習",
+          "credits": 4,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "呼吸照護藥理學",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "長期呼吸照護學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "長期呼吸照護學實習",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "呼吸照護專題研討(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "小兒呼吸照護學",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "小兒呼吸照護學實習",
+          "credits": 3,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "呼吸照護專題實作(1)",
+          "credits": 1,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-42",
+          "category": "dept_required",
+          "name": "綜合臨床實習",
+          "credits": 6,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-43",
+          "category": "dept_required",
+          "name": "呼吸照護專題實作(2)",
+          "credits": 1,
+          "listedTerm": "四下"
+        }
+      ],
+      "substitutions": [],
+      "electives": [
+        {
+          "name": "科學、醫療技術與社會",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通心理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老人生理變化與疾病",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通化學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通化學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "微積分",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "初階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "進階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "健康保險制度",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "公共衛生學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "老年社會學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "藥理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "睡眠醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "疾病營養學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "公共衛生學-預防醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "公共衛生學-環境醫學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "文獻研讀",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "機械通氣導論",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "胸腔醫學特論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "高齡健康照護與福利政策",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "SPSS軟體應用",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "海外實習",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "產業見習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "流行疾病學導論",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        }
+      ],
+      "collegeElectives": []
+    }
+  ]
+}

@@ -203,7 +203,7 @@ const zh = {
     'progress.setupBody': '進度要依系所、學制與入學年度找出適用的科目表。設定好之後，這裡會顯示學分、必修與門檻的計算結果。',
     'progress.calculating': '計算中…',
     'progress.badYearTitle': '尚未支援此年度',
-    'progress.badYearBody': '目前只提供 112～115 學年度入學的科目表。你的資料仍然保留，但這個年度不會顯示任何判定。',
+    'progress.badYearBody': '這個入學年度還沒有科目表。你的資料仍然保留，但不會顯示任何判定。',
     'progress.noAssignTitle': '尚未支援此系所或年度',
     'progress.noAssignBody': '還沒有這個系所與年度的科目表，所以無法計算進度。若系所或年度填錯，可以到基本資料修改。',
     'progress.needModeTitle': '請先選擇修讀方式',

@@ -35,6 +35,10 @@ public sealed class CurriculumRuleFile
 public sealed class CurriculumRuleVersion
 {
     public int DocumentYear { get; set; }
+    /// <summary>學制，預設「學士班」；只能是學士班或學士後（寫 null 視同預設）。</summary>
+    public string? Program { get; set; } = RuleValues.DefaultProgram;
+    /// <summary>修讀方式，預設 null（沒有修讀方式）；只能是 null、單主修或雙主修。</summary>
+    public string? StudyMode { get; set; }
     /// <summary>版本是否已核對；預設 false。還要有核對者與日期才算（BR-05③）。</summary>
     public bool RulesConfirmed { get; set; }
     public string? ReviewedBy { get; set; }
@@ -53,9 +57,20 @@ public sealed class CurriculumRuleVersion
     public string CollegeElectivesCountAs { get; set; } = CollegeElectivesModes.Pending;
     public List<RuleSubstitution> Substitutions { get; set; } = [];
 
+    /// <summary>實際學制：沒寫（null）時為學士班。</summary>
+    [JsonIgnore] public string EffectiveProgram => Program ?? RuleValues.DefaultProgram;
+
     /// <summary>核對三項（已核對、核對者、日期）是否齊全。</summary>
     public bool IsFullyReviewed =>
         RulesConfirmed && !string.IsNullOrWhiteSpace(ReviewedBy) && ReviewedOn is not null;
+}
+
+/// <summary>規則檔 program、studyMode 的合法值。</summary>
+public static class RuleValues
+{
+    public const string DefaultProgram = "學士班";
+    public static readonly string[] Programs = [DefaultProgram, "學士後"];
+    public static readonly string[] StudyModes = ["單主修", "雙主修"];
 }
 
 public sealed class RuleCreditRequirement

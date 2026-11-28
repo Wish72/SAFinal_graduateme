@@ -38,6 +38,12 @@ public static class CurriculumRuleValidator
             else errors.Add($"{tag}：{message}");
         }
 
+        // 學制與修讀方式的值域
+        if (!RuleValues.Programs.Contains(v.EffectiveProgram))
+            errors.Add($"{tag}：program「{v.Program}」只能是 {string.Join("、", RuleValues.Programs)}");
+        if (v.StudyMode is not null && !RuleValues.StudyModes.Contains(v.StudyMode))
+            errors.Add($"{tag}：studyMode「{v.StudyMode}」只能是空值、{string.Join("、", RuleValues.StudyModes)}");
+
         // 類別代號
         foreach (var c in v.CreditRequirements.Where(c => !KnownCategories.Contains(c.Category)))
             errors.Add($"{tag}：學分要求的類別代號「{c.Category}」不是已知值");
@@ -188,7 +194,16 @@ public static class CurriculumRuleValidator
 
     private static string TermFmt(decimal v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
 
-    /// <summary>檢查整個檔案的每個版本；回傳每個版本的結果。</summary>
-    public static List<(int Year, RuleValidation Result)> ValidateFile(CurriculumRuleFile file) =>
-        file.Versions.Select(v => (v.DocumentYear, Validate(v, file.Department))).ToList();
+    /// <summary>檢查整個檔案的每個版本；回傳每個版本的結果。同檔內（program、studyMode、documentYear）重複時，後出現的版本加一條錯誤。</summary>
+    public static List<(int Year, RuleValidation Result)> ValidateFile(CurriculumRuleFile file)
+    {
+        var seen = new HashSet<(string, string?, int)>();
+        return file.Versions.Select(v =>
+        {
+            var r = Validate(v, file.Department);
+            if (!seen.Add((v.EffectiveProgram, v.StudyMode, v.DocumentYear)))
+                r = r with { Errors = [.. r.Errors, $"{file.Department} {v.DocumentYear} 學年度：（program「{v.EffectiveProgram}」、studyMode「{v.StudyMode ?? "空值"}」、documentYear {v.DocumentYear}）在同一檔內重複"] };
+            return (v.DocumentYear, r);
+        }).ToList();
+    }
 }

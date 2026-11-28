@@ -41,7 +41,8 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
     public async Task SeedAsync()
     {
         await Step("學號系所代碼", () => db.StudentIdDeptCodes.AnyAsync(), SeedDeptCodesAsync);
-        await Step("科目表版本與適用對照", () => db.CurriculumVersions.AnyAsync(), SeedCurriculumAsync);
+        // 版本與對照每次啟動補建（冪等）：來源紀錄新增的年度會補進既有資料庫
+        await Step("科目表版本與適用對照", () => Task.FromResult(false), SeedCurriculumAsync);
         // 科目表規則：Data/Seed 下每個 curriculum-*.json 一個步驟（依檔名排序）、每次啟動都執行；
         // 未核對版本依規則檔重匯、已核對版本不動，一系失敗不影響其他系
         foreach (var path in CurriculumRuleFile.FindAll(SeedDir))
@@ -140,7 +141,13 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         static bool HasFile(SourceRecord r) =>
             !string.IsNullOrEmpty(r.TextLayer) && !string.IsNullOrEmpty(r.SourceUrl) && r.SourceType != "沿用";
 
-        var versions = new List<(SourceRecord Rec, CurriculumVersion Version)>();
+        // 冪等補建（design 決策 2）：版本以（系所、學制、修讀方式、分組、年度、版本標籤）為鍵，
+        // 對照以（系所、學制、修讀方式、入學年度）為鍵；只新增缺少的，既有版本與對照不動
+        var existing = await db.CurriculumVersions.ToListAsync();
+        static (string, string, string?, string?, int, string?) VKey(CurriculumVersion v) =>
+            (v.Department, v.Program, v.StudyMode, v.Track, v.DocumentYear, v.VersionLabel);
+        var known = existing.Select(VKey).ToHashSet();
+        var added = new List<CurriculumVersion>();
         foreach (var r in records.Where(HasFile))
         {
             var (dept, program) = r.Department.EndsWith("（學士後）", StringComparison.Ordinal) || r.Variant == PostBachelor
@@ -152,7 +159,7 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
             if (label is not null && RevisionPattern().Match(label) is { Success: true } m)
                 revised = new DateOnly(int.Parse(m.Groups[1].Value) + 1911, int.Parse(m.Groups[2].Value), int.Parse(m.Groups[3].Value));
 
-            versions.Add((r, new CurriculumVersion
+            var version = new CurriculumVersion
             {
                 Department = dept,
                 College = r.College,
@@ -166,40 +173,53 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
                 SourceUrl = r.SourceUrl,
                 FileHash = r.Sha256,
                 Status = VersionStatus.Current,
-                // BR-05②：醫學系官網只公告必修
-                Completeness = dept == "醫學系" ? Completeness.RequiredOnly : Completeness.Full,
+                // BR-05②：新版本一律先視為 Full；匯入未核對規則時再依規則內容調整（SeedDepartmentRulesAsync）
+                Completeness = Completeness.Full,
                 // BR-05③：不是 ok 的文字層一律視為 OCR
                 TextSource = r.TextLayer == "ok" ? TextSource.Native : TextSource.Ocr,
                 RulesConfirmed = false,
-            }));
+            };
+            if (known.Add(VKey(version))) added.Add(version);
         }
 
-        // BR-05①：同系所＋學制＋修讀方式＋分組＋年度有多份時，修訂日最新的為 Current，其餘 Superseded
-        foreach (var g in versions.Select(v => v.Version)
-                     .GroupBy(v => (v.Department, v.Program, v.StudyMode, v.Track, v.DocumentYear)).Where(g => g.Count() > 1))
+        // BR-05①：新增版本所屬的群組（同系所＋學制＋修讀方式＋分組＋年度）重新判定：修訂日最新的為 Current，其餘 Superseded
+        var all = existing.Concat(added).ToList();
+        var touched = added.Select(v => (v.Department, v.Program, v.StudyMode, v.Track, v.DocumentYear)).ToHashSet();
+        var demoted = new HashSet<int>();
+        foreach (var g in all.GroupBy(v => (v.Department, v.Program, v.StudyMode, v.Track, v.DocumentYear))
+                     .Where(g => g.Count() > 1 && touched.Contains(g.Key)))
         {
             var newest = g.OrderByDescending(v => v.RevisedOn).First();
-            foreach (var v in g.Where(v => v != newest)) v.Status = VersionStatus.Superseded;
+            foreach (var v in g)
+            {
+                var status = v == newest ? VersionStatus.Current : VersionStatus.Superseded;
+                if (v.Id != 0 && v.Status != status && status == VersionStatus.Superseded) demoted.Add(v.Id);
+                v.Status = status;
+            }
         }
-        db.CurriculumVersions.AddRange(versions.Select(v => v.Version));
+        db.CurriculumVersions.AddRange(added);
         await db.SaveChangesAsync();
 
         // 對照：只指向全系表（Track 為空）的 Current 版本；化材 114 分組表不建對照
-        var current = versions.Select(v => v.Version)
-            .Where(v => v.Track is null && v.Status == VersionStatus.Current)
-            .ToDictionary(v => (v.Department, v.Program, v.StudyMode, v.DocumentYear));
+        var current = all.Where(v => v.Track is null && v.Status == VersionStatus.Current)
+            .GroupBy(v => (v.Department, v.Program, v.StudyMode, v.DocumentYear)).ToDictionary(g => g.Key, g => g.First());
+        var existingAssignments = await db.CurriculumAssignments.ToListAsync();
+        // 既有對照若指向剛被取代的版本，改指向新的現行版（其餘既有對照不動）
+        foreach (var a in existingAssignments.Where(a => demoted.Contains(a.CurriculumVersionId)))
+            if (current.TryGetValue((a.Department, a.Program, a.StudyMode, a.AdmissionYear), out var nv)) a.CurriculumVersion = nv;
+        var knownAssignments = existingAssignments.Select(a => (a.Department, a.Program, a.StudyMode, a.AdmissionYear)).ToHashSet();
         var assignments = new List<CurriculumAssignment>();
         foreach (var r in records.Where(r => r.Variant is null || !Tracks.Contains(r.Variant)))
         {
             var program = r.Variant == PostBachelor ? PostBachelor : "學士班";
             var dept = r.Department.Replace("（學士後）", "");
             var mode = r.Variant is not null && StudyModes.Contains(r.Variant) ? r.Variant : null;
+            if (knownAssignments.Contains((dept, program, mode, r.AdmissionYear))) continue;
 
             if (HasFile(r))
             {
                 // 職能 114 有兩份：只有 Current 那份建對照（Superseded 不參與計算）
                 if (!current.TryGetValue((dept, program, mode, r.AdmissionYear), out var v)) continue;
-                if (assignments.Any(a => a.Department == dept && a.Program == program && a.StudyMode == mode && a.AdmissionYear == r.AdmissionYear)) continue;
                 assignments.Add(new CurriculumAssignment
                 {
                     Department = dept, Program = program, StudyMode = mode, AdmissionYear = r.AdmissionYear,
@@ -217,12 +237,13 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
                     Source = AssignmentSource.CarriedOver, CarriedOverFromYear = from, CurriculumVersion = v,
                 });
             }
+            knownAssignments.Add((dept, program, mode, r.AdmissionYear));
         }
         db.CurriculumAssignments.AddRange(assignments);
         await db.SaveChangesAsync();
 
-        return $"版本 {versions.Count} 份（Superseded {versions.Count(v => v.Version.Status == VersionStatus.Superseded)}），" +
-               $"對照 {assignments.Count} 筆（沿用 {assignments.Count(a => a.Source == AssignmentSource.CarriedOver)}）";
+        return $"新增版本 {added.Count} 份（Superseded {added.Count(v => v.Status == VersionStatus.Superseded)}），" +
+               $"新增對照 {assignments.Count} 筆（沿用 {assignments.Count(a => a.Source == AssignmentSource.CarriedOver)}）；資料庫現有版本 {all.Count} 份";
     }
 
     #endregion
@@ -257,7 +278,7 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
             throw new InvalidOperationException($"{fileName} 自洽檢查失敗，{file.Department}整份規則不匯入：" + string.Join("；", errors));
 
         var versions = await db.CurriculumVersions
-            .Where(v => v.Department == file.Department && v.Program == "學士班" && v.Track == null && v.Status == VersionStatus.Current)
+            .Where(v => v.Department == file.Department && v.Track == null && v.Status == VersionStatus.Current)
             .ToListAsync();
         var courseCache = new Dictionary<(string, decimal), Course>();
         foreach (var c in await db.Courses.Where(c => c.Origin == CourseOrigin.Curriculum).ToListAsync())
@@ -276,8 +297,12 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         int nReq = 0, nRequired = 0, nRules = 0, nSubst = 0, nVersions = 0, nSkipped = 0;
         foreach (var (jv, check) in file.Versions.Zip(checks.Select(c => c.Result)))
         {
-            var version = versions.FirstOrDefault(v => v.DocumentYear == jv.DocumentYear);
-            if (version is null) { log.LogWarning("{File} 的 {Year} 年度在資料庫找不到對應版本，略過", fileName, jv.DocumentYear); continue; }
+            var version = versions.FirstOrDefault(v => v.Program == jv.EffectiveProgram && v.StudyMode == jv.StudyMode && v.DocumentYear == jv.DocumentYear);
+            if (version is null)
+            {
+                log.LogWarning("{File} 的 {Year} 年度（{Program}、{Mode}）在資料庫找不到對應版本，略過", fileName, jv.DocumentYear, jv.EffectiveProgram, jv.StudyMode ?? "無修讀方式");
+                continue;
+            }
             // 已核對的版本不被規則檔覆寫
             if (version.RulesConfirmed) { nSkipped++; log.LogInformation("{Dept} {Year} 學年度已核對，規則不動", file.Department, jv.DocumentYear); continue; }
 
@@ -391,6 +416,8 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
             if (jv.RulesConfirmed && !jv.IsFullyReviewed)
                 log.LogWarning("{Dept} {Year} 學年度標為已核對但缺核對者或核對日期，維持未核對", file.Department, jv.DocumentYear);
             version.RulesConfirmed = jv.IsFullyReviewed;
+            // 資料完整度依規則內容決定（design 決策 4）：有系選修要求 → Full，只有必修 → RequiredOnly（已核對版本不會走到這裡）
+            version.Completeness = jv.CreditRequirements.Any(c => c.Category == CreditCategories.DeptElective) ? Completeness.Full : Completeness.RequiredOnly;
             nVersions++;
         }
 

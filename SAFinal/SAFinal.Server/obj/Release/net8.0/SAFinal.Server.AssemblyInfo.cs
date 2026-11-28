@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SAFinal.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f39e81c61f48f1f1681f64dfbd3418970dadde3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+68a4a17a2d0e3b13864ee60becdf717234558949")]
 [assembly: System.Reflection.AssemblyProductAttribute("SAFinal.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SAFinal.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

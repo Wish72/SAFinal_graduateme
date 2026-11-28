@@ -1,0 +1,3397 @@
+{
+  "department": "生物醫學系",
+  "versions": [
+    {
+      "documentYear": 112,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 131,
+          "ruleConfirmed": false,
+          "pendingReason": "畢業前須至少完成下列學程之一：生醫研究專業學程、生技產業專業學程、臨床試驗專業學程、全英生物資訊專業學程、基礎臨床試驗學程(暑期制)，系統未檢核",
+          "notes": "外系學生雙主修本系，得免除須完成本系至少一個畢業學程之條件；本系學生至外系雙主修，如完成外系雙主修要求，亦可免除須完成本系至少一個畢業學程之條件。"
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 57,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "必修57學分。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 45,
+          "inDeptMinCredits": 41,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少41學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。列於校級跨領域學程及生醫系專業學程之外系課程，完成學程者，其學分數可納入系選修學分。本系學生修習以下碩士班課程，可認列為本系系選修：生物醫學研究所(先進蛋白質生物標誌偵測與定量技術、先進蛋白質生物標誌偵測與定量技術實作、果蠅模型應用於人類疾病研究特論、生物資料庫管理及應用、模式動物:蜜蜂、老化研究特論、人類分子遺傳學)；生物科技產業碩士學程(生技智慧財產權、生物製藥檢測、生物製藥檢測實作、三創(創新、創意、創業)課程)；人工智慧系碩士班(生物資訊分析、臨床資訊工程)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程 29 學分，其中 AI 領域課程 1 學分、英文領域、核心、多元課程 28 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通生物學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通化學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通化學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "研究導覽(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生物數學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "普通生物學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "有機化學",
+          "credits": 4,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "有機化學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "生物人的程式設計入門",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "生物統計學導論",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "生物化學實驗",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "分析化學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "分子生物學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "分子生物學實驗",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "細胞生物學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "專題討論(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "專題研究(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "遺傳學",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "生物免疫學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "專題討論(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "專題研究(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "微生物學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "體學概論",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "substitutions": [],
+      "electives": [
+        {
+          "name": "生物統計資料分析與軟體應用",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生技產業專業學程"
+          ]
+        },
+        {
+          "name": "人體疾病概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "臨床試驗專題討論(2)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "藥理學概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三下",
+          "tags": [
+            "生技產業專業學程",
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "臨床試驗藥物動力與藥效學",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗人才培育實務",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗文獻討論 (2)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗專題討論(1)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗數據科學",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "流行病學研究方法與設計",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗專業英文",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗設計與方法概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "流行病學理論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資訊程式設計與應用",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗原理與方法",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床試驗概論",
+          "credits": 1,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗人才培育",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床試驗文獻討論 (1)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "基因工程與原理",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "高等生物化學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "生物科技管理概論",
+          "credits": 3,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "研究實作(1)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二上",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "研究實作(2)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "生命科學技術實習(1)(一升二暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "生技產業導論",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生物科技產業專業英文",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生物醫學新創事業策略實務",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "幹細胞學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生命科學技術實習(2)(二升三暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "組織工程與再生醫學之應用",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "微生物學實驗",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生技產業專題討論(1)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生技產業專題討論(2)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生技智慧財產權",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高等微生物學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "企業實習(暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物製藥檢測實作",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物製藥檢測",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "三創(創新、創意、創業)課程（1）",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "三創(創新、創意、創業)課程(2)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "三創(創新、創意、創業)課程",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "先進蛋白質生物標誌偵測與定量技術(暑假)",
+          "credits": 1,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "先進蛋白質生物標誌偵測與定量技術實作(暑假)",
+          "credits": 1,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物光學感測",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "分離科學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資訊分析",
+          "credits": 3,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "生命科學技術實習(3)(三升四暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "神經科學導論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "胚胎學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "科學寫作",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "心血管生理學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "細胞與突觸神經生理學(偶數年開課)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "英文科學寫作與報告",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "代謝體學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "蛋白質體學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人類分子遺傳學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "發育生物學概論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生物演化",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "分子病毒學概論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生命科學研究導論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "量化大數據分析與繪圖",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "專題討論(3)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "專題討論(4)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四下",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "學士論文(1)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "學士論文(2)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四下",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "腫瘤生物學及癌症治療",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "表觀遺傳學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "細胞分化的生物模式",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資訊學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "生物資料庫概論",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生物資料庫管理及應用",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床資訊工程",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "體學特論",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "普通生物學基礎班(1)",
+          "credits": 3,
+          "domain": "其他選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學基礎班(2)",
+          "credits": 3,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生物科普選讀",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "台灣本土生物多樣性",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生物數學(2)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "科學的人文社會觀",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "研究導覽(2)",
+          "credits": 1,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生醫光電概論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫學科普導論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "動物行為",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "代謝體學實驗(暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網頁程式設計與應用",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "實驗生物學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "免疫與疾病(奇數年開課)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生理心理學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生醫實驗助教培育實務(暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "模式動物:蜜蜂",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老化研究特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "分子遺傳學和基因組工程",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生命科學技術實習(4)(三升四暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新研發實務(1)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新研發實務(2)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "分子醫學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "分子細胞生物學特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "果蠅模型應用於人類疾病研究特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "高齡醫學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "老化與健康老化",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生物資料庫與系統生物學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": []
+    },
+    {
+      "documentYear": 113,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 131,
+          "ruleConfirmed": false,
+          "pendingReason": "畢業前須至少完成下列學程之一：生醫研究專業學程、生技產業專業學程、臨床試驗專業學程、全英生物資訊專業學程、基礎臨床試驗學程(暑期制)，系統未檢核",
+          "notes": "外系學生雙主修本系，得免除須完成本系至少一個畢業學程之條件；本系學生至外系雙主修，如完成外系雙主修要求，亦可免除須完成本系至少一個畢業學程之條件。"
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 57,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "必修57學分。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 45,
+          "inDeptMinCredits": 41,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少41學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。列於校級跨領域學程及生醫系專業學程之外系課程，完成學程者，其學分數可納入系選修學分。本系學生修習以下碩士班課程，可認列為本系系選修：生物醫學研究所(先進蛋白質生物標誌偵測與定量技術、先進蛋白質生物標誌偵測與定量技術實作、果蠅模型應用於人類疾病研究特論、生物資料庫管理及應用、模式動物:蜜蜂、老化研究特論、人類分子遺傳學)；生物科技產業碩士學程(生技智慧財產權、生物製藥檢測、生物製藥檢測實作、三創(創新、創意、創業)課程)；人工智慧系碩士班(生物資訊分析、臨床資訊工程)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程 29 學分，其中 AI 領域課程 1 學分、英文領域、核心、多元課程 28 學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通生物學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通化學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通化學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "研究導覽(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生物數學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "普通生物學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "有機化學",
+          "credits": 4,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "有機化學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "生物人的程式設計入門",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "生物統計學導論",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "生物化學實驗",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "分析化學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "分子生物學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "分子生物學實驗",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "細胞生物學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "專題討論(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "專題研究(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "遺傳學",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "生物免疫學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "專題討論(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "專題研究(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "微生物學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "體學概論",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "substitutions": [],
+      "electives": [
+        {
+          "name": "生物統計資料分析與軟體應用",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生技產業專業學程"
+          ]
+        },
+        {
+          "name": "人體疾病概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "臨床試驗專題討論(2)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "藥理學概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三下",
+          "tags": [
+            "生技產業專業學程",
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "臨床試驗藥物動力與藥效學",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗人才培育實務",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗文獻討論 (2)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗專題討論(1)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗數據科學",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "流行病學研究方法與設計",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗專業英文",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗設計與方法概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "流行病學理論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資訊程式設計與應用",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗原理與方法",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床試驗概論",
+          "credits": 1,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三暑"
+        },
+        {
+          "name": "臨床試驗人才培育",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床試驗文獻討論 (1)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "基因工程與原理",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "高等生物化學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "生物科技管理概論",
+          "credits": 3,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "研究實作(1)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二上",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "研究實作(2)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "生命科學技術實習(1)(一升二暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "生技產業導論",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生物科技產業專業英文",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生物醫學新創事業策略實務",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "幹細胞學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生命科學技術實習(2)(二升三暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "組織工程與再生醫學之應用",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "微生物學實驗",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生技產業專題討論(1)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生技產業專題討論(2)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生技智慧財產權",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高等微生物學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "企業實習(暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物製藥檢測實作",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物製藥檢測",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "三創(創新、創意、創業)課程",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "先進蛋白質生物標誌偵測與定量技術(暑假)",
+          "credits": 1,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "先進蛋白質生物標誌偵測與定量技術實作(暑假)",
+          "credits": 1,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物光學感測",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "分離科學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資訊分析",
+          "credits": 3,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "生命科學技術實習(3)(三升四暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "神經科學導論(奇數年開課)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "胚胎學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "科學寫作",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "心血管生理學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "細胞與突觸神經生理學(偶數年開課)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "英文科學寫作與報告",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "代謝體學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "蛋白質體學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人類分子遺傳學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "發育生物學概論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生物演化",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "分子病毒學概論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生命科學研究導論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "量化大數據分析與繪圖",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生物資訊學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "專題討論(3)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題討論(4)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "學士論文(1)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "學士論文(2)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "腫瘤生物學及癌症治療",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "表觀遺傳學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "細胞分化的生物模式",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資料庫概論",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "專題討論(3)-生資組",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題討論(4)-生資組",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "學士論文(1)-英文班",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "學士論文(2)-英文班",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "體學特論",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資料庫管理及應用",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床資訊工程",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "普通生物學基礎班(1)",
+          "credits": 3,
+          "domain": "其他選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學基礎班(2)",
+          "credits": 3,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生物科普選讀",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "台灣本土生物多樣性",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生物數學(2)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "科學的人文社會觀",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "研究導覽(2)",
+          "credits": 1,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生醫光電概論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫學科普導論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "動物行為",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "代謝體學實驗(暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網頁程式設計與應用",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "實驗生物學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "免疫與疾病(奇數年開課)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生理心理學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生醫實驗助教培育實務(暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "模式動物:蜜蜂",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老化研究特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "分子遺傳學和基因組工程",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生命科學技術實習(4)(三升四暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新研發實務(1)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新研發實務(2)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "分子醫學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "分子細胞生物學特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "果蠅模型應用於人類疾病研究特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "高齡醫學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "老化與健康老化",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生物資料庫與系統生物學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": []
+    },
+    {
+      "documentYear": 114,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": false,
+          "pendingReason": "畢業前須至少完成下列學程之一：生醫研究專業學程、生技產業專業學程、臨床試驗專業學程、全英生物資訊專業學程，系統未檢核",
+          "notes": "外系學生雙主修本系，得免除須完成本系至少一個畢業學程之條件；本系學生至外系雙主修，如完成外系雙主修要求，亦可免除須完成本系至少一個畢業學程之條件。"
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 57,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "必修57學分。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 46,
+          "inDeptMinCredits": 42,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少42學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。列於校級跨領域學程及生醫系專業學程之外系課程，完成學程者，其學分數可納入系選修學分。本系學生修習以下碩士班課程，可認列為本系系選修：生物醫學研究所(先進蛋白質生物標誌偵測與定量技術、先進蛋白質生物標誌偵測與定量技術實作、果蠅模型應用於人類疾病研究特論、生物資料庫管理及應用、模式動物:蜜蜂、老化研究特論、人類分子遺傳學)；生物科技產業碩士學程(生技智慧財產權、生物製藥檢測、生物製藥檢測實作、三創(創新、創意、創業)課程)；人工智慧系碩士班(生物資訊分析、臨床資訊工程)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通生物學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通化學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通化學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "研究導覽(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "生物數學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "普通生物學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "有機化學",
+          "credits": 4,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "有機化學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "生物人的程式設計入門",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "生物統計學導論",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "生物化學實驗",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "分析化學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "分子生物學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "分子生物學實驗",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "細胞生物學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "專題討論(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "專題研究(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "遺傳學",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "生物免疫學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "專題討論(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "專題研究(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "微生物學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "體學概論",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "substitutions": [],
+      "electives": [
+        {
+          "name": "生物統計資料分析與軟體應用",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生技產業專業學程"
+          ]
+        },
+        {
+          "name": "人體疾病概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "藥理學概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三下",
+          "tags": [
+            "生技產業專業學程",
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "臨床試驗文獻討論 (1)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "臨床試驗藥物動力與藥效學",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗文獻討論 (2)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗數據科學",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗專業英文",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "流行病學理論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗原理與方法",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床試驗人才培育",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "基因工程與原理",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "高等生物化學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "生物科技管理概論",
+          "credits": 3,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "研究實作(1)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二上",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "研究實作(2)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "生命科學技術實習(1)(一升二暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "生技產業導論",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生物科技產業專業英文",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生物醫學新創事業策略實務",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "幹細胞學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生命科學技術實習(2)(二升三暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "組織工程與再生醫學之應用",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "微生物學實驗",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生技產業專題討論(1)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生技產業專題討論(2)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生技智慧財產權",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高等微生物學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "企業實習(暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物製藥檢測實作",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物製藥檢測",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "三創(創新、創意、創業)課程",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "先進蛋白質生物標誌偵測與定量技術(暑假)",
+          "credits": 1,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "先進蛋白質生物標誌偵測與定量技術實作(暑假)",
+          "credits": 1,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物光學感測",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "分離科學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資訊分析",
+          "credits": 3,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "生命科學技術實習(3)(三升四暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "神經科學導論(奇數年開課)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "胚胎學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "科學寫作",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "心血管生理學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "細胞與突觸神經生理學(偶數年開課)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "英文科學寫作與報告",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "代謝體學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "蛋白質體學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人類分子遺傳學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "發育生物學概論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生物演化",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "分子病毒學概論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生命科學研究導論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "量化大數據分析與繪圖",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生物資訊學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "專題討論(3)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題討論(4)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "學士論文(1)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "學士論文(2)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "腫瘤生物學及癌症治療",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "表觀遺傳學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "細胞分化的生物模式",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資料庫概論",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "專題討論(3)-生資組",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題討論(4)-生資組",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "學士論文(1)-英文班",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "學士論文(2)-英文班",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "體學特論",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資料庫管理及應用",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床資訊工程",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "普通生物學基礎班(1)",
+          "credits": 3,
+          "domain": "其他選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學基礎班(2)",
+          "credits": 3,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生物科普選讀",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "台灣本土生物多樣性",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生物數學(2)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "科學的人文社會觀",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "研究導覽(2)",
+          "credits": 1,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生醫光電概論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫學科普導論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "動物行為",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "代謝體學實驗(暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網頁程式設計與應用",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "實驗生物學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "免疫與疾病(奇數年開課)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生理心理學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生醫實驗助教培育實務(暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "模式動物:蜜蜂",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老化研究特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "分子遺傳學和基因組工程",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生命科學技術實習(4)(三升四暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新研發實務(1)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "創新研發實務(2)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "分子醫學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "分子細胞生物學特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "果蠅模型應用於人類疾病研究特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "老化與健康老化",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生物資料庫與系統生物學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": []
+    },
+    {
+      "documentYear": 115,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 128,
+          "ruleConfirmed": false,
+          "pendingReason": "畢業前須至少完成下列學程之一：生醫研究專業學程、生技產業專業學程、臨床試驗專業學程、全英生物資訊專業學程，系統未檢核",
+          "notes": "外系學生雙主修本系，得免除須完成本系至少一個畢業學程之條件；本系學生至外系雙主修，如完成外系雙主修要求，亦可免除須完成本系至少一個畢業學程之條件。"
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 56,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "必修56學分。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 47,
+          "inDeptMinCredits": 43,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系選修至少43學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。列於校級跨領域學程及生醫系專業學程之外系課程，完成學程者，其學分數可納入系選修學分。本系學生修習以下碩士班課程，可認列為本系系選修：生物醫學研究所(先進蛋白質生物標誌偵測與定量技術、先進蛋白質生物標誌偵測與定量技術實作、果蠅模型應用於人類疾病研究特論、生物資料庫管理及應用、模式動物:蜜蜂、老化研究特論、人類分子遺傳學)；生物科技產業碩士學程(生技智慧財產權、生物製藥檢測、生物製藥檢測實作、三創(創新、創意、創業)課程)；人工智慧系碩士班(生物資訊分析、臨床資訊工程)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通生物學實驗(1)",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通化學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "普通化學實驗",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "生物數學(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "普通生物學實驗(2)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "有機化學",
+          "credits": 4,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "有機化學實驗",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "生物人的程式設計入門",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "生物統計學導論",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "生物化學",
+          "credits": 4,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "生物化學實驗",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "分析化學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "分子生物學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "分子生物學實驗",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "細胞生物學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "專題討論(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "專題研究(1)",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "遺傳學",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "生物免疫學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "專題討論(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "專題研究(2)",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "微生物學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "體學概論",
+          "credits": 2,
+          "listedTerm": "三下"
+        }
+      ],
+      "substitutions": [],
+      "electives": [
+        {
+          "name": "生物統計資料分析與軟體應用",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生技產業專業學程"
+          ]
+        },
+        {
+          "name": "人體疾病概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "藥理學概論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三下",
+          "tags": [
+            "生技產業專業學程",
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "臨床試驗文獻討論 (1)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "臨床試驗藥物動力與藥效學",
+          "credits": 3,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗文獻討論 (2)",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗數據科學",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗專業英文",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "流行病學理論",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "臨床試驗原理與方法",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床試驗人才培育",
+          "credits": 2,
+          "domain": "臨床試驗專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "基因工程與原理",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "高等生物化學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "生物科技管理概論",
+          "credits": 3,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "研究實作(1)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二上",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "研究實作(2)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二下",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "生命科學技術實習(1)(一升二暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "二上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "生技產業導論",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生物科技產業專業英文",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生物醫學新創事業策略實務",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "幹細胞學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生命科學技術實習(2)(二升三暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "組織工程與再生醫學之應用",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生技產業專題討論(1)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生技產業專題討論(2)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "高等微生物學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "生醫研究專業學程"
+          ]
+        },
+        {
+          "name": "企業實習(暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物光學感測",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "分離科學",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生命科學技術實習(3)(三升四暑假)",
+          "credits": 2,
+          "domain": "生技產業專業學程",
+          "listedTerm": "四上",
+          "tags": [
+            "其他選修"
+          ]
+        },
+        {
+          "name": "神經科學導論(奇數年開課)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "胚胎學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "科學寫作",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "心血管生理學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "細胞與突觸神經生理學(偶數年開課)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "英文科學寫作與報告",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "代謝體學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "蛋白質體學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "發育生物學概論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生物演化",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "分子病毒學概論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生命科學研究導論",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "量化大數據分析與繪圖",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "生物資訊學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "三上",
+          "tags": [
+            "全英生資專業學程"
+          ]
+        },
+        {
+          "name": "專題討論(3)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題討論(4)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "學士論文(1)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "學士論文(2)",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "腫瘤生物學及癌症治療",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "表觀遺傳學",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "細胞分化的生物模式",
+          "credits": 2,
+          "domain": "生醫研究專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物資料庫概論",
+          "credits": 3,
+          "domain": "全英生資專業學程",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "專題討論(3)-生資組",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "專題討論(4)-生資組",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "學士論文(1)-英文班",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "學士論文(2)-英文班",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "體學特論",
+          "credits": 2,
+          "domain": "全英生資專業學程",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "生物科普選讀",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "台灣本土生物多樣性",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生物數學(2)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "科學的人文社會觀",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "研究導覽(1)",
+          "credits": 1,
+          "domain": "其他選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "研究導覽(2)",
+          "credits": 1,
+          "domain": "其他選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "生醫光電概論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫學科普導論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "動物行為",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "代謝體學實驗(暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "網頁程式設計與應用",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "實驗生物學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "免疫與疾病(奇數年開課)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生理心理學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生醫實驗助教培育實務(暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "分子遺傳學和基因組工程",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "生命科學技術實習(4)(三升四暑假)",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "分子醫學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "分子細胞生物學特論",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "老化與健康老化",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "生物資料庫與系統生物學",
+          "credits": 2,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": []
+    }
+  ]
+}

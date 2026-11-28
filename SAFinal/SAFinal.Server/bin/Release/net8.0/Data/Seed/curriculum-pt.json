@@ -1,0 +1,2185 @@
+{
+  "department": "物理治療學系",
+  "versions": [
+    {
+      "documentYear": 112,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 143,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 98,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修98學分(含校外實習必修24學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 16,
+          "inDeptMinCredits": 12,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "選修16學分：系選修至少12學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。AI領域課程1學分；英文領域、核心、多元課程28學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "物理治療導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "微積分(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "研究專題(1)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "醫學倫理學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "肌動學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 5,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "研究專題(2)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "實地解剖學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "運動治療基本技術學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "運動生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "骨科物理治療學(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "內科學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "骨科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "神經科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "復健醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "小兒科學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "外科學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "物理因子治療學(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "物理因子治療學(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "神經科物理治療學(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "神經科物理治療學(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "小兒物理治療學",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "操作治療學",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "臨床實習(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "物理治療倫理與行政管理學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "臨床實習(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "輔具學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "機能再教育",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "心肺物理治療學",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "骨科物理治療學(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "臨床實習(3)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "臨床實習(4)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "臨床實習(5)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "臨床實習(3)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "臨床實習(4)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "臨床實習(5)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "物理治療專題討論",
+          "credits": 1,
+          "listedTerm": "四上、四下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "普通化學",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "急救概論與運動防護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老人生理變化與疾病",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "兒童發展學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "初階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "進階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "科技輔具簡介與發想",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "表面解剖",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通生物學(2)",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公衛概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "神經解剖",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "小兒物理治療評估工具學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "復健醫學統計應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫學心理學",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "運動傷害防護學與實習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "生物力學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "運動貼紮與實驗",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "運動保健學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "替代性療法對老化的預防與保健",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "研究專題(3)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "長期照護導論及跨專業合作",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "病理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "心肺生理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "進階小兒物理治療學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "運動處方與健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老人與長照物理治療學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "運動營養",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "健康管理",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "物理治療之臨床專業行為風範",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "研究專題(4)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "研究專題(5)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "高等兒童物理治療臨床探究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床實習(6)",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高階復健科學臨床實習(2)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 113,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 143,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 98,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修98學分(含校外實習必修24學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 16,
+          "inDeptMinCredits": 12,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "選修16學分：系選修至少12學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "物理治療導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "微積分(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "研究專題(1)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "醫學倫理學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "肌動學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 5,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "研究專題(2)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "實地解剖學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "運動治療基本技術學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "運動生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "骨科物理治療學(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "內科學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "骨科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "神經科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "復健醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "輔具學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "小兒科學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "外科學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "物理因子治療學(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "物理因子治療學(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "神經科物理治療學(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "神經科物理治療學(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "小兒物理治療學",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "操作治療學",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "臨床實習(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "物理治療倫理與行政管理學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "臨床實習(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "機能再教育",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "心肺物理治療學",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "骨科物理治療學(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "臨床實習(3)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "臨床實習(4)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "臨床實習(5)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "臨床實習(3)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "臨床實習(4)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "臨床實習(5)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "物理治療專題討論",
+          "credits": 1,
+          "listedTerm": "四上、四下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "普通化學",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "急救概論與運動防護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老人生理變化與疾病",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "兒童發展學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "初階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "進階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "科技輔具簡介與發想",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "表面解剖",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通生物學(2)",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公衛概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "神經解剖",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "小兒物理治療評估工具學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "復健醫學統計應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "醫學心理學",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "運動傷害防護學與實習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "生物力學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "運動貼紮與實驗",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "運動保健學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "替代性療法對老化的預防與保健",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "研究專題(3)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "長期照護導論及跨專業合作",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "病理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "心肺生理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "進階小兒物理治療學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "運動處方與健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老人與長照物理治療學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "運動營養",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "健康管理",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "物理治療之臨床專業行為風範",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "研究專題(4)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "研究專題(5)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "高等兒童物理治療臨床探究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床實習(6)",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高階復健科學臨床實習(2)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "海外研習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 114,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": "科目表寫畢業學分 143 學分，但必修 98、選修 16、通識 25 合計為 139；112、113 版通識為 29 時合計 143，疑為 114 版未同步更新，待系辦確認",
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 143,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 98,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修98學分(含校外實習必修24學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 16,
+          "inDeptMinCredits": 12,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "選修16學分：系選修至少12學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "物理治療導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "醫學倫理學",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "微積分(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "研究專題(1)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "物理治療倫理與行政管理學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "肌動學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 5,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "研究專題(2)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "物理因子治療學及實作(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "實地解剖學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "運動治療基本技術學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "運動生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "內科學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "骨科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "神經科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "復健醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "輔具學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "物理治療操作治療簡介及實作",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "小兒科學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "外科學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "物理因子治療學及實作(2)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "小兒物理治療學及實作",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "臨床實習(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "臨床實習(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "機能再教育",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "心肺物理治療學及實作",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "骨科物理治療學及實作(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "骨科物理治療學及實作(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "神經物理治療學及實作(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "神經物理治療學及實作(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "臨床實習(3)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "臨床實習(4)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "臨床實習(5)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "臨床實習(3)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "臨床實習(4)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "臨床實習(5)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "物理治療專題討論",
+          "credits": 1,
+          "listedTerm": "四上、四下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "普通化學",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "急救概論與運動防護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老人生理變化與疾病",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "兒童發展學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "初階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "進階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "科技輔具簡介與發想",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "表面解剖",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通生物學(2)",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公衛概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "運動貼紮與實驗",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "小兒物理治療評估工具學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "復健醫學統計應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "運動保健學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "長期照護導論及跨專業合作",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "神經解剖",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "運動傷害防護學與實習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "替代性療法對老化的預防與保健",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "研究專題(3)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "生物力學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "心肺生理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "物理治療之臨床專業行為風範",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "運動處方與健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "研究專題(4)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "海外研習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "健康管理",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "老人與長照物理治療學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "運動營養",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "研究專題(5)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "進階小兒物理治療學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "高等兒童物理治療臨床探究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床實習(6)",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高階復健科學臨床實習(2)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 115,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 140,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 99,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修99學分(含校外實習必修24學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 16,
+          "inDeptMinCredits": 12,
+          "otherDeptCap": 4,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "選修16學分：系選修至少12學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "普通物理學",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "物理治療導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "醫學倫理學",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "微積分(1)",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "微積分(2)",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "研究專題(1)",
+          "credits": 1,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "物理治療倫理與行政管理學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "肌動學",
+          "credits": 2,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 5,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "研究專題(2)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "物理因子治療學及實作(1)",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "實地解剖學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "運動治療基本技術學及實作",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "運動生理學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "內科學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "骨科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "神經科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "復健醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "輔具學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "物理治療操作治療簡介及實作",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "小兒科學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "外科學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "物理因子治療學及實作(2)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "小兒物理治療學及實作",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "臨床實習(1)",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "臨床實習(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "機能再教育及實作",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "心肺物理治療學及實作",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "骨科物理治療學及實作(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "骨科物理治療學及實作(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "神經物理治療學及實作(1)",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "神經物理治療學及實作(2)",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "臨床實習(3)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "臨床實習(4)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "臨床實習(5)",
+          "credits": 4,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "臨床實習(3)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "臨床實習(4)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "臨床實習(5)",
+          "credits": 4,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "物理治療專題討論",
+          "credits": 1,
+          "listedTerm": "四上、四下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "普通化學",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "急救概論與運動防護",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "老人生理變化與疾病",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "兒童發展學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "初階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "進階醫用台語",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "科技輔具簡介與發想",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "表面解剖",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通生物學(2)",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公共衛生學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "運動貼紮與實驗",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "小兒物理治療評估工具學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "復健醫學統計應用",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "運動保健學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "長期照護導論及跨專業合作",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "神經解剖",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "運動傷害防護學與實習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "替代性療法對老化的預防與保健",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "研究專題(3)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "生物力學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "心肺生理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "物理治療之臨床專業行為風範",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "運動處方與健康",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "研究專題(4)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "海外研習",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "健康管理",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "老人與長照物理治療學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "運動營養",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "研究專題(5)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "進階小兒物理治療學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "高等兒童物理治療臨床探究",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "臨床實習(6)",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "四上"
+        },
+        {
+          "name": "高階復健科學臨床實習(2)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "四下"
+        },
+        {
+          "name": "兒童科技輔具設計入門實作",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    }
+  ]
+}

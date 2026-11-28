@@ -383,6 +383,210 @@ public static class DataLabelsEn
                 "Choose two of the four professional fields",
             ["科目表寫畢業學分最低 133 學分，但必修 60、選修 44、通識 25 合計為 129；114 版相同的各類學分寫的是 129，疑為筆誤，待系辦確認"] =
                 "The course table states a minimum of 133 graduation credits, but required (60), elective (44) and general education (25) credits add up to 129; the AY 114 table with the same figures states 129, so this appears to be a typo pending confirmation by the department office",
+
+            // 醫學院十個系／學制新增（change add-medical-college-curriculum-rules）
+            ["五"] =
+                "Year 5",
+            ["五上"] =
+                "Year 5 Fall",
+            ["五下"] =
+                "Year 5 Spring",
+            ["六"] =
+                "Year 6",
+            ["六下"] =
+                "Year 6 Spring",
+            ["一～六年級"] =
+                "Years 1 to 6",
+            ["六年級實習選修(16學分)"] =
+                "Year 6 Clerkship Electives (16 credits)",
+            ["選修課程(備註)"] =
+                "Elective Courses Listed in the Notes",
+            ["醫學人文核心基礎課程"] =
+                "Core Foundational Medical Humanities Courses",
+            ["醫學人文系選修"] =
+                "Medical Humanities Departmental Electives",
+            ["醫學人文選修課程(一)"] =
+                "Medical Humanities Electives (I)",
+            ["醫學人文選修課程(二)"] =
+                "Medical Humanities Electives (II)",
+            ["醫學人文選修課程(一)至少一門"] =
+                "At least one Medical Humanities Elective (I) course",
+            ["醫學人文選修課程(二)至少一門"] =
+                "At least one Medical Humanities Elective (II) course",
+            ["通識學分：請詳見通識中心修課規定。AI領域課程1學分、英文領域、核心、多元課程28學分，共29學分。"] =
+                "General education credits: please refer to the General Education Center regulations. 1 credit of AI-domain courses plus 28 credits of English-domain, core and diverse courses, 29 credits in total.",
+            ["表列必修178學分(含校內實習必修4學分、校外實習必修66學分)，其中六年級「以下選修16學分」的16學分改列為系選修，故系必修為162學分。必須修滿醫學人文核心基礎課程(打＊者)共9學分，始能修習大四「醫療人文與臨床倫理」必修課程；必須達成大一至大三所有醫學人文課程的修課要求，始能修習該課程。"] =
+                "Listed required credits: 178 (including 4 credits of on-campus clerkship and 66 credits of off-campus clerkship). The 16 credits of \"select 16 credits from the following\" in Year 6 are counted as departmental electives here, so departmental required credits are 162. Students must complete 9 credits of core foundational medical humanities courses (marked with an asterisk) before taking the fourth-year required course \"Medical Humanities and Clinical Ethics\", and must meet all medical humanities course requirements of Years 1 to 3 before taking that course.",
+            ["表列選修17學分：系選修至少13學分(指定之醫學人文系選修課程至少13學分，醫學人文選修課程(一)與(二)兩群組各至少選修一門)，另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。另加六年級「以下選修16學分」(自所列實習課程選修16學分，表列計入必修)，故本系至少13＋16＝29學分、他系至多4學分，合計33學分。「選修課如下」所列課程列為系選修，是否可計入未另有規定。"] =
+                "Listed elective credits: 17. At least 13 credits of departmental electives (at least 13 credits from designated medical humanities elective courses, with at least one course from each of the two groups, Medical Humanities Electives (I) and (II)); up to 4 credits of courses from other departments are recognized (general education, physical education and national defense military training electives are not counted). In addition, the 16 credits of \"select 16 credits from the following\" in Year 6 (counted as required in the table), so at least 13 + 16 = 29 in-department credits and up to 4 other-department credits, 33 credits in total. Courses under \"elective courses are as follows\" are listed as departmental electives; whether they count is not otherwise specified.",
+            ["表列必修179學分(含校內實習必修4學分、校外實習必修66學分)，其中六年級「以下選修16學分」的16學分改列為系選修，故系必修為163學分。必須修滿醫學人文核心基礎課程(打＊者)共9學分，始能修習大四「醫療人文與臨床倫理」必修課程；必須達成大一至大三所有醫學人文課程的修課要求，始能修習該課程。"] =
+                "Listed required credits: 179 (including 4 credits of on-campus clerkship and 66 credits of off-campus clerkship). The 16 credits of \"select 16 credits from the following\" in Year 6 are counted as departmental electives here, so departmental required credits are 163. Students must complete 9 credits of core foundational medical humanities courses (marked with an asterisk) before taking the fourth-year required course \"Medical Humanities and Clinical Ethics\", and must meet all medical humanities course requirements of Years 1 to 3 before taking that course.",
+            ["七"] =
+                "Year 7 (clinical clerkship)",
+            ["二寒"] =
+                "Year 2, winter break",
+            ["三寒"] =
+                "Year 3, winter break",
+            ["四寒"] =
+                "Year 4, winter break",
+            ["六年級臨床實習選修"] =
+                "Year 6 clinical clerkship electives",
+            ["畢業學分：300學分(必修265學分含中醫實習45學分、西醫實習52學分；選修6學分；通識29學分)。"] =
+                "Total graduation credits: 300 credits (265 credits required, including 45 credits of Chinese medicine clerkship and 52 credits of Western medicine clerkship; 6 credits of electives; 29 credits of general education).",
+            ["科目表必修265學分，含六年級臨床實習「以下選修4學分」；該4學分本檔改列系選修，系必修列為261學分。必修含中醫實習45學分與西醫實習；必修成績不及格需重修者，校內外暑修須專案呈報，經課程負責人及校方同意始予採計。"] =
+                "The course table lists 265 required credits, including the Year 6 clinical clerkship group labeled \"elective, 4 credits below\"; those 4 credits are moved to department electives in this file, so department required courses are 261 credits. Required courses include 45 credits of Chinese medicine clerkship and the Western medicine clerkship. Students who must retake a failed required course in a summer session on or off campus need to submit a special proposal, and the credits count only with the approval of the course director and the university.",
+            ["選修他系課程至多承認 4 學分，其中必須於醫學系開設之醫學人文選修課程(一)(二)中至少修一門 2 學分，該兩門為他系課程，系統未檢核"] =
+                "At most 4 credits of courses from other departments are recognized, and at least one 2-credit course must be taken from the Medical Humanities electives (I) or (II) offered by the Department of Medicine; these are other-department courses, so the system does not check this",
+            ["科目表選修6學分：系選修至少2學分；選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)，其中必須於醫學系所開設「醫學人文選修課程(一)、(二)」中至少修習一門2學分課程。另六年級臨床實習「以下選修4學分」計於科目表必修小計，本檔併入系選修，須自該區課程選滿4學分，故本系下限為2+4=6學分，系選修合計10學分。"] =
+                "The table requires 6 elective credits: at least 2 credits of department electives, and other-department courses recognized for at most 4 credits (general education courses and elective physical education and national defense education military training courses are not included), which must include at least one 2-credit course from the Medical Humanities electives (I) and (II) offered by the Department of Medicine. The Year 6 clinical clerkship group labeled \"elective, 4 credits below\" is counted in the table's required subtotal; this file moves it into department electives, so 4 credits must be completed from that group. The in-department minimum is therefore 2 + 4 = 6 credits and department electives total 10 credits.",
+            ["通識學分：請詳見通識中心修課規定。AI領域課程1學分，英文領域、核心、多元課程28學分，合計29學分。"] =
+                "General education credits: see the General Education Center requirements. 1 credit of AI domain courses and 28 credits of English, core and diverse courses, 29 credits in total.",
+            ["畢業學分：300學分(必修265學分含中醫實習45學分、西醫實習51學分；選修6學分；通識29學分)。"] =
+                "Total graduation credits: 300 credits (265 credits required, including 45 credits of Chinese medicine clerkship and 51 credits of Western medicine clerkship; 6 credits of electives; 29 credits of general education).",
+            ["通識學分：請詳見通識中心修課規定。AI領域課程「人工智慧概論」1學分為醫學系與中醫系特定科目，若未修習通過僅能補修醫學系或中醫系開設之「人工智慧概論」；英文領域、核心、多元課程28學分，合計29學分。"] =
+                "General education credits: see the General Education Center requirements. The 1-credit AI domain course \"Introduction to Artificial Intelligence\" is a designated course of the Department of Medicine and the Department of Chinese Medicine; if it has not been passed, it can only be made up by taking the course offered by either department. 28 credits of English, core and diverse courses, 29 credits in total.",
+            ["中醫系單主修畢業學分：301學分(必修266學分含中醫實習45學分、西醫實習52學分；選修6學分；通識29學分)。"] =
+                "Total graduation credits for the Chinese Medicine single-major program: 301 credits (266 credits required, including 45 credits of Chinese medicine clerkship and 52 credits of Western medicine clerkship; 6 credits of electives; 29 credits of general education).",
+            ["科目表必修266學分，含六年級臨床實習「以下選修4學分」；該4學分本檔改列系選修，系必修列為262學分。必修含中醫實習45學分與西醫實習；必修成績不及格需重修者，校內外暑修須專案呈報，經課程負責人及校方同意始予採計。"] =
+                "The course table lists 266 required credits, including the Year 6 clinical clerkship group labeled \"elective, 4 credits below\"; those 4 credits are moved to department electives in this file, so department required courses are 262 credits. Required courses include 45 credits of Chinese medicine clerkship and the Western medicine clerkship. Students who must retake a failed required course in a summer session on or off campus need to submit a special proposal, and the credits count only with the approval of the course director and the university.",
+            ["中醫系單主修畢業學分：301學分(必修266學分含中醫實習45學分、西醫實習36學分；選修6學分；通識29學分)。"] =
+                "Total graduation credits for the Chinese Medicine single-major program: 301 credits (266 credits required, including 45 credits of Chinese medicine clerkship and 36 credits of Western medicine clerkship; 6 credits of electives; 29 credits of general education).",
+            ["中醫系單主修畢業學分：297學分(必修266學分含中醫實習45學分、西醫實習36學分；選修6學分；通識25學分)。"] =
+                "Total graduation credits for the Chinese Medicine single-major program: 297 credits (266 credits required, including 45 credits of Chinese medicine clerkship and 36 credits of Western medicine clerkship; 6 credits of electives; 25 credits of general education).",
+            ["中醫系單主修畢業學分：297.5學分(必修266.5學分含中醫實習45學分、西醫實習36學分；選修6學分；通識25學分)。"] =
+                "Total graduation credits for the Chinese Medicine single-major program: 297.5 credits (266.5 credits required, including 45 credits of Chinese medicine clerkship and 36 credits of Western medicine clerkship; 6 credits of electives; 25 credits of general education).",
+            ["科目表必修266.5學分，含六年級臨床實習「以下選修4學分」；該4學分本檔改列系選修，系必修列為262.5學分。必修含中醫實習45學分與西醫實習；必修成績不及格需重修者，校內外暑修須專案呈報，經課程負責人及校方同意始予採計。"] =
+                "The course table lists 266.5 required credits, including the Year 6 clinical clerkship group labeled \"elective, 4 credits below\"; those 4 credits are moved to department electives in this file, so department required courses are 262.5 credits. Required courses include 45 credits of Chinese medicine clerkship and the Western medicine clerkship. Students who must retake a failed required course in a summer session on or off campus need to submit a special proposal, and the credits count only with the approval of the course director and the university.",
+            ["中醫系雙主修畢業學分：317學分(必修282學分含中醫實習45學分、西醫實習63學分；選修6學分；通識29學分)。"] =
+                "Total graduation credits for the Chinese Medicine double-major program: 317 credits (282 credits required, including 45 credits of Chinese medicine clerkship and 63 credits of Western medicine clerkship; 6 credits of electives; 29 credits of general education).",
+            ["科目表必修282學分(含中醫實習45學分、西醫實習63學分)，含六年級臨床實習「以下選修16學分」；該16學分本檔改列系選修，系必修列為266學分。必修成績不及格需重修者，校內外暑修須專案呈報，經課程負責人及校方同意始予採計。"] =
+                "The course table lists 282 required credits (including 45 credits of Chinese medicine clerkship and 63 credits of Western medicine clerkship), including the Year 6 clinical clerkship group labeled \"elective, 16 credits below\"; those 16 credits are moved to department electives in this file, so department required courses are 266 credits. Students who must retake a failed required course in a summer session on or off campus need to submit a special proposal, and the credits count only with the approval of the course director and the university.",
+            ["科目表選修6學分：系選修至少2學分；選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)，其中必須於醫學系所開設「醫學人文選修課程(一)、(二)」中至少修習一門2學分課程。另六年級臨床實習「以下選修16學分」計於科目表必修小計，本檔併入系選修，須自該區課程選滿16學分，故本系下限為2+16=18學分，系選修合計22學分。"] =
+                "The table requires 6 elective credits: at least 2 credits of department electives, and other-department courses recognized for at most 4 credits (general education courses and elective physical education and national defense education military training courses are not included), which must include at least one 2-credit course from the Medical Humanities electives (I) and (II) offered by the Department of Medicine. The Year 6 clinical clerkship group labeled \"elective, 16 credits below\" is counted in the table's required subtotal; this file moves it into department electives, so 16 credits must be completed from that group. The in-department minimum is therefore 2 + 16 = 18 credits and department electives total 22 credits.",
+            ["通識學分：請詳見通識中心修課規定。AI領域課程1學分；英文領域、核心、多元課程28學分。"] =
+                "General education credits: see the General Education Center requirements. 1 credit of AI domain courses and 28 credits of English, core and diverse courses.",
+            ["中醫系雙主修畢業學分：317學分(必修282學分含中醫實習45學分、西醫實習64學分；選修6學分；通識29學分)。"] =
+                "Total graduation credits for the Chinese Medicine double-major program: 317 credits (282 credits required, including 45 credits of Chinese medicine clerkship and 64 credits of Western medicine clerkship; 6 credits of electives; 29 credits of general education).",
+            ["科目表必修282學分(含中醫實習45學分、西醫實習64學分)，含六年級臨床實習「以下選修16學分」；該16學分本檔改列系選修，系必修列為266學分。必修成績不及格需重修者，校內外暑修須專案呈報，經課程負責人及校方同意始予採計。"] =
+                "The course table lists 282 required credits (including 45 credits of Chinese medicine clerkship and 64 credits of Western medicine clerkship), including the Year 6 clinical clerkship group labeled \"elective, 16 credits below\"; those 16 credits are moved to department electives in this file, so department required courses are 266 credits. Students who must retake a failed required course in a summer session on or off campus need to submit a special proposal, and the credits count only with the approval of the course director and the university.",
+            ["通識學分：請詳見通識中心修課規定。AI領域課程「人工智慧概論」1學分課程為醫學系與中醫系特定科目，若未修習通過僅能補修醫學系或中醫系開設之「人工智慧概論」；英文領域、核心、多元課程28學分。"] =
+                "General education credits: see the General Education Center requirements. The 1-credit AI domain course \"Introduction to Artificial Intelligence\" is a designated course of the Department of Medicine and the Department of Chinese Medicine; if it has not been passed, it can only be made up by taking the course offered by either department. 28 credits of English, core and diverse courses.",
+            ["中醫系雙主修畢業學分：318學分(必修283學分含中醫實習45學分、西醫實習64學分；選修6學分；通識29學分)。"] =
+                "Total graduation credits for the Chinese Medicine double-major program: 318 credits (283 credits required, including 45 credits of Chinese medicine clerkship and 64 credits of Western medicine clerkship; 6 credits of electives; 29 credits of general education).",
+            ["科目表必修283學分(含中醫實習45學分、西醫實習64學分)，含六年級臨床實習「以下選修16學分」；該16學分本檔改列系選修，系必修列為267學分。必修成績不及格需重修者，校內外暑修須專案呈報，經課程負責人及校方同意始予採計。修習「醫學研究與論文寫作(1)」0.5學分可抵認「醫學研究與論文寫作(1)」0學分；修習「醫學研究與論文寫作(1)」0.5學分和「醫學研究與論文寫作(2)」0.5學分可抵認「醫學研究與論文寫作(2)」1學分。"] =
+                "The course table lists 283 required credits (including 45 credits of Chinese medicine clerkship and 64 credits of Western medicine clerkship), including the Year 6 clinical clerkship group labeled \"elective, 16 credits below\"; those 16 credits are moved to department electives in this file, so department required courses are 267 credits. Students who must retake a failed required course in a summer session on or off campus need to submit a special proposal, and the credits count only with the approval of the course director and the university. Taking \"Medical Research and Thesis Writing (1)\" for 0.5 credit may be recognized as \"Medical Research and Thesis Writing (1)\" for 0 credits; taking \"Medical Research and Thesis Writing (1)\" (0.5 credit) together with \"Medical Research and Thesis Writing (2)\" (0.5 credit) may be recognized as \"Medical Research and Thesis Writing (2)\" for 1 credit.",
+            ["中醫系雙主修畢業學分：318學分(必修283學分含中醫實習45學分、西醫實習48學分；選修6學分；通識29學分)。"] =
+                "Total graduation credits for the Chinese Medicine double-major program: 318 credits (283 credits required, including 45 credits of Chinese medicine clerkship and 48 credits of Western medicine clerkship; 6 credits of electives; 29 credits of general education).",
+            ["科目表必修283學分(含中醫實習45學分、西醫實習48學分)，含六年級臨床實習「以下選修16學分」；該16學分本檔改列系選修，系必修列為267學分。必修成績不及格需重修者，校內外暑修須專案呈報，經課程負責人及校方同意始予採計。修習「醫學研究與論文寫作(1)」0.5學分可抵認「醫學研究與論文寫作(1)」0學分；修習「醫學研究與論文寫作(1)」0.5學分和「醫學研究與論文寫作(2)」0.5學分可抵認「醫學研究與論文寫作(2)」1學分。"] =
+                "The course table lists 283 required credits (including 45 credits of Chinese medicine clerkship and 48 credits of Western medicine clerkship), including the Year 6 clinical clerkship group labeled \"elective, 16 credits below\"; those 16 credits are moved to department electives in this file, so department required courses are 267 credits. Students who must retake a failed required course in a summer session on or off campus need to submit a special proposal, and the credits count only with the approval of the course director and the university. Taking \"Medical Research and Thesis Writing (1)\" for 0.5 credit may be recognized as \"Medical Research and Thesis Writing (1)\" for 0 credits; taking \"Medical Research and Thesis Writing (1)\" (0.5 credit) together with \"Medical Research and Thesis Writing (2)\" (0.5 credit) may be recognized as \"Medical Research and Thesis Writing (2)\" for 1 credit.",
+            ["中醫系雙主修畢業學分：314學分(必修283學分含中醫實習45學分、西醫實習48學分；選修6學分；通識25學分)。"] =
+                "Total graduation credits for the Chinese Medicine double-major program: 314 credits (283 credits required, including 45 credits of Chinese medicine clerkship and 48 credits of Western medicine clerkship; 6 credits of electives; 25 credits of general education).",
+            ["科目表必修283學分(含中醫實習45學分、西醫實習48學分)，含六年級臨床實習「以下選修16學分」；該16學分本檔改列系選修，系必修列為267學分。必修成績不及格需重修者，校內外暑修須專案呈報，經課程負責人及校方同意始予採計。"] =
+                "The course table lists 283 required credits (including 45 credits of Chinese medicine clerkship and 48 credits of Western medicine clerkship), including the Year 6 clinical clerkship group labeled \"elective, 16 credits below\"; those 16 credits are moved to department electives in this file, so department required courses are 267 credits. Students who must retake a failed required course in a summer session on or off campus need to submit a special proposal, and the credits count only with the approval of the course director and the university.",
+            ["系必修84學分(含校外實習必修26學分)。"] =
+                "Department required courses total 84 credits (including 26 credits of required off-campus internship).",
+            ["選修16學分：系選修至少12學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放三、四年級同學選修，可認列為學士班系選修學分。"] =
+                "Electives total 16 credits: at least 12 credits of department electives; courses from other departments are recognized for up to 4 credits (physical education and military training electives are not counted). For department electives, see the Department of Nursing recommended elective course list published each semester. Master's elective courses \"Artificial Intelligence in Healthcare Applications\", \"Artificial Intelligence in Healthcare Research Applications\", \"Hospice Care\", \"Human Sexuality\" and \"Advanced Clinical Pharmacy\" are open to year 3 and 4 students and may be counted as bachelor's department elective credits.",
+            ["系選修課程依每學期公布之推薦選修課程一覽表，系統未收錄，系統未檢核"] =
+                "Department electives follow the recommended elective course list published each semester, which the system does not include; not checked by the system",
+            ["選修20學分：系選修至少16學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放三、四年級同學選修，可認列為學士班系選修學分。"] =
+                "Electives total 20 credits: at least 16 credits of department electives; courses from other departments are recognized for up to 4 credits (physical education and military training electives are not counted). For department electives, see the Department of Nursing recommended elective course list published each semester. Master's elective courses \"Artificial Intelligence in Healthcare Applications\", \"Artificial Intelligence in Healthcare Research Applications\", \"Hospice Care\", \"Human Sexuality\" and \"Advanced Clinical Pharmacy\" are open to year 3 and 4 students and may be counted as bachelor's department elective credits.",
+            ["系必修83學分(含校外實習必修26學分)。"] =
+                "Department required courses total 83 credits (including 26 credits of required off-campus internship).",
+            ["選修5學分：系選修至少1學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。一年級「普通生物學」學士後護理學系未開課，可至醫學院相關科系選修；選修生醫系之「普通生物學-基礎班」必須修畢上、下學期各2學分(共4學分)，才可抵修本系之「普通生物學」2學分。"] =
+                "Electives total 5 credits: at least 1 credit of department electives; courses from other departments are recognized for up to 4 credits (physical education and military training electives are not counted). For department electives, see the Department of Nursing recommended elective course list published each semester. General Biology is not offered by the post-baccalaureate nursing program in year 1; students may take it in related departments of the College of Medicine, and must complete both semesters (2 credits each, 4 credits in total) of Basic General Biology offered by the Department of Biomedical Sciences to be credited for the 2-credit General Biology.",
+            ["選修5學分：系選修至少1學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。系選修請參閱每學期公佈之「長庚大學護理學系推薦選修課程一覽表」。一年級「普通生物學」學士後護理學系未開課，可至醫學院相關科系選修；選修生醫系之「普通生物學-基礎班」必須修畢上、下學期各2學分(共4學分)，才可抵修本系之「普通生物學」2學分。護理學系碩士班選修課程「人工智慧於健康照護的應用」、「人工智慧在健康照護研究的應用」、「安寧照護」、「人類性學」及「進階臨床藥學」開放二、三年級同學選修，可認列為學士後系選修學分。"] =
+                "Electives total 5 credits: at least 1 credit of department electives; courses from other departments are recognized for up to 4 credits (physical education and military training electives are not counted). For department electives, see the Department of Nursing recommended elective course list published each semester. General Biology is not offered by the post-baccalaureate nursing program in year 1; students may take it in related departments of the College of Medicine, and must complete both semesters (2 credits each, 4 credits in total) of Basic General Biology offered by the Department of Biomedical Sciences to be credited for the 2-credit General Biology. Master's elective courses \"Artificial Intelligence in Healthcare Applications\", \"Artificial Intelligence in Healthcare Research Applications\", \"Hospice Care\", \"Human Sexuality\" and \"Advanced Clinical Pharmacy\" are open to year 2 and 3 students and may be counted as post-baccalaureate department elective credits.",
+            ["碩士班選修課程"] =
+                "Master's elective courses",
+            ["四上、四下"] =
+                "Year 4, fall and spring",
+            ["一上、一下"] =
+                "Year 1, fall and spring",
+            ["二上、二下"] =
+                "Year 2, fall and spring",
+            ["二至三上"] =
+                "Years 2 to 3, fall",
+            ["二下、三上"] =
+                "Year 2 spring and Year 3 fall",
+            ["畢業前須完成一個專業學程（基因遺傳與分子檢驗專業學程、人工輔助生殖技術專業學程、細胞與病理檢驗專業學程、醫用生物科技專業學程之一），系統未檢核"] =
+                "Before graduation, students must complete one professional program (one of: Gene Genetics and Molecular Diagnostics Professional Program, Assisted Reproductive Technology Professional Program, Cell and Pathology Examination Professional Program, Medical Biotechnology Professional Program); not checked by the system",
+            ["畢業前須完成一個專業學程（基因遺傳與分子檢驗專業學程、人工輔助生殖技術專業學程、細胞與病理檢驗專業學程、醫用生物科技專業學程、精準與人工智慧醫檢專業學程、再生醫學與人工輔助生殖技術專業學程、國際移動力增能微學程之一），系統未檢核"] =
+                "Before graduation, students must complete one professional program (one of: Gene Genetics and Molecular Diagnostics Professional Program, Assisted Reproductive Technology Professional Program, Cell and Pathology Examination Professional Program, Medical Biotechnology Professional Program, Precision and AI Medical Laboratory Professional Program, Regenerative Medicine and Assisted Reproductive Technology Professional Program, International Mobility Enhancement Micro-program); not checked by the system",
+            ["畢業前須完成一個系內學程（精準與人工智慧醫檢專業學程、再生醫學與人工輔助生殖技術專業學程、國際移動力增能微學程之一），系統未檢核"] =
+                "Before graduation, students must complete one department program (one of: Precision and AI Medical Laboratory Professional Program, Regenerative Medicine and Assisted Reproductive Technology Professional Program, International Mobility Enhancement Micro-program); not checked by the system",
+            ["系必修94學分(含校外實習必修21學分)。"] =
+                "Department required courses total 94 credits (including 21 credits of required off-campus internship).",
+            ["系必修93學分(含校外實習必修21學分)。"] =
+                "Department required courses total 93 credits (including 21 credits of required off-campus internship).",
+            ["選修7學分，其中系選修至少3學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。"] =
+                "Electives total 7 credits, including at least 3 credits of department electives; courses from other departments are accepted for at most 4 credits (physical education and national defense military training electives are not counted).",
+            ["選修12學分，其中系選修至少8學分；選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。"] =
+                "Electives total 12 credits, including at least 8 credits of department electives; courses from other departments are accepted for at most 4 credits (physical education and national defense military training electives are not counted).",
+            ["系必修97學分(含校外實習必修18學分)。"] =
+                "Department required courses total 97 credits (including 18 credits of required off-campus internship).",
+            ["系必修98學分(含校外實習必修18學分)。"] =
+                "Department required courses total 98 credits (including 18 credits of required off-campus internship).",
+            ["選修6學分，其中系選修至少2學分(除上表所列專業選修科目外，細胞生物學(醫技系)、生物化學(護理系)、分子生物學(醫技系)、藥理學概論(生醫系)亦承認為本系專業選修)；選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"] =
+                "Electives total 6 credits, including at least 2 credits of department electives (besides the professional electives listed in the table, Cell Biology (Medical Biotechnology), Biochemistry (Nursing), Molecular Biology (Medical Biotechnology) and Basic Pharmacology (Biomedical Sciences) are also accepted as this department's professional electives); courses from other departments are accepted for at most 4 credits (general education, physical education and national defense military training electives are not counted).",
+            ["他系課程（列為系選修）"] =
+                "Courses from other departments (counted as department electives)",
+            ["系必修98學分(含校外實習必修24學分)。"] =
+                "Department required courses total 98 credits (including 24 credits of required off-campus clinical practicum).",
+            ["系必修99學分(含校外實習必修24學分)。"] =
+                "Department required courses total 99 credits (including 24 credits of required off-campus clinical practicum).",
+            ["選修16學分：系選修至少12學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。"] =
+                "16 elective credits: at least 12 credits of department electives; courses from other departments are recognized for up to 4 credits (general education courses and elective Physical Education and National Defense Education military training courses are not counted).",
+            ["四"] =
+                "Year 4",
+            ["其他選修"] =
+                "Other electives",
+            ["永續創新學院課程（列為系選修）"] =
+                "College of Sustainable Innovation courses (counted as department electives)",
+            ["系必修101學分(含校外臨床實習必修30學分)。"] =
+                "Department required courses total 101 credits (including 30 credits of required off-campus clinical practicum).",
+            ["選修10學分：系選修至少5學分；另選修他系課程至多承認5學分(通識課程、體育選修及全民國防教育軍事訓練選修課程不予列入)。表上標示「永續創新學院」之課程列於專業選修。"] =
+                "10 elective credits: at least 5 credits of department electives; courses from other departments are recognized for up to 5 credits (general education courses and elective Physical Education and National Defense Education military training courses are not counted). Courses marked College of Sustainable Innovation are listed under professional electives.",
+            ["選修12學分：系選修至少7學分；另選修他系課程至多承認5學分(通識課程、體育選修及全民國防教育軍事訓練選修課程不予列入)。本系行為科學碩士班職能治療學組開設課程可認列為系選修學分(表上以「行科碩班開設」標示者已列入選修)；永續創新學院開設課程列於選修。"] =
+                "12 elective credits: at least 7 credits of department electives; courses from other departments are recognized for up to 5 credits (general education courses and elective Physical Education and National Defense Education military training courses are not counted). Courses of the department's Master of Science in Behavioral Sciences, Occupational Therapy track, may be recognized as department electives (those marked as offered by the master's program are already listed among the electives); courses offered by the College of Sustainable Innovation are listed among the electives.",
+            ["選修12學分：系選修至少7學分；另選修他系課程至多承認5學分(通識課程、體育選修及全民國防教育軍事訓練選修課程不予列入)。本系行為科學碩士班職能治療學組開設課程可認列為系選修學分；高齡友善智慧宜居環境設計(IH1019)等6門永續創新學院開設課程可認列為本系系選修學分。"] =
+                "12 elective credits: at least 7 credits of department electives; courses from other departments are recognized for up to 5 credits (general education courses and elective Physical Education and National Defense Education military training courses are not counted). Courses of the department's Master of Science in Behavioral Sciences, Occupational Therapy track, may be recognized as department electives; 6 courses offered by the College of Sustainable Innovation, including Smart Applications for Health Promotion and Livable Communities (IH1019), may be recognized as department electives.",
+            ["必修88學分(含臨床實習18學分)。"] =
+                "Required courses total 88 credits (including 18 credits of clinical practicum).",
+            ["系選修至少9學分；另選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。生物化學為系選修科目，列入畢業學分，至多承認4學分，可至醫學院相關系所選修(科目表該列未標示學分，故未列入系選修課程清單)。臨床醫學研究所呼吸暨重症照護組開設之「分子生物學」、「基本生物醫學實驗技術」、「心肺運動醫學」、「實證健康照護」可認列為系選修學分。體育為三、四年級選修，軍訓為二、三年級選修，選修之體育及軍訓不列入畢業總學分計算。"] =
+                "At least 9 credits of department electives; in addition, courses from other departments are recognized for at most 4 credits (physical education and national defense education military training electives are not included). Biochemistry is a department elective that counts toward graduation credits, recognized for at most 4 credits, and may be taken in related departments of the College of Medicine (the credit column of this row is blank in the table, so it is not listed among the elective courses). Courses in the Graduate Institute of Clinical Medicine, Respiratory Care and Critical Care group, namely \"Molecular Biology\", \"Basic Biomedical Laboratory Techniques\", \"Cardiopulmonary Exercise Medicine\", and \"Evidence-Based Health Care\", may be counted as department elective credits. Physical education is an elective in the third and fourth years and military training is an elective in the second and third years; elective physical education and military training credits are not counted toward total graduation credits.",
+            ["系選修至少13學分；另選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。生物化學為系選修科目，列入畢業學分，至多承認4學分，可至醫學院相關系所選修(科目表該列未標示學分，故未列入系選修課程清單)。臨床醫學研究所呼吸暨重症照護組開設之「分子生物學」、「基本生物醫學實驗技術」、「心肺運動醫學」、「實證健康照護」可認列為系選修學分。體育為三、四年級選修，軍訓為二、三年級選修，選修之體育及軍訓不列入畢業總學分計算。"] =
+                "At least 13 credits of department electives; in addition, courses from other departments are recognized for at most 4 credits (physical education and national defense education military training electives are not included). Biochemistry is a department elective that counts toward graduation credits, recognized for at most 4 credits, and may be taken in related departments of the College of Medicine (the credit column of this row is blank in the table, so it is not listed among the elective courses). Courses in the Graduate Institute of Clinical Medicine, Respiratory Care and Critical Care group, namely \"Molecular Biology\", \"Basic Biomedical Laboratory Techniques\", \"Cardiopulmonary Exercise Medicine\", and \"Evidence-Based Health Care\", may be counted as department elective credits. Physical education is an elective in the third and fourth years and military training is an elective in the second and third years; elective physical education and military training credits are not counted toward total graduation credits.",
+            ["系選修至少13學分；另選修他系課程至多承認4學分(體育及全民國防教育軍事訓練選修課程不予列入)。生物化學為系選修科目，列入畢業學分，至多承認4學分，可至醫學院相關系所選修(科目表該列未標示學分，故未列入系選修課程清單)。臨研所呼吸暨重症照護組碩士班課程可認列為本系學士班系選修學分。體育為三、四年級選修，軍訓為二、三年級選修，選修之體育及軍訓不列入畢業總學分計算。"] =
+                "At least 13 credits of department electives; in addition, courses from other departments are recognized for at most 4 credits (physical education and national defense education military training electives are not included). Biochemistry is a department elective that counts toward graduation credits, recognized for at most 4 credits, and may be taken in related departments of the College of Medicine (the credit column of this row is blank in the table, so it is not listed among the elective courses). Master's courses of the Respiratory Care and Critical Care group, Graduate Institute of Clinical Medicine, may be counted as department elective credits of this bachelor's program. Physical education is an elective in the third and fourth years and military training is an elective in the second and third years; elective physical education and military training credits are not counted toward total graduation credits.",
+            ["全英生資專業學程"] =
+                "English-Taught Bioinformatics Professional Program",
+            ["外系學生雙主修本系，得免除須完成本系至少一個畢業學程之條件；本系學生至外系雙主修，如完成外系雙主修要求，亦可免除須完成本系至少一個畢業學程之條件。"] =
+                "Students from other departments who double-major in this department are exempt from the requirement to complete at least one graduation program of this department; students of this department who double-major in another department are likewise exempt if they complete that department's double-major requirements.",
+            ["必修56學分。"] =
+                "Required courses total 56 credits.",
+            ["必修57學分。"] =
+                "Required courses total 57 credits.",
+            ["生技產業專業學程"] =
+                "Biotechnology Industry Professional Program",
+            ["生醫研究專業學程"] =
+                "Biomedical Research Professional Program",
+            ["畢業前須至少完成下列學程之一：生醫研究專業學程、生技產業專業學程、臨床試驗專業學程、全英生物資訊專業學程、基礎臨床試驗學程(暑期制)，系統未檢核"] =
+                "Before graduation, students must complete at least one of the following programs: the Biomedical Research Professional Program, the Biotechnology Industry Professional Program, the Clinical Trial Professional Program, and the English-Taught Bioinformatics Professional Program, and the Basic Clinical Trial Program (summer format); not checked by the system",
+            ["畢業前須至少完成下列學程之一：生醫研究專業學程、生技產業專業學程、臨床試驗專業學程、全英生物資訊專業學程，系統未檢核"] =
+                "Before graduation, students must complete at least one of the following programs: the Biomedical Research Professional Program, the Biotechnology Industry Professional Program, the Clinical Trial Professional Program, and the English-Taught Bioinformatics Professional Program; not checked by the system",
+            ["系選修至少41學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。列於校級跨領域學程及生醫系專業學程之外系課程，完成學程者，其學分數可納入系選修學分。本系學生修習以下碩士班課程，可認列為本系系選修：生物醫學研究所(先進蛋白質生物標誌偵測與定量技術、先進蛋白質生物標誌偵測與定量技術實作、果蠅模型應用於人類疾病研究特論、生物資料庫管理及應用、模式動物:蜜蜂、老化研究特論、人類分子遺傳學)；生物科技產業碩士學程(生技智慧財產權、生物製藥檢測、生物製藥檢測實作、三創(創新、創意、創業)課程)；人工智慧系碩士班(生物資訊分析、臨床資訊工程)。"] =
+                "At least 41 credits of department electives; in addition, courses from other departments are recognized for at most 4 credits (general education courses, physical education, and national defense education military training electives are not included). Courses from other departments that are listed in a university-level interdisciplinary program or in a professional program of this department count toward department electives for students who complete that program. The following master's courses taken by students of this department may be counted as department electives: Graduate Institute of Biomedical Sciences (Protein biomarker detection and quantification by advanced technologies, Practical course of protein biomarker detection and quantification by advanced technologies, Drosophila Model and Human Diseases, Biobank management and application, An animal model: honey bees, Special Topics in Aging Research, Human Molecular Genetics); Master's Program in Biotechnology Industry (Intellectual Properties in Biomedical Industry, Biopharmaceutical Testing, Biopharmaceutical Testing Operations, Innovation, creativity and entrepreneurship course); Master's Program of the Department of Artificial Intelligence (Bioinformatics Analysis, Clinical informatics).",
+            ["系選修至少42學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。列於校級跨領域學程及生醫系專業學程之外系課程，完成學程者，其學分數可納入系選修學分。本系學生修習以下碩士班課程，可認列為本系系選修：生物醫學研究所(先進蛋白質生物標誌偵測與定量技術、先進蛋白質生物標誌偵測與定量技術實作、果蠅模型應用於人類疾病研究特論、生物資料庫管理及應用、模式動物:蜜蜂、老化研究特論、人類分子遺傳學)；生物科技產業碩士學程(生技智慧財產權、生物製藥檢測、生物製藥檢測實作、三創(創新、創意、創業)課程)；人工智慧系碩士班(生物資訊分析、臨床資訊工程)。"] =
+                "At least 42 credits of department electives; in addition, courses from other departments are recognized for at most 4 credits (general education courses, physical education, and national defense education military training electives are not included). Courses from other departments that are listed in a university-level interdisciplinary program or in a professional program of this department count toward department electives for students who complete that program. The following master's courses taken by students of this department may be counted as department electives: Graduate Institute of Biomedical Sciences (Protein biomarker detection and quantification by advanced technologies, Practical course of protein biomarker detection and quantification by advanced technologies, Drosophila Model and Human Diseases, Biobank management and application, An animal model: honey bees, Special Topics in Aging Research, Human Molecular Genetics); Master's Program in Biotechnology Industry (Intellectual Properties in Biomedical Industry, Biopharmaceutical Testing, Biopharmaceutical Testing Operations, Innovation, creativity and entrepreneurship course); Master's Program of the Department of Artificial Intelligence (Bioinformatics Analysis, Clinical informatics).",
+            ["系選修至少43學分；另選修他系課程至多承認4學分(通識課程、體育及全民國防教育軍事訓練選修課程不予列入)。列於校級跨領域學程及生醫系專業學程之外系課程，完成學程者，其學分數可納入系選修學分。本系學生修習以下碩士班課程，可認列為本系系選修：生物醫學研究所(先進蛋白質生物標誌偵測與定量技術、先進蛋白質生物標誌偵測與定量技術實作、果蠅模型應用於人類疾病研究特論、生物資料庫管理及應用、模式動物:蜜蜂、老化研究特論、人類分子遺傳學)；生物科技產業碩士學程(生技智慧財產權、生物製藥檢測、生物製藥檢測實作、三創(創新、創意、創業)課程)；人工智慧系碩士班(生物資訊分析、臨床資訊工程)。"] =
+                "At least 43 credits of department electives; in addition, courses from other departments are recognized for at most 4 credits (general education courses, physical education, and national defense education military training electives are not included). Courses from other departments that are listed in a university-level interdisciplinary program or in a professional program of this department count toward department electives for students who complete that program. The following master's courses taken by students of this department may be counted as department electives: Graduate Institute of Biomedical Sciences (Protein biomarker detection and quantification by advanced technologies, Practical course of protein biomarker detection and quantification by advanced technologies, Drosophila Model and Human Diseases, Biobank management and application, An animal model: honey bees, Special Topics in Aging Research, Human Molecular Genetics); Master's Program in Biotechnology Industry (Intellectual Properties in Biomedical Industry, Biopharmaceutical Testing, Biopharmaceutical Testing Operations, Innovation, creativity and entrepreneurship course); Master's Program of the Department of Artificial Intelligence (Bioinformatics Analysis, Clinical informatics).",
+            ["臨床試驗專業學程"] =
+                "Clinical Trial Professional Program",
+            ["通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程 29 學分，其中 AI 領域課程 1 學分、英文領域、核心、多元課程 28 學分。"] =
+                "General education credits: see the General Education Center's regulations. 29 credits across English, core, and diverse courses, including 1 credit of AI-domain courses and 28 credits of English, core, and diverse courses.",
+            ["科目表寫畢業學分 143 學分，但必修 98、選修 16、通識 25 合計為 139；112、113 版通識為 29 時合計 143，疑為 114 版未同步更新，待系辦確認"] =
+                "The course table states 143 graduation credits, but required (98), elective (16) and general education (25) credits add up to 139; with 29 general education credits as in the AY 112 and 113 tables the total would be 143, so the AY 114 table appears not to have been updated, pending confirmation by the department office",
         };
 
         // 建議學期（表列學年學期）：一上、一下、二暑…

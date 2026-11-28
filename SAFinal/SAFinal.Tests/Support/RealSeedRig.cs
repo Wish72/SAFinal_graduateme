@@ -56,18 +56,18 @@ internal sealed class RealSeedRig
     }
 
     /// <summary>把該系該年度的現行全系版本標為已核對（模擬核對完成）。沿用年度的學生要標被沿用的那一版。</summary>
-    public void Confirm(string dept, int documentYear)
+    public void Confirm(string dept, int documentYear, string program = "學士班", string? studyMode = null)
     {
-        var v = Db.CurriculumVersions.Single(x => x.Department == dept && x.DocumentYear == documentYear && x.Program == "學士班" && x.Track == null && x.Status == VersionStatus.Current);
+        var v = Db.CurriculumVersions.Single(x => x.Department == dept && x.DocumentYear == documentYear && x.Program == program && x.StudyMode == studyMode && x.Track == null && x.Status == VersionStatus.Current);
         v.RulesConfirmed = true;
         Db.SaveChanges();
     }
 
-    /// <summary>新增一位學生；track 為學生選的分組（沒選分組為 null）。</summary>
-    public Student Student(string dept, int admissionYear, string? track = null)
+    /// <summary>新增一位學生；track 為學生選的分組（沒選分組為 null）；program、studyMode 為學制與修讀方式（中醫、護理學士後用）。</summary>
+    public Student Student(string dept, int admissionYear, string? track = null, string program = "學士班", string? studyMode = null)
     {
         var code = Db.StudentIdDeptCodes.First(c => c.Department == dept).Code;
-        var s = new Student { Id = "s" + ++_n, UserName = "B" + _n, Department = dept, Program = "學士班", AdmissionYear = admissionYear, DeptCode = code, Track = track };
+        var s = new Student { Id = "s" + ++_n, UserName = "B" + _n, Department = dept, Program = program, StudyMode = studyMode, AdmissionYear = admissionYear, DeptCode = code, Track = track };
         Db.Users.Add(s);
         Db.SaveChanges();
         return s;
@@ -80,7 +80,7 @@ internal sealed class RealSeedRig
     public void PassIn(Student s, string term, params string[] names)
     {
         var vid = Db.CurriculumAssignments.Include(a => a.CurriculumVersion)
-            .Single(a => a.Department == s.Department && a.AdmissionYear == s.AdmissionYear).CurriculumVersionId;
+            .Single(a => a.Department == s.Department && a.Program == s.Program && a.StudyMode == s.StudyMode && a.AdmissionYear == s.AdmissionYear).CurriculumVersionId;
         foreach (var name in names)
         {
             var course = Db.CourseCreditRules.Where(r => r.CreditRequirement.CurriculumVersionId == vid && r.Course.Name == name).Select(r => r.Course).FirstOrDefault()
@@ -94,7 +94,7 @@ internal sealed class RealSeedRig
     /// <summary>學生修習中的課（版本內）。</summary>
     public void Take(Student s, string name)
     {
-        var vid = Db.CurriculumAssignments.Single(a => a.Department == s.Department && a.AdmissionYear == s.AdmissionYear).CurriculumVersionId;
+        var vid = Db.CurriculumAssignments.Single(a => a.Department == s.Department && a.Program == s.Program && a.StudyMode == s.StudyMode && a.AdmissionYear == s.AdmissionYear).CurriculumVersionId;
         var course = Db.CourseCreditRules.Where(r => r.CreditRequirement.CurriculumVersionId == vid && r.Course.Name == name).Select(r => r.Course).First();
         Db.Enrollments.Add(new Enrollment { StudentId = s.Id, CourseId = course.Id, Term = "115-2", Status = CourseStatus.InProgress });
         Db.SaveChanges();

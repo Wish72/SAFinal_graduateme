@@ -508,6 +508,185 @@ public class SeederTests
 
     #endregion
 
+    #region 版本補建、學制與修讀方式、完整度（change add-medical-college-curriculum-rules，tasks 2.1～2.3、3.4）
+
+    [Fact]
+    public async Task 既有資料庫補建醫學系110與111_其他版本規則與學生資料不變_重跑冪等()
+    {
+        var rig = NewRig(realIm: true);
+        await rig.Seeder.SeedAsync();
+        var counts = Counts(rig.Db);
+        var imIds = rig.Db.CurriculumVersions.Where(v => v.Department == "資訊管理學系").Select(v => v.Id).ToList();
+        var imSig = imIds.Select(id => Signature(rig.Db, id)).ToList();
+
+        // 模擬舊資料庫：還沒有醫學系 110、111（版本與對照都不存在），另有一位學生的修課紀錄
+        rig.Db.CurriculumAssignments.RemoveRange(rig.Db.CurriculumAssignments.Where(a => a.Department == "醫學系" && a.AdmissionYear < 112));
+        rig.Db.CurriculumVersions.RemoveRange(rig.Db.CurriculumVersions.Where(v => v.Department == "醫學系" && v.DocumentYear < 112));
+        var course = rig.Db.Courses.First();
+        rig.Db.Users.Add(new Student { Id = "s1", UserName = "B1130001", Department = "資訊管理學系", AdmissionYear = 113, DeptCode = "01" });
+        rig.Db.Enrollments.Add(new Enrollment { StudentId = "s1", CourseId = course.Id, Term = "113-1", Status = CourseStatus.Passed });
+        await rig.Db.SaveChangesAsync();
+        Assert.False(rig.Db.CurriculumVersions.Any(v => v.Department == "醫學系" && v.DocumentYear == 110));
+
+        await rig.Seeder.SeedAsync();
+
+        foreach (var year in new[] { 110, 111 })
+        {
+            var v = Version(rig.Db, "醫學系", year);
+            Assert.Equal(Completeness.Full, v.Completeness);
+            Assert.False(v.RulesConfirmed);
+            var a = rig.Db.CurriculumAssignments.Single(x => x.Department == "醫學系" && x.AdmissionYear == year && x.Program == "學士班");
+            Assert.Equal((AssignmentSource.Official, v.Id), (a.Source, a.CurriculumVersionId));
+        }
+        var after = Counts(rig.Db);
+        counts["Users"] = after["Users"]; counts["Enrollments"] = after["Enrollments"];
+        Assert.Equal(counts, after);                                                               // 補回後與原本相同
+        Assert.Equal(imSig, imIds.Select(id => Signature(rig.Db, id)).ToList());                   // 既有規則的 Id 與內容完全沒動
+        Assert.Equal(1, rig.Db.Enrollments.Count(e => e.StudentId == "s1" && e.CourseId == course.Id && e.Term == "113-1"));
+
+        // 再重跑一次：不新增任何版本或對照
+        var idsAfter = rig.Db.CurriculumVersions.Select(v => v.Id).OrderBy(i => i).ToList();
+        await rig.Seeder.SeedAsync();
+        Assert.Equal(idsAfter, rig.Db.CurriculumVersions.Select(v => v.Id).OrderBy(i => i).ToList());
+        Assert.Equal(after, Counts(rig.Db));
+        Assert.DoesNotContain(rig.Log.Entries, e => e.Level >= LogLevel.Error);
+    }
+
+    [Fact]
+    public async Task 補建新版本時_所屬群組重新判定現行與已取代_對照指向新的現行版()
+    {
+        var rig = NewRig();
+        await rig.Seeder.SeedAsync();
+        // 職能 114 有兩份（114.4.11 版與 115.4.10 修訂版）；模擬舊資料庫只有舊的一份且為現行
+        var group = rig.Db.CurriculumVersions.Where(v => v.Department == "職能治療學系" && v.DocumentYear == 114).ToList();
+        Assert.Equal(2, group.Count);
+        var newer = group.OrderByDescending(v => v.RevisedOn).First();
+        var older = group.Single(v => v != newer);
+        Assert.Equal((VersionStatus.Current, VersionStatus.Superseded), (newer.Status, older.Status));
+        rig.Db.CurriculumAssignments.RemoveRange(rig.Db.CurriculumAssignments.Where(a => a.CurriculumVersionId == newer.Id));
+        rig.Db.CurriculumVersions.Remove(newer);
+        older.Status = VersionStatus.Current;
+        await rig.Db.SaveChangesAsync();
+
+        await rig.Seeder.SeedAsync();
+
+        var all = rig.Db.CurriculumVersions.Where(v => v.Department == "職能治療學系" && v.DocumentYear == 114).ToList();
+        Assert.Equal(2, all.Count);
+        var current = Assert.Single(all, v => v.Status == VersionStatus.Current);
+        Assert.NotNull(current.RevisedOn);
+        Assert.Equal(older.Id, Assert.Single(all, v => v.Status == VersionStatus.Superseded).Id);
+        Assert.Equal(current.Id, rig.Db.CurriculumAssignments.Single(a => a.Department == "職能治療學系" && a.AdmissionYear == 114).CurriculumVersionId);
+    }
+
+    [Fact]
+    public async Task 規則檔的program與studyMode匯入到正確版本_中醫單雙主修與護理學士後()
+    {
+        CurriculumRuleVersion Mode(string? mode, decimal ge) => MiniFile(tweak: v =>
+        {
+            v.StudyMode = mode;
+            v.CreditRequirements.Single(c => c.Category == "general_ed").MinCredits = ge;
+            v.CreditRequirements.Single(c => c.Category == "total").MinCredits = 7 + ge;
+        }).Versions[0];
+        var cm = new CurriculumRuleFile { Department = "中醫學系", Versions = [Mode("單主修", 3), Mode("雙主修", 5)] };
+        // 護理：學士班（沒寫 program，預設學士班）與學士後（沒有通識，總學分 7）
+        var nurPost = MiniFile(tweak: v =>
+        {
+            v.Program = "學士後";
+            v.CreditRequirements.RemoveAll(c => c.Category == "general_ed");
+            v.CreditRequirements.Single(c => c.Category == "total").MinCredits = 7;
+        }).Versions[0];
+        var nur = new CurriculumRuleFile { Department = "護理學系", Versions = [Mode(null, 3), nurPost] };
+
+        var rig = NewRig(rules: [("curriculum-cm.json", cm), ("curriculum-nur.json", nur)]);
+        await rig.Seeder.SeedAsync();
+
+        Assert.DoesNotContain(rig.Log.Entries, e => e.Level >= LogLevel.Error);
+        decimal Total(string dept, string program, string? mode)
+        {
+            var v = rig.Db.CurriculumVersions.Single(x => x.Department == dept && x.Program == program && x.StudyMode == mode && x.DocumentYear == 115 && x.Track == null && x.Status == VersionStatus.Current);
+            return rig.Db.CreditRequirements.Single(r => r.CurriculumVersionId == v.Id && r.Category == "total").MinCredits;
+        }
+        Assert.Equal(10m, Total("中醫學系", "學士班", "單主修"));
+        Assert.Equal(12m, Total("中醫學系", "學士班", "雙主修"));
+        Assert.Equal(10m, Total("護理學系", "學士班", null));
+        Assert.Equal(7m, Total("護理學系", "學士後", null));
+        var post = rig.Db.CurriculumVersions.Single(x => x.Department == "護理學系" && x.Program == "學士後" && x.DocumentYear == 115);
+        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersionId == post.Id && r.Category == "general_ed"));
+        // 檔案只有 115 一年：其他年度的版本沒有規則
+        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "中醫學系" && r.CurriculumVersion.DocumentYear == 114));
+    }
+
+    [Fact]
+    public async Task 規則檔同檔內program_studyMode_documentYear重複_整份不匯入()
+    {
+        var file = new CurriculumRuleFile { Department = "中醫學系", Versions = [MiniFile().Versions[0], MiniFile().Versions[0]] };
+        var rig = NewRig(rules: [("curriculum-cm.json", file)]);
+        await rig.Seeder.SeedAsync();
+        Assert.Contains(rig.Log.Entries, e => e.Level == LogLevel.Error && e.Text.Contains("重複"));
+        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "中醫學系"));
+    }
+
+    [Fact]
+    public async Task 完整度依規則內容決定_有系選修Full_只有必修RequiredOnly_已核對版本不動()
+    {
+        static void OnlyRequired(CurriculumRuleVersion v)
+        {
+            v.CreditRequirements.RemoveAll(c => c.Category is "dept_elective" or "general_ed");
+            v.CreditRequirements.Single(c => c.Category == "total").MinCredits = 3;
+            v.Electives = [];
+        }
+        var rig = NewRig(rules: [("curriculum-ba.json", MiniFile())]);
+        await rig.Seeder.SeedAsync();
+        Assert.Equal(Completeness.Full, Version(rig.Db, "工商管理學系", 115).Completeness);
+
+        // 規則改成只有必修 → RequiredOnly
+        rig.WriteRule("curriculum-ba.json", MiniFile(tweak: OnlyRequired));
+        await rig.Seeder.SeedAsync();
+        Assert.Equal(Completeness.RequiredOnly, Version(rig.Db, "工商管理學系", 115).Completeness);
+
+        // 又補上系選修 → 回到 Full（既有資料庫中醫學系 RequiredOnly 會這樣轉成 Full）
+        rig.WriteRule("curriculum-ba.json", MiniFile());
+        await rig.Seeder.SeedAsync();
+        Assert.Equal(Completeness.Full, Version(rig.Db, "工商管理學系", 115).Completeness);
+
+        // 已核對的版本：之後規則檔改成只有必修，完整度也不動
+        static void Reviewed(CurriculumRuleVersion v) { v.RulesConfirmed = true; v.ReviewedBy = "組員甲"; v.ReviewedOn = new DateOnly(2026, 11, 16); }
+        var rig2 = NewRig(rules: [("curriculum-ba.json", MiniFile(tweak: Reviewed))]);
+        await rig2.Seeder.SeedAsync();
+        Assert.True(Version(rig2.Db, "工商管理學系", 115).RulesConfirmed);
+        rig2.WriteRule("curriculum-ba.json", MiniFile(tweak: v => { Reviewed(v); OnlyRequired(v); }));
+        await rig2.Seeder.SeedAsync();
+        Assert.Equal(Completeness.Full, Version(rig2.Db, "工商管理學系", 115).Completeness);
+    }
+
+    [Fact]
+    public async Task 沒有規則檔的新建版本一律是Full_醫學系不再寫死RequiredOnly()
+    {
+        var rig = NewRig();
+        await rig.Seeder.SeedAsync();
+        Assert.NotEmpty(rig.Db.CurriculumVersions.Where(v => v.Department == "醫學系"));
+        Assert.DoesNotContain(rig.Db.CurriculumVersions, v => v.Completeness == Completeness.RequiredOnly);
+    }
+
+    [Fact]
+    public async Task 學程條件寫在總學分類別_版本頂端註明畢業總學分待確認()
+    {
+        const string reason = "畢業前須至少完成本系學程之一，系統未檢核";
+        var rig = NewRig(rules: [("curriculum-ba.json", MiniFile(tweak: v =>
+        {
+            var total = v.CreditRequirements.Single(c => c.Category == "total");
+            total.RuleConfirmed = false; total.PendingReason = reason;
+        }))]);
+        await rig.Seeder.SeedAsync();
+
+        var s = new Student { Id = "s1", UserName = "B1", Department = "工商管理學系", Program = "學士班", AdmissionYear = 115, DeptCode = "01" };
+        var a = await new SAFinal.Server.Services.CurriculumResolver(rig.Db).ResolveAsync(s);
+        Assert.Equal("ok", a.State);
+        Assert.Contains(a.Notes, n => n == "畢業總學分待確認：" + reason);
+    }
+
+    #endregion
+
     private static Dictionary<string, int> Counts(SAFinalContext db) => new()
     {
         ["StudentIdDeptCodes"] = db.StudentIdDeptCodes.Count(),
@@ -519,5 +698,7 @@ public class SeederTests
         ["CourseSubstitutionRules"] = db.CourseSubstitutionRules.Count(),
         ["Courses"] = db.Courses.Count(),
         ["RegulationArticles"] = db.RegulationArticles.Count(),
+        ["Users"] = db.Users.Count(),
+        ["Enrollments"] = db.Enrollments.Count(),
     };
 }

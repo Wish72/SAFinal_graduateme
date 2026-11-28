@@ -27,66 +27,78 @@ public class ManagementCollegeRuleTests
     private const string Ee = "電機工程學系", Ele = "電子工程學系", Me = "機械工程學系", Csie = "資訊工程學系",
         Cme = "化工與材料工程學系", Bme = "生物醫學工程學系", Ai = "人工智慧學系";
 
-    /// <summary>有規則的 12 個系與各自匯入的入學年度（change add-engineering-and-ai-curriculum-rules，tasks 11.1）。</summary>
-    private static readonly (string Dept, int[] Years)[] Scope =
+    private const string Med = "醫學系", Cm = "中醫學系", Nur = "護理學系", Mt = "醫學生物技術暨檢驗學系", Mirs = "醫學影像暨放射科學系",
+        Pt = "物理治療學系", Ot = "職能治療學系", Rt = "呼吸治療學系", Bms = "生物醫學系";
+
+    /// <summary>有規則的 21 個系所，各學制／修讀方式匯入的入學年度（change add-medical-college-curriculum-rules，tasks 10.1）。</summary>
+    private static readonly (string Dept, string Program, string? StudyMode, int[] Years)[] Scope =
     [
-        (Im, [112, 113, 114, 115]), (Ba, [112, 113, 114, 115]), (Id, [112, 113, 114]), (Hcm, [112, 113, 114, 115]), (Dfin, [112, 113, 114, 115]),
-        (Ee, [112, 113, 114, 115]), (Ele, [112, 113]), (Me, [112, 113, 114]), (Csie, [112, 113, 114, 115]),
-        (Cme, [112, 113, 114, 115]), (Bme, [112, 113, 114, 115]), (Ai, [112, 113, 114, 115]),
+        (Im, "學士班", null, [112, 113, 114, 115]), (Ba, "學士班", null, [112, 113, 114, 115]), (Id, "學士班", null, [112, 113, 114]),
+        (Hcm, "學士班", null, [112, 113, 114, 115]), (Dfin, "學士班", null, [112, 113, 114, 115]),
+        (Ee, "學士班", null, [112, 113, 114, 115]), (Ele, "學士班", null, [112, 113]), (Me, "學士班", null, [112, 113, 114]),
+        (Csie, "學士班", null, [112, 113, 114, 115]), (Cme, "學士班", null, [112, 113, 114, 115]), (Bme, "學士班", null, [112, 113, 114, 115]),
+        (Ai, "學士班", null, [112, 113, 114, 115]),
+        (Med, "學士班", null, [110, 111, 112, 113, 114, 115]),
+        (Cm, "學士班", "單主修", [109, 110, 111, 112, 113, 114, 115]), (Cm, "學士班", "雙主修", [109, 110, 111, 112, 113, 114, 115]),
+        (Nur, "學士班", null, [112, 113, 114, 115]), (Nur, "學士後", null, [112, 113, 114, 115]),
+        (Mt, "學士班", null, [112, 113, 114, 115]), (Mirs, "學士班", null, [112, 113, 114, 115]), (Pt, "學士班", null, [112, 113, 114, 115]),
+        (Ot, "學士班", null, [112, 113, 114, 115]), (Rt, "學士班", null, [112, 113, 114, 115]), (Bms, "學士班", null, [112, 113, 114, 115]),
     ];
 
     [Fact]
-    public void 規則範圍_十二系有學分要求_醫學院各系沒有()
+    public void 規則範圍_二十一系所共二十三個學制修讀方式都有學分要求()
     {
         var rig = new Rig();
         var depts = rig.Db.CreditRequirements.Select(r => r.CurriculumVersion.Department).Distinct().ToList();
-        Assert.Equal(Scope.Select(x => x.Dept).Order(StringComparer.Ordinal).ToList(), depts.Order(StringComparer.Ordinal).ToList());
-
-        // 醫學院各系（例如護理學系）有科目表版本，只是沒有規則
-        Assert.False(rig.Db.CreditRequirements.Any(r => r.CurriculumVersion.Department == "護理學系"));
-        Assert.True(rig.Db.CurriculumVersions.Any(v => v.Department == "護理學系"));
+        Assert.Equal(Scope.Select(x => x.Dept).Distinct().Order(StringComparer.Ordinal).ToList(), depts.Order(StringComparer.Ordinal).ToList());
+        Assert.Equal(21, depts.Count);
 
         // 規則檔的每個版本都匯入，每版本的類別數依規則檔（各系不同）
         var dir = Path.Combine(AppContext.BaseDirectory, "Data", "Seed");
         var files = CurriculumRuleFile.FindAll(dir).Select(CurriculumRuleFile.Load).ToDictionary(f => f.Department);
-        foreach (var (dept, years) in Scope)
+        foreach (var (dept, program, mode, years) in Scope)
         {
-            Assert.Equal(years, files[dept].Versions.Select(v => v.DocumentYear).Order().ToArray());
-            foreach (var v in files[dept].Versions)
+            var versions = files[dept].Versions.Where(v => (v.Program ?? "學士班") == program && v.StudyMode == mode).ToList();
+            Assert.Equal(years, versions.Select(v => v.DocumentYear).Order().ToArray());
+            foreach (var v in versions)
             {
-                var count = rig.Db.CreditRequirements.Count(r => r.CurriculumVersion.Department == dept && r.CurriculumVersion.DocumentYear == v.DocumentYear);
-                Assert.True(count > 0, $"{dept} {v.DocumentYear} 沒有學分要求");
+                var count = rig.Db.CreditRequirements.Count(r => r.CurriculumVersion.Department == dept && r.CurriculumVersion.Program == program
+                    && r.CurriculumVersion.StudyMode == mode && r.CurriculumVersion.DocumentYear == v.DocumentYear);
+                Assert.True(count > 0, $"{dept} {program} {mode} {v.DocumentYear} 沒有學分要求");
                 Assert.Equal(v.CreditRequirements.Count, count);
             }
         }
+        Assert.Equal(Scope.Length, Scope.Select(x => (x.Dept, x.Program, x.StudyMode)).Distinct().Count());
 
-        // 實際規則檔：資管已核對，其餘十一系都是未核對（待組員核對）
+        // 實際規則檔：資管已核對，其餘二十系都是未核對（待組員核對）
         Assert.All(rig.Db.CurriculumVersions.Where(v => v.Department == Im && v.Track == null), v => Assert.True(v.RulesConfirmed));
-        var others = Scope.Select(x => x.Dept).Where(d => d != Im).ToArray();
+        var others = Scope.Select(x => x.Dept).Where(d => d != Im).Distinct().ToArray();
         Assert.All(rig.Db.CurriculumVersions.Where(v => others.Contains(v.Department)), v => Assert.False(v.RulesConfirmed));
     }
 
     [Fact]
-    public void 建置輸出包含全部規則檔()
+    public void 建置輸出包含全部規則檔_共二十一個()
     {
         var dir = Path.Combine(AppContext.BaseDirectory, "Data", "Seed");
-        var names = CurriculumRuleFile.FindAll(dir).Select(Path.GetFileName).Order(StringComparer.Ordinal).ToList();
-        Assert.Equal(12, names.Count);
+        var names = CurriculumRuleFile.FindAll(dir).Select(f => Path.GetFileName(f)!).Order(StringComparer.Ordinal).ToList();
+        Assert.Equal(21, names.Count);
         Assert.Equal(new[]
         {
-            "curriculum-ai.json", "curriculum-ba.json", "curriculum-bme.json", "curriculum-cme.json", "curriculum-csie.json", "curriculum-dfin.json",
-            "curriculum-ee.json", "curriculum-ele.json", "curriculum-hcm.json", "curriculum-id.json", "curriculum-im.json", "curriculum-me.json",
-        }, names);
+            "curriculum-ai.json", "curriculum-ba.json", "curriculum-bme.json", "curriculum-bms.json", "curriculum-cm.json", "curriculum-cme.json",
+            "curriculum-csie.json", "curriculum-dfin.json", "curriculum-ee.json", "curriculum-ele.json", "curriculum-hcm.json", "curriculum-id.json",
+            "curriculum-im.json", "curriculum-me.json", "curriculum-med.json", "curriculum-mirs.json", "curriculum-mt.json", "curriculum-nur.json",
+            "curriculum-ot.json", "curriculum-pt.json", "curriculum-rt.json",
+        }.Order(StringComparer.Ordinal).ToList(), names);
     }
 
     [Fact]
-    public async Task 範圍外的系所學分進度仍是規則未取得()
+    public async Task 範圍外年度的系所顯示尚未支援此年度_不顯示判定()
     {
         var rig = new Rig();
-        var s = rig.Student("護理學系", 114);
-        var p = await Credits(rig, s);
-        Assert.All(p.Categories, c => Assert.Equal(S.RuleMissing, c.State));
-        Assert.Empty(await rig.Courses.GetCoursesAsync(s));
+        var p = await rig.Progress.GetAsync(rig.Student(Im, 111));
+        Assert.Equal(ApplicabilityStates.UnsupportedYear, p.Applicability.State);
+        Assert.Null(p.Credits);
+        Assert.Empty(p.Required);
     }
 
     #endregion

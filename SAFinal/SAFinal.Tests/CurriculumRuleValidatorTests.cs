@@ -380,6 +380,64 @@ public class CurriculumRuleValidatorTests
 
     #endregion
 
+    #region 學制與修讀方式（change add-medical-college-curriculum-rules，任務 2.2）
+
+    [Fact]
+    public void program與studyMode沒寫_預設學士班且沒有修讀方式_檢查通過()
+    {
+        var v = CurriculumRuleFile.Parse("""{ "department": "測試系", "versions": [ { "documentYear": 115 } ] }""").Versions.Single();
+        Assert.Equal(("學士班", null), (v.EffectiveProgram, v.StudyMode));
+        Assert.DoesNotContain(CurriculumRuleValidator.Validate(Good()).Errors, e => e.Contains("program") || e.Contains("studyMode"));
+    }
+
+    [Theory]
+    [InlineData("學士班", null)]
+    [InlineData("學士後", null)]
+    [InlineData("學士班", "單主修")]
+    [InlineData("學士班", "雙主修")]
+    public void program與studyMode合法值_沒有值域錯誤(string program, string? mode)
+    {
+        var v = Good(); v.Program = program; v.StudyMode = mode;
+        Assert.DoesNotContain(CurriculumRuleValidator.Validate(v).Errors, e => e.Contains("program") || e.Contains("studyMode"));
+    }
+
+    [Fact]
+    public void program不是學士班或學士後_錯誤()
+    {
+        var v = Good(); v.Program = "碩士班";
+        var r = CurriculumRuleValidator.Validate(v, "測試系");
+        Assert.False(r.IsValid);
+        Assert.Contains(r.Errors, e => e.Contains("program「碩士班」") && e.Contains("學士班") && e.Contains("學士後"));
+    }
+
+    [Fact]
+    public void studyMode不是單主修或雙主修_錯誤()
+    {
+        var v = Good(); v.StudyMode = "三主修";
+        var r = CurriculumRuleValidator.Validate(v, "測試系");
+        Assert.Contains(r.Errors, e => e.Contains("studyMode「三主修」") && e.Contains("單主修") && e.Contains("雙主修"));
+    }
+
+    [Fact]
+    public void 同檔內program_studyMode_documentYear重複_錯誤_只差一項不算重複()
+    {
+        CurriculumRuleVersion V(string? program, string? mode, int year) { var v = Good(); v.Program = program; v.StudyMode = mode; v.DocumentYear = year; return v; }
+
+        var dup = new CurriculumRuleFile { Department = "測試系", Versions = [V(null, "單主修", 115), V("學士班", "單主修", 115)] };   // null 與學士班視為相同
+        var results = CurriculumRuleValidator.ValidateFile(dup);
+        Assert.True(results[0].Result.IsValid);
+        Assert.Contains(results[1].Result.Errors, e => e.Contains("同一檔內重複"));
+
+        var ok = new CurriculumRuleFile
+        {
+            Department = "測試系",
+            Versions = [V(null, "單主修", 115), V(null, "雙主修", 115), V("學士後", null, 115), V(null, null, 115), V(null, "單主修", 114)],
+        };
+        Assert.All(CurriculumRuleValidator.ValidateFile(ok), x => Assert.True(x.Result.IsValid, string.Join("；", x.Result.Errors)));
+    }
+
+    #endregion
+
     /// <summary>任務 1.2：Data/Seed 下每個規則檔（curriculum-*.json，不含 curriculum-sources.json）的每個版本都通過自洽檢查。</summary>
     [Fact]
     public void 種子目錄下每個規則檔的每個版本都通過自洽檢查()

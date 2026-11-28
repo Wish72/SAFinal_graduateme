@@ -43,22 +43,26 @@ public sealed record CourseClassification(string Category, string CategoryName, 
 /// <summary>FR-02、BR-04、BR-05：依（系所、學制、修讀方式、入學年度）找適用的規則版本。</summary>
 public class CurriculumResolver(SAFinalContext db)
 {
-    public const int MinSupportedYear = 112;
-    public const int MaxSupportedYear = 115;
-
     public async Task<Applicability> ResolveAsync(Student s, CancellationToken ct = default)
     {
         Applicability Fail(string state, string label, params string[] notes) =>
             new(state, label, s.Department, s.AdmissionYear, null, false, null, null, null, null, null, null, [.. notes]);
 
-        // 年度不在 112～115：資料保留，但不做任何判定（FR-02）
-        if (s.AdmissionYear is < MinSupportedYear or > MaxSupportedYear)
-            return Fail(ApplicabilityStates.UnsupportedYear, Msg.T("尚未支援此年度", "This admission year is not supported yet"));
-
-        var assignments = await db.CurriculumAssignments.AsNoTracking()
+        // 支援年度由適用對照決定（沒有寫死的年度範圍）：同系所同學制其他年度有對照 → 尚未支援此年度，並註明提供的年度範圍；
+        // 完全沒有對照 → 尚未支援此系所
+        var all = await db.CurriculumAssignments.AsNoTracking()
             .Include(a => a.CurriculumVersion)
-            .Where(a => a.Department == s.Department && a.Program == s.Program && a.AdmissionYear == s.AdmissionYear)
+            .Where(a => a.Department == s.Department && a.Program == s.Program)
             .ToListAsync(ct);
+        var assignments = all.Where(a => a.AdmissionYear == s.AdmissionYear).ToList();
+        if (assignments.Count == 0 && all.Count > 0)
+        {
+            var min = all.Min(a => a.AdmissionYear);
+            var max = all.Max(a => a.AdmissionYear);
+            return Fail(ApplicabilityStates.UnsupportedYear, Msg.T("尚未支援此年度", "This admission year is not supported yet"),
+                Msg.T($"本系目前提供 {min}～{max} 學年度入學的科目表",
+                    $"This department currently provides curriculum tables for admission years {min} to {max}"));
+        }
         if (assignments.Count == 0)
             return Fail(ApplicabilityStates.NoAssignment, Msg.T("尚未支援此系所或年度", "This department or admission year is not supported yet"));
 
@@ -104,6 +108,14 @@ public class CurriculumResolver(SAFinalContext db)
         if (v.Completeness == Completeness.RequiredOnly)
             notes.Add(Msg.T("系所官網只公告必修科目表，選修相關類別的規則未取得。",
                 "The department website only publishes the required-course table, so the rules for elective-related categories are not available."));
+
+        // 畢業總學分類別未確認（學程條件、原始文件數字不符等）：頂端註明待確認與原因
+        var total = await db.CreditRequirements.AsNoTracking()
+            .Where(r => r.CurriculumVersionId == v.Id && r.Category == CreditCategories.Total)
+            .Select(r => new { r.RuleConfirmed, r.PendingReason }).FirstOrDefaultAsync(ct);
+        if (total is { RuleConfirmed: false })
+            notes.Add(Msg.T($"畢業總學分待確認：{total.PendingReason ?? "原因未註明"}",
+                $"Total graduation credits pending confirmation: {Msg.Data(total.PendingReason) ?? "reason not specified"}"));
 
         // BR-04③：該系該年度有分組版本；學生沒選分組 → 分組要求待確認
         var trackNames = await db.CurriculumVersions.AsNoTracking()

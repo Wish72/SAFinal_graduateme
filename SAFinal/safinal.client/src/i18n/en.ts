@@ -205,7 +205,7 @@ const en: Messages = {
     'progress.setupBody': 'Progress is calculated from the curriculum for your department, program and admission year. Once those are set, this page shows your credits, required courses and graduation thresholds.',
     'progress.calculating': 'Calculating…',
     'progress.badYearTitle': 'This year is not supported yet',
-    'progress.badYearBody': 'Only curricula for admission years 112 to 115 are available. Your records are kept, but no result is shown for this year.',
+    'progress.badYearBody': 'There is no curriculum table for this admission year yet. Your records are kept, but no result is shown.',
     'progress.noAssignTitle': 'This department or year is not supported yet',
     'progress.noAssignBody': 'There is no curriculum for this department and year yet, so progress cannot be calculated. If either is wrong, change it under Profile.',
     'progress.needModeTitle': 'Choose a study mode first',

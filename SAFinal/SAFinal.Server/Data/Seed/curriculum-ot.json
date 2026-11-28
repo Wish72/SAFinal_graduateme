@@ -1,0 +1,2188 @@
+{
+  "department": "職能治療學系",
+  "versions": [
+    {
+      "documentYear": 112,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 140,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 101,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修101學分(含校外臨床實習必修30學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 10,
+          "inDeptMinCredits": 5,
+          "otherDeptCap": 5,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "選修10學分：系選修至少5學分；另選修他系課程至多承認5學分(通識課程、體育選修及全民國防教育軍事訓練選修課程不予列入)。表上標示「永續創新學院」之課程列於專業選修。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "職能治療導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通心理學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "研究方法導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "遊戲與休閒設計",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "3D列印與擴增實境",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "職能治療活動學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "生物統計學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "醫學倫理",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 5,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "職能治療心理社會學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "團體動力學實習",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "基礎生物力學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "臨床見習(1)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "肌動學與生物力學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "實地解剖學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "精神醫學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "職能治療理論與參考架構",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "復健醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "內科學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "骨科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "神經科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "心肺職能治療",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "小兒科學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "外科學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "動作控制與神經復健",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "生理疾病職能治療",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "兒童疾病職能治療",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "感覺統合",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "兒童心理疾病職能治療",
+          "credits": 0.5,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "職業復健",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "就業能力評估學實習",
+          "credits": 0.5,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "骨科職能治療及副木學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "日常生活功能訓練",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "科技輔具學",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "臨床見習(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "職能治療管理學",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "心理疾病職能治療",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "社區職能治療學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-42",
+          "category": "dept_required",
+          "name": "專題報告(1)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-43",
+          "category": "dept_required",
+          "name": "生理職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-44",
+          "category": "dept_required",
+          "name": "生理職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-45",
+          "category": "dept_required",
+          "name": "心理職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-46",
+          "category": "dept_required",
+          "name": "心理職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-47",
+          "category": "dept_required",
+          "name": "兒童職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-48",
+          "category": "dept_required",
+          "name": "兒童職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "普通化學",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通物理學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "微積分",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "高齡友善智慧宜居環境設計",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "AIoT智慧物聯網跨域應用",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "產產學企業見實習輔導",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "數位科技創新與跨領域應用",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "精準健康多元跨領域實務",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "社區精障者的職業重健及復健實務",
+          "credits": 0.5,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "設計思考",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公衛概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究(1)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究(2)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "醫學心理學",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "專題研究(3)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老人心理與臨床溝通",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "病理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "問題導向兒童職能治療技術學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際職能治療專論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "創新社區健康老化方案特論",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "創新社區健康老化方案實務",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "專題研究(4)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "輔具學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "腦與行為",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人工智慧於高齡心理健康之應用",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "當代兒童發展與介入",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "老人學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "職能治療次領域實習",
+          "credits": 1,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 113,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 140,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 101,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修101學分(含校外臨床實習必修30學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 10,
+          "inDeptMinCredits": 5,
+          "otherDeptCap": 5,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "選修10學分：系選修至少5學分；另選修他系課程至多承認5學分(通識課程、體育選修及全民國防教育軍事訓練選修課程不予列入)。表上標示「永續創新學院」之課程列於專業選修。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 29,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。英文領域、核心、多元課程29學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "職能治療導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通心理學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "研究方法導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "遊戲與休閒設計",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "職能治療活動學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "生物統計學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "醫學倫理",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 5,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "職能治療心理社會學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "團體動力學實習",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基礎生物力學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "臨床見習(1)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "肌動學與生物力學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "實地解剖學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "精神醫學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "職能治療理論與參考架構",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "復健醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "內科學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "骨科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "神經科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "心肺職能治療",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "小兒科學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "外科學",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "動作控制與神經復健",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "生理疾病職能治療",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "兒童疾病職能治療",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "感覺統合",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "兒童心理疾病職能治療",
+          "credits": 0.5,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "職業復健",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "就業能力評估學實習",
+          "credits": 0.5,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "骨科職能治療及副木學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "日常生活功能訓練",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "科技輔具學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "臨床見習(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "職能治療管理學",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "心理疾病職能治療",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "社區職能治療學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "專題報告(1)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-42",
+          "category": "dept_required",
+          "name": "生理職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-43",
+          "category": "dept_required",
+          "name": "生理職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-44",
+          "category": "dept_required",
+          "name": "心理職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-45",
+          "category": "dept_required",
+          "name": "心理職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-46",
+          "category": "dept_required",
+          "name": "兒童職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-47",
+          "category": "dept_required",
+          "name": "兒童職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "普通化學",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通物理學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "微積分",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "高齡友善智慧宜居環境設計",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "AIoT智慧物聯網跨域應用",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "產產學企業見實習輔導",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "數位科技創新與跨領域應用",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "精準健康多元跨領域實務",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "產產學企業見實習",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "大數據應用於提升高齡介入方案的成效",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通生物學(2)",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "設計思考",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公衛概論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究(1)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究(2)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "專題研究(3)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老人心理與臨床溝通",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "病理學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "問題導向兒童職能治療技術學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際職能治療專論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "創新社區健康老化方案特論",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "創新社區健康老化方案實務",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "專題研究(4)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "腦與行為",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人工智慧於高齡心理健康之應用",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "當代兒童發展與介入",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "老人學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "職能治療次領域實習",
+          "credits": 1,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 114,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 138,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 101,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修101學分(含校外臨床實習必修30學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 12,
+          "inDeptMinCredits": 7,
+          "otherDeptCap": 5,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "選修12學分：系選修至少7學分；另選修他系課程至多承認5學分(通識課程、體育選修及全民國防教育軍事訓練選修課程不予列入)。本系行為科學碩士班職能治療學組開設課程可認列為系選修學分(表上以「行科碩班開設」標示者已列入選修)；永續創新學院開設課程列於選修。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "職能治療導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通心理學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "研究方法導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "遊戲與休閒設計",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "職能治療活動學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "生物統計學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "醫學倫理",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 5,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "職能治療心理社會學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "團體動力學實習",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基礎生物力學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "臨床見習(1)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "肌動學與生物力學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "實地解剖學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "精神醫學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "職能治療理論與參考架構",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "復健醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "內科學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "骨科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "神經科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "心肺職能治療",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "小兒科學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "動作控制與神經復健",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "生理疾病職能治療",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "兒童疾病職能治療",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "感覺統合",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "兒童心理疾病職能治療",
+          "credits": 0.5,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "職業復健",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "就業能力評估學實習",
+          "credits": 0.5,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "骨科職能治療及副木學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "日常生活功能訓練",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "科技輔具學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "臨床見習(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "職能治療管理學",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "心理疾病職能治療",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "社區職能治療學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "專題報告(1)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "生理職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-42",
+          "category": "dept_required",
+          "name": "生理職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-43",
+          "category": "dept_required",
+          "name": "心理職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-44",
+          "category": "dept_required",
+          "name": "心理職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-45",
+          "category": "dept_required",
+          "name": "兒童職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四上"
+        },
+        {
+          "code": "R-46",
+          "category": "dept_required",
+          "name": "兒童職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四下"
+        },
+        {
+          "code": "R-47",
+          "category": "dept_required",
+          "name": "兒童職能治療評估學實習",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-48",
+          "category": "dept_required",
+          "name": "老年醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "普通化學",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通物理學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "微積分",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "高齡友善智慧宜居環境設計",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "AIoT智慧物聯網跨域應用",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "產產學企業見實習輔導",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "數位科技創新與跨領域應用",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "產產學企業見實習",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "大數據應用於提升高齡介入方案的成效",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "初級運動保健",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "設計思考",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公共衛生學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究(1)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "海外學習與交流",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究(2)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "腦與行為",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "專題研究(3)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "老人心理與臨床溝通",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "外科學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "國際職能治療專論",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "創新社區健康老化方案特論",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "創新社區健康老化方案實務",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "專題研究(4)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "人工智慧於高齡心理健康之應用",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "老人學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "當代兒童發展與介入",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "職能治療次領域實習",
+          "credits": 1,
+          "domain": "其他選修",
+          "listedTerm": "四下"
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    },
+    {
+      "documentYear": 115,
+      "rulesConfirmed": false,
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "consistencyException": null,
+      "creditRequirements": [
+        {
+          "category": "total",
+          "name": "畢業總學分",
+          "minCredits": 138,
+          "ruleConfirmed": true,
+          "pendingReason": null
+        },
+        {
+          "category": "dept_required",
+          "name": "系必修",
+          "minCredits": 101,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "系必修101學分(含校外臨床實習必修30學分)。"
+        },
+        {
+          "category": "dept_elective",
+          "name": "系選修",
+          "minCredits": 12,
+          "inDeptMinCredits": 7,
+          "otherDeptCap": 5,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "選修12學分：系選修至少7學分；另選修他系課程至多承認5學分(通識課程、體育選修及全民國防教育軍事訓練選修課程不予列入)。本系行為科學碩士班職能治療學組開設課程可認列為系選修學分；高齡友善智慧宜居環境設計(IH1019)等6門永續創新學院開設課程可認列為本系系選修學分。"
+        },
+        {
+          "category": "general_ed",
+          "name": "通識",
+          "minCredits": 25,
+          "ruleConfirmed": true,
+          "pendingReason": null,
+          "notes": "通識學分：請詳見通識中心修課規定。全人領域、英文領域、核心、多元課程25學分。"
+        }
+      ],
+      "requiredCourses": [
+        {
+          "code": "R-01",
+          "category": "dept_required",
+          "name": "普通生物學(1)",
+          "credits": 3,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-02",
+          "category": "dept_required",
+          "name": "職能治療導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-03",
+          "category": "dept_required",
+          "name": "普通心理學",
+          "credits": 2,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-04",
+          "category": "dept_required",
+          "name": "研究方法導論",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-05",
+          "category": "dept_required",
+          "name": "遊戲與休閒設計",
+          "credits": 1,
+          "listedTerm": "一上"
+        },
+        {
+          "code": "R-06",
+          "category": "dept_required",
+          "name": "人類發展學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-07",
+          "category": "dept_required",
+          "name": "解剖學",
+          "credits": 3,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-08",
+          "category": "dept_required",
+          "name": "職能治療活動學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-09",
+          "category": "dept_required",
+          "name": "生物統計學",
+          "credits": 2,
+          "listedTerm": "一下"
+        },
+        {
+          "code": "R-10",
+          "category": "dept_required",
+          "name": "醫學倫理",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-11",
+          "category": "dept_required",
+          "name": "生理學",
+          "credits": 5,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-12",
+          "category": "dept_required",
+          "name": "職能治療心理社會學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-13",
+          "category": "dept_required",
+          "name": "團體動力學實習",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-14",
+          "category": "dept_required",
+          "name": "基礎生物力學",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-15",
+          "category": "dept_required",
+          "name": "臨床見習(1)",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-16",
+          "category": "dept_required",
+          "name": "肌動學與生物力學",
+          "credits": 3,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-17",
+          "category": "dept_required",
+          "name": "實地解剖學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-18",
+          "category": "dept_required",
+          "name": "精神醫學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-19",
+          "category": "dept_required",
+          "name": "職能治療理論與參考架構",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-20",
+          "category": "dept_required",
+          "name": "復健醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-21",
+          "category": "dept_required",
+          "name": "內科學",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-22",
+          "category": "dept_required",
+          "name": "骨科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-23",
+          "category": "dept_required",
+          "name": "神經科學",
+          "credits": 1,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-24",
+          "category": "dept_required",
+          "name": "心肺職能治療",
+          "credits": 2,
+          "listedTerm": "二下"
+        },
+        {
+          "code": "R-25",
+          "category": "dept_required",
+          "name": "小兒科學",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-26",
+          "category": "dept_required",
+          "name": "動作控制與神經復健",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-27",
+          "category": "dept_required",
+          "name": "生理疾病職能治療",
+          "credits": 2,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-28",
+          "category": "dept_required",
+          "name": "兒童疾病職能治療",
+          "credits": 3,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-29",
+          "category": "dept_required",
+          "name": "感覺統合",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-30",
+          "category": "dept_required",
+          "name": "兒童心理疾病職能治療",
+          "credits": 0.5,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-31",
+          "category": "dept_required",
+          "name": "職業復健",
+          "credits": 1,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-32",
+          "category": "dept_required",
+          "name": "就業能力評估學實習",
+          "credits": 0.5,
+          "listedTerm": "三上"
+        },
+        {
+          "code": "R-33",
+          "category": "dept_required",
+          "name": "骨科職能治療及副木學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-34",
+          "category": "dept_required",
+          "name": "日常生活功能訓練",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-35",
+          "category": "dept_required",
+          "name": "科技輔具學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-36",
+          "category": "dept_required",
+          "name": "臨床見習(2)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-37",
+          "category": "dept_required",
+          "name": "職能治療管理學",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-38",
+          "category": "dept_required",
+          "name": "心理疾病職能治療",
+          "credits": 3,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-39",
+          "category": "dept_required",
+          "name": "社區職能治療學",
+          "credits": 2,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-40",
+          "category": "dept_required",
+          "name": "專題報告(1)",
+          "credits": 1,
+          "listedTerm": "三下"
+        },
+        {
+          "code": "R-41",
+          "category": "dept_required",
+          "name": "生理職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四"
+        },
+        {
+          "code": "R-42",
+          "category": "dept_required",
+          "name": "生理職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四"
+        },
+        {
+          "code": "R-43",
+          "category": "dept_required",
+          "name": "心理職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四"
+        },
+        {
+          "code": "R-44",
+          "category": "dept_required",
+          "name": "心理職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四"
+        },
+        {
+          "code": "R-45",
+          "category": "dept_required",
+          "name": "兒童職能治療臨床實習(1)",
+          "credits": 5,
+          "listedTerm": "四"
+        },
+        {
+          "code": "R-46",
+          "category": "dept_required",
+          "name": "兒童職能治療臨床實習(2)",
+          "credits": 5,
+          "listedTerm": "四"
+        },
+        {
+          "code": "R-47",
+          "category": "dept_required",
+          "name": "兒童職能治療評估學實習",
+          "credits": 1,
+          "listedTerm": "二上"
+        },
+        {
+          "code": "R-48",
+          "category": "dept_required",
+          "name": "老年醫學",
+          "credits": 1,
+          "listedTerm": "二下"
+        }
+      ],
+      "electives": [
+        {
+          "name": "普通化學",
+          "credits": 4,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "普通物理學",
+          "credits": 3,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "微積分",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "精準健康多元跨領域實務",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一上"
+        },
+        {
+          "name": "初級運動保健",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "設計思考",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "普通物理學實驗",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "一下"
+        },
+        {
+          "name": "公共衛生學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究(1)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "海外學習與交流",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二上"
+        },
+        {
+          "name": "專題研究(2)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "腦與行為",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "二下"
+        },
+        {
+          "name": "專題研究(3)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "外科學",
+          "credits": 2,
+          "domain": "系選修",
+          "listedTerm": "三上"
+        },
+        {
+          "name": "專題研究(4)",
+          "credits": 1,
+          "domain": "系選修",
+          "listedTerm": "三下"
+        },
+        {
+          "name": "職能治療次領域實習",
+          "credits": 1,
+          "domain": "其他選修",
+          "listedTerm": "四"
+        },
+        {
+          "name": "高齡友善智慧宜居環境設計",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": null
+        },
+        {
+          "name": "AIoT智慧物聯網跨域應用",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": null
+        },
+        {
+          "name": "產產學企業見實習輔導",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": null
+        },
+        {
+          "name": "產產學企業見實習",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": null
+        },
+        {
+          "name": "數位科技創新與跨領域應用",
+          "credits": 2,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": null
+        },
+        {
+          "name": "大數據應用於提升高齡介入方案的成效",
+          "credits": 1,
+          "domain": "永續創新學院課程（列為系選修）",
+          "listedTerm": null
+        }
+      ],
+      "collegeElectives": [],
+      "substitutions": []
+    }
+  ]
+}

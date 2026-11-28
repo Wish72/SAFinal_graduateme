@@ -168,9 +168,8 @@ public class ProgressRuleTests
         var set = ImRuleSet.Load(113);
         var rules = set.Rules with { CreditRequirements = set.Rules.CreditRequirements.Where(c => c.Category != CreditCategories.GeneralEd).ToList() };
         var r = CreditProgressCalculator.Calculate(rules, []);
-        var ge = Cat(r, CreditCategories.GeneralEd);
-        Assert.Equal(S.RuleMissing, ge.State);
-        Assert.Null(ge.Required);
+        // 完整度 Full 的版本沒有通識要求 → 不顯示通識這一類（change add-medical-college-curriculum-rules）
+        Assert.DoesNotContain(r.Categories, c => c.Key == CreditCategories.GeneralEd);
     }
 
     [Fact]
