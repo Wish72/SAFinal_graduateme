@@ -5,14 +5,15 @@ accDescr: 已登入學生新增、修改或刪除自己的修課紀錄。儲存�
   start@{ shape: f-circ }
   openRecords("開啟我的修課紀錄")
   chooseOperation{"選擇操作"}
-  editRecord("`選擇課程、學期與修課狀態
-新增或修改後送出`")
+  editRecord("`從清單選系上課程，或自填他系選修課名與學分
+選擇學期與修課狀態後送出`")
   confirmDelete{"確認刪除？"}
   viewUpdated("查看更新後的紀錄與進度")
   finish@{ shape: fr-circ }
   loadOwn("以登入者識別讀取本人紀錄")
   validate("`檢查本人權限、必填欄位
-與同課同學期的重複紀錄`")
+同課同學期的重複紀錄
+自填課程只能是他系選修`")
   valid{"資料有效且有權限？"}
   validationError("顯示欄位錯誤或拒絕操作")
   authorizeDelete("確認待刪紀錄屬於登入者")

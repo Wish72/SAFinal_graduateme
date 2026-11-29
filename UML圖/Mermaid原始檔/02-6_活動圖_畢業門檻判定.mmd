@@ -1,48 +1,68 @@
 flowchart TB
 accTitle: 活動圖－畢業門檻狀態判定
-accDescr: 依適用年度逐項比較門檻規定與本人紀錄。缺少資料或規則未確認時標示待確認；只有資料完整且確定不足時才顯示未完成。資料庫讀取失敗則停止本次判定。
+accDescr: 依入學學年度選擇全校共同規則集，逐項判定體育、深耕學園與英文畢業門檻。深耕在 113 學年度（含）以前入學用時數制，114 學年度（含）以後入學用分數制。英檢需語文中心審核的方式標示待確認；沒有填寫的項目是未完成，不是待確認。資料庫讀取失敗則停止本次判定。
 
 start@{ shape: f-circ }
-load("`讀取適用門檻規定
-本人門檻紀錄與必要的修課資料`")
+load("`讀取入學學年度
+本人門檻項目狀態`")
 readOk{"讀取成功？"}
 error("`顯示資料讀取失敗
 停止本次判定`")
-nextThreshold{"還有門檻項目？"}
-ruleKnown{"規定已確認？"}
-dataKnown{"紀錄完整且明確？"}
+ruleSet("`選規則集
+入學 ≤ 113：舊制
+入學 ≥ 114：新制`")
+nextItem{"下一個門檻項目"}
+filled{"已填寫？"}
+peCount("`體育：計算已通過與已抵免學期數
+目標 4 學期`")
+shengengMode{"深耕適用哪一制？"}
+hours("`時數制：藝術類、人文類各最多計 8
+公共事務 ≥ 4、服務學習 ≥ 8
+藝文合計 ≥ 16`")
+score("`分數制：總分 ≥ 60
+且公共事務、藝術活動、
+人文講座、服務學習都參加過`")
+needsReview{"英檢通過方式需語文中心審核？"}
+testCompare("`英檢：依通過方式比對標準
+培力英檢另檢查單項分數`")
 pending("`標示待確認
-列出缺少的資料或待確認規定`")
-compare("`依該項規則比對
-狀態、修課完成情況或分類時數`")
+註明須經語文中心審核登錄`")
 fulfilled{"符合門檻？"}
 completed("`標示已完成
-列出判定依據`")
+列出判定依據與規則版本
+英檢提醒至語文中心登錄`")
 incomplete("`標示未完成
-列出尚缺時數或未達成項目`")
-summary("`顯示每項門檻與判定明細
-分別列出深耕學園各類時數`")
+列出尚缺學期、時數、分數、
+類別或檢定差距`")
+summary("`顯示每項門檻、子項明細
+規定來源與取得日期`")
 finish@{ shape: fr-circ }
 
-thresholdMerge{" "}
-pendingMerge{" "}
+itemMerge{" "}
+compareMerge{" "}
+incompleteMerge{" "}
 start --> load --> readOk
 readOk -->|否| error --> finish
-readOk -->|是| thresholdMerge --> nextThreshold
-nextThreshold -->|是| ruleKnown
-ruleKnown -->|否| pendingMerge
-ruleKnown -->|是| dataKnown
-dataKnown -->|否| pendingMerge --> pending --> thresholdMerge
-dataKnown -->|是| compare --> fulfilled
-fulfilled -->|是| completed --> thresholdMerge
-fulfilled -->|否| incomplete --> thresholdMerge
-nextThreshold -->|否| summary --> finish
+readOk -->|是| ruleSet --> itemMerge --> nextItem
+nextItem -->|沒有了| summary --> finish
+nextItem -->|有| filled
+filled -->|否| incompleteMerge
+filled -->|體育| peCount --> compareMerge
+filled -->|深耕學園| shengengMode
+shengengMode -->|時數制| hours --> compareMerge
+shengengMode -->|分數制| score --> compareMerge
+filled -->|英文門檻| needsReview
+needsReview -->|是| pending --> itemMerge
+needsReview -->|否| testCompare --> compareMerge
+compareMerge --> fulfilled
+fulfilled -->|是| completed --> itemMerge
+fulfilled -->|否| incompleteMerge --> incomplete --> itemMerge
 
 classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
 classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
 classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
 classDef success fill:#eaf6f3,stroke:#28796d,color:#123e38
-class readOk,nextThreshold,ruleKnown,dataKnown,fulfilled decision
+class readOk,nextItem,filled,shengengMode,needsReview,fulfilled decision
 class error,pending,incomplete attention
 class completed,summary success
 
@@ -50,4 +70,4 @@ classDef initial fill:#172c43,stroke:#172c43
 class start initial
 
 classDef merge fill:#ffffff,stroke:#788b9c
-class thresholdMerge,pendingMerge merge
+class itemMerge,compareMerge,incompleteMerge merge

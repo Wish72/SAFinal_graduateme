@@ -1,57 +1,70 @@
 flowchart TB
-accTitle: 活動圖－個人畢業門檻紀錄管理
-accDescr: 學生填寫或更新英文及活動時數等無法完全由修課資料取得的門檻紀錄。紀錄由本人維護，缺少或不確定的資料保留待確認，沒有新增教師審核流程。
+accTitle: 活動圖－全校共同項目填寫
+accDescr: 學生在全校共同頁填寫通識、體育、深耕學園與英文畢業門檻。系統依入學學年度載入規則集與本人目前狀態；勾選項目點選即存，通識課程從清單選或自填，深耕與英檢以小表單儲存或清除。每個項目只保存一份最新內容，不需要日期或學期。
 
   start@{ shape: f-circ }
-  openThreshold("開啟我的門檻紀錄")
-  chooseOperation{"選擇操作"}
-  inputRecord("`選擇門檻項目
-填寫日期、數值或完成狀態`")
-  confirmDelete{"確認刪除？"}
-  viewUpdated("查看已保存紀錄與更新後的狀態")
-  finish@{ shape: fr-circ }
-  loadOwn("讀取適用門檻項目與本人紀錄")
-  validate("`檢查本人權限、欄位格式
-時數或數值是否合理`")
-  valid{"資料有效且有權限？"}
+  openCommon("開啟全校共同頁")
+  loadOwn("`依入學學年度選規則集
+讀取本人各項目狀態與通識紀錄`")
+  chooseBlock{"選擇要填的區塊"}
+  tick("`通識英文或體育
+點選未完成、已通過、已抵免`")
+  pickCourse("`核心或多元
+從清單選課或自填課名、領域、學分
+選擇狀態，或修改、刪除`")
+  fillForm("`深耕學園或英文門檻
+填時數或總分與類別勾選
+或選通過方式並填分數`")
+  clearItem{"清除或刪除？"}
+  confirmClear{"確認清除？"}
+  validate("`檢查本人權限與內容
+數值 ≥ 0、總分 0～100
+課程未重複且本系可選
+通過方式在規則集中`")
+  valid{"內容有效？"}
   invalid("顯示錯誤並要求修正")
-  validateDelete("檢查待刪紀錄的本人權限")
-  deleteAllowed{"允許刪除？"}
-  rejected("拒絕存取他人紀錄")
-  persist("儲存或刪除本人門檻紀錄")
+  persist("`覆寫該項目的最新狀態
+或新增、更新、刪除通識紀錄`")
   saved{"儲存成功？"}
   error("`顯示儲存失敗
 保留原有資料`")
-  evaluate("`重新判定相關門檻
-已完成、未完成或待確認`")
+  evaluate("`重新判定通識子項與門檻
+重算畢業進度`")
+  viewUpdated("查看更新後的進度與判定依據")
+  more{"繼續填寫？"}
+  finish@{ shape: fr-circ }
 
-operationMerge{" "}
-editMerge{" "}
+blockMerge{" "}
 saveMerge{" "}
-start --> openThreshold --> loadOwn --> operationMerge --> chooseOperation
-chooseOperation -->|新增或修改| editMerge --> inputRecord --> validate --> valid
-valid -->|否| invalid --> editMerge
-valid -->|是| saveMerge
-chooseOperation -->|刪除| confirmDelete
-confirmDelete -->|否| operationMerge
-confirmDelete -->|是| validateDelete --> deleteAllowed
-deleteAllowed -->|否| rejected --> finish
-deleteAllowed -->|是| saveMerge --> persist
-persist --> saved
+start --> openCommon --> loadOwn --> blockMerge --> chooseBlock
+chooseBlock -->|勾選項目| tick --> validate
+chooseBlock -->|通識課程| pickCourse --> clearItem
+chooseBlock -->|深耕或英檢| fillForm --> clearItem
+clearItem -->|否| validate
+clearItem -->|是| confirmClear
+confirmClear -->|否| blockMerge
+confirmClear -->|是| saveMerge
+validate --> valid
+valid -->|否| invalid --> blockMerge
+valid -->|是| saveMerge --> persist --> saved
 saved -->|否| error --> finish
-saved -->|是| evaluate --> viewUpdated --> finish
+saved -->|是| evaluate --> viewUpdated --> more
+more -->|是| blockMerge
+more -->|否| finish
 
 classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
 classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
 classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
-class chooseOperation,confirmDelete,valid,deleteAllowed,saved decision
-class invalid,rejected,error attention
+classDef success fill:#eaf6f3,stroke:#28796d,color:#123e38
+class chooseBlock,clearItem,confirmClear,valid,saved,more decision
+class invalid,error attention
+class evaluate success
 
 classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
-class openThreshold,inputRecord,viewUpdated studentAction
+class openCommon,tick,pickCourse,fillForm,viewUpdated studentAction
 
 classDef initial fill:#172c43,stroke:#172c43
 class start initial
 
 classDef merge fill:#ffffff,stroke:#788b9c
-class operationMerge,editMerge,saveMerge merge
+class blockMerge,saveMerge merge

@@ -1,7 +1,7 @@
 classDiagram
 direction TB
 accTitle: 領域類別圖 v02－畢業進度檢視系統
-accDescr: 依第 3 週學習單修訂：每個類別補上操作，核心七個類別（學生、修課紀錄、課程、適用對照、畢業規則版本、學分要求、必修要求）以深色標示，並以附註寫出八條 { } 限制 C1～C8，分別對應 FR-03、FR-05、BR-01、BR-02、BR-03、BR-04、BR-05、BR-08、BR-09 與 T-09。115-11-23 新增領域子條件 CreditSubRequirement（例如醫管系選修含系管理四選二至少 6 學分）；同日擴充為選修限制條件，涵蓋領域任選（資工四大領域任選二各 12 學分）、門數條件與計入上限（電機＋選修實驗課至少 4 門），課程採計規則加上多領域標記與「列入他系選修」（工學院共構選修）。其餘屬性與關聯沿用 v01。
+accDescr: 115-11-29 依 change restructure-university-common-requirements：移除畢業門檻要求與學生門檻紀錄，改由全校共同規則集（依入學學年度選 ge-112／ge-114）定義通識群組要求、通識課程清單與門檻規則，學生以通識課程紀錄與全校共同項目狀態登錄，新增限制 C9、C10，C1 註明自填課程為他系選修，C7 改掛在項目狀態。依第 3 週學習單修訂：每個類別補上操作，核心七個類別（學生、修課紀錄、課程、適用對照、畢業規則版本、學分要求、必修要求）以深色標示，並以附註寫出八條 { } 限制 C1～C8，分別對應 FR-03、FR-05、BR-01、BR-02、BR-03、BR-04、BR-05、BR-08、BR-09 與 T-09。115-11-23 新增領域子條件 CreditSubRequirement（例如醫管系選修含系管理四選二至少 6 學分）；同日擴充為選修限制條件，涵蓋領域任選（資工四大領域任選二各 12 學分）、門數條件與計入上限（電機＋選修實驗課至少 4 門），課程採計規則加上多領域標記與「列入他系選修」（工學院共構選修）。其餘屬性與關聯沿用 v01。
 
 class Student["學生 Student"] {
   +string 學號
@@ -18,6 +18,7 @@ class Student["學生 Student"] {
   +verifyEmail(權杖)
   +updateProfile(基本資料)
   +addEnrollment(課程, 學期, 狀態)
+  +setCommonItem(項目代碼, 內容)
   +deleteAccount(密碼)
 }
 class StudentIdDeptCode["學號系所代碼 StudentIdDeptCode"] {
@@ -99,12 +100,39 @@ class CourseCreditRule["課程採計規則 CourseCreditRule"] {
   +bool 規則已確認
   +classify(修課紀錄) 學分類別
 }
-class ThresholdRequirement["畢業門檻要求 ThresholdRequirement"] {
-  +string 項目與分類
-  +string 判定標準
-  +string 來源依據
-  +bool 規則已確認
-  +evaluate(門檻紀錄[]) 門檻結果
+class CommonRuleSet["全校共同規則集 CommonRuleSet"] {
+  +string 規則集代碼
+  +int 適用入學年度起（可空）
+  +int 適用入學年度迄（可空）
+  +string 來源文件與版本日期
+  +date 取得日期
+  +selectFor(入學年度) 規則集
+}
+class GeneralEdGroupRule["通識群組要求 GeneralEdGroupRule"] {
+  +string 群組
+  +decimal 最低學分
+  +string[] 領域清單
+  +decimal 每領域最低學分（可空）
+  +int 每領域最低門數（可空）
+  +int 最少領域數（可空）
+  +string 學院抵免（可空）
+  +evaluate(通識紀錄[]) 子項結果
+}
+class GeneralEdCatalogCourse["通識課程清單 GeneralEdCatalogCourse"] {
+  +string 群組
+  +string 領域
+  +string 課程名稱
+  +decimal 學分
+  +string[] 不得選修系所
+  +isSelectableBy(系所) bool
+}
+class CommonThresholdRule["門檻規則 CommonThresholdRule"] {
+  +string 門檻項目
+  +string 判定方式
+  +string 參數與標準
+  +string 條款依據
+  +bool 需人工審核的方式
+  +evaluate(項目狀態[]) 門檻結果
 }
 class RegulationArticle["法規條文 RegulationArticle"] {
   +string 規章編號
@@ -141,12 +169,24 @@ class PlannedTimetable["預排課表 PlannedTimetable"] {
   +undo()
   +totalCredits() decimal
 }
-class StudentThresholdRecord["學生門檻紀錄 StudentThresholdRecord"] {
-  +decimal 數值或時數
-  +string 紀錄狀態
-  +date 發生日期
-  +string 資料來源
-  +correct(數值, 狀態, 日期)
+class GeneralEdRecord["通識課程紀錄 GeneralEdRecord"] {
+  +string 群組（核心／多元）
+  +string 領域（可空）
+  +string 課程名稱
+  +decimal 學分
+  +string 修課狀態
+  +datetime 更新時間
+  +changeStatus(狀態)
+  +assignDomain(領域)
+}
+class CommonItemState["全校共同項目狀態 CommonItemState"] {
+  +string 項目代碼
+  +string 狀態（可空）
+  +decimal 數值（可空）
+  +string 明細
+  +datetime 更新時間
+  +overwrite(內容)
+  +clear()
 }
 
 CurriculumAssignment "0..1" -- "0..*" Student : 適用於
@@ -162,18 +202,26 @@ CurriculumVersion "1" -- "0..*" CreditRequirement : 定義
 CreditRequirement "1" -- "0..*" CourseCreditRule : 採計依據
 CreditRequirement "1" *-- "0..*" CreditSubRequirement : 限制條件
 Course "1" -- "0..*" CourseCreditRule : 可依不同年度分類
-CurriculumVersion "1" -- "0..*" ThresholdRequirement : 定義
-ThresholdRequirement "1" -- "0..*" StudentThresholdRecord : 對應紀錄
-Student "1" *-- "0..*" StudentThresholdRecord : 擁有
+CommonRuleSet "0..1" -- "0..*" Student : 依入學年度適用
+CommonRuleSet "1" *-- "1..*" GeneralEdGroupRule : 通識架構
+CommonRuleSet "1" *-- "0..*" GeneralEdCatalogCourse : 課程清單
+CommonRuleSet "1" *-- "1..*" CommonThresholdRule : 門檻規則
+CreditRequirement "1" -- "0..*" GeneralEdGroupRule : 通識類別子項
+Student "1" *-- "0..*" GeneralEdRecord : 擁有
+Student "1" *-- "0..*" CommonItemState : 擁有
+GeneralEdCatalogCourse "0..1" -- "0..*" GeneralEdRecord : 選自清單
+CommonThresholdRule "1" -- "0..*" CommonItemState : 判定
 Course "1" -- "0..*" CourseSection : 開設
 CourseSection "1" *-- "0..*" ClassMeeting : 上課時段
 PlannedTimetable "0..*" -- "0..*" CourseSection : 排入
 
-note for Enrollment "C1 {（學生, 課程, 修課學期）唯一}<br/>FR-03、T-02"
+note for Enrollment "C1 {（學生, 課程, 修課學期）唯一；<br/>自填課程 ⇒ 分類 ＝ 他系選修}<br/>FR-03、T-02"
 note for CreditRequirement "C2 {系選修 ＝ 本系選修 ＋ min(他系選修, 版本的他系承認上限)；<br/>他系選修含列入他系的學院共構選修；<br/>通識、體育、全民國防不計入他系承認學分}　BR-02<br/>C5 {規則已確認 ＝ false ⇒ 判定 ＝ 待確認}　BR-03"
 note for CurriculumAssignment "C3 {每組（系所, 學制, 修讀方式, 入學年度）<br/>只對應一份版本，且版本狀態 ＝ 現行}<br/>BR-04、BR-05①"
 note for Student "C4 {學號 唯一 ∧ 學號符合 B＋7 碼<br/>∧ 系所代碼 ∈ 學號系所代碼}　BR-08、BR-09①<br/>C6 {帳號狀態 ＝ 待驗證 ∧ 現在 ＞ 驗證期限<br/>⇒ 帳號可刪除}　BR-09③"
-note for StudentThresholdRecord "C7 {數值或時數 ＝ 空值 ∨ 數值或時數 ≥ 0}<br/>FR-07、T-09"
+note for CommonItemState "C7 {（學生, 項目代碼）唯一 ∧（數值 ＝ 空值 ∨ 數值 ≥ 0）<br/>∧ 深耕總分 ∈ [0, 100]}　FR-07、T-09"
+note for GeneralEdRecord "C9 {（學生, 課程名稱）唯一 ∧ 學分 ＞ 0；<br/>領域 ＝ 空值 ⇒ 待確認，不計學分與領域數；<br/>選自清單 ⇒ 課程不在本系不得選修之列}　FR-03、BR-03"
+note for CommonRuleSet "C10 {各規則集的適用入學年度不重疊；<br/>入學 ≤ 113 ⇒ ge-112，入學 ≥ 114 ⇒ ge-114}<br/>BR-01、FR-08"
 note for CreditSubRequirement "C8 {類別判定已完成 ⇒ 每個限制條件達成；<br/>多領域課程在同一條件只計入一個領域}　FR-05、BR-01"
 
 

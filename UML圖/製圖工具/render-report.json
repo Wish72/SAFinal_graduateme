@@ -5,11 +5,11 @@
     {
       "file": "01_使用案例圖.png",
       "width": 1180,
-      "nativeWidth": 945.125,
-      "nativeHeight": 1331.5,
-      "renderedWidth": 945.125,
+      "nativeWidth": 965.125,
+      "nativeHeight": 1436.5,
+      "renderedWidth": 965.125,
       "pixelWidth": 2360,
-      "pixelHeight": 3311,
+      "pixelHeight": 3583,
       "textWarnings": []
     },
     {
@@ -35,11 +35,11 @@
     {
       "file": "02-2_活動圖_修課紀錄管理.png",
       "width": 1180,
-      "nativeWidth": 727.2916870117188,
-      "nativeHeight": 2210,
-      "renderedWidth": 727.2916870117188,
+      "nativeWidth": 738.0833129882812,
+      "nativeHeight": 2287,
+      "renderedWidth": 738.0833129882812,
       "pixelWidth": 2360,
-      "pixelHeight": 5068,
+      "pixelHeight": 5277,
       "textWarnings": []
     },
     {
@@ -65,21 +65,21 @@
     {
       "file": "02-5_活動圖_門檻紀錄管理.png",
       "width": 1180,
-      "nativeWidth": 723,
-      "nativeHeight": 2238.5,
-      "renderedWidth": 723,
+      "nativeWidth": 1020.3333129882812,
+      "nativeHeight": 2753,
+      "renderedWidth": 1020.3333129882812,
       "pixelWidth": 2360,
-      "pixelHeight": 5125,
+      "pixelHeight": 6154,
       "textWarnings": []
     },
     {
       "file": "02-6_活動圖_畢業門檻判定.png",
-      "width": 1180,
-      "nativeWidth": 1033.25,
-      "nativeHeight": 2033,
-      "renderedWidth": 1033.25,
-      "pixelWidth": 2360,
-      "pixelHeight": 4714,
+      "width": 2044,
+      "nativeWidth": 1943.693115234375,
+      "nativeHeight": 2682,
+      "renderedWidth": 1940,
+      "pixelWidth": 4088,
+      "pixelHeight": 6002,
       "textWarnings": []
     },
     {
@@ -115,21 +115,21 @@
     {
       "file": "03_類別圖_領域模型.png",
       "width": 2200,
-      "nativeWidth": 3910.515625,
-      "nativeHeight": 2439.25,
+      "nativeWidth": 5498.0498046875,
+      "nativeHeight": 2673.25,
       "renderedWidth": 2096,
       "pixelWidth": 4400,
-      "pixelHeight": 3263,
+      "pixelHeight": 2687,
       "textWarnings": []
     },
     {
       "file": "04_循序圖_查詢畢業進度.png",
-      "width": 1662,
-      "nativeWidth": 1562,
-      "nativeHeight": 1591.9998779296875,
-      "renderedWidth": 1558,
-      "pixelWidth": 3324,
-      "pixelHeight": 3824,
+      "width": 1870,
+      "nativeWidth": 1770,
+      "nativeHeight": 1673.9998779296875,
+      "renderedWidth": 1766,
+      "pixelWidth": 3740,
+      "pixelHeight": 3989,
       "textWarnings": []
     },
     {
