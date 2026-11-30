@@ -1,6 +1,6 @@
 flowchart LR
 accTitle: 元件圖－畢業進度檢視系統
-accDescr: 系統拆成五個元件。前端提供學生畫面，需要 REST API；Web API 提供 /api 端點並處理登入與本人識別，需要業務規則服務；業務規則服務提供帳號、修課紀錄、全校共同與畢業進度判定，需要資料存取、寄信與 LLM 介面；資料存取元件以 EF Core 連到 SQL Server 並匯入種子資料；外部介接元件實作寄信與 LLM 用戶端。
+accDescr: 系統拆成五個元件。前端提供學生畫面，需要 REST API；Web API 提供 /api 端點並處理登入與本人識別，需要業務規則服務；業務規則服務提供帳號、修課紀錄、全校共同與畢業進度判定，需要資料存取、寄信與 LLM 介面；資料存取元件以 EF Core 連到 SQL Server、匯入種子資料並提供法規與開課資料檔；Web API 的 Identity 與 MetaController（唯讀查系所清單）直接使用資料存取元件；ProfileController 的基本資料驗證已移到業務規則服務 AccountService；外部介接元件實作寄信與 LLM 用戶端。
 
 subgraph fe ["«component» ① 前端 safinal.client（React 19＋Vite）"]
   feP(["提供：學生畫面<br/>/progress、/enrollments、/common、/planner、聊天框"])
@@ -9,26 +9,28 @@ subgraph api ["«component» ② Web API（Controllers＋Identity Cookie）"]
   apiP(["提供：REST /api/auth、/api/enrollments、/api/common、/api/progress、/api/chat、/api/courses"])
 end
 subgraph svc ["«component» ③ 業務規則服務（Services）"]
-  svcP(["提供：帳號與驗證、修課紀錄 CRUD、全校共同、適用版本判定、學分／必修／門檻判定、法規檢索"])
+  svcP(["提供：AccountService、EnrollmentService、CommonService、CurriculumResolver、ProgressService、ChatService（具體類別，未抽介面）"])
 end
 subgraph data ["«component» ④ 資料存取（EF Core＋種子資料）"]
-  dataP(["提供：SAFinalContext 資料表、migrate＋seed"])
+  dataP(["提供：SAFinalContext 資料表、migrate＋seed<br/>資料檔 regulations.json、courses-latest.json"])
 end
 subgraph ext ["«component» ⑤ 外部介接"]
-  extP(["提供：IEmailSender（SMTP／開發信箱）、ILlmClient（OpenAI 相容／Anthropic）"])
+  extP(["提供：IEmailSender（SMTP／開發信箱）、ILlmClient（學校 AI 服務，OpenAI 相容）<br/>以介面注入，可直接抽換"])
 end
 sql[("«database» SQL Server")]
 mail["«外部» 寄信服務 SMTP"]
 llm["«外部» 學校 AI 服務"]
 
 fe -->|需要：REST JSON／Cookie| api
-api -->|需要：服務方法| svc
+api -->|需要：服務類別的方法| svc
+api -.->|需要：Identity 資料表；Meta 唯讀查系所清單| data
 svc -->|需要：資料表| data
 svc -->|需要：IEmailSender、ILlmClient| ext
 data -->|SQL 連線| sql
 ext -->|SMTP| mail
 ext -->|HTTPS| llm
 
+linkStyle 2 stroke:#9a4b2f,stroke-width:2px,stroke-dasharray:6 4
 classDef iface fill:#ffffff,stroke:#416b95,color:#172c43
 class feP,apiP,svcP,dataP,extP iface
 style fe fill:#eef5fc,stroke:#416b95,color:#172c43

@@ -1,6 +1,6 @@
 flowchart LR
 accTitle: 部署圖－React 與 ASP.NET Core Web API 建議方案
-accDescr: 學生的瀏覽器執行 React 前端，經 HTTPS 呼叫 ASP.NET Core Web API。API 使用 EF Core 存取 SQL Server，並讀取法規條文與開課資料檔；問答 API 另經 HTTPS 呼叫外部 LLM 服務；註冊時經寄信服務寄出學校信箱驗證信。開課資料由組員電腦上的擷取腳本從學校公開課程查詢取得。
+accDescr: 學生的瀏覽器載入 Vite 伺服器（https 4567）提供的 React 前端，/api 請求由 Vite 代理轉到 ASP.NET Core Web API（http 5081）。API 使用 EF Core 經 TCP 1433 存取 SQL Server，並讀取法規條文與開課資料檔；問答 API 另經 HTTPS 443 呼叫學校 AI 服務；註冊時經寄信服務寄出學校信箱驗證信。開課資料由組員電腦上的擷取腳本從學校公開課程查詢取得。展示時應用程式主機與資料庫主機合在同一台筆電。
 
 subgraph clientDevice ["«device» 學生電腦或手機"]
   subgraph browserRuntime ["«executionEnvironment» 網頁瀏覽器"]
@@ -14,16 +14,21 @@ subgraph clientDevice ["«device» 學生電腦或手機"]
 end
 
 subgraph applicationHost ["«device» 應用程式主機"]
+  subgraph viteRuntime ["«executionEnvironment» Node.js（Vite 開發伺服器）"]
+    vite["`«artifact» 前端靜態檔與 /api 代理
+https://localhost:4567`"]
+  end
   subgraph applicationRuntime ["«executionEnvironment» ASP.NET Core"]
     website["`«artifact» 畢業進度 Web API
 Identity 帳號驗證
 畢業進度計算服務
 問答 API 與法規檢索
 課程 API
-EF Core 資料存取`"]
+EF Core 資料存取
+http://localhost:5081`"]
     files["`«artifact» 資料檔
 regulations.json
-courses-115-1.json`"]
+courses-latest.json`"]
   end
 end
 
@@ -32,13 +37,13 @@ subgraph databaseHost ["«device» 資料庫主機"]
     database["`«artifact» 專題資料庫
 帳號與學生資料
 課程、規則與替代關係
-個人修課與門檻紀錄`"]
+個人修課紀錄、通識課程紀錄<br/>全校共同項目狀態`"]
   end
 end
 
 subgraph external ["外部服務"]
-  llm["`«device» LLM 服務
-學校 AI 服務（OpenAI 相容）<br/>或 Claude API`"]
+  llm["`«device» 學校 AI 服務
+OpenAI 相容 API`"]
   mail["`«device» 寄信服務（SMTP）
 寄送驗證信到學校信箱`"]
   catalog["`«device» 學校公開課程查詢
@@ -52,13 +57,17 @@ build_regulations.py`"]
 end
 
 spa --- local
-spa <-->|HTTPS JSON| website
+spa <-->|HTTPS 4567：頁面與 /api JSON| vite
+vite <-->|HTTP 5081：/api 代理（同一台主機）| website
 website --- files
-website <-->|SQL 連線| database
-website <-->|HTTPS，金鑰只在後端| llm
-website -->|SMTP over TLS| mail
+website <-->|TCP 1433：SQL 連線（帳號 SAFinal）| database
+website <-->|HTTPS 443，金鑰只在後端；連不上改摘錄模式| llm
+website -->|SMTP over TLS（Production）；Development 不寄信| mail
 scripts -->|新學期擷取一次| catalog
 scripts -.->|產生並部署| files
+
+note["展示配置：應用程式主機與資料庫主機合在同一台筆電<br/>（localhost:4567／5081／127.0.0.1:1433）"]
+applicationHost ~~~ note
 
 classDef default fill:#ffffff,stroke:#385879,color:#172c43
 style clientDevice fill:#f3f7fb,stroke:#7890aa,color:#172c43
@@ -69,3 +78,5 @@ style databaseHost fill:#f6f4fb,stroke:#9782ac,color:#47365e
 style databaseRuntime fill:#ffffff,stroke:#82669f,color:#47365e
 style external fill:#fdf6ea,stroke:#b5893b,color:#573c13
 style devMachine fill:#f6f6f6,stroke:#8a8a8a,color:#333333
+style viteRuntime fill:#ffffff,stroke:#28796d,color:#123e38
+style note fill:#fffbea,stroke:#b5893b,color:#573c13
