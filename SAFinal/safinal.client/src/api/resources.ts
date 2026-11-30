@@ -23,7 +23,13 @@ export const metaApi = {
     departments: () => get<DepartmentMeta[]>('/api/meta/departments'),
     saveProfile: (p: ProfileInput) => put<Me>('/api/profile', p),
     applicability: () => get<Applicability>('/api/curriculum/applicability'),
-    courses: () => get<CurriculumCourse[]>('/api/curriculum/courses'),
+    courses: () => curriculumApi.courses(),
+};
+
+export const curriculumApi = {
+    /** 省略 department＝本系清單；指定其他系所＝外系科目表清單（沒有適用版本回空陣列） */
+    courses: (department?: string) =>
+        get<CurriculumCourse[]>(department ? `/api/curriculum/courses?department=${encodeURIComponent(department)}` : '/api/curriculum/courses'),
 };
 
 export const enrollmentApi = {

@@ -122,6 +122,11 @@ public class Course
     /// <summary>學分，可到 0.5</summary>
     public decimal Credits { get; set; }
     public CourseOrigin Origin { get; set; } = CourseOrigin.Curriculum;
+    /// <summary>
+    /// 開課單位（BR-03）：科目表課程為學院（學院共構課，例如「管理學院」）或系所全名；學生自填的課為 null。
+    /// 同一開課單位內同名同學分的課是同一門；不同開課單位即使同名同學分也是不同的課。
+    /// </summary>
+    public string? OfferingUnit { get; set; }
 }
 
 /// <summary>修課紀錄 Enrollment。同學生＋同課程＋同學期唯一（T-02）。</summary>

@@ -49,10 +49,14 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
 
         Course course;
         DeclaredCategory? declared = null;
+        var classes = await ClassificationsAsync(s, ct);
         if (hasCourse)
         {
             course = await db.Courses.FindAsync([req.CourseId!.Value], ct)
                 ?? throw ServiceException.Invalid(Msg.T("找不到這門課程", "Course not found."), "courseId");
+            // 宣告類別由後端決定（design D5）：不在學生目前適用版本的採計分類內（外系清單的課、自填過的課）→ 他系選修；
+            // 在版本內（本系清單，或同學院的學院共構課）→ 依版本類別，不宣告
+            if (!classes.ContainsKey(course.Id)) declared = DeclaredCategory.OtherDept;
         }
         else
         {
@@ -78,7 +82,7 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         catch (DbUpdateException) { throw new ServiceException(409, DuplicateMessage); }
 
         enrollment.Course = course;
-        return ToDto(enrollment, await ClassificationsAsync(s, ct));
+        return ToDto(enrollment, classes);
     }
 
     public async Task<EnrollmentDto> UpdateAsync(Student s, int id, EnrollmentUpdateRequest req, CancellationToken ct = default)

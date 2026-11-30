@@ -43,6 +43,10 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         await Step("學號系所代碼", () => db.StudentIdDeptCodes.AnyAsync(), SeedDeptCodesAsync);
         // 版本與對照每次啟動補建（冪等）：來源紀錄新增的年度會補進既有資料庫
         await Step("科目表版本與適用對照", () => Task.FromResult(false), SeedCurriculumAsync);
+        // 課程依開課單位區分（BR-03）：先彙整各學院的共構課程，再把舊資料中跨開課單位共用的課拆開，之後的規則步驟都依開課單位建課
+        try { await LoadCollegeCoursesAsync(); }
+        catch (Exception ex) { log.LogError(ex, "彙整學院共構課程失敗，本次啟動學院共構課改依系所建立"); }
+        await Step("拆分共用課程", () => Task.FromResult(false), SplitSharedCoursesAsync);
         // 科目表規則：Data/Seed 下每個 curriculum-*.json 一個步驟（依檔名排序）、每次啟動都執行；
         // 未核對版本依規則檔重匯、已核對版本不動，一系失敗不影響其他系
         foreach (var path in CurriculumRuleFile.FindAll(SeedDir))
@@ -263,7 +267,7 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
 
     /// <summary>
     /// 匯入一份規則檔（design 決策 2）：每次啟動都執行。匯入前先做自洽檢查，任一版本有錯就丟例外（整批不匯入）。
-    /// 版本已核對 → 不動；未核對 → 明確刪除現有規則後依規則檔重建。Course 以（課名, 學分）共用且不刪除，學生修課紀錄不受影響。
+    /// 版本已核對 → 不動；未核對 → 明確刪除現有規則後依規則檔重建。Course 以（開課單位, 課名, 學分）共用且不刪除，學生修課紀錄不受影響。
     /// </summary>
     private async Task<string?> SeedDepartmentRulesAsync(string path)
     {
@@ -280,17 +284,20 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         var versions = await db.CurriculumVersions
             .Where(v => v.Department == file.Department && v.Track == null && v.Status == VersionStatus.Current)
             .ToListAsync();
-        var courseCache = new Dictionary<(string, decimal), Course>();
-        foreach (var c in await db.Courses.Where(c => c.Origin == CourseOrigin.Curriculum).ToListAsync())
-            courseCache[(c.Name, c.Credits)] = c;
+        // 課程依開課單位（design D2）：該系學院的學院共構課屬於學院、其他課屬於本系；快取只載入這兩個單位的課
+        var college = await db.CurriculumVersions.Where(v => v.Department == file.Department && v.College != "").Select(v => v.College).FirstOrDefaultAsync();
+        var courseCache = new Dictionary<(string, string, decimal), Course>();
+        foreach (var c in await db.Courses.Where(c => c.Origin == CourseOrigin.Curriculum && (c.OfferingUnit == file.Department || (college != null && c.OfferingUnit == college))).ToListAsync())
+            courseCache[(c.OfferingUnit!, c.Name, c.Credits)] = c;
 
         Course GetCourse(string name, decimal credits)
         {
             name = name.Trim();
-            if (courseCache.TryGetValue((name, credits), out var c)) return c;
-            c = new Course { Name = name, NameEn = CourseNames.English(name), Credits = credits, Origin = CourseOrigin.Curriculum };
+            var unit = OfferingUnitFor(file.Department, college, name, credits);
+            if (courseCache.TryGetValue((unit, name, credits), out var c)) return c;
+            c = new Course { Name = name, NameEn = CourseNames.English(name), Credits = credits, Origin = CourseOrigin.Curriculum, OfferingUnit = unit };
             db.Courses.Add(c);
-            courseCache[(name, credits)] = c;
+            courseCache[(unit, name, credits)] = c;
             return c;
         }
 

@@ -1,10 +1,12 @@
 import Rich from '../i18n/Rich';
-import { courseLabel, t } from '../i18n';
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { courseLabel, displayName, t, type MsgKey } from '../i18n';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ApiError, fieldError } from '../api/client';
-import { enrollmentApi, metaApi } from '../api/resources';
-import type { CourseStatus, CurriculumCourse, Enrollment } from '../api/types';
+import { curriculumApi, enrollmentApi, metaApi } from '../api/resources';
+import type { CourseStatus, CurriculumCourse, DepartmentMeta, Enrollment } from '../api/types';
+import { useAuth } from '../auth/authContext';
+import { collegeName } from '../timetable/labels';
 import {
     CATEGORY_LABEL, STATUS_LABEL, STATUS_ORDER,
     currentAcademicYear, fmt, splitTerm, termLabel,
@@ -18,6 +20,10 @@ import StatusBadge from '../ui/StatusBadge';
 import { useToast } from '../ui/toastContext';
 import CoursePicker from './CoursePicker';
 import './pages.css';
+
+/** 課程來源：本系科目表、外系科目表、自行輸入（design D6） */
+type Source = 'own' | 'other' | 'custom';
+const SOURCES: [Source, MsgKey][] = [['own', 'enr.fromList'], ['other', 'enr.fromOtherDept'], ['custom', 'enr.notInList']];
 
 function termKey(t: string): number {
     const { year, sem } = splitTerm(t);
@@ -203,8 +209,15 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
     const isEdit = editing !== null;
     const initTerm = editing ? splitTerm(editing.term) : { year: currentAcademicYear(), sem: '1' as const };
 
-    const [custom, setCustom] = useState(false);
+    const { user } = useAuth();
+    const [source, setSource] = useState<Source>('own');
+    const custom = source === 'custom';
     const [courseId, setCourseId] = useState<number | null>(null);
+    const [depts, setDepts] = useState<DepartmentMeta[] | null>(null);
+    const [deptsError, setDeptsError] = useState('');
+    const [otherDept, setOtherDept] = useState('');
+    const cache = useRef(new Map<string, CurriculumCourse[]>());
+    const [otherState, setOtherState] = useState<{ dept: string; courses: CurriculumCourse[] | null; error: string }>({ dept: '', courses: null, error: '' });
     const [name, setName] = useState('');
     const [credits, setCredits] = useState('');
     const [year, setYear] = useState(initTerm.year);
@@ -216,6 +229,64 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
 
     const term = `${year}-${sem}`;
 
+    // 外系科目表：選了外系才載入系所清單；各系清單載入一次後快取（design D6）
+    useEffect(() => {
+        if (source !== 'other' || depts) return;
+        let alive = true;
+        metaApi.departments().then(
+            d => alive && setDepts(d),
+            e => alive && setDeptsError(e instanceof ApiError ? e.message : t('profile.deptsFailed')),
+        );
+        return () => {
+            alive = false;
+        };
+    }, [source, depts]);
+
+    useEffect(() => {
+        if (!otherDept) return;
+        const hit = cache.current.get(otherDept);
+        if (hit) {
+            setOtherState({ dept: otherDept, courses: hit, error: '' });
+            return;
+        }
+        let alive = true;
+        setOtherState({ dept: otherDept, courses: null, error: '' });
+        curriculumApi.courses(otherDept).then(
+            list => {
+                cache.current.set(otherDept, list);
+                if (alive) setOtherState({ dept: otherDept, courses: list, error: '' });
+            },
+            e => alive && setOtherState({ dept: otherDept, courses: null, error: e instanceof ApiError ? e.message : t('common.loadFailed') }),
+        );
+        return () => {
+            alive = false;
+        };
+    }, [otherDept]);
+
+    const deptGroups = useMemo(() => {
+        const m = new Map<string, DepartmentMeta[]>();
+        for (const d of depts ?? []) if (d.department !== user?.department) m.set(d.college, [...(m.get(d.college) ?? []), d]);
+        return [...m.entries()];
+    }, [depts, user?.department]);
+
+    const otherMeta = depts?.find(d => d.department === otherDept);
+    const otherName = otherMeta ? displayName({ name: otherMeta.department, nameEn: otherMeta.nameEn }) : otherDept;
+    // 外系課在清單中的分組標成「在○○系：系必修」，只作參考
+    const otherCourses = useMemo(
+        () => (otherState.dept === otherDept ? otherState.courses ?? [] : []).map(c => ({
+            ...c,
+            categoryName: c.category === null ? null : t('enr.inDeptCategory', { dept: otherName, cat: c.categoryName ?? c.category }),
+        })),
+        [otherState, otherDept, otherName],
+    );
+    const otherPicked = source === 'other' ? otherCourses.find(c => c.courseId === courseId) ?? null : null;
+
+    function changeSource(s: Source) {
+        setSource(s);
+        setCourseId(null);
+        setErrs({});
+    }
+
     async function onSubmit(e: FormEvent) {
         e.preventDefault();
         const next: Record<string, string> = {};
@@ -225,6 +296,8 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                 if (!name.trim()) next.name = t('enr.errName');
                 const cr = Number(credits);
                 if (credits === '' || !Number.isFinite(cr) || cr < 0) next.credits = t('enr.errCredits');
+            } else if (source === 'other' && !otherDept) {
+                next.department = t('enr.errDept');
             } else if (courseId === null) {
                 next.courseId = t('enr.errCourse');
             }
@@ -283,14 +356,12 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                         <fieldset className="ui-fieldset">
                             <legend>{t('enr.source')}</legend>
                             <div className="ui-choices">
-                                <label className="ui-choice">
-                                    <input type="radio" name="src" checked={!custom} onChange={() => setCustom(false)} />
-                                    <span>{t('enr.fromList')}</span>
-                                </label>
-                                <label className="ui-choice">
-                                    <input type="radio" name="src" checked={custom} onChange={() => setCustom(true)} />
-                                    <span>{t('enr.notInList')}</span>
-                                </label>
+                                {SOURCES.map(([s, label]) => (
+                                    <label key={s} className="ui-choice">
+                                        <input type="radio" name="src" checked={source === s} onChange={() => changeSource(s)} />
+                                        <span>{t(label)}</span>
+                                    </label>
+                                ))}
                             </div>
                         </fieldset>
 
@@ -300,11 +371,51 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                             </p>
                         )}
 
-                        {!custom ? (
+                        {source === 'own' && (
                             <Field label={t('enr.course')} error={errs.courseId}>
                                 {p => <CoursePicker courses={courses} value={courseId} onChange={setCourseId} control={p} />}
                             </Field>
-                        ) : (
+                        )}
+
+                        {source === 'other' && (
+                            <>
+                                <p className="ui-formnote">{t('enr.otherDeptNote')}</p>
+                                <Field label={t('enr.otherDept')} error={errs.department ?? (deptsError || undefined)}>
+                                    {p => (
+                                        <select {...p} className="ui-select" value={otherDept} disabled={!depts}
+                                            onChange={e => { setOtherDept(e.target.value); setCourseId(null); }}>
+                                            <option value="">{depts ? t('enr.chooseDept') : t('common.loading')}</option>
+                                            {deptGroups.map(([college, list]) => (
+                                                <optgroup key={college} label={collegeName(college)}>
+                                                    {list.map(d => <option key={d.department} value={d.department}>{displayName({ name: d.department, nameEn: d.nameEn })}</option>)}
+                                                </optgroup>
+                                            ))}
+                                        </select>
+                                    )}
+                                </Field>
+                                {otherDept && otherState.dept === otherDept && otherState.error && (
+                                    <p className="ui-formerror" role="alert">{otherState.error}</p>
+                                )}
+                                {otherDept && otherState.dept === otherDept && !otherState.error && otherState.courses === null && (
+                                    <p className="ui-loading" role="status">{t('common.loading')}</p>
+                                )}
+                                {otherDept && otherState.courses?.length === 0 && otherState.dept === otherDept && (
+                                    <p className="ui-formnote" role="status">
+                                        {t('enr.otherDeptEmpty', { dept: otherName })}&emsp;
+                                        <button type="button" className="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => changeSource('custom')}>{t('enr.switchToCustom')}</button>
+                                    </p>
+                                )}
+                                {otherCourses.length > 0 && (
+                                    <Field label={t('enr.course')} error={errs.courseId}>
+                                        {p => <CoursePicker courses={otherCourses} value={courseId} onChange={setCourseId} control={p} />}
+                                    </Field>
+                                )}
+                                {otherPicked?.inOwnVersion && <p className="ui-formnote" role="status">{t('enr.hintSameCourse')}</p>}
+                                {otherPicked?.sameNameInOwnDept && <p className="ui-formnote" role="status">{t('enr.hintSameName')}</p>}
+                            </>
+                        )}
+
+                        {custom && (
                             <>
                                 <Field label={t('enr.courseName')} error={errs.name}>
                                     {p => <input {...p} className="ui-input" value={name} onChange={e => setName(e.target.value)} />}

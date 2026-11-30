@@ -63,6 +63,7 @@ public class CommonApiHttpTests : IAsyncLifetime
         b.Services.AddScoped<EnrollmentService>();
         b.Services.AddScoped<CommonService>();
         b.Services.AddScoped<ProgressService>();
+        b.Services.AddScoped<CurriculumCourseService>();
 
         _app = b.Build();
         _app.UseRequestLocalization(Msg.RequestLocalizationOptions());
@@ -124,6 +125,27 @@ public class CommonApiHttpTests : IAsyncLifetime
         foreach (var url in new[] { "/api/common", "/api/progress", "/api/enrollments" })
             Assert.Equal(HttpStatusCode.Unauthorized, (await Call(HttpMethod.Get, url, null)).Status);
         Assert.Equal(HttpStatusCode.Unauthorized, (await Call(HttpMethod.Put, "/api/common/items/pe_1", null, new { status = "Passed" })).Status);
+    }
+
+    [Fact]
+    public async Task GET_curriculum_courses_department_本系視同省略_沒有版本回空陣列_不存在回400_未登入401()
+    {
+        Assert.Equal(HttpStatusCode.Unauthorized, (await Call(HttpMethod.Get, "/api/curriculum/courses?department=資訊工程學系", null)).Status);
+
+        var (own, ownJson) = await Call(HttpMethod.Get, "/api/curriculum/courses", "s113");
+        var (same, sameJson) = await Call(HttpMethod.Get, "/api/curriculum/courses?department=資訊管理學系", "s113");
+        Assert.Equal((HttpStatusCode.OK, HttpStatusCode.OK), (own, same));
+        Assert.Equal(ownJson.GetRawText(), sameJson.GetRawText());
+
+        // 資工系在測試資料沒有科目表版本：200 []
+        var (none, noneJson) = await Call(HttpMethod.Get, "/api/curriculum/courses?department=資訊工程學系", "s113");
+        Assert.Equal(HttpStatusCode.OK, none);
+        Assert.Equal(JsonValueKind.Array, noneJson.ValueKind);
+        Assert.Equal(0, noneJson.GetArrayLength());
+
+        var (bad, badJson) = await Call(HttpMethod.Get, "/api/curriculum/courses?department=不存在學系", "s113");
+        Assert.Equal(HttpStatusCode.BadRequest, bad);
+        Assert.Equal("找不到這個系所", badJson.GetProperty("errors").GetProperty("department").GetString());
     }
 
     [Fact]

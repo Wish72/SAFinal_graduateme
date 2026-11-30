@@ -250,6 +250,10 @@ namespace SAFinal.Server.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("OfferingUnit")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
                     b.Property<string>("Origin")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -257,7 +261,7 @@ namespace SAFinal.Server.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Name", "Credits", "Origin")
+                    b.HasIndex("OfferingUnit", "Name", "Credits", "Origin")
                         .IsUnique();
 
                     b.ToTable("Courses");

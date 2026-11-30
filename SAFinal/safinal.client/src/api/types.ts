@@ -71,6 +71,10 @@ export interface CurriculumCourse {
     domain: string | null;
     listedTerm: string | null;
     required: boolean;
+    /** 外系清單：同一門課也在本系適用版本內（學院共構課，依本系類別採計） */
+    inOwnVersion?: boolean;
+    /** 外系清單：本系版本有同名同學分、但不是同一門的課（只用來提示） */
+    sameNameInOwnDept?: boolean;
 }
 
 export interface Enrollment {

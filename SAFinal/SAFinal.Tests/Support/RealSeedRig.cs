@@ -33,11 +33,17 @@ internal sealed class RealSeedRig
     public ProgressService Progress { get; }
     public CurriculumCourseService Courses { get; }
     private int _n;
+    private readonly string _root;
+
+    /// <summary>以同一個種子目錄再跑一次種子程式（模擬重新啟動）。</summary>
+    public void Reseed() =>
+        new DbSeeder(Db, new TestEnv { ContentRootPath = _root }, new ConfigurationBuilder().Build(), NullLogger<DbSeeder>.Instance)
+            .SeedAsync().GetAwaiter().GetResult();
 
     public RealSeedRig()
     {
         var real = Path.Combine(AppContext.BaseDirectory, "Data", "Seed");
-        var root = Path.Combine(Path.GetTempPath(), "safinal-mc-" + Guid.NewGuid().ToString("N"));
+        var root = _root = Path.Combine(Path.GetTempPath(), "safinal-mc-" + Guid.NewGuid().ToString("N"));
         var seedDir = Path.Combine(root, "Data", "Seed");
         Directory.CreateDirectory(seedDir);
         foreach (var f in new[] { "curriculum-sources.json", "student-id-dept-codes.json", "common-rules.json", "course-names-en.json" })

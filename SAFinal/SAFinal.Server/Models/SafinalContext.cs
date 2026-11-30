@@ -83,7 +83,10 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
             e.Property(x => x.Code).HasMaxLength(20);
             e.Property(x => x.Name).HasMaxLength(80);
             e.Property(x => x.NameEn).HasMaxLength(200);
-            e.HasIndex(x => new { x.Name, x.Credits, x.Origin }).IsUnique();
+            e.Property(x => x.OfferingUnit).HasMaxLength(40);
+            // 開課單位＋課名＋學分＋來源唯一（BR-03）。HasFilter(null)：不要 EF 預設的 IS NOT NULL 篩選，
+            // 自填課程（OfferingUnit 為 null）才會依（課名, 學分）唯一，同時建立時靠這個索引收斂。
+            e.HasIndex(x => new { x.OfferingUnit, x.Name, x.Credits, x.Origin }).IsUnique().HasFilter(null);
         });
 
         b.Entity<Enrollment>(e =>

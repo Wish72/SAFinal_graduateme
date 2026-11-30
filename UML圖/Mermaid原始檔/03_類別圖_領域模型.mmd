@@ -1,7 +1,7 @@
 classDiagram
 direction TB
 accTitle: 領域類別圖 v02－畢業進度檢視系統
-accDescr: 115-11-29 依 change restructure-university-common-requirements：移除畢業門檻要求與學生門檻紀錄，改由全校共同規則集（依入學學年度選 ge-112／ge-114）定義通識群組要求、通識課程清單與門檻規則，學生以通識課程紀錄與全校共同項目狀態登錄，新增限制 C9、C10，C1 註明自填課程為他系選修，C7 改掛在項目狀態。依第 3 週學習單修訂：每個類別補上操作，核心七個類別（學生、修課紀錄、課程、適用對照、畢業規則版本、學分要求、必修要求）以深色標示，並以附註寫出八條 { } 限制 C1～C8，分別對應 FR-03、FR-05、BR-01、BR-02、BR-03、BR-04、BR-05、BR-08、BR-09 與 T-09。115-11-23 新增領域子條件 CreditSubRequirement（例如醫管系選修含系管理四選二至少 6 學分）；同日擴充為選修限制條件，涵蓋領域任選（資工四大領域任選二各 12 學分）、門數條件與計入上限（電機＋選修實驗課至少 4 門），課程採計規則加上多領域標記與「列入他系選修」（工學院共構選修）。其餘屬性與關聯沿用 v01。
+accDescr: 115-11-30 依第 4 週互動圖檢查：畢業規則版本補上操作 coversCourse(課程)，判斷課程是否在該版本的採計分類內（對應循序圖 04-3）。115-11-29 依 change add-other-dept-course-picker：課程加上開課單位（學院共構課屬學院、其他課屬系所、學生自填為空），新增限制 C11：同開課單位內同名同學分是同一門課，不同開課單位即使同名也不認列（BR-03）；課程代碼可為空，isSameCourse 以同一筆課程判斷；C1 註明從外系科目表選的課宣告為他系選修。同日依 change restructure-university-common-requirements：移除畢業門檻要求與學生門檻紀錄，改由全校共同規則集（依入學學年度選 ge-112／ge-114）定義通識群組要求、通識課程清單與門檻規則，學生以通識課程紀錄與全校共同項目狀態登錄，新增限制 C9、C10，C1 註明自填課程為他系選修，C7 改掛在項目狀態。依第 3 週學習單修訂：每個類別補上操作，核心七個類別（學生、修課紀錄、課程、適用對照、畢業規則版本、學分要求、必修要求）以深色標示，並以附註寫出八條 { } 限制 C1～C8，分別對應 FR-03、FR-05、BR-01、BR-02、BR-03、BR-04、BR-05、BR-08、BR-09 與 T-09。115-11-23 新增領域子條件 CreditSubRequirement（例如醫管系選修含系管理四選二至少 6 學分）；同日擴充為選修限制條件，涵蓋領域任選（資工四大領域任選二各 12 學分）、門數條件與計入上限（電機＋選修實驗課至少 4 門），課程採計規則加上多領域標記與「列入他系選修」（工學院共構選修）。其餘屬性與關聯沿用 v01。
 
 class Student["學生 Student"] {
   +string 學號
@@ -48,11 +48,14 @@ class CurriculumVersion["畢業規則版本 CurriculumVersion"] {
   +string 文字來源（原生文字／OCR）
   +isCurrent() bool
   +supersede(新版本)
+  +coversCourse(課程) bool
 }
 class Course["課程 Course"] {
-  +string 課程代碼
+  +string 課程代碼（可空）
   +string 課程名稱
   +decimal 學分
+  +string 來源
+  +string 開課單位（可空）
   +isSameCourse(課程) bool
 }
 class Enrollment["修課紀錄 Enrollment"] {
@@ -215,7 +218,8 @@ Course "1" -- "0..*" CourseSection : 開設
 CourseSection "1" *-- "0..*" ClassMeeting : 上課時段
 PlannedTimetable "0..*" -- "0..*" CourseSection : 排入
 
-note for Enrollment "C1 {（學生, 課程, 修課學期）唯一；<br/>自填課程 ⇒ 分類 ＝ 他系選修}<br/>FR-03、T-02"
+note for Enrollment "C1 {（學生, 課程, 修課學期）唯一；<br/>自填課程 ∨ 課程不在適用版本內（外系科目表）⇒ 宣告 ＝ 他系選修}<br/>FR-03、T-02"
+note for Course "C11 {（開課單位, 課程名稱, 學分, 來源）唯一；<br/>學院共構課 ⇒ 開課單位 ＝ 學院，否則 ＝ 系所；<br/>isSameCourse ⇔ 同一筆課程，不同開課單位同名不認列}　BR-03"
 note for CreditRequirement "C2 {系選修 ＝ 本系選修 ＋ min(他系選修, 版本的他系承認上限)；<br/>他系選修含列入他系的學院共構選修；<br/>通識、體育、全民國防不計入他系承認學分}　BR-02<br/>C5 {規則已確認 ＝ false ⇒ 判定 ＝ 待確認}　BR-03"
 note for CurriculumAssignment "C3 {每組（系所, 學制, 修讀方式, 入學年度）<br/>只對應一份版本，且版本狀態 ＝ 現行}<br/>BR-04、BR-05①"
 note for Student "C4 {學號 唯一 ∧ 學號符合 B＋7 碼<br/>∧ 系所代碼 ∈ 學號系所代碼}　BR-08、BR-09①<br/>C6 {帳號狀態 ＝ 待驗證 ∧ 現在 ＞ 驗證期限<br/>⇒ 帳號可刪除}　BR-09③"

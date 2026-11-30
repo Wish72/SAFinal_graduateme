@@ -127,7 +127,20 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 3. 資料庫版本已是 `RulesConfirmed=true` → 不動（已核對不被覆寫）。
 4. 否則明確刪除該版本現有的學分要求、必修要求、課程採計規則與替代規則（不依賴 cascade），再依規則檔重建（未核對版本每次啟動重匯，核對時修正的內容重啟後生效）。規則列的 Id 會變，但 Id 不出現在任何 API 回應中。
 5. `RulesConfirmed` 依 2.1 的核對欄位決定。**資料完整度（`Completeness`）依規則內容決定**：版本的學分要求有 `dept_elective` → `Full`，只有必修類別 → `RequiredOnly`；只在匯入未核對版本時設定，已核對版本不動；沒有規則檔的版本維持建立時的 `Full`（各類別本來就顯示「規則未取得」）。既有資料庫中醫學系 112～115 的 `RequiredOnly` 會在下次匯入其未核對規則時改成 `Full`。
-6. `Course` 以（課名, 學分）共用、不刪除，學生修課紀錄（指向 `CourseId`）不受影響。
+6. `Course` **依開課單位區分**（`Course.OfferingUnit`，nvarchar 40；BR-03）：以（開課單位, 課名, 學分）找或建，不刪除，學生修課紀錄（指向 `CourseId`）不受影響。
+   - 開課單位：課名＋學分在該系所屬學院的**學院共構課程集合**內 → 學院（例如「管理學院」）；否則 → 系所全名。學院共構課程集合在規則步驟之前彙整：該學院任一系、任一版本列為 `college_required` 必修或 `collegeElectives` 的（課名, 學分）。同學院某系把共構課列在系必修或系選修時也指向學院那一門，類別依該系版本。系所所屬學院取自 `CurriculumVersion.College`。
+   - 結果：同系各年度共用一門；不同系同名同學分是不同的課（例如資管與工商的「微積分」，對應開課資料中各系自己的課號）；管院共構必修「統計學(1)」等是同一門管理學院課程（開課資料課號 MC1010）。學生自填課程的 `OfferingUnit` 為 `null`。
+   - 唯一索引 `(OfferingUnit, Name, Credits, Origin)`，明確 `HasFilter(null)`：不加 EF 預設的 `IS NOT NULL` 篩選，SQL Server 把 NULL 視為相同值，自填課程因此仍以（課名, 學分）唯一（migration `CourseOfferingUnit`）。
+
+**啟動順序**：Migrate → 學號系所代碼 → 科目表版本與適用對照 → 彙整學院共構課程（記錄各學院的課程清單）→ **拆分共用課程** → 各系規則 → 全校共同規則 → 英文課名 → 法規條文 → 開課班級。
+
+**拆分共用課程**（步驟 `拆分共用課程`，每次啟動執行、可重複；升級前的資料庫中，同名同學分的科目表課程由多個系共用一筆）：
+
+1. 找出 `Origin=Curriculum` 且 `OfferingUnit` 為空、被規則引用的課程；依引用版本（採計規則、必修要求、替代規則）算出每個引用的開課單位並分組。
+2. 依開課單位名稱排序：同開課單位已有同名同學分課程 → 改指向它；否則第一組直接在原資料列填入開課單位（保留 Id），其他組各複製一筆。已核對版本也照樣改指向，規則內容不變。
+3. 修課紀錄改指向學生**目前系所**適用的那一門（本系，或課程屬學院共構時的學院）；目前系所沒有 → 改指向同名同學分的自填課程（沒有就建立）並設 `DeclaredCategory=OtherDept`。改指向後與該生同學期既有紀錄重複 → 保留原指向並記錄警告。
+4. 沒有規則引用的科目表課程維持 `OfferingUnit` 為空，匯入程式不再使用。啟動記錄寫出摘要（填入開課單位、跨開課單位共用、新增課程、改指向規則、修課紀錄改指向、轉為自填、衝突保留的筆數）。
+5. migration `CourseOfferingUnit` 的 `Down` 會因舊唯一索引衝突而失敗；回復請還原升級前的資料庫備份。
 
 **自洽檢查**（`CurriculumRuleValidator.Validate`，純函式，匯入與單元測試共用；`Data/Seed` 下每個規則檔的每個版本都要通過）：非 `total` 各類 `minCredits` 合計＝`total`；`dept_elective` 同時有 `inDeptMinCredits` 與 `otherDeptCap` 時 `minCredits`＝兩者相加；每個有 `requiredCourses` 的必修類別（`college_required`、`dept_required`）學分合計＝該類 `minCredits`（替代課不在 `requiredCourses`，擇一只算一門）；必修 `code` 不重複；`substitutions.requiredCode` 都存在；類別代號都是已知值；`collegeElectivesCountAs` 只能是 `pending` 或 `otherDept`；選修限制條件只能放在 `dept_elective`；`program` 只能是 `學士班`、`學士後`，`studyMode` 只能是空值、`單主修`、`雙主修`；同一檔內（`program`、`studyMode`、`documentYear`）不可重複（`ValidateFile` 對後出現的重複版本加錯誤，整份不匯入）。限制條件逐項檢查：名稱不重複（單一領域省略 `name` 時為「<領域>至少」，多領域必須寫 `name`）；引用的領域或標記必須出現在同版本 `electives` 的 `domain`／`tags`；`minCredits` 與 `minCourses` 至少一項；`pick` ≥ 1 且 ≤ 領域數；領域任選要在選修清單內至少有 `pick` 個領域的課程學分合計 ≥ `minCredits`（否則永遠達不到），且 `pick × minCredits` ≤ `inDeptMinCredits`（有設時）；門數條件的 `caps` 標記必須在 `domains` 中，且扣除計入上限後清單內可計入的課程門數 ≥ `minCourses`（否則條件在選修清單內無法達成）。選修清單中同名不同學分報錯，同名同學分的重複只警告並合併標記。原始文件本身數字對不起來時，在版本填 `consistencyException` 說明：上述三項**數字**檢查降為警告（編號重複、替代指向不存在、類別代號不合法、選修限制條件的錯誤仍是錯誤），種子程式把對不起來的類別設為 `ruleConfirmed=false`、`pendingReason`＝該說明。
 
@@ -278,7 +291,7 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 
 - 來源：長庚課程查詢網站（`https://catalog.cgu.edu.tw/IsService/api/Course`）每個班級的 `ECOURSENAME`。`資料來源/課表/fetch_courses.py` 彙整 111 學年度以後所有開放查詢的學期（目前 111-1 到 115-1，含暑期），產生「中文課名 → 英文課名」對照檔 `course-names-en.json`；**同一中文課名有多種英文寫法時取最新學期的**，英文名去頭尾空白。重新彙整：在 `資料來源/課表/` 執行 `python fetch_courses.py`（重抓開課資料）或 `python fetch_courses.py --names-only`（只重建對照檔與系所英文名稱，不重抓開課資料）。
 - 比對規則：**中文課名（去頭尾空白）完全相符**才填 `NameEn`，不做任何模糊比對（`統計學(1)` 與 `統計學(一)` 視為不同課，與 BR-03「不因課名相似自動抵認」一致）。對不到、或學生自填的課（`Origin=SelfReported`）為 `null`，前端顯示中文課名；系統不自行翻譯課名。
-- `DbSeeder`：建立科目表課程時填入；另有「英文課名」步驟每次啟動都檢查既有科目表課程，對得到且與現有不同才更新，重跑不產生重複資料（`Course` 仍以名稱＋學分＋來源唯一）。更新對照檔後重啟後端即可同步。
+- `DbSeeder`：建立科目表課程時填入；另有「英文課名」步驟每次啟動都檢查既有科目表課程，對得到且與現有不同才更新，重跑不產生重複資料（`Course` 以開課單位＋名稱＋學分＋來源唯一，見 2.2 匯入第 6 點）。更新對照檔後重啟後端即可同步。
 - 預選排課的班級直接用 `courses-latest.json` 裡每個班級自己的 `nameEn`，不經這張對照。
 
 ### 3.6 課業諮詢（FR-09、BR-06、QR-04）— `ChatService`
@@ -321,7 +334,7 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 | GET | `/api/meta/departments` 公開 | `[{ department, nameEn, college, programs: [{ program, studyModes: string[] }], tracks: [{ year, names: string[] }] }]`。`department` 是中文名（存進資料庫與比對用的值，不隨語言改變）；`nameEn` 是選課網站提供的英文名稱，沒有資料時為 `null`（兩種語言的請求都回傳，由前端決定顯示哪個） |
 | PUT | `/api/profile` | `{name?, department, program, studyMode?, track?, admissionYear}` → `200 Me`。年度可存任何 100～130 的值（不支援的年度資料仍保留）。 |
 | GET | `/api/curriculum/applicability` | `Applicability`（見下） |
-| GET | `/api/curriculum/courses` | 適用版本的課程清單 `[{ courseId, name, nameEn, credits, category, categoryName, domain, listedTerm, required }]`，另含學生自填過的課 `category=null`。`name` 永遠是中文課名；`nameEn` 是選課網頁的英文課名，對不到或學生自填的課為 `null`（兩種語言都回傳，由前端決定顯示哪個）。`categoryName`、`domain`、`listedTerm` 依語言 |
+| GET | `/api/curriculum/courses?department=` | 適用版本的課程清單 `[{ courseId, name, nameEn, credits, category, categoryName, domain, listedTerm, required, inOwnVersion, sameNameInOwnDept }]`，另含學生自填過的課 `category=null`。`name` 永遠是中文課名；`nameEn` 是選課網頁的英文課名，對不到或學生自填的課為 `null`（兩種語言都回傳，由前端決定顯示哪個）。`categoryName`、`domain`、`listedTerm` 依語言。**`department`（可省略）**：系所全名；省略或與學生本系相同 → 本系清單（`inOwnVersion`、`sameNameInOwnDept` 都是 `false`）；其他系所 → **外系科目表清單**：以學生的學制與入學年度解析該系版本（含沿用其他年度，BR-04），有修讀方式的系（中醫系）合併該年度各修讀方式的全系版本，不附自填課程；`category`／`categoryName` 是該課在外系版本的類別（只作參考）；`inOwnVersion`＝同一門課也在本系適用版本內（同學院的學院共構課，會依本系類別採計）；`sameNameInOwnDept`＝不是同一門課但本系版本有同名同學分的課（只用來提示）。不在學號系所代碼表內 → `400 找不到這個系所`，`errors["department"]`；該系沒有適用版本 → `200 []`；未登入 `401` |
 
 `Applicability = { state, label, department, admissionYear, documentYear?, carriedOver, carriedOverFromYear?, versionLabel?, revisedOn?, completeness?, rulesConfirmed?, needTrack?, notes: string[] }`
 
@@ -330,7 +343,7 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 | 方法 | 路徑 | 說明 |
 |---|---|---|
 | GET | `/api/enrollments` | `[Enrollment]`，依學期新到舊 |
-| POST | `/api/enrollments` | `{ courseId?, custom?: { name, credits, category? }, term, status }`，`courseId` 與 `custom` 擇一 → `201 Enrollment`；自填課程**一律是他系選修**（`category` 可省略；帶 `OtherDept` 也可以，帶其他類別 → `400 自填課程只能是他系選修`，`errors["custom.category"]`）；同課同學期 → `409 同課程同學期已有紀錄`；欄位缺漏 → `400` 帶 `errors` |
+| POST | `/api/enrollments` | `{ courseId?, custom?: { name, credits, category? }, term, status }`，`courseId` 與 `custom` 擇一 → `201 Enrollment`；自填課程**一律是他系選修**（`category` 可省略；帶 `OtherDept` 也可以，帶其他類別 → `400 自填課程只能是他系選修`，`errors["custom.category"]`）；帶 `courseId` 時**宣告類別由後端決定**：課程在學生目前適用版本的採計分類內 → `declaredCategory=null`（依版本類別），不在（外系科目表清單選的課、自填過的課）→ `declaredCategory=OtherDept`（前端不送類別）。學生之後改系所時，版本規則優先於宣告，從新系清單選過的課自動依新系類別計算；同課同學期 → `409 同課程同學期已有紀錄`；欄位缺漏 → `400` 帶 `errors` |
 | PUT | `/api/enrollments/{id}` | `{ term, status, declaredCategory? }` → `200`；`declaredCategory` 只能省略或等於現有值（自填課程的類別不能修改，否則 `400`）；舊類別的紀錄（`legacyCategory=true`）一律 `400 code=legacy_category`，只能刪除；403／404／409 |
 | DELETE | `/api/enrollments/{id}` | `204`；403／404 |
 

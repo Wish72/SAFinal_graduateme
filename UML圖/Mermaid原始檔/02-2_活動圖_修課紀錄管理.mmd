@@ -1,12 +1,15 @@
 flowchart TB
 accTitle: 活動圖－個人修課紀錄管理
-accDescr: 已登入學生新增、修改或刪除自己的修課紀錄。儲存前檢查資料與權限，成功後重新計算進度。不同學期重修保留不同紀錄。
+accDescr: 已登入學生新增、修改或刪除自己的修課紀錄。新增時課程來源三選一：本系科目表、外系科目表（先選系所）、自行輸入；課程不在學生適用版本內（外系科目表的課、自填課程）自動宣告為他系選修，同學院的學院共構課依本系類別。儲存前檢查資料與權限，成功後重新計算進度。不同學期重修保留不同紀錄。
 
   start@{ shape: f-circ }
   openRecords("開啟我的修課紀錄")
   chooseOperation{"選擇操作"}
-  editRecord("`從清單選系上課程，或自填他系選修課名與學分
+  editRecord("`選課程來源：本系科目表、外系科目表（先選系所）
+或自行輸入他系課名與學分
 選擇學期與修課狀態後送出`")
+  declare("`新增時決定宣告類別：課程在適用版本內 → 依版本類別
+（含同學院的學院共構課）；不在 → 他系選修`")
   confirmDelete{"確認刪除？"}
   viewUpdated("查看更新後的紀錄與進度")
   finish@{ shape: fr-circ }
@@ -31,7 +34,7 @@ saveMerge{" "}
 start --> openRecords --> loadOwn --> operationMerge --> chooseOperation
 chooseOperation -->|新增或修改| editMerge --> editRecord --> validate --> valid
 valid -->|否| validationError --> editMerge
-valid -->|是| saveMerge
+valid -->|是| declare --> saveMerge
 chooseOperation -->|刪除| confirmDelete
 confirmDelete -->|否| operationMerge
 confirmDelete -->|是| authorizeDelete --> allowedDelete
