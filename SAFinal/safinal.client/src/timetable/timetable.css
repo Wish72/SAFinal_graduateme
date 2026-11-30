@@ -3,7 +3,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    max-width: 1280px;
+    max-width: calc(var(--content) + 2 * var(--s-5));
     margin: 0 auto;
     padding: 24px 24px 48px;
     text-align: left;

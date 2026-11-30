@@ -30,7 +30,7 @@
     background: var(--bg);
 }
 .sh-bar-in {
-    max-width: 1280px;
+    max-width: calc(var(--content) + 2 * var(--s-5));
     height: 100%;
     margin: 0 auto;
     padding: 0 var(--s-5);
