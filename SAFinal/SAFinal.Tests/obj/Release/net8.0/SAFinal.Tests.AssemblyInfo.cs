@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SAFinal.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+755b0c304fe4aa6f3431d2a16ab5f2f641ff4f5b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+751b6bf12b4fd632116cc581073fe33dd0cc20b5")]
 [assembly: System.Reflection.AssemblyProductAttribute("SAFinal.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SAFinal.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

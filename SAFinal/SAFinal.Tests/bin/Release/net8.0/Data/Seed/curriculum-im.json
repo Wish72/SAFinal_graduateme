@@ -3,6 +3,9 @@
   "versions": [
     {
       "documentYear": 112,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
       "creditRequirements": [
         {
           "category": "total",
@@ -589,6 +592,9 @@
     },
     {
       "documentYear": 113,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
       "creditRequirements": [
         {
           "category": "total",
@@ -1175,6 +1181,9 @@
     },
     {
       "documentYear": 114,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
       "creditRequirements": [
         {
           "category": "total",
@@ -1761,6 +1770,9 @@
     },
     {
       "documentYear": 115,
+      "rulesConfirmed": true,
+      "reviewedBy": "SenYo",
+      "reviewedOn": "2026-11-16",
       "creditRequirements": [
         {
           "category": "total",
