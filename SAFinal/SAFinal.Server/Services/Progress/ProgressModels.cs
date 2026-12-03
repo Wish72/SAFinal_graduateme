@@ -58,7 +58,8 @@ public sealed record RuleSnapshot(
 /// <summary>學生的一筆修課紀錄。</summary>
 public sealed record EnrollmentSnapshot(
     int Id, int CourseId, string CourseName, decimal Credits, string Term, CourseStatus Status, DeclaredCategory? DeclaredCategory,
-    string? CourseNameEn = null);
+    string? CourseNameEn = null,
+    CreditTransferOutcome? CreditTransfer = null, int? TransferCourseId = null, decimal? TransferCredits = null, string? TransferCourseName = null);
 
 #endregion
 

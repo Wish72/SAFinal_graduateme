@@ -198,7 +198,7 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 步驟：
 
 1. 依狀態分流：`Passed` → 候選；`InProgress` → 只計入「修習中學分」；`Failed` → 不採計（原因：未通過）；`Unconfirmed` → 待確認（原因：修課狀態尚未確認）。
-2. 去重：同一門課有多筆 `Passed`，學期最早的一筆列入候選，其餘列入待確認（原因：重修採計規則待註冊組確認），不加學分。
+2. 去重：同一門**採計課程**（見下方「抵免結果」）有多筆 `Passed`，學期最早的一筆列入候選，其餘列入待確認，不加學分；原因為「重修採計規則待註冊組確認」，若被擠掉或先採計的那一筆是靠抵免併入的，原因改為「同一門課已採計」。不採計的紀錄（體育、全民國防、舊類別、不予抵免）不佔名額。
 3. 分類：課程在版本內有 `CourseCreditRule` 或必修要求 → 該類別；課程本身的 `CourseCreditRule.RuleConfirmed=false` → 該課待確認並附 `PendingReason`（只看課程自己的規則；類別規則未確認只影響類別狀態，屬於該類別、課程規則已確認的學分照常計入已確認學分）。`CourseCreditRule.CountsAsOtherDept=true` 的課（`collegeElectivesCountAs=otherDept` 的學院共構選修）→ 以他系選修處理（與下方學生宣告 `OtherDept` 的課相同，進他系承認上限）。不在規則內 → 看 `DeclaredCategory`：`OtherDept` → 他系選修；`PhysicalEd`／`Military` → 不採計畢業學分（列入 `uncategorized.notCounted`，原因「體育／全民國防不計入畢業學分」）；改版前留下的 `GeneralEd`／`Other`（舊類別）→ 同樣列入 `uncategorized.notCounted`，原因「舊類別紀錄，不計入畢業學分」；未宣告 → 待確認（原因：未分類）。課程被分到版本沒有列出的類別（資料不一致）→ 列入未分類的待確認（原因：課程的類別不在適用科目表的類別內），不另建類別。**修課紀錄不產生通識學分**：通識學分只來自全校共同頁的紀錄（見 3.5）。
 4. 系選修 = 本系選修學分 + min(他系選修學分, `OtherDeptCap`)。子項「本系選修至少」「他系選修承認（已承認／上限）」各自回報。他系選修學分包含學生宣告為他系的課與 `CountsAsOtherDept` 的學院共構選修，兩者依學期由早到晚共用同一個上限（例如上限 3：學院共構 2 學分＋他系 3 學分 → 承認 3，超過的 2 學分不採計）。超過上限的他系課列入 notCounted（原因：超過他系承認上限）。系選修若有選修限制條件（`CreditSubRequirement`），每個條件另成一項，判定規則如下（`SubRequirementEvaluator`）：
    - **候選課程**：已通過且去重保留的那一筆、歸在 `dept_elective`、課程採計規則已確認、非他系（非 `CountsAsOtherDept`）的課；他系課程、修習中、待確認的學分都不算（BR-03）。每門課的標記集合＝`{Domain} ∪ Tags`。
@@ -209,9 +209,22 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 6. 總學分 = 列出的各類別（學院共構必修〔有定義時〕、系必修、系選修、通識）的已確認學分直接相加（每筆修課或通識紀錄只會落在一類，不會重複）。學分全程 `decimal`，不四捨五入。
 7. 通識類別（`general_ed`）：已確認學分、修習中、待確認取自通識計算結果（3.5）；`state` 在版本規則判定之後再看：科目表通識要求（扣除抵免後）與通識架構各子項要求合計不相等 → `pending`，notes 註明「科目表 X 學分與通識課程架構 Y 學分不一致，待通識中心確認」（已確認學分照算）；否則已確認 ≥ 要求且**四個子項全部完成**才是 `done`，未完成時 notes 逐項列出未完成子項的缺口（例如「多元：還需要 1 個領域」）。`subItems[]` 逐項列出子項進度。
 
+#### 抵免結果（FR-03、FR-05）— `CreditTransferResolver`
+
+學生可替「已通過、未分類的科目表課程紀錄」登錄抵免結果（`Enrollment.CreditTransfer`／`TransferCourseId`）。一筆紀錄實際採計哪一門課、幾學分只在 `CreditTransferResolver` 判斷，學分計算、必修檢核與修課紀錄列表共用，依序：
+
+1. 原課程在版本分類表內 → 照原課程採計，抵免結果保留但不套用。
+2. `Course` 且抵免對象在分類表內 → 以抵免對象的課程 Id、學分與類別採計（`CountsAsOtherDept` 的抵免對象照樣併入他系上限；類別規則未確認時照常待確認）。
+3. `Course` 但抵免對象不在分類表內 → 未分類待確認，原因「抵免對象不在目前適用的科目表內」。
+4. `OtherDept` → 以他系選修採計，學分用原課程學分，與其他他系課程共用承認上限；版本沒有上限規則時照「他系選修承認上限的規則未取得」。
+5. `NotGranted` → 列入 `uncategorized.notCounted`，原因「不予抵免（學生自行登錄）」。
+6. 沒有抵免結果 → 依步驟 3 的 `DeclaredCategory` 判斷。
+
+清單上的課名、學期維持原紀錄；`credits` 是採計學分；`note` 註明抵免（抵免新系課程時含抵免對象與原學分）並寫「學生自行登錄，以學校核定為準」。狀態分流照舊（例如登錄後改成未通過就不採計，抵免結果保留）。
+
 ### 3.4 必修檢核（FR-06）— `RequiredCourseChecker`
 
-每個必修要求：有 `Passed` 紀錄 → `done`（附 enrollmentId）；否則若有已確認的替代規則且替代課 `Passed` → `done`（附替代課與規則依據）；有未確認的替代規則且替代課 `Passed`，或本課有 `Unconfirmed` 紀錄 → `pending`；其餘 `not_done`（有 `InProgress` 時 note=修習中）。不因課名相似自動抵認。
+每個必修要求：有 `Passed` 紀錄 → `done`（附 enrollmentId）；否則若有已確認的替代規則且替代課 `Passed` → `done`（附替代課與規則依據）；有未確認的替代規則且替代課 `Passed`，或本課有 `Unconfirmed` 紀錄 → `pending`；其餘 `not_done`（有 `InProgress` 時 note=修習中）。不因課名相似自動抵認。紀錄依**採計課程**歸屬：抵免新系課程的紀錄算在抵免對象上，`note` 加上「抵免自「<原課名>」（學生自行登錄，以學校核定為準）」；本課另有同狀態的紀錄時以本課紀錄為準；不予抵免的紀錄不認列。只採用學生登錄的抵免結果，不依課名推定。
 
 ### 3.5 全校共同判定（FR-03、FR-05、FR-07、FR-08）— `GeneralEdEvaluator`、`ThresholdEvaluator`
 
@@ -346,8 +359,10 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 | POST | `/api/enrollments` | `{ courseId?, custom?: { name, credits, category? }, term, status }`，`courseId` 與 `custom` 擇一 → `201 Enrollment`；自填課程**一律是他系選修**（`category` 可省略；帶 `OtherDept` 也可以，帶其他類別 → `400 自填課程只能是他系選修`，`errors["custom.category"]`）；帶 `courseId` 時**宣告類別由後端決定**：課程在學生目前適用版本的採計分類內 → `declaredCategory=null`（依版本類別），不在（外系科目表清單選的課、自填過的課）→ `declaredCategory=OtherDept`（前端不送類別）。學生之後改系所時，版本規則優先於宣告，從新系清單選過的課自動依新系類別計算；同課同學期 → `409 同課程同學期已有紀錄`；欄位缺漏 → `400` 帶 `errors` |
 | PUT | `/api/enrollments/{id}` | `{ term, status, declaredCategory? }` → `200`；`declaredCategory` 只能省略或等於現有值（自填課程的類別不能修改，否則 `400`）；舊類別的紀錄（`legacyCategory=true`）一律 `400 code=legacy_category`，只能刪除；403／404／409 |
 | DELETE | `/api/enrollments/{id}` | `204`；403／404 |
+| PUT | `/api/enrollments/{id}/credit-transfer` | 登錄或改選抵免結果：`{ outcome: "Course" \| "OtherDept" \| "NotGranted", targetCourseId? }` → `200 Enrollment`。依序檢查：擁有者（404／403）；可登錄（`canTransfer`，否則 `400 code=not_transferable`）；`outcome` 必填；`Course` 時 `targetCourseId` 必填且在目前適用版本的分類表內（沒有適用版本一律不符），其他兩種不得帶 `targetCourseId`（欄位錯誤 `errors["outcome"]`／`errors["targetCourseId"]`）。抵免對象清單前端用 `GET /api/curriculum/courses`（本人適用版本） |
+| DELETE | `/api/enrollments/{id}/credit-transfer` | 清除抵免結果 → `200 Enrollment`；沒有登錄過也回 200；403／404 |
 
-`Enrollment = { id, courseId, courseName, courseNameEn, credits, term, status, declaredCategory, category, categoryName, updatedAt, legacyCategory }`（`courseNameEn` 見 2.3，學生自訂的課為 `null`；`categoryName` 依語言；`legacyCategory`＝改版前留下的體育、全民國防、其他、通識類別紀錄，前端標示「舊類別」且只提供刪除。通識類別的舊紀錄已由 migration 轉入全校共同頁，正常不會再出現）。`term` 格式 `^\d{3}-[12S]$`（S＝暑修）。
+`Enrollment = { id, courseId, courseName, courseNameEn, credits, term, status, declaredCategory, category, categoryName, updatedAt, legacyCategory, canTransfer, creditTransfer }`（`category`／`categoryName` 是**採計後**的類別：抵免新系課程時為抵免對象的類別，以他系選修承認時為 `other_dept`，不予抵免時為 `excluded`，抵免對象不適用或未分類時為 `null`；`courseName`、`credits` 維持原紀錄。`canTransfer`＝已通過、科目表課程、沒有宣告類別且原課程不在目前版本內。`creditTransfer` 沒有登錄時為 `null`，否則 `{ outcome, targetCourseId, targetCourseName, targetCourseNameEn, targetCategoryName, applies }`，`applies=false` 表示目前不套用（原課程回到版本內，或抵免對象不在版本內，此時 `targetCategoryName=null`）。`courseNameEn` 見 2.3，學生自訂的課為 `null`；`categoryName` 依語言；`legacyCategory`＝改版前留下的體育、全民國防、其他、通識類別紀錄，前端標示「舊類別」且只提供刪除。通識類別的舊紀錄已由 migration 轉入全校共同頁，正常不會再出現）。`term` 格式 `^\d{3}-[12S]$`（S＝暑修）。
 
 ### 全校共同（FR-03、FR-07、FR-08）
 

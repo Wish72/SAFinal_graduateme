@@ -19,6 +19,7 @@ import { IconPencil, IconPlus, IconTrash } from '../ui/Icons';
 import StatusBadge from '../ui/StatusBadge';
 import { useToast } from '../ui/toastContext';
 import CoursePicker from './CoursePicker';
+import CreditTransferForm, { TransferNote } from './CreditTransferForm';
 import './pages.css';
 
 /** 課程來源：本系科目表、外系科目表、自行輸入（design D6） */
@@ -50,6 +51,7 @@ export default function EnrollmentsPage() {
     const [error, setError] = useState('');
     const [form, setForm] = useState<{ editing: Enrollment | null } | null>(null);
     const [deleting, setDeleting] = useState<Enrollment | null>(null);
+    const [transferring, setTransferring] = useState<Enrollment | null>(null);
     const [delBusy, setDelBusy] = useState(false);
     const [delError, setDelError] = useState('');
 
@@ -144,11 +146,17 @@ export default function EnrollmentsPage() {
                                 <td data-label={t('enr.category')}>
                                     {categoryOf(e)}
                                     {e.legacyCategory && <span className="rc-sub">{t('enr.legacy')}</span>}
+                                    <TransferNote enrollment={e} />
                                 </td>
                                 <td data-label={t('enr.term')}><span className="num">{e.term}</span></td>
                                 <td><CourseStatusBadge status={e.status} /></td>
                                 <td className="rc-cell-actions">
                                     <div className="rc-actions">
+                                        {(e.canTransfer || e.creditTransfer) && (
+                                            <button type="button" className="ui-btn ui-btn--ghost ui-btn--sm" aria-label={t('enr.transfer.buttonAria', { name: courseLabel(e.courseName, e.courseNameEn) })} onClick={() => setTransferring(e)}>
+                                                {t('enr.transfer.button')}
+                                            </button>
+                                        )}
                                         {!e.legacyCategory && (
                                             <button type="button" className="ui-iconbtn" aria-label={t('enr.editAria', { name: courseLabel(e.courseName, e.courseNameEn) })} onClick={() => setForm({ editing: e })}>
                                                 <IconPencil />
@@ -178,6 +186,19 @@ export default function EnrollmentsPage() {
                     onClose={() => setForm(null)}
                     onSaved={msg => {
                         setForm(null);
+                        toast.show(msg);
+                        reload();
+                    }}
+                />
+            )}
+
+            {transferring && (
+                <CreditTransferForm
+                    enrollment={transferring}
+                    courses={courses}
+                    onClose={() => setTransferring(null)}
+                    onSaved={msg => {
+                        setTransferring(null);
                         toast.show(msg);
                         reload();
                     }}

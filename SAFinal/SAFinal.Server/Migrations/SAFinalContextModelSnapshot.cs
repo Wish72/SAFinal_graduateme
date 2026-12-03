@@ -650,6 +650,10 @@ namespace SAFinal.Server.Migrations
                     b.Property<int>("CourseId")
                         .HasColumnType("int");
 
+                    b.Property<string>("CreditTransfer")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<string>("DeclaredCategory")
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
@@ -673,12 +677,17 @@ namespace SAFinal.Server.Migrations
                         .HasMaxLength(8)
                         .HasColumnType("nvarchar(8)");
 
+                    b.Property<int?>("TransferCourseId")
+                        .HasColumnType("int");
+
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("datetimeoffset");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CourseId");
+
+                    b.HasIndex("TransferCourseId");
 
                     b.HasIndex("StudentId", "CourseId", "Term")
                         .IsUnique();
@@ -1145,9 +1154,16 @@ namespace SAFinal.Server.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("SAFinal.Server.Models.Course", "TransferCourse")
+                        .WithMany()
+                        .HasForeignKey("TransferCourseId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Course");
 
                     b.Navigation("Student");
+
+                    b.Navigation("TransferCourse");
                 });
 
             modelBuilder.Entity("SAFinal.Server.Models.GeneralEdRecord", b =>

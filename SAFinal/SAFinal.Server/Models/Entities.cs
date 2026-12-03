@@ -13,6 +13,9 @@ public enum CourseStatus { InProgress, Passed, Failed, Unconfirmed }
 /// <summary>學生自填課程時宣告的類別；科目表內的課不需要宣告。</summary>
 public enum DeclaredCategory { GeneralEd, OtherDept, PhysicalEd, Military, Other }
 
+/// <summary>學生自行登錄的抵免結果（enrollment-records「登錄抵免結果」）：抵免新系課程、以他系選修承認、不予抵免。</summary>
+public enum CreditTransferOutcome { Course, OtherDept, NotGranted }
+
 public enum VersionStatus { Current, Superseded }
 
 /// <summary>規則完整度（BR-05②）</summary>
@@ -142,6 +145,11 @@ public class Enrollment
     public CourseStatus Status { get; set; }
     /// <summary>課程不在適用版本的採計規則內時，學生宣告的類別。</summary>
     public DeclaredCategory? DeclaredCategory { get; set; }
+    /// <summary>抵免結果（可空）；null 代表沒有登錄。</summary>
+    public CreditTransferOutcome? CreditTransfer { get; set; }
+    /// <summary>抵免對象（可空）：只有 CreditTransfer＝Course 時有值。</summary>
+    public int? TransferCourseId { get; set; }
+    public Course? TransferCourse { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
     /// <summary>資料來源，目前固定「學生自填」</summary>
     public string Source { get; set; } = "學生自填";

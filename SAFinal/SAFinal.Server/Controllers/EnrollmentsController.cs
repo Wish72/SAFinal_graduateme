@@ -23,6 +23,14 @@ public class EnrollmentsController(EnrollmentService enrollments, UserManager<St
     public async Task<IActionResult> Update(int id, EnrollmentUpdateRequest req, CancellationToken ct) =>
         Ok(await enrollments.UpdateAsync(await CurrentStudentAsync(), id, req, ct));
 
+    [HttpPut("{id:int}/credit-transfer")]
+    public async Task<IActionResult> SetCreditTransfer(int id, CreditTransferRequest req, CancellationToken ct) =>
+        Ok(await enrollments.SetCreditTransferAsync(await CurrentStudentAsync(), id, req, ct));
+
+    [HttpDelete("{id:int}/credit-transfer")]
+    public async Task<IActionResult> ClearCreditTransfer(int id, CancellationToken ct) =>
+        Ok(await enrollments.ClearCreditTransferAsync(await CurrentStudentAsync(), id, ct));
+
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {

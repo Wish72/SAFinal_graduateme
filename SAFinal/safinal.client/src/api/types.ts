@@ -91,6 +91,23 @@ export interface Enrollment {
     updatedAt: string;
     /** 改版前留下的非他系選修自填類別：不計入畢業學分，只能刪除 */
     legacyCategory?: boolean;
+    /** 目前可登錄抵免結果：已通過、未分類的科目表課程紀錄 */
+    canTransfer?: boolean;
+    creditTransfer?: CreditTransfer | null;
+}
+export type CreditTransferOutcome = 'Course' | 'OtherDept' | 'NotGranted';
+/** 學生自行登錄的抵免結果；applies=false 表示目前不套用 */
+export interface CreditTransfer {
+    outcome: CreditTransferOutcome;
+    targetCourseId: number | null;
+    targetCourseName: string | null;
+    targetCourseNameEn?: string | null;
+    targetCategoryName: string | null;
+    applies: boolean;
+}
+export interface CreditTransferInput {
+    outcome: CreditTransferOutcome;
+    targetCourseId?: number;
 }
 export interface EnrollmentCreate {
     courseId?: number;
@@ -111,6 +128,7 @@ export interface CreditItem {
     credits: number;
     term: string;
     reason?: string;
+    note?: string | null;
 }
 export interface CreditSub {
     key: string;

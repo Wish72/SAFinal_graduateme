@@ -120,6 +120,49 @@ public class CommonApiHttpTests : IAsyncLifetime
     private static string[] Keys(JsonElement e) => e.EnumerateObject().Select(p => p.Name).ToArray();
 
     [Fact]
+    public async Task 抵免結果端點_未登入401_他人403_不可登錄400_成功200回傳更新後的紀錄()
+    {
+        int record, inProgress, target;
+        using (var scope = _app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<SAFinalContext>();
+            var version = db.CurriculumVersions.Include(v => v.CreditRequirements).Single(v => v.DocumentYear == 113);
+            var oldCourse = new Course { Name = "原系的課", Credits = 4, OfferingUnit = "資訊工程學系" };
+            var newCourse = new Course { Name = "新系的課", Credits = 3, OfferingUnit = "資訊管理學系" };
+            db.CourseCreditRules.Add(new CourseCreditRule { CreditRequirement = version.CreditRequirements.Single(r => r.Category == CreditCategories.DeptRequired), Course = newCourse });
+            var passed = new Enrollment { StudentId = "s113", Course = oldCourse, Term = "113-1", Status = CourseStatus.Passed };
+            var taking = new Enrollment { StudentId = "s113", Course = oldCourse, Term = "113-2", Status = CourseStatus.InProgress };
+            db.Enrollments.AddRange(passed, taking);
+            await db.SaveChangesAsync();
+            (record, inProgress, target) = (passed.Id, taking.Id, newCourse.Id);
+        }
+        var url = $"/api/enrollments/{record}/credit-transfer";
+        var body = new { outcome = "Course", targetCourseId = target };
+
+        Assert.Equal(HttpStatusCode.Unauthorized, (await Call(HttpMethod.Put, url, null, body)).Status);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await Call(HttpMethod.Delete, url, null)).Status);
+        Assert.Equal(HttpStatusCode.Forbidden, (await Call(HttpMethod.Put, url, "other", body)).Status);
+        Assert.Equal(HttpStatusCode.Forbidden, (await Call(HttpMethod.Delete, url, "other")).Status);
+
+        var rejected = await Call(HttpMethod.Put, $"/api/enrollments/{inProgress}/credit-transfer", "s113", body);
+        Assert.Equal(HttpStatusCode.BadRequest, rejected.Status);
+        Assert.Equal("not_transferable", rejected.Json.GetProperty("code").GetString());
+
+        var saved = await Call(HttpMethod.Put, url, "s113", body);
+        Assert.Equal(HttpStatusCode.OK, saved.Status);
+        Assert.True(saved.Json.GetProperty("canTransfer").GetBoolean());
+        Assert.Equal(CreditCategories.DeptRequired, saved.Json.GetProperty("category").GetString());
+        var transfer = saved.Json.GetProperty("creditTransfer");
+        Assert.Equal(["outcome", "targetCourseId", "targetCourseName", "targetCourseNameEn", "targetCategoryName", "applies"], Keys(transfer));
+        Assert.Equal(("Course", target, "新系的課", true),
+            (transfer.GetProperty("outcome").GetString(), transfer.GetProperty("targetCourseId").GetInt32(), transfer.GetProperty("targetCourseName").GetString(), transfer.GetProperty("applies").GetBoolean()));
+
+        var cleared = await Call(HttpMethod.Delete, url, "s113");
+        Assert.Equal(HttpStatusCode.OK, cleared.Status);
+        Assert.Equal(JsonValueKind.Null, cleared.Json.GetProperty("creditTransfer").ValueKind);
+    }
+
+    [Fact]
     public async Task 未登入一律401()
     {
         foreach (var url in new[] { "/api/common", "/api/progress", "/api/enrollments" })
@@ -264,7 +307,7 @@ public class CommonApiHttpTests : IAsyncLifetime
         Assert.Equal("OtherDept", e2.GetProperty("declaredCategory").GetString());
         Assert.Equal("other_dept", e2.GetProperty("category").GetString());
         Assert.False(e2.GetProperty("legacyCategory").GetBoolean());
-        Assert.Equal(["id", "courseId", "courseName", "courseNameEn", "credits", "term", "status", "declaredCategory", "category", "categoryName", "updatedAt", "legacyCategory"], Keys(e2));
+        Assert.Equal(["id", "courseId", "courseName", "courseNameEn", "credits", "term", "status", "declaredCategory", "category", "categoryName", "updatedAt", "legacyCategory", "canTransfer", "creditTransfer"], Keys(e2));
     }
 
     [Fact]

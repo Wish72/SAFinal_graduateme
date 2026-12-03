@@ -1,6 +1,6 @@
 flowchart TB
 accTitle: 活動圖－個人修課紀錄管理
-accDescr: 已登入學生新增、修改或刪除自己的修課紀錄。新增時課程來源三選一：本系科目表、外系科目表（先選系所）、自行輸入；課程不在學生適用版本內（外系科目表的課、自填課程）自動宣告為他系選修，同學院的學院共構課依本系類別。儲存前檢查資料與權限，成功後重新計算進度。不同學期重修保留不同紀錄。
+accDescr: 已登入學生新增、修改或刪除自己的修課紀錄。新增時課程來源三選一：本系科目表、外系科目表（先選系所）、自行輸入；課程不在學生適用版本內（外系科目表的課、自填課程）自動宣告為他系選修，同學院的學院共構課依本系類別。儲存前檢查資料與權限，成功後重新計算進度。不同學期重修保留不同紀錄。115-12-02 依 change add-transfer-credit-result 加入「登錄抵免結果」分支：學生對本人已通過、未分類的科目表課程紀錄，選抵免新系課程（對象限目前適用版本）、以他系選修承認或不予抵免，也可清除；檢查不通過時顯示原因，儲存成功後重新計算進度。系統不審核抵免。
 
   start@{ shape: f-circ }
   openRecords("開啟我的修課紀錄")
@@ -22,7 +22,17 @@ accDescr: 已登入學生新增、修改或刪除自己的修課紀錄。新增�
   authorizeDelete("確認待刪紀錄屬於登入者")
   allowedDelete{"允許刪除？"}
   rejected("拒絕存取他人紀錄")
-  persist("新增、更新或刪除資料")
+  persist("新增、更新或刪除資料（含抵免結果）")
+  chooseResult("`依學校核定選擇抵免結果並送出：
+抵免新系課程（選目前版本的課）
+以他系選修承認、不予抵免，或清除`")
+  checkTransfer("`一律檢查本人紀錄
+登錄或改選：已通過、
+科目表課程、未分類
+抵免新系課程：
+對象在目前版本內`")
+  transferValid{"檢查通過？"}
+  transferError("顯示原因或欄位錯誤，不儲存")
   saved{"儲存成功？"}
   storageError("`顯示儲存失敗
 保留原有資料`")
@@ -31,10 +41,14 @@ accDescr: 已登入學生新增、修改或刪除自己的修課紀錄。新增�
 operationMerge{" "}
 editMerge{" "}
 saveMerge{" "}
+transferMerge{" "}
 start --> openRecords --> loadOwn --> operationMerge --> chooseOperation
 chooseOperation -->|新增或修改| editMerge --> editRecord --> validate --> valid
 valid -->|否| validationError --> editMerge
 valid -->|是| declare --> saveMerge
+chooseOperation -->|登錄抵免結果| transferMerge --> chooseResult --> checkTransfer --> transferValid
+transferValid -->|否| transferError --> transferMerge
+transferValid -->|是| saveMerge
 chooseOperation -->|刪除| confirmDelete
 confirmDelete -->|否| operationMerge
 confirmDelete -->|是| authorizeDelete --> allowedDelete
@@ -47,14 +61,14 @@ saved -->|是| recalculate --> viewUpdated --> finish
 classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
 classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
 classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
-class chooseOperation,confirmDelete,valid,allowedDelete,saved decision
-class validationError,rejected,storageError attention
+class chooseOperation,confirmDelete,valid,allowedDelete,saved,transferValid decision
+class validationError,rejected,storageError,transferError attention
 
 classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
-class openRecords,editRecord,viewUpdated studentAction
+class openRecords,editRecord,viewUpdated,chooseResult studentAction
 
 classDef initial fill:#172c43,stroke:#172c43
 class start initial
 
 classDef merge fill:#ffffff,stroke:#788b9c
-class operationMerge,editMerge,saveMerge merge
+class operationMerge,editMerge,saveMerge,transferMerge merge

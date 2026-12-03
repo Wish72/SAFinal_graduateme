@@ -95,6 +95,7 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
             e.Property(x => x.Source).HasMaxLength(20);
             e.HasIndex(x => new { x.StudentId, x.CourseId, x.Term }).IsUnique();
             e.HasOne(x => x.Course).WithMany().HasForeignKey(x => x.CourseId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.TransferCourse).WithMany().HasForeignKey(x => x.TransferCourseId).OnDelete(DeleteBehavior.Restrict);
         });
 
         b.Entity<CreditRequirement>(e =>

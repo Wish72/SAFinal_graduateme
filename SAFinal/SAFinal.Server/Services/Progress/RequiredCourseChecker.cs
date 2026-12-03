@@ -7,8 +7,13 @@ public static class RequiredCourseChecker
 {
     public static List<RequiredItem> Check(RuleSnapshot rules, IReadOnlyList<EnrollmentSnapshot> enrollments)
     {
-        var byCourse = enrollments.GroupBy(e => e.CourseId)
-            .ToDictionary(g => g.Key, g => g.OrderBy(e => TermOrder.Parse(e.Term)).ThenBy(e => e.Id).ToList());
+        // 依採計課程分組（抵免紀錄歸到抵免對象），不予抵免的紀錄不認列；本課的一般紀錄排在抵免紀錄前面
+        var used = enrollments.Select(e => (Enrollment: e, Use: CreditTransferResolver.Resolve(rules.Classifications, e)))
+            .Where(x => x.Use.Kind != CreditUseKind.NotGranted).ToList();
+        var transferred = used.Where(x => x.Use.Kind == CreditUseKind.TransferCourse).ToDictionary(x => x.Enrollment.Id, x => x.Enrollment.CourseName);
+        var byCourse = used.GroupBy(x => x.Use.CourseId)
+            .ToDictionary(g => g.Key, g => g.Select(x => x.Enrollment)
+                .OrderBy(e => transferred.ContainsKey(e.Id)).ThenBy(e => TermOrder.Parse(e.Term)).ThenBy(e => e.Id).ToList());
 
         EnrollmentSnapshot? Find(int courseId, CourseStatus status) =>
             byCourse.TryGetValue(courseId, out var l) ? l.FirstOrDefault(e => e.Status == status) : null;
@@ -42,6 +47,13 @@ public static class RequiredCourseChecker
                 item = Make(JudgeStates.NotDone, note: Msg.T("未通過，需要重修", "Not passed; must retake"));
             else
                 item = Make(JudgeStates.NotDone);
+
+            // 靠抵免紀錄判定時註明來源
+            if (item.EnrollmentId is { } usedId && transferred.TryGetValue(usedId, out var originalName))
+            {
+                var from = CreditTransferResolver.RequiredNote(originalName);
+                item = item with { Note = item.Note is null ? from : item.Note + Msg.T("；", "; ") + from };
+            }
 
             // 版本規則尚未核對（BR-05③）：整份必修表都不宣告完成或未完成
             if (!rules.RulesConfirmed)

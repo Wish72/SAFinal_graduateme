@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using SAFinal.Server.Models;
+using SAFinal.Server.Services.Progress;
 
 namespace SAFinal.Server.Services;
 
@@ -9,14 +10,23 @@ public sealed record CustomCourseRequest(string? Name, decimal? Credits, Declare
 public sealed record EnrollmentCreateRequest(int? CourseId, CustomCourseRequest? Custom, string? Term, CourseStatus? Status);
 public sealed record EnrollmentUpdateRequest(string? Term, CourseStatus? Status, DeclaredCategory? DeclaredCategory);
 
+public sealed record CreditTransferRequest(CreditTransferOutcome? Outcome, int? TargetCourseId = null);
+
+/// <summary>學生登錄的抵免結果。Applies＝目前是否套用（原課程回到版本內、或抵免對象不在版本內時為 false）。</summary>
+public sealed record CreditTransferDto(CreditTransferOutcome Outcome, int? TargetCourseId, string? TargetCourseName, string? TargetCourseNameEn,
+    string? TargetCategoryName, bool Applies);
+
 public sealed record EnrollmentDto(int Id, int CourseId, string CourseName, string? CourseNameEn, decimal Credits, string Term, CourseStatus Status,
-    DeclaredCategory? DeclaredCategory, string? Category, string? CategoryName, DateTimeOffset UpdatedAt, bool LegacyCategory = false);
+    DeclaredCategory? DeclaredCategory, string? Category, string? CategoryName, DateTimeOffset UpdatedAt, bool LegacyCategory = false,
+    bool CanTransfer = false, CreditTransferDto? CreditTransfer = null);
 
 /// <summary>修課紀錄的驗證與 CRUD（FR-03、FR-04、QR-02、T-02、T-07）。</summary>
 public partial class EnrollmentService(SAFinalContext db, CurriculumResolver resolver, TimeProvider clock)
 {
     public static string OnlyOtherDeptMessage => Msg.T("自填課程只能是他系選修", "A custom course can only be an other-department elective");
     public static string LegacyReadOnlyMessage => Msg.T("舊類別的紀錄只能刪除，不能修改", "A record with a legacy category can only be deleted, not edited");
+    public static string NotTransferableMessage => Msg.T("只有已通過、未分類的科目表課程紀錄可以登錄抵免結果",
+        "A credit transfer result can only be recorded for a passed, uncategorized curriculum course");
     private static string DuplicateMessage => Msg.T("同課程同學期已有紀錄", "A record for this course in this term already exists.");
 
     [GeneratedRegex(@"^\d{3}-[12S]$", RegexOptions.CultureInvariant)]
@@ -24,7 +34,7 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
 
     public async Task<List<EnrollmentDto>> ListAsync(Student s, CancellationToken ct = default)
     {
-        var rows = await db.Enrollments.AsNoTracking().Include(e => e.Course)
+        var rows = await db.Enrollments.AsNoTracking().Include(e => e.Course).Include(e => e.TransferCourse)
             .Where(e => e.StudentId == s.Id)
             .OrderByDescending(e => e.Term).ThenByDescending(e => e.Id).ToListAsync(ct);
         var classes = await ClassificationsAsync(s, ct);
@@ -118,10 +128,61 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         await db.SaveChangesAsync(ct);
     }
 
+    /// <summary>登錄或改選抵免結果（enrollment-records「登錄抵免結果」，design D4）。系統不審核，只記錄學生登錄的結果。</summary>
+    public async Task<EnrollmentDto> SetCreditTransferAsync(Student s, int id, CreditTransferRequest req, CancellationToken ct = default)
+    {
+        var enrollment = await GetOwnedAsync(s, id, ct);
+        var classes = await ClassificationsAsync(s, ct);
+        if (!CanTransfer(enrollment, classes)) throw new ServiceException(400, NotTransferableMessage, "not_transferable");
+        if (req.Outcome is not { } outcome || !Enum.IsDefined(outcome))
+            throw ServiceException.Invalid(Msg.T("請選擇抵免結果", "Please select a credit transfer result"), "outcome");
+
+        Course? target = null;
+        if (outcome == CreditTransferOutcome.Course)
+        {
+            if (req.TargetCourseId is not { } targetId)
+                throw ServiceException.Invalid(Msg.T("請選擇抵免的課程", "Please select the course to transfer to"), "targetCourseId");
+            // 沒有適用版本時分類表是空的，一律拒絕
+            if (classes.ContainsKey(targetId)) target = await db.Courses.FindAsync([targetId], ct);
+            if (target is null)
+                throw ServiceException.Invalid(Msg.T("抵免對象必須是目前適用科目表內的課程", "The target must be a course in your applicable curriculum"), "targetCourseId");
+        }
+        else if (req.TargetCourseId is not null)
+        {
+            throw ServiceException.Invalid(Msg.T("這個抵免結果不需要選擇課程", "This result does not take a target course"), "targetCourseId");
+        }
+
+        enrollment.CreditTransfer = outcome;
+        enrollment.TransferCourseId = target?.Id;
+        enrollment.TransferCourse = target;
+        enrollment.UpdatedAt = clock.GetUtcNow();
+        await db.SaveChangesAsync(ct);
+        return ToDto(enrollment, classes);
+    }
+
+    /// <summary>清除抵免結果；沒有登錄過也視為成功，方便重送。</summary>
+    public async Task<EnrollmentDto> ClearCreditTransferAsync(Student s, int id, CancellationToken ct = default)
+    {
+        var enrollment = await GetOwnedAsync(s, id, ct);
+        if (enrollment.CreditTransfer is not null)
+        {
+            enrollment.CreditTransfer = null;
+            enrollment.TransferCourseId = null;
+            enrollment.TransferCourse = null;
+            enrollment.UpdatedAt = clock.GetUtcNow();
+            await db.SaveChangesAsync(ct);
+        }
+        return ToDto(enrollment, await ClassificationsAsync(s, ct));
+    }
+
+    /// <summary>可登錄抵免結果：已通過、科目表課程、沒有宣告類別、原課程不在目前適用版本內。</summary>
+    private static bool CanTransfer(Enrollment e, Dictionary<int, CourseClassification> classes) =>
+        e.Status == CourseStatus.Passed && e.Course.Origin == CourseOrigin.Curriculum && e.DeclaredCategory is null && !classes.ContainsKey(e.CourseId);
+
     /// <summary>QR-02：不存在 404；存在但不是登入者的 403，不回傳任何內容。</summary>
     private async Task<Enrollment> GetOwnedAsync(Student s, int id, CancellationToken ct)
     {
-        var e = await db.Enrollments.Include(x => x.Course).FirstOrDefaultAsync(x => x.Id == id, ct)
+        var e = await db.Enrollments.Include(x => x.Course).Include(x => x.TransferCourse).FirstOrDefaultAsync(x => x.Id == id, ct)
             ?? throw ServiceException.NotFound();
         if (e.StudentId != s.Id) throw ServiceException.Forbidden();
         return e;
@@ -175,21 +236,38 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
     /// <summary>改版前留下的非他系選修自填類別（體育、全民國防、其他、通識）：只能刪除。</summary>
     public static bool IsLegacy(DeclaredCategory? d) => d is DeclaredCategory.GeneralEd or DeclaredCategory.PhysicalEd or DeclaredCategory.Military or DeclaredCategory.Other;
 
-    /// <summary>類別：適用版本的採計規則優先；沒有就用學生宣告的類別；都沒有為 null。</summary>
+    /// <summary>類別是採計後的類別：版本的採計規則（原課程或抵免對象）優先；其次抵免結果、學生宣告的類別；都沒有為 null。</summary>
     private static EnrollmentDto ToDto(Enrollment e, Dictionary<int, CourseClassification> classes)
     {
+        var use = CreditTransferResolver.Resolve(classes, new EnrollmentSnapshot(e.Id, e.CourseId, e.Course.Name, e.Course.Credits, e.Term, e.Status,
+            e.DeclaredCategory, e.Course.NameEn, e.CreditTransfer, e.TransferCourseId, e.TransferCourse?.Credits, e.TransferCourse?.Name));
+
         string? category = null, categoryName = null;
-        if (classes.TryGetValue(e.CourseId, out var c))
+        switch (use.Kind)
         {
-            category = c.Category;
-            categoryName = Msg.Data(c.CategoryName);
+            case CreditUseKind.Original or CreditUseKind.TransferCourse:
+                category = classes[use.CourseId].Category;
+                categoryName = Msg.Data(classes[use.CourseId].CategoryName);
+                break;
+            case CreditUseKind.TransferOtherDept:
+                (category, categoryName) = DeclaredCategories.Describe(Models.DeclaredCategory.OtherDept);
+                break;
+            case CreditUseKind.NotGranted:
+                (category, categoryName) = ("excluded", Msg.T("不計入畢業學分", "Not counted toward graduation"));
+                break;
+            case CreditUseKind.Declared when e.DeclaredCategory is { } d:
+                (category, categoryName) = DeclaredCategories.Describe(d);
+                break;
         }
-        else if (e.DeclaredCategory is { } d)
+
+        CreditTransferDto? transfer = null;
+        if (e.CreditTransfer is { } outcome)
         {
-            (category, categoryName) = DeclaredCategories.Describe(d);
+            var targetCategory = e.TransferCourseId is { } tid && classes.TryGetValue(tid, out var tc) ? Msg.Data(tc.CategoryName) : null;
+            transfer = new CreditTransferDto(outcome, e.TransferCourseId, e.TransferCourse?.Name, e.TransferCourse?.NameEn, targetCategory, use.Applies);
         }
         return new EnrollmentDto(e.Id, e.CourseId, e.Course.Name, e.Course.NameEn, e.Course.Credits, e.Term, e.Status,
-            e.DeclaredCategory, category, categoryName, e.UpdatedAt, IsLegacy(e.DeclaredCategory));
+            e.DeclaredCategory, category, categoryName, e.UpdatedAt, IsLegacy(e.DeclaredCategory), CanTransfer(e, classes), transfer);
     }
 }
 

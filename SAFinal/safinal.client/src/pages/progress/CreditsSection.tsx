@@ -20,6 +20,7 @@ function Items({ title, items, showReason }: { title: string; items: CreditItem[
                         <Link className="ui-link" to={`/enrollments#e${i.enrollmentId}`}>{courseLabel(i.courseName, i.courseNameEn)}</Link>
                         <span className="pr-items-meta num">{t('credits.itemMeta', { term: i.term, credits: fmt(i.credits) })}</span>
                         {showReason && i.reason && <span className="pr-items-reason">{i.reason}</span>}
+                        {i.note && <span className="pr-sub-note">{i.note}</span>}
                     </li>
                 ))}
             </ul>

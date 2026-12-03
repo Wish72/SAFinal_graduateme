@@ -57,7 +57,8 @@ public partial class DbSeeder
     /// <summary>
     /// 拆分共用課程（design D3）：開課單位為空、且被規則引用的科目表課程，依引用版本的開課單位分組；
     /// 每組一門課（沿用原資料列或同開課單位已有的課，其餘複製），規則改指向該組的課；學生紀錄改指向目前系所適用的那一門，
-    /// 沒有時改為自填的同名同學分課程並宣告為他系選修。可重複執行：沒有待拆分的課時回傳 null（不記錄）。
+    /// 沒有時改為自填的同名同學分課程並宣告為他系選修。抵免對象同樣改指向學生目前系所或學院的那一門，
+    /// 沒有時清除抵免結果讓學生重新登錄。可重複執行：沒有待拆分的課時回傳 null（不記錄）。
     /// </summary>
     private async Task<string?> SplitSharedCoursesAsync()
     {
@@ -70,6 +71,7 @@ public partial class DbSeeder
         var required = await db.RequiredCourseRequirements.Where(r => ids.Contains(r.CourseId)).ToListAsync();
         var substitutions = await db.CourseSubstitutionRules.Include(s => s.RequiredCourseRequirement).Where(s => ids.Contains(s.SubstituteCourseId)).ToListAsync();
         var enrollments = await db.Enrollments.Include(e => e.Student).Where(e => ids.Contains(e.CourseId)).ToListAsync();
+        var transfers = await db.Enrollments.Include(e => e.Student).Where(e => e.TransferCourseId != null && ids.Contains(e.TransferCourseId.Value)).ToListAsync();
         var colleges = await DepartmentCollegesAsync();
         var existing = await db.Courses.Where(c => c.Origin == CourseOrigin.Curriculum && c.OfferingUnit != null).ToListAsync();
         var byUnit = existing.ToDictionary(c => (c.OfferingUnit!, c.Name, c.Credits));
@@ -79,7 +81,7 @@ public partial class DbSeeder
         var taken = (await db.Enrollments.Select(e => new { e.StudentId, e.CourseId, e.Term }).ToListAsync())
             .Select(e => (e.StudentId, e.CourseId, e.Term)).ToHashSet();
 
-        int nAssigned = 0, nSplit = 0, nCopies = 0, nRules = 0, nMoved = 0, nToSelf = 0, nConflicts = 0;
+        int nAssigned = 0, nSplit = 0, nCopies = 0, nRules = 0, nMoved = 0, nToSelf = 0, nConflicts = 0, nTransferMoved = 0, nTransferCleared = 0;
         foreach (var course in pending)
         {
             string Unit(int versionId)
@@ -148,11 +150,32 @@ public partial class DbSeeder
                 e.DeclaredCategory = declared;
                 if (to.Origin == CourseOrigin.SelfReported) nToSelf++; else nMoved++;
             }
+
+            foreach (var e in transfers.Where(e => e.TransferCourseId == course.Id))
+            {
+                var dept = e.Student.Department;
+                var unit = OfferingUnitFor(dept, colleges.GetValueOrDefault(dept), course.Name, course.Credits);
+                if (!targets.TryGetValue(unit, out var t))
+                {
+                    log.LogWarning("拆分共用課程：學生 {Student} 抵免對象「{Course}」找不到目前系所或學院的課程，清除抵免結果，需重新登錄", e.Student.UserName, course.Name);
+                    e.CreditTransfer = null;
+                    e.TransferCourseId = null;
+                    e.TransferCourse = null;
+                    nTransferCleared++;
+                }
+                else if (t.Id != course.Id)
+                {
+                    e.TransferCourseId = t.Id;
+                    e.TransferCourse = t;
+                    nTransferMoved++;
+                }
+            }
             await db.SaveChangesAsync();
         }
 
         if (nAssigned == 0) return null;
         return $"填入開課單位 {nAssigned} 門，其中跨開課單位共用 {nSplit} 門、新增課程 {nCopies} 門、改指向規則 {nRules} 筆；" +
-               $"修課紀錄改指向本系課程 {nMoved} 筆、轉為自填他系選修 {nToSelf} 筆、衝突保留 {nConflicts} 筆";
+               $"修課紀錄改指向本系課程 {nMoved} 筆、轉為自填他系選修 {nToSelf} 筆、衝突保留 {nConflicts} 筆；" +
+               $"抵免對象改指向 {nTransferMoved} 筆、清除 {nTransferCleared} 筆";
     }
 }

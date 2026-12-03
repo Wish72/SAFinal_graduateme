@@ -174,6 +174,40 @@ public class OfferingUnitTests
         Assert.Equal(imOwn.Id, Required(db, Im, 113, "微積分").Id);   // 規則改指向既有的資管課
     }
 
+    [Fact]
+    public void 拆分時抵免對象改指向目前系所的課_找不到就清除_重跑不再變動()
+    {
+        var rig = new RealSeedRig();
+        var db = rig.Db;
+        Unsplit(db);
+        var calc = db.Courses.Single(c => c.Name == "微積分" && c.Credits == 3 && c.Origin == CourseOrigin.Curriculum);
+        var original = new Course { Name = "原系的課", Credits = 3, Origin = CourseOrigin.SelfReported };
+        db.Courses.Add(original);
+        db.SaveChanges();
+        var ba = rig.Student(Ba, 113);
+        var cm = rig.Student("中醫學系", 113, studyMode: "單主修");   // 中醫系沒有「微積分」3 學分
+        Enrollment Transfer(Student s) => new() { StudentId = s.Id, CourseId = original.Id, Term = "113-1", Status = CourseStatus.Passed, CreditTransfer = CreditTransferOutcome.Course, TransferCourseId = calc.Id };
+        db.Enrollments.AddRange(Transfer(ba), Transfer(cm));
+        db.SaveChanges();
+        db.ChangeTracker.Clear();
+
+        rig.Reseed();
+        db.ChangeTracker.Clear();
+
+        var baCalc = Required(db, Ba, 113, "微積分");
+        Assert.Equal(Ba, baCalc.OfferingUnit);
+        var eBa = db.Enrollments.Single(e => e.StudentId == ba.Id);
+        Assert.Equal((CreditTransferOutcome.Course, baCalc.Id, original.Id), (eBa.CreditTransfer!.Value, eBa.TransferCourseId!.Value, eBa.CourseId));
+        var eCm = db.Enrollments.Single(e => e.StudentId == cm.Id);
+        Assert.Equal(((CreditTransferOutcome?)null, (int?)null), (eCm.CreditTransfer, eCm.TransferCourseId));
+
+        db.ChangeTracker.Clear();
+        rig.Reseed();
+        db.ChangeTracker.Clear();
+        eBa = db.Enrollments.Single(e => e.StudentId == ba.Id);
+        Assert.Equal((CreditTransferOutcome.Course, baCalc.Id), (eBa.CreditTransfer!.Value, eBa.TransferCourseId!.Value));
+    }
+
     /// <summary>課程、各版本規則指向的課程與修課紀錄。未核對版本每次啟動會重建規則列（Id 會變），所以規則以內容比對、不比 Id。</summary>
     private static string Snapshot(SAFinalContext db) => string.Join("\n",
         db.Courses.OrderBy(c => c.Id).Select(c => $"{c.Id}:{c.OfferingUnit}:{c.Name}:{c.Credits}:{c.Origin}").AsEnumerable()

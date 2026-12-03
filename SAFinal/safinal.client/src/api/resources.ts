@@ -1,6 +1,6 @@
 import { del, get, post, put } from './client';
 import type {
-    Applicability, ChatResponse, CurriculumCourse, DepartmentMeta, Enrollment, EnrollmentCreate,
+    Applicability, ChatResponse, CreditTransferInput, CurriculumCourse, DepartmentMeta, Enrollment, EnrollmentCreate,
     EnrollmentUpdate, Me, Progress, ProfileInput, RegisterResult, ResendResult,
     Common, CommonCourse, CommonCourseCreate, CommonItem, CommonItemInput, CommonStatus,
 } from './types';
@@ -37,6 +37,8 @@ export const enrollmentApi = {
     create: (b: EnrollmentCreate) => post<Enrollment>('/api/enrollments', b),
     update: (id: number, b: EnrollmentUpdate) => put<Enrollment>(`/api/enrollments/${id}`, b),
     remove: (id: number) => del(`/api/enrollments/${id}`),
+    setCreditTransfer: (id: number, b: CreditTransferInput) => put<Enrollment>(`/api/enrollments/${id}/credit-transfer`, b),
+    clearCreditTransfer: (id: number) => del<Enrollment>(`/api/enrollments/${id}/credit-transfer`),
 };
 
 export const commonApi = {

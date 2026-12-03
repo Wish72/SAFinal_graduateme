@@ -54,7 +54,10 @@ public class ProgressService(SAFinalContext db, CurriculumResolver resolver, Com
             // QR-02：只讀登入者自己的資料
             var enrollments = await db.Enrollments.AsNoTracking()
                 .Where(e => e.StudentId == s.Id)
-                .Select(e => new EnrollmentSnapshot(e.Id, e.CourseId, e.Course.Name, e.Course.Credits, e.Term, e.Status, e.DeclaredCategory, e.Course.NameEn))
+                .Select(e => new EnrollmentSnapshot(e.Id, e.CourseId, e.Course.Name, e.Course.Credits, e.Term, e.Status, e.DeclaredCategory, e.Course.NameEn,
+                    e.CreditTransfer, e.TransferCourseId,
+                    e.TransferCourse == null ? null : e.TransferCourse.Credits,
+                    e.TransferCourse == null ? null : e.TransferCourse.Name))
                 .ToListAsync(ct);
 
             // 全校共同（通識、體育、深耕、英檢）：依入學學年度選規則集，通識學分與門檻都由這裡判定

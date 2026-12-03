@@ -17,6 +17,7 @@ public static class CreditProgressCalculator
     public static string ReasonFailed => Msg.T("未通過", "Not passed");
     public static string ReasonUnconfirmed => Msg.T("修課狀態尚未確認", "Course status not yet confirmed");
     public static string ReasonRetake => Msg.T("重修採計規則待註冊組確認", "Retake counting rule pending confirmation by the Registrar");
+    public static string ReasonAlreadyCounted => Msg.T("同一門課已採計", "This course has already been counted");
     public static string ReasonOverCap => Msg.T("超過他系承認上限", "Exceeds the other-department credit cap");
     public static string ReasonPeMilitary => Msg.T("體育／全民國防不計入畢業學分", "Physical education / national defense education do not count toward graduation credits");
     public static string ReasonLegacyCategory => Msg.T("舊類別紀錄，不計入畢業學分", "Legacy category record; does not count toward graduation credits");
@@ -74,8 +75,16 @@ public static class CreditProgressCalculator
         // 依學期由早到晚處理：去重取最早、他系超過上限由早採計到滿都靠這個順序
         var ordered = enrollments.OrderBy(e => TermOrder.Parse(e.Term)).ThenBy(e => e.Id).ToList();
 
-        CreditItem Item(EnrollmentSnapshot e, string? reason = null, string? note = null, decimal? credits = null) =>
-            new(e.Id, e.CourseName, e.CourseNameEn, credits ?? e.Credits, e.Term, reason, note);
+        // 採計用的課程與學分（含抵免結果）；清單上的課名維持原課名
+        CreditUse Use(EnrollmentSnapshot e) => CreditTransferResolver.Resolve(rules.Classifications, e);
+
+        CreditItem Item(EnrollmentSnapshot e, string? reason = null, string? note = null, decimal? credits = null)
+        {
+            var use = Use(e);
+            var notes = new[] { note, CreditTransferResolver.ItemNote(use, e) }.OfType<string>().ToList();
+            return new(e.Id, e.CourseName, e.CourseNameEn, credits ?? use.Credits, e.Term, reason,
+                notes.Count == 0 ? null : string.Join(Msg.T("；", "; "), notes));
+        }
 
         // 把「不採計」或「待確認」的紀錄放進所屬位置
         void Put(Slot slot, EnrollmentSnapshot e, bool pending, string reason)
@@ -106,17 +115,19 @@ public static class CreditProgressCalculator
             geBucket.ExtraPending = general.Pending;
         }
 
-        var seenPassed = new HashSet<int>();
+        // 已採計的課程 Id → 先採計的那一筆是否靠抵免
+        var seenPassed = new Dictionary<int, bool>();
         foreach (var e in ordered)
         {
-            var slot = Classify(rules, categories, e);
+            var use = Use(e);
+            var slot = Classify(rules, categories, e, use);
             switch (e.Status)
             {
                 case CourseStatus.InProgress:
                     // 修習中：只計入修習中學分（體育／全民國防不採計，也不列入）
-                    if (slot.Kind == SlotKind.Category) buckets[slot.Category].InProgress += e.Credits;
-                    else if (slot.Kind == SlotKind.OtherDept) buckets[CreditCategories.DeptElective].InProgress += e.Credits;
-                    else if (slot.Kind == SlotKind.Unclassified) uncatInProgress += e.Credits;
+                    if (slot.Kind == SlotKind.Category) buckets[slot.Category].InProgress += use.Credits;
+                    else if (slot.Kind == SlotKind.OtherDept) buckets[CreditCategories.DeptElective].InProgress += use.Credits;
+                    else if (slot.Kind == SlotKind.Unclassified) uncatInProgress += use.Credits;
                     break;
 
                 case CourseStatus.Failed:
@@ -129,8 +140,17 @@ public static class CreditProgressCalculator
                     break;
 
                 case CourseStatus.Passed:
-                    // 步驟 2：同課多筆通過，只有學期最早的一筆是候選，其餘待確認（重修採計規則未定）
-                    if (!seenPassed.Add(e.CourseId)) { Put(slot, e, true, ReasonRetake); break; }
+                    // 步驟 2：同一採計課程多筆通過，只有學期最早的一筆是候選，其餘待確認
+                    // （重修採計規則未定；涉及抵免時是同一門課已採計）。不採計的紀錄（含不予抵免）不佔名額
+                    if (slot.Kind != SlotKind.Excluded)
+                    {
+                        if (seenPassed.TryGetValue(use.CourseId, out var firstIsTransfer))
+                        {
+                            Put(slot, e, true, use.IsTransferCredit || firstIsTransfer ? ReasonAlreadyCounted : ReasonRetake);
+                            break;
+                        }
+                        seenPassed[use.CourseId] = use.IsTransferCredit;
+                    }
 
                     switch (slot.Kind)
                     {
@@ -138,15 +158,15 @@ public static class CreditProgressCalculator
                             buckets[slot.Category].Pending.Add(Item(e, Msg.Data(slot.PendingReason) ?? Msg.T("採計規則尚未確認", "Counting rule not yet confirmed")));
                             break;
                         case SlotKind.Category:
-                            buckets[slot.Category].Confirmed += e.Credits;
+                            buckets[slot.Category].Confirmed += use.Credits;
                             buckets[slot.Category].Counted.Add(Item(e));
                             if (slot.Category == CreditCategories.DeptElective)
                             {
-                                buckets[slot.Category].InDept += e.Credits;
+                                buckets[slot.Category].InDept += use.Credits;
                                 // 標記集合 = {Domain} ∪ Tags
                                 var tags = new HashSet<string>(slot.Tags ?? []);
                                 if (slot.Domain is not null) tags.Add(slot.Domain);
-                                buckets[slot.Category].Candidates.Add(new SubCandidate(e.CourseName, e.Credits, tags));
+                                buckets[slot.Category].Candidates.Add(new SubCandidate(e.CourseName, use.Credits, tags));
                             }
                             break;
                         case SlotKind.OtherDept:
@@ -167,7 +187,7 @@ public static class CreditProgressCalculator
         var elective = rules.CreditRequirements.FirstOrDefault(r => r.Category == CreditCategories.DeptElective);
         var cap = elective?.OtherDeptCap;
         var deptBucket = buckets[CreditCategories.DeptElective];
-        var otherPoolTotal = otherPool.Sum(e => e.Credits);
+        var otherPoolTotal = otherPool.Sum(e => Use(e).Credits);
         decimal otherRecognized = 0;
         if (cap is null)
         {
@@ -178,18 +198,19 @@ public static class CreditProgressCalculator
             var remaining = cap.Value;
             foreach (var e in otherPool)
             {
-                if (e.Credits <= remaining)
+                var credits = Use(e).Credits;
+                if (credits <= remaining)
                 {
                     deptBucket.Counted.Add(Item(e));
-                    remaining -= e.Credits;
-                    otherRecognized += e.Credits;
+                    remaining -= credits;
+                    otherRecognized += credits;
                 }
                 else if (remaining > 0)
                 {
                     // 一門課跨過上限：只承認到上限為止
                     var part = remaining;
-                    deptBucket.Counted.Add(Item(e, note: Msg.T($"本課 {TermOrder.Fmt(e.Credits)} 學分，僅承認 {TermOrder.Fmt(part)} 學分", $"This course is worth {TermOrder.Fmt(e.Credits)} credits; only {TermOrder.Fmt(part)} credits are recognized"), credits: part));
-                    deptBucket.NotCounted.Add(Item(e, Msg.T($"{ReasonOverCap}（本課僅承認 {TermOrder.Fmt(part)} 學分）", $"{ReasonOverCap} (only {TermOrder.Fmt(part)} credits of this course are recognized)"), credits: e.Credits - part));
+                    deptBucket.Counted.Add(Item(e, note: Msg.T($"本課 {TermOrder.Fmt(credits)} 學分，僅承認 {TermOrder.Fmt(part)} 學分", $"This course is worth {TermOrder.Fmt(credits)} credits; only {TermOrder.Fmt(part)} credits are recognized"), credits: part));
+                    deptBucket.NotCounted.Add(Item(e, Msg.T($"{ReasonOverCap}（本課僅承認 {TermOrder.Fmt(part)} 學分）", $"{ReasonOverCap} (only {TermOrder.Fmt(part)} credits of this course are recognized)"), credits: credits - part));
                     otherRecognized += part;
                     remaining = 0;
                 }
@@ -300,10 +321,14 @@ public static class CreditProgressCalculator
         return new CreditProgress(total, list, new UncategorizedCredits(uncatNotCounted, uncatPending));
     }
 
-    /// <summary>步驟 3：版本內的採計規則優先；沒有就看學生宣告的類別。</summary>
-    private static Slot Classify(RuleSnapshot rules, string[] categories, EnrollmentSnapshot e)
+    /// <summary>步驟 3：版本內的採計規則優先（原課程或抵免對象）；其次抵免結果；都沒有就看學生宣告的類別。</summary>
+    private static Slot Classify(RuleSnapshot rules, string[] categories, EnrollmentSnapshot e, CreditUse use)
     {
-        if (rules.Classifications.TryGetValue(e.CourseId, out var c) && AllCategories.Contains(c.Category) && c.Category != CreditCategories.GeneralEd)
+        if (use.Kind == CreditUseKind.TargetMissing) return new Slot(SlotKind.Unclassified, "", true, CreditTransferResolver.ReasonTargetMissing);
+        if (use.Kind == CreditUseKind.NotGranted) return new Slot(SlotKind.Excluded, "", true, CreditTransferResolver.ReasonNotGranted);
+        var declared = use.Kind == CreditUseKind.TransferOtherDept ? Models.DeclaredCategory.OtherDept : e.DeclaredCategory;
+
+        if (rules.Classifications.TryGetValue(use.CourseId, out var c) && AllCategories.Contains(c.Category) && c.Category != CreditCategories.GeneralEd)
         {
             // 資料不一致：課程被分到這個版本沒有列出的類別 → 未分類待確認，不建立隱藏的類別
             return categories.Contains(c.Category)
@@ -314,7 +339,7 @@ public static class CreditProgressCalculator
                 : new Slot(SlotKind.Unclassified, "", true, ReasonCategoryNotInVersion);
         }
 
-        return e.DeclaredCategory switch
+        return declared switch
         {
             // 版本沒有系選修類別：他系選修無處採計，列為未分類待確認
             DeclaredCategory.OtherDept when !categories.Contains(CreditCategories.DeptElective) =>
