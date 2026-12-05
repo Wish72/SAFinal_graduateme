@@ -1,26 +1,16 @@
 import { t } from '../../i18n';
 import { Link } from 'react-router-dom';
-import type { RuleVersion, ThresholdProgress } from '../../api/types';
+import type { ThresholdProgress } from '../../api/types';
 import { fmt } from '../../lib/format';
 import StatusBadge from '../../ui/StatusBadge';
 
-export default function ThresholdsSection({ items, ruleVersion }: { items: ThresholdProgress[]; ruleVersion?: RuleVersion | null }) {
+export default function ThresholdsSection({ items }: { items: ThresholdProgress[] }) {
     return (
         <section className="pr-section" aria-labelledby="pr-thresholds">
             <div className="pr-section-head">
                 <h2 id="pr-thresholds" className="pr-h2">{t('thresholds.title')}</h2>
                 <Link className="ui-link" to="/common#cm-pe">{t('thresholds.manage')}</Link>
             </div>
-            {ruleVersion && (
-                <p className="ui-sub pr-sec-sub">
-                    {t('thresholds.ruleVersion', {
-                        name: ruleVersion.name,
-                        doc: ruleVersion.document,
-                        version: ruleVersion.version ? t('cm.sourceVersion', { v: ruleVersion.version }) : '',
-                        date: ruleVersion.retrievedOn,
-                    })}
-                </p>
-            )}
             {items.length === 0 ? (
                 <p className="th-empty">{t('thresholds.none')}</p>
             ) : (
@@ -31,7 +21,6 @@ export default function ThresholdsSection({ items, ruleVersion }: { items: Thres
                                 <span className="pr-th-name">{th.name}</span>
                                 <StatusBadge state={th.state} />
                             </div>
-                            {th.basis && <p className="pr-th-line"><span className="pr-th-key">{t('thresholds.basis')}</span>{th.basis}</p>}
                             {th.detail && <p className="pr-th-line"><span className="pr-th-key">{t('thresholds.detail')}</span>{th.detail}</p>}
                             {th.shortfall !== null && th.shortfall > 0 && (
                                 <p className="pr-th-line">

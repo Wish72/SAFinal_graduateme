@@ -100,9 +100,6 @@ export function PhysicalEdSection({ data, reload }: SectionProps) {
         >
             <Rows rows={rows} onError={setError} reload={reload} />
             {error && <p className="ui-formerror" role="alert">{error}</p>}
-            <p className="cm-result-line" style={{ marginTop: 'var(--s-3)' }}>
-                <span className="cm-key">{t('cm.pe.basis')}</span>{data.physicalEd.basis}
-            </p>
             {th?.detail && <p className="cm-result-line"><span className="cm-key">{t('cm.result')}</span>{th.detail}</p>}
         </SectionFrame>
     );

@@ -10,12 +10,6 @@ import { useToast } from '../../ui/toastContext';
 import { errText, parseNum, thresholdOf, type SectionProps } from './helpers';
 import { ConfirmDialog, Judgement, SectionFrame } from './shared';
 
-function ruleSourceLine(s: { document: string; version: string | null; retrievedOn: string }): string {
-    return t('cm.sourceLine', {
-        doc: s.document, version: s.version ? t('cm.sourceVersion', { v: s.version }) : '', date: s.retrievedOn,
-    });
-}
-
 function str(v: unknown): string {
     return typeof v === 'number' ? String(v) : '';
 }
@@ -57,7 +51,6 @@ export function ShengengSection({ data, reload }: SectionProps) {
         >
             <p className="cm-lead">{t(sg.mode === 'hours' ? 'cm.sg.hoursMode' : 'cm.sg.scoreMode')}</p>
             <p className="ui-hint">{t('cm.sg.note')}</p>
-            <p className="ui-hint">{t('cm.sourceLabel')}：{ruleSourceLine(sg.source)}{sg.source.applies ? `；${t('cm.sourceApplies', { applies: sg.source.applies })}` : ''}</p>
 
             {sg.mode === 'hours'
                 ? <HoursForm key={item?.updatedAt ?? 'none'} sg={sg} item={item} reload={reload} onClear={() => setClearing(true)} />
@@ -234,7 +227,6 @@ export function EnglishTestSection({ data, reload }: SectionProps) {
             progress={th && th.items.length > 0 ? th.items[0].name : t('cm.progNone')}
             state={th?.state ?? 'not_done'}
         >
-            <p className="ui-hint">{t('cm.sourceLabel')}：{ruleSourceLine(et.source)}{et.source.applies ? `；${t('cm.sourceApplies', { applies: et.source.applies })}` : ''}</p>
 
             <EnglishForm key={item?.updatedAt ?? 'none'} methods={et.methods} item={item} reload={reload} onClear={() => setClearing(true)} />
 

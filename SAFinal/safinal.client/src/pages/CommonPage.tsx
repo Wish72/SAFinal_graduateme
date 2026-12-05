@@ -93,20 +93,6 @@ export default function CommonPage() {
                             <span className="cm-key">{t('cm.rules')}</span>
                             <strong>{t('cm.rulesLine', { name: data.ruleSet.name, year: data.student.admissionYear })}</strong>
                         </p>
-                        <p className="cm-rules-src">
-                            <span className="cm-key">{t('cm.sourceLabel')}</span>
-                            <span>
-                                {t('cm.sourceLine', {
-                                    doc: data.ruleSet.source.document,
-                                    version: data.ruleSet.source.version ? t('cm.sourceVersion', { v: data.ruleSet.source.version }) : '',
-                                    date: data.ruleSet.source.retrievedOn,
-                                })}
-                                {data.ruleSet.source.applies && <>；{t('cm.sourceApplies', { applies: data.ruleSet.source.applies })}</>}
-                                {data.ruleSet.source.url && /^https?:\/\//.test(data.ruleSet.source.url) && (
-                                    <>{'　'}<a className="ui-link" href={data.ruleSet.source.url} target="_blank" rel="noreferrer">{t('cm.sourceLink')}</a></>
-                                )}
-                            </span>
-                        </p>
                     </div>
 
                     <nav className="cm-jump" aria-label={t('cm.jump')}>

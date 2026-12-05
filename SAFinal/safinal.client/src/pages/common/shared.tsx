@@ -86,7 +86,7 @@ export function ConfirmDialog({ title, children, confirmLabel, onConfirm, onClos
     );
 }
 
-/** 判定結果：徽章、說明、依據與各分項 */
+/** 判定結果：徽章、說明與各分項 */
 export function Judgement({ th, extra }: { th: ThresholdProgress | undefined; extra?: ReactNode }) {
     if (!th) return null;
     return (
@@ -96,7 +96,6 @@ export function Judgement({ th, extra }: { th: ThresholdProgress | undefined; ex
                 <StatusBadge state={th.state} />
                 {th.detail && <span>{th.detail}</span>}
             </div>
-            {th.basis && <p className="cm-result-line"><span className="cm-key">{t('cm.basis')}</span>{th.basis}</p>}
             {th.shortfall !== null && th.shortfall > 0 && (
                 <p className="cm-result-line">
                     <span className="cm-key">{t('cm.shortfall')}</span>
