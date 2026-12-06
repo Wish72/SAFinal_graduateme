@@ -63,7 +63,7 @@
   --s-7: 48px;
   --s-8: 72px;
 
-  --content: calc(100vw - 2 * var(--s-5));
+  --content: 1280px;
   --nav-h: 60px;
 
   --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
