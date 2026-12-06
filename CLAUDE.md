@@ -19,7 +19,7 @@
 
 ## 文件位置
 
-- 需求來源：`SAD_W2_Student_Workbook_需求規格與流程建模_完整版.md`（FR-01～11、BR-01～09、QR-01～04、T-01～21）
+- 需求來源：`SAD_W2_Student_Workbook_需求規格與流程建模_完整版.md`（FR-01～11、BR-01～09、QR-01～04、T-01～22）
 - UML：`UML圖/`
 - 基準規格：`openspec/specs/`（10 個能力）；歷史 change：`openspec/changes/archive/`
 - 程式：`SAFinal/`（ASP.NET Core 8 API＋React 19 前端＋xUnit 測試）
