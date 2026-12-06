@@ -12,5 +12,5 @@ SAD_W2_Student_Workbook_需求規格與流程建模_完整版.docx
 設計/
 資料來源/
 .vs/
-SAFinal/SAFinal.Server/bin/
-SAFinal/SAFinal.Server/obj/
+SAFinal/**/bin/
+SAFinal/**/obj/
