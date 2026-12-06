@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { accountApi } from '../api/resources';
 import { useAuth } from '../auth/authContext';
-import { CHAT_CLEARED_EVENT, CHAT_KEY } from '../chat/chatStore';
+import { CHAT_CLEARED_EVENT, CHAT_KEY, CHAT_SCOPE_KEY } from '../chat/chatStore';
 import Button from '../ui/Button';
 import Field from '../ui/Field';
 import { useToast } from '../ui/toastContext';
@@ -16,7 +16,7 @@ function clearBrowserData(): number {
     try {
         for (let i = 0; i < localStorage.length; i++) {
             const k = localStorage.key(i);
-            if (k && (k.startsWith('timetable-') || k === CHAT_KEY)) keys.push(k);
+            if (k && (k.startsWith('timetable-') || k === CHAT_KEY || k === CHAT_SCOPE_KEY)) keys.push(k);
         }
         keys.forEach(k => localStorage.removeItem(k));
     } catch {

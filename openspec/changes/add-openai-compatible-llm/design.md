@@ -2,7 +2,7 @@
 
 ## Context
 
-動機見 proposal.md。`ChatService` 只依賴 `ILlmClient`（`IsConfigured`、`CompleteAsync` 失敗回 `null`），由 `Program.cs` 依金鑰有無注入 `AnthropicLlmClient` 或 `NullLlmClient`。設定區段已改名為 `CGU_AIR_API`，`LlmOptions` 目前有 `ApiKey`、`Model`（預設 `claude-haiku-5-5`）、`MaxTokens`（800）。學校服務是 OpenAI 相容 API，確切網址與模型 ID 要以學校文件為準。
+動機見 proposal.md。`ChatService` 只依賴 `ILlmClient`（`IsConfigured`、`CompleteAsync` 失敗回 `null`），由 `Program.cs` 依金鑰有無注入 `AnthropicLlmClient` 或 `NullLlmClient`。設定區段已改名為 `LLM`，`LlmOptions` 目前有 `ApiKey`、`Model`（預設 `claude-haiku-5-5`）、`MaxTokens`（800）。學校服務是 OpenAI 相容 API，確切網址與模型 ID 要以學校文件為準。
 
 ## Goals / Non-Goals
 
@@ -33,4 +33,4 @@
 
 ## Migration Plan
 
-使用者在 `secrets.json` 的 `CGU_AIR_API` 區段補上 `BaseUrl`、`Model`（與選用的 `Provider`、`Temperature`），重新啟動後端即生效；要退回只要刪除 `ApiKey`（摘錄模式）或改 `Provider=anthropic`。
+使用者在 `secrets.json` 的 `LLM` 區段補上 `BaseUrl`、`Model`（與選用的 `Provider`、`Temperature`），重新啟動後端即生效；要退回只要刪除 `ApiKey`（摘錄模式）或改 `Provider=anthropic`。

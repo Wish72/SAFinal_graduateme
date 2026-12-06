@@ -109,7 +109,7 @@ export default function ProgressPage() {
 
             {data && data.applicability.state === 'ok' && (
                 <>
-                    {data.credits && <CreditsSection credits={data.credits} />}
+                    {data.credits && <CreditsSection credits={data.credits} required={data.required} />}
                     {data.required && <RequiredSection items={data.required} />}
                     {data.thresholds && <ThresholdsSection items={data.thresholds} />}
                 </>

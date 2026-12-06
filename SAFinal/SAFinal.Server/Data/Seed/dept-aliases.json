@@ -1,0 +1,254 @@
+{
+  "說明": "課業諮詢辨識系所用的別名表（design D4）。department 為 curriculum-*.json 的系所全名；program 為學士班或學士後。別名不含全名（全名一定可用），不得對到兩個系所／學制；中文別名比對不分大小寫，過短或可能與一般用語相同的別名（例如「電子」「機械」）由偵測程式以最長比對優先處理。英文名稱取自 dept-names-en.json。",
+  "departments": [
+    {
+      "department": "資訊管理學系",
+      "program": "學士班",
+      "aliases": [
+        "資管系",
+        "資管",
+        "資訊管理系",
+        "資訊管理"
+      ],
+      "nameEn": "Department of Information Management"
+    },
+    {
+      "department": "資訊工程學系",
+      "program": "學士班",
+      "aliases": [
+        "資工系",
+        "資工",
+        "資訊工程系",
+        "資訊工程"
+      ],
+      "nameEn": "Department of Computer Science and Information Engineering"
+    },
+    {
+      "department": "醫務管理學系",
+      "program": "學士班",
+      "aliases": [
+        "醫管系",
+        "醫管",
+        "醫務管理系",
+        "醫務管理"
+      ],
+      "nameEn": "Department of Health Care Management"
+    },
+    {
+      "department": "電機工程學系",
+      "program": "學士班",
+      "aliases": [
+        "電機系",
+        "電機",
+        "電機工程系",
+        "電機工程"
+      ],
+      "nameEn": "Department of Electrical Engineering"
+    },
+    {
+      "department": "電子工程學系",
+      "program": "學士班",
+      "aliases": [
+        "電子系",
+        "電子",
+        "電子工程系",
+        "電子工程"
+      ],
+      "nameEn": "Department of Electronic Engineering"
+    },
+    {
+      "department": "機械工程學系",
+      "program": "學士班",
+      "aliases": [
+        "機械系",
+        "機械",
+        "機械工程系",
+        "機械工程"
+      ],
+      "nameEn": "Department of Mechanical Engineering"
+    },
+    {
+      "department": "化工與材料工程學系",
+      "program": "學士班",
+      "aliases": [
+        "化材系",
+        "化材",
+        "化工系",
+        "化工",
+        "化工與材料系",
+        "化工材料系"
+      ],
+      "nameEn": "Department of Chemical and Materials Engineering"
+    },
+    {
+      "department": "生物醫學工程學系",
+      "program": "學士班",
+      "aliases": [
+        "醫工系",
+        "醫工",
+        "生醫工程系",
+        "生醫工程",
+        "生物醫學工程系",
+        "生物醫學工程"
+      ],
+      "nameEn": "Department of Biomedical Engineering"
+    },
+    {
+      "department": "人工智慧學系",
+      "program": "學士班",
+      "aliases": [
+        "人工智慧系",
+        "人工智慧",
+        "AI系",
+        "AI"
+      ],
+      "nameEn": "Department of Artificial Intelligence"
+    },
+    {
+      "department": "工商管理學系",
+      "program": "學士班",
+      "aliases": [
+        "工管系",
+        "工商系",
+        "工管",
+        "工商",
+        "工商管理系",
+        "工商管理"
+      ],
+      "nameEn": "Department of Industrial and Business Management"
+    },
+    {
+      "department": "工業設計學系",
+      "program": "學士班",
+      "aliases": [
+        "工設系",
+        "工設",
+        "工業設計系",
+        "工業設計"
+      ],
+      "nameEn": "Department of Industrial Design"
+    },
+    {
+      "department": "數位金融科技學系",
+      "program": "學士班",
+      "aliases": [
+        "數金系",
+        "數金",
+        "數位金融系",
+        "數位金融",
+        "數位金融科技系",
+        "金融科技系"
+      ],
+      "nameEn": "Department of Digital Financial Technology"
+    },
+    {
+      "department": "醫學系",
+      "program": "學士班",
+      "aliases": [
+        "醫系",
+        "醫學士"
+      ],
+      "nameEn": "School of Medicine"
+    },
+    {
+      "department": "中醫學系",
+      "program": "學士班",
+      "aliases": [
+        "中醫系",
+        "中醫",
+        "中醫學"
+      ],
+      "nameEn": "School of Traditional Chinese Medicine"
+    },
+    {
+      "department": "護理學系",
+      "program": "學士班",
+      "aliases": [
+        "護理系",
+        "護理",
+        "護理學"
+      ],
+      "nameEn": "School of Nursing"
+    },
+    {
+      "department": "護理學系",
+      "program": "學士後",
+      "aliases": [
+        "學士後護理",
+        "學士後護理系",
+        "學士後護理學系",
+        "學後護",
+        "學士後護",
+        "護理學士後"
+      ],
+      "nameEn": "School of Nursing"
+    },
+    {
+      "department": "物理治療學系",
+      "program": "學士班",
+      "aliases": [
+        "物治系",
+        "物治",
+        "物理治療系",
+        "物理治療"
+      ],
+      "nameEn": "School of Physical Therapy"
+    },
+    {
+      "department": "職能治療學系",
+      "program": "學士班",
+      "aliases": [
+        "職治系",
+        "職治",
+        "職能治療系",
+        "職能治療"
+      ],
+      "nameEn": "Department of Occupational Therapy"
+    },
+    {
+      "department": "呼吸治療學系",
+      "program": "學士班",
+      "aliases": [
+        "呼治系",
+        "呼治",
+        "呼吸治療系",
+        "呼吸治療"
+      ],
+      "nameEn": "Department of Respiratory Care"
+    },
+    {
+      "department": "醫學生物技術暨檢驗學系",
+      "program": "學士班",
+      "aliases": [
+        "醫技系",
+        "醫技",
+        "醫檢系",
+        "醫檢",
+        "醫學生物技術系",
+        "醫學檢驗系"
+      ],
+      "nameEn": "Department of Medical Biotechnology and Laboratory Science"
+    },
+    {
+      "department": "醫學影像暨放射科學系",
+      "program": "學士班",
+      "aliases": [
+        "醫放系",
+        "醫放",
+        "放射系",
+        "醫學影像系",
+        "醫學影像暨放射系"
+      ],
+      "nameEn": "Department of Medical Imaging and Radiological Sciences"
+    },
+    {
+      "department": "生物醫學系",
+      "program": "學士班",
+      "aliases": [
+        "生醫系",
+        "生物醫學"
+      ],
+      "nameEn": "Department of Biomedical Sciences"
+    }
+  ]
+}

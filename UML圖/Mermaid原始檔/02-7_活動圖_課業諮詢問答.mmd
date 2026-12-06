@@ -1,50 +1,103 @@
 flowchart TB
 accTitle: 活動圖－課業諮詢問答
-accDescr: 學生在聊天框輸入問題。系統先檢查發問次數，再判斷是否需要個人資料，接著從法規條文中檢索；相關度不足時回覆查不到與洽詢單位，足夠時只以檢索到的條文組成提示詞呼叫 LLM，回答附出處與免責聲明。
+accDescr: 學生在聊天框輸入問題。系統先限流、判斷是否需要個人資料，再由 LLM 理解問題（意圖、改寫查詢字詞、系所與入學年度）；理解失敗改走關鍵字與同義詞檢索。閒聊亂碼與無關問題、意思不清楚的問題由系統引導或反問。規定查詢則依系所與入學年度限縮，檢索法規、各系科目表與全校共同規則；查不到就說不知道；缺系所或必修清單缺年度時反問，各年度內容相同就合併回答，不同就分年度列出。回答模型只讀檢索到的段落，回答只能標本次提供的段落編號；呼叫失敗或空白時重送一次，編號不合格時附原因請回答模型重寫一次，都不成功就退回原文摘錄並說明原因。通過驗證後把編號換成 [1][2] 與出處名稱，標示為 AI 整理。
 
   start@{ shape: f-circ }
-  ask("在聊天框輸入課業規定問題")
-  read("閱讀回答與出處")
+  ask("在聊天框輸入問題，可選系所與入學年度")
+  read("閱讀回答、出處與回答模式")
   finish@{ shape: fr-circ }
   rate{"超過發問次數？"}
   tooMany("顯示發問太頻繁，請稍後再試")
   personal{"需要個人資料？"}
   guide("引導到學分進度頁")
-  search("`在 regulations.json 檢索
-相關法規條文並計分`")
+  understand("`【理解問題中】LLM 理解問題
+判斷意圖、改寫成資料用語的查詢字詞
+抓出系所與入學年度，並重新檢查輸出`")
+  understood{"理解成功？"}
+  keyword("`改用關鍵字與同義詞檢索
+系所與年度由問題文字、對話、聊天框決定`")
+  intent{"意圖？"}
+  chat("`用自然的話回應並舉例可以問什麼
+不含規定內容與出處`")
+  clarifyMeaning("`反問意思並提供 2～3 個選項
+不推測規定內容`")
+  narrow("`依系所與入學年度限縮範圍
+沿用他年版本時註明`")
+  search("`【查詢資料中】檢索法規、科目表、全校共同規則
+原問題與改寫字詞一併查詢`")
   relevant{"相關度達門檻？"}
   notFound("`回覆資料中查不到
 列出教務處註冊組或系辦`")
-  prompt("`只以檢索到的條文組成提示詞
-規則：附條號、學則優先、查不到就說`")
-  callLlm("呼叫 LLM 服務產生回答")
-  llmOk{"呼叫成功？"}
-  llmError("顯示暫時無法回答，請稍後再試")
-  cite{"`回答引用的條號
-都在檢索結果中？`"}
-  show("`顯示回答與出處
-加上免責聲明與法規修正日期`")
+  needDept{"需要系所但沒有？"}
+  clarifyDept("`反問系所並列出系所選項
+同時有法規答案時，照答後附上反問`")
+  needYear{"科目表問題，有系所沒有年度？"}
+  sameYears{"各年度內容相同？"}
+  longList{"必修清單等長內容？"}
+  clarifyYear("反問入學年度並列出可選年度")
+  compose("`組成回答資料
+每段附段落標示、待確認標記與最近對話`")
+  callLlm("`【整理回答中】呼叫回答模型
+只依資料回答、附出處`")
+  llmOk{"已設定、呼叫成功且內容非空？"}
+  retryCall{"時間足夠且尚未重送？"}
+  cite{"`【依段落編號驗證出處】
+標示的編號都是本次提供的段落？`"}
+  retryCite{"時間足夠且尚未重寫？"}
+  rewrite("`附上不合格原因
+請回答模型重寫一次`")
+  renumber("`編號換成 [1][2]（依出現順序）
+出處名稱取自段落`")
+  saysNone{"回答表示資料中查不到？"}
+  extract("`原文摘錄：說明找到哪些規定但無法整理
+列出重點原文與出處、退回原因`")
+  show("`顯示回答與出處，標示「AI 整理」
+加上免責聲明與各來源日期`")
 
 replyMerge{" "}
 start --> ask --> rate
 rate -->|是| tooMany --> replyMerge
 rate -->|否| personal
 personal -->|是| guide --> replyMerge
-personal -->|否| search --> relevant
+personal -->|否| understand --> understood
+understood -->|否| keyword --> narrow
+understood -->|是| intent
+intent -->|個人資料| guide
+intent -->|閒聊、亂碼或無關| chat --> replyMerge
+intent -->|意思不清楚| clarifyMeaning --> replyMerge
+intent -->|規定查詢| narrow
+narrow --> search --> relevant
 relevant -->|否| notFound --> replyMerge
-relevant -->|是| prompt --> callLlm --> llmOk
-llmOk -->|否| llmError --> replyMerge
+relevant -->|是| needDept
+needDept -->|是| clarifyDept --> replyMerge
+needDept -->|否| needYear
+needYear -->|否| compose
+needYear -->|是| sameYears
+sameYears -->|是：合併並註明適用年度| compose
+sameYears -->|否| longList
+longList -->|是| clarifyYear --> replyMerge
+longList -->|否：分年度列出| compose
+compose --> callLlm --> llmOk
+llmOk -->|否：失敗或空白| retryCall
+llmOk -->|否：未設定或逾時| extract
+retryCall -->|是：同一請求重送一次| callLlm
+retryCall -->|否：仍失敗或時間不夠| extract
 llmOk -->|是| cite
-cite -->|否| notFound
-cite -->|是| show --> replyMerge
+cite -->|是| renumber --> show --> replyMerge
+cite -->|否| saysNone
+saysNone -->|是| notFound
+saysNone -->|否：出處驗證未通過| retryCite
+retryCite -->|是| rewrite --> callLlm
+retryCite -->|否：重寫後仍不合格或時間不夠| extract
+extract --> replyMerge
 replyMerge --> read --> finish
 
 classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
 classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
 classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
 classDef result fill:#eaf6f3,stroke:#28796d,color:#123e38
-class rate,personal,relevant,llmOk,cite decision
-class tooMany,notFound,llmError attention
+class rate,personal,understood,intent,relevant,needDept,needYear,sameYears,longList,llmOk,retryCall,cite,retryCite,saysNone decision
+class tooMany,notFound,extract attention
 class show result
 
 classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43

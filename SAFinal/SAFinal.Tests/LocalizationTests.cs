@@ -384,7 +384,7 @@ public class LocalizationTests
 
         Assert.Equal(ChatKinds.Answer, en.Kind);
         Assert.Equal(ChatModes.Extract, en.Mode);
-        Assert.StartsWith("Here are the regulation articles", en.Answer);
+        Assert.StartsWith("I found the following relevant rules", en.Answer);
         Assert.Contains("十二學分", en.Answer);     // 摘錄仍是中文原文
         Assert.Contains("二十五學分", en.Answer);
         var ids = en.Citations.Select(c => c.ArticleId).ToList();
@@ -395,26 +395,26 @@ public class LocalizationTests
         Assert.Contains("0600090-13", zh.Citations.Select(c => c.ArticleId));
         Assert.Contains("official rules", en.Disclaimer);
         Assert.Contains("Chinese text", en.Disclaimer);
-        Assert.Equal(3, en.Regulations.Count);
-        Assert.Contains(en.Regulations, x => x.Name == "長庚大學學則");
+        Assert.Equal(4, en.Sources.Count);
+        Assert.Contains(en.Sources, x => x.Name == "長庚大學學則" && x.Type == "regulation");
     }
 
     [Fact]
     public async Task 英文_LLM模式_系統提示要求英文_條號驗證不變()
     {
-        var ok = new FakeLlm(_ => "A full-time student takes at least 12 and at most 25 credits per semester （長庚大學學則 第13條）.");
+        var ok = new FakeLlm(_ => "A full-time student takes at least 12 and at most 25 credits per semester [S1].");
         var r = await TestCulture.EnAsync(() => ChatFixtures.Service(ok).AskAsync("What is the maximum number of credits per semester?", Ip));
         Assert.Equal(ChatModes.Llm, r.Mode);
         Assert.Equal(ChatKinds.Answer, r.Kind);
         Assert.Contains("Answer in English", ok.LastSystem);
-        Assert.Contains("長庚大學學則 第13條", ok.LastSystem);   // 出處保留中文法規名稱與條號
+        Assert.Contains("[S1]", ok.LastSystem);   // 出處只寫編號
         Assert.Contains("official rules", r.Disclaimer);
 
         // 引用了檢索結果以外的條號 → 退回摘錄模式（與中文相同）
-        var bad = new FakeLlm(_ => "You may take 40 credits （長庚大學學則 第99條）.");
+        var bad = new FakeLlm(_ => "You may take 40 credits [S99].");
         var r2 = await TestCulture.EnAsync(() => ChatFixtures.Service(bad).AskAsync("What is the maximum number of credits per semester?", Ip));
         Assert.Equal(ChatModes.Extract, r2.Mode);
-        Assert.StartsWith("Here are the regulation articles", r2.Answer);
+        Assert.StartsWith("I found the following relevant rules", r2.Answer);
         Assert.NotEmpty(r2.Citations);
 
         // LLM 失敗（回 null）→ 摘錄模式
@@ -423,7 +423,7 @@ public class LocalizationTests
         Assert.Equal(ChatModes.Extract, r3.Mode);
 
         // 中文請求仍用中文提示詞
-        var zhLlm = new FakeLlm(_ => "每學期最多 25 學分（長庚大學學則 第13條）。");
+        var zhLlm = new FakeLlm(_ => "每學期最多 25 學分 [S1]。");
         await ChatFixtures.Service(zhLlm).AskAsync("每學期最多修幾學分？", Ip);
         Assert.Contains("使用繁體中文", zhLlm.LastSystem);
         Assert.DoesNotContain("Answer in English", zhLlm.LastSystem);

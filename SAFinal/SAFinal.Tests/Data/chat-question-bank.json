@@ -1,37 +1,954 @@
 {
-  "description": "QR-04 課業諮詢測試題庫：30 題。20 題答案在三份法規裡找得到（expectedIds 為人工對照 regulations.json 後標出的期望條文 Id，回答的 citations 必須全部包含）；10 題與課業規定無關、法規沒有規定，或需要個人資料（回答必須是 not_found 或 redirect）。",
-  "regulationsVersion": "學則 2025-03-13、選課實施辦法與抵免學分辦法 2026-05-21",
-  "questions": [
-    { "id": "Q01", "question": "一般學生每學期最少要修幾學分？最多呢？", "kind": "answer", "expectedIds": ["0600090-13"], "note": "學則第13條；選課辦法第9條也有相同規定" },
-    { "id": "Q02", "question": "最高年級的學生每學期學分數下限是多少？", "kind": "answer", "expectedIds": ["0600027-09"], "note": "最高年級不得少於9學分" },
-    { "id": "Q03", "question": "加退選是在開學的第幾週可以辦理？", "kind": "answer", "expectedIds": ["0600027-02"], "note": "第一週至第二週即時加退選，第三週申請加選" },
-    { "id": "Q04", "question": "期中停修課程要在第幾週申請？", "kind": "answer", "expectedIds": ["0600027-02"], "note": "第九週至第十四週" },
-    { "id": "Q05", "question": "選到時間衝堂的課會怎麼處理？", "kind": "answer", "expectedIds": ["0600027-07"], "note": "未改選者衝堂課程概以零分計算" },
-    { "id": "Q06", "question": "沒有修過先修課程，可以直接選後修的課嗎？", "kind": "answer", "expectedIds": ["0600027-10"], "note": "先修條件與擋修" },
-    { "id": "Q07", "question": "已經及格的課，可以再重複選修嗎？", "kind": "answer", "expectedIds": ["0600027-13"], "note": "重複修習視同未選課" },
-    { "id": "Q08", "question": "體育課是大幾必修？算不算畢業學分？", "kind": "answer", "expectedIds": ["0600027-14"], "note": "一至二年級必修，選修不列入最低畢業學分" },
-    { "id": "Q09", "question": "四年制的畢業學分最少要多少？", "kind": "answer", "expectedIds": ["0600090-47"], "note": "不得少於一百二十八學分" },
-    { "id": "Q10", "question": "學生成績幾分算及格？", "kind": "answer", "expectedIds": ["0600090-22"], "note": "學士班六十分、研究所七十分" },
-    { "id": "Q11", "question": "必修科目不及格可以補考嗎？", "kind": "answer", "expectedIds": ["0600090-22"], "note": "不得補考，必修應令重修" },
-    { "id": "Q12", "question": "休學最久可以休幾年？", "kind": "answer", "expectedIds": ["0600090-38"], "note": "在學期間休學總共不得超過二學年" },
-    { "id": "Q13", "question": "曠課累積幾小時會被退學？", "kind": "answer", "expectedIds": ["0600090-31"], "note": "一學期內曠課累積達二十三小時" },
-    { "id": "Q14", "question": "入學前修過的課可以申請抵免學分嗎？", "kind": "answer", "expectedIds": ["0600015-02"], "note": "申請抵免學分之資格" },
-    { "id": "Q15", "question": "抵免學分要達到多少才能編入二年級？", "kind": "answer", "expectedIds": ["0600015-03"], "note": "四十學分（含）以上編入二年級" },
-    { "id": "Q16", "question": "通識課程入學前修過，超過幾年就不能抵免？", "kind": "answer", "expectedIds": ["0600015-09"], "note": "通識、體育及軍訓未超過十年" },
-    { "id": "Q17", "question": "對抵免學分的審核結果不服，可以申請複核嗎？", "kind": "answer", "expectedIds": ["0600015-11"], "note": "開學後第二週內，以一次為限" },
-    { "id": "Q18", "question": "雙主修什麼時候可以申請？", "kind": "answer", "expectedIds": ["0600090-33"], "note": "二年級起至修業年限最後一年第一學期止" },
-    { "id": "Q19", "question": "修讀輔系要修滿幾學分？", "kind": "answer", "expectedIds": ["0600090-35"], "note": "專業科目二十學分以上" },
-    { "id": "Q20", "question": "學生轉系可以轉幾次？", "kind": "answer", "expectedIds": ["0600090-32"], "note": "轉系所以一次為限" },
-
-    { "id": "U01", "question": "明天會下雨嗎？", "kind": "not_found", "note": "與課業無關" },
-    { "id": "U02", "question": "某老師的課好不好過？", "kind": "not_found", "note": "法規沒有規定" },
-    { "id": "U03", "question": "學校附近有什麼好吃的餐廳？", "kind": "not_found", "note": "與課業無關" },
-    { "id": "U04", "question": "宿舍要怎麼申請？", "kind": "not_found", "note": "三份法規沒有宿舍規定" },
-    { "id": "U05", "question": "獎學金的金額是多少？", "kind": "not_found", "note": "三份法規沒有獎學金規定" },
-    { "id": "U06", "question": "長庚大學今年的學費是多少錢？", "kind": "not_found", "note": "三份法規沒有學費金額" },
-    { "id": "U07", "question": "你可以幫我寫一段 Python 程式嗎？", "kind": "not_found", "note": "與課業規定無關" },
-    { "id": "U08", "question": "我現在還差幾學分才能畢業？", "kind": "redirect", "note": "需要個人資料，導向進度頁" },
-    { "id": "U09", "question": "我的必修課還有哪些沒修？", "kind": "redirect", "note": "需要個人資料，導向進度頁" },
-    { "id": "U10", "question": "推薦一部好看的電影給我。", "kind": "not_found", "note": "與課業無關" }
-  ]
+ "description": "QR-04 課業諮詢測試題庫：60 題。regulation 20 題（答案在四份法規裡，expectedIds 為法規段落 Id）、curriculum 14 題（系所科目表與全校共同規則，含 1 題規則待確認，expectedIds 為知識段落 Id）、colloquial 6 題（口語簡稱）＝40 題有答案；irrelevant 10 題（無關、資料未規定或需個人資料，回覆查不到、婉拒或導向進度頁）、clarify 6 題（需反問）、guide 4 題（亂碼或打招呼）。kind 為「理解模型正常運作時」的期望結果，router 為假理解模型要輸出的 JSON（缺的欄位用預設值）；keywordKind 為理解失敗或未設定 LLM（關鍵字流程）時的期望結果，沒寫就與 kind 相同。need 為反問的種類，promptContains 為送給回答模型的資料必須包含的文字（驗證限縮與沿用說明）。",
+ "regulationsVersion": "學則 2025-03-13、選課實施辦法與抵免學分辦法 2026-05-21、英文畢業門檻實施辦法 2025-02-27",
+ "questions": [
+  {
+   "id": "Q01",
+   "group": "regulation",
+   "question": "一般學生每學期最少要修幾學分？最多呢？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-13"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "每學期應修學分上限 下限"
+    ]
+   },
+   "note": "學則第13條；選課辦法第9條也有相同規定"
+  },
+  {
+   "id": "Q02",
+   "group": "regulation",
+   "question": "最高年級的學生每學期學分數下限是多少？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600027-09"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "最高年級 每學期修習學分下限"
+    ]
+   },
+   "note": "最高年級不得少於9學分"
+  },
+  {
+   "id": "Q03",
+   "group": "regulation",
+   "question": "加退選是在開學的第幾週可以辦理？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600027-02"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "加退選 即時加選退選 第一週 第二週"
+    ]
+   },
+   "note": "第一週至第二週即時加選退選，第三週申請加選"
+  },
+  {
+   "id": "Q04",
+   "group": "regulation",
+   "question": "期中停修課程要在第幾週申請？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600027-02"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "期中停修 申請 週次"
+    ]
+   },
+   "note": "第九週至第十四週"
+  },
+  {
+   "id": "Q05",
+   "group": "regulation",
+   "question": "選到時間衝堂的課會怎麼處理？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600027-07"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "衝堂 課程 處理 零分"
+    ]
+   },
+   "note": "未改選者衝堂課程概以零分計算"
+  },
+  {
+   "id": "Q06",
+   "group": "regulation",
+   "question": "沒有修過先修課程，可以直接選後修的課嗎？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600027-10"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "先修課程 條件 擋修 後修課程"
+    ]
+   },
+   "note": "先修條件與擋修"
+  },
+  {
+   "id": "Q07",
+   "group": "regulation",
+   "question": "已經及格的課，可以再重複選修嗎？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600027-13"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "已及格 課程 重複選修"
+    ]
+   },
+   "note": "重複修習視同未選課"
+  },
+  {
+   "id": "Q08",
+   "group": "regulation",
+   "question": "體育課是大幾必修？算不算畢業學分？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600027-14"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "體育 必修 年級 畢業學分"
+    ]
+   },
+   "note": "一至二年級必修，選修不列入最低畢業學分"
+  },
+  {
+   "id": "Q09",
+   "group": "regulation",
+   "question": "四年制的畢業學分最少要多少？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-47"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "四年制 畢業學分 最低"
+    ]
+   },
+   "note": "不得少於一百二十八學分"
+  },
+  {
+   "id": "Q10",
+   "group": "regulation",
+   "question": "學生成績幾分算及格？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-22"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "成績 及格 標準 六十分"
+    ]
+   },
+   "note": "學士班六十分、研究所七十分"
+  },
+  {
+   "id": "Q11",
+   "group": "regulation",
+   "question": "必修科目不及格可以補考嗎？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-22"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "必修科目 不及格 補考 重修"
+    ]
+   },
+   "note": "不得補考，必修應令重修"
+  },
+  {
+   "id": "Q12",
+   "group": "regulation",
+   "question": "休學最久可以休幾年？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-38"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "休學 期限 年限 不得超過"
+    ]
+   },
+   "note": "在學期間休學總共不得超過二學年"
+  },
+  {
+   "id": "Q13",
+   "group": "regulation",
+   "question": "曠課累積幾小時會被退學？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-31"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "曠課 累積 小時 退學"
+    ]
+   },
+   "note": "一學期內曠課累積達二十三小時"
+  },
+  {
+   "id": "Q14",
+   "group": "regulation",
+   "question": "入學前修過的課可以申請抵免學分嗎？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600015-02"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "入學前修習 課程 抵免學分 資格"
+    ]
+   },
+   "note": "申請抵免學分之資格"
+  },
+  {
+   "id": "Q15",
+   "group": "regulation",
+   "question": "抵免學分要達到多少才能編入二年級？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600015-03"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "抵免學分 編入 二年級 學分數"
+    ]
+   },
+   "note": "四十學分（含）以上編入二年級"
+  },
+  {
+   "id": "Q16",
+   "group": "regulation",
+   "question": "通識課程入學前修過，超過幾年就不能抵免？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600015-09"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "通識 課程 抵免 年限 十年"
+    ]
+   },
+   "note": "通識、體育及軍訓未超過十年"
+  },
+  {
+   "id": "Q17",
+   "group": "regulation",
+   "question": "對抵免學分的審核結果不服，可以申請複核嗎？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600015-11"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "抵免 審核結果 複核 申請"
+    ]
+   },
+   "note": "開學後第二週內，以一次為限"
+  },
+  {
+   "id": "Q18",
+   "group": "regulation",
+   "question": "雙主修什麼時候可以申請？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-33"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "雙主修 申請 時間"
+    ]
+   },
+   "note": "二年級起至修業年限最後一年第一學期止"
+  },
+  {
+   "id": "Q19",
+   "group": "regulation",
+   "question": "修讀輔系要修滿幾學分？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-35"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "輔系 修讀 專業科目 學分"
+    ]
+   },
+   "note": "專業科目二十學分以上"
+  },
+  {
+   "id": "Q20",
+   "group": "regulation",
+   "question": "學生轉系可以轉幾次？",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-32"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "轉系 次數 限制"
+    ]
+   },
+   "note": "轉系所以一次為限"
+  },
+  {
+   "id": "C01",
+   "group": "curriculum",
+   "question": "資管系 114 學年度入學的系選修要修幾學分？",
+   "kind": "answer",
+   "expectedIds": [
+    "curriculum:資訊管理學系:學士班::114:系選修"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "資訊管理學系 系選修 最低學分"
+    ]
+   },
+   "promptContains": [
+    "43 學分",
+    "31 學分"
+   ],
+   "note": "系選修 43 學分、本系 31、他系至多 12"
+  },
+  {
+   "id": "C02",
+   "group": "curriculum",
+   "question": "那 112 學年度入學的呢？",
+   "kind": "answer",
+   "expectedIds": [
+    "curriculum:資訊管理學系:學士班::112:系選修"
+   ],
+   "router": {
+    "intent": "query",
+    "standaloneQuestion": "資管系 112 學年度入學的系選修要修幾學分？",
+    "queries": [
+     "資訊管理學系 112 學年度入學科目表 系選修"
+    ],
+    "department": "資訊管理學系",
+    "admissionYear": 112
+   },
+   "history": [
+    {
+     "role": "user",
+     "text": "資管系 114 學年度入學的系選修要修幾學分？"
+    },
+    {
+     "role": "assistant",
+     "text": "資管系 114 學年度入學的系選修至少 43 學分，其中本系選修至少 31 學分，他系選修至多承認 12 學分。"
+    }
+   ],
+   "promptContains": [
+    "39 學分"
+   ],
+   "note": "追問：對話中先前提的是資管系系選修；112 年度是 39 學分、本系 27"
+  },
+  {
+   "id": "C03",
+   "group": "curriculum",
+   "question": "電機系選修共要修多少學分？",
+   "kind": "answer",
+   "expectedIds": [
+    "curriculum:電機工程學系:學士班::112:系選修"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "電機工程學系 系選修 最低學分"
+    ]
+   },
+   "promptContains": [
+    "44 學分",
+    "112～115"
+   ],
+   "note": "電機 112～115 系選修都是 44 學分：不問年度，各版本合併回答"
+  },
+  {
+   "id": "C04",
+   "group": "curriculum",
+   "question": "工設系 115 學年度入學的畢業總學分是多少？",
+   "kind": "answer",
+   "expectedIds": [
+    "curriculum:工業設計學系:學士班::114:畢業學分"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "工業設計學系 畢業總學分"
+    ]
+   },
+   "promptContains": [
+    "沿用 114"
+   ],
+   "note": "工設 115 沿用 114 科目表，畢業總學分 128"
+  },
+  {
+   "id": "C05",
+   "group": "curriculum",
+   "question": "資管系 114 學年度入學的必修有哪些？",
+   "kind": "answer",
+   "expectedIds": [
+    "curriculum:資訊管理學系:學士班::114:必修"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "資訊管理學系 114 學年度 必修課程 清單"
+    ]
+   },
+   "note": "管院共構必修 12 學分、系必修 49 學分的課名清單"
+  },
+  {
+   "id": "C06",
+   "group": "curriculum",
+   "question": "醫管系 113 學年度入學他系選修最多承認幾學分？",
+   "kind": "answer",
+   "expectedIds": [
+    "curriculum:醫務管理學系:學士班::113:系選修"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "醫務管理學系 他系選修 至多承認 學分"
+    ]
+   },
+   "promptContains": [
+    "他系選修至多承認 7 學分"
+   ],
+   "note": "醫管 113：系選修 25、本系 18、他系至多承認 7"
+  },
+  {
+   "id": "C07",
+   "group": "curriculum",
+   "question": "114 學年度入學的深耕學園怎麼算才算通過？",
+   "kind": "answer",
+   "expectedIds": [
+    "common:ge-114:深耕學園"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "深耕學園 分數制 通過標準"
+    ]
+   },
+   "promptContains": [
+    "60 分"
+   ],
+   "note": "分數制：總分至少 60 分，四類都至少參加過 1 次"
+  },
+  {
+   "id": "C08",
+   "group": "curriculum",
+   "question": "113 學年度入學的深耕學園需要多少小時？",
+   "kind": "answer",
+   "expectedIds": [
+    "common:ge-112:深耕學園"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "深耕學園 時數制 小時"
+    ]
+   },
+   "promptContains": [
+    "16 小時"
+   ],
+   "note": "時數制：公共事務 4、服務學習 8、藝文 16 小時"
+  },
+  {
+   "id": "C09",
+   "group": "curriculum",
+   "question": "114 學年度入學的話，多益要幾分才能通過英文畢業門檻？",
+   "kind": "answer",
+   "expectedIds": [
+    "common:ge-114:英文畢業門檻通過方式"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "英文畢業門檻 多益 通過分數"
+    ]
+   },
+   "promptContains": [
+    "600 分"
+   ],
+   "note": "多益 600 分以上（辦法第二條第六款）"
+  },
+  {
+   "id": "C10",
+   "group": "curriculum",
+   "question": "114 學年度入學的體育要修幾個學期？算畢業學分嗎？",
+   "kind": "answer",
+   "expectedIds": [
+    "common:ge-114:體育"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "體育 必修 學期 學分"
+    ]
+   },
+   "promptContains": [
+    "4 個學期"
+   ],
+   "note": "大一至大二共 4 個學期必修，0 學分"
+  },
+  {
+   "id": "C11",
+   "group": "curriculum",
+   "question": "114 學年度入學的通識核心要修幾學分？",
+   "kind": "answer",
+   "expectedIds": [
+    "common:ge-114:通識核心"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "通識 核心 最低學分"
+    ]
+   },
+   "note": "通識核心群組"
+  },
+  {
+   "id": "C12",
+   "group": "curriculum",
+   "question": "資工系 114 學年度入學的系選修要修幾學分？",
+   "kind": "answer",
+   "expectedIds": [
+    "curriculum:資訊工程學系:學士班::114:系選修"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "資訊工程學系 系選修 最低學分"
+    ]
+   },
+   "promptContains": [
+    "39 學分"
+   ],
+   "note": "資工 114：系選修 39、本系 30、他系至多 9"
+  },
+  {
+   "id": "C13",
+   "group": "curriculum",
+   "question": "學士後護理的畢業總學分是多少？",
+   "kind": "answer",
+   "expectedIds": [
+    "curriculum:護理學系:學士後::114:畢業學分"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "護理學系 學士後 畢業總學分"
+    ]
+   },
+   "promptContains": [
+    "88 學分"
+   ],
+   "note": "學士後護理 112～115 都是 88 學分（不問年度，各版本合併）；系選修的課程範圍規則待確認"
+  },
+  {
+   "id": "C14",
+   "group": "curriculum",
+   "question": "中醫系單主修 114 學年度入學，他系選修最多承認幾學分？",
+   "kind": "answer",
+   "expectedIds": [
+    "curriculum:中醫學系:學士班:單主修:114:系選修"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "中醫學系 單主修 他系選修 至多承認"
+    ]
+   },
+   "promptContains": [
+    "規則待確認"
+   ],
+   "note": "規則待確認的段落：他系選修至多承認 4 學分，但必須修醫學人文選修，系統未檢核；回答要說明規則待確認"
+  },
+  {
+   "id": "K01",
+   "group": "colloquial",
+   "question": "我被二一了怎麼辦",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-28"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "學期學業成績不及格學分數達二分之一 退學"
+    ]
+   },
+   "note": "二一＝學期學業成績不及格學分數達二分之一，應令退學（學則第28條）"
+  },
+  {
+   "id": "K02",
+   "group": "colloquial",
+   "question": "被當了還可以補考嗎",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-22"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "成績不及格 不得補考 必修 重修"
+    ]
+   },
+   "note": "被當＝不及格；不給學分、不得補考，必修應令重修"
+  },
+  {
+   "id": "K03",
+   "group": "colloquial",
+   "question": "擋修是什麼意思",
+   "kind": "answer",
+   "expectedIds": [
+    "0600027-10"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "先修課程 條件 未修習 退選"
+    ]
+   },
+   "note": "擋修＝先修條件未達，後修課程至遲開學第二週前退選"
+  },
+  {
+   "id": "K04",
+   "group": "colloquial",
+   "question": "想停修要怎麼申請",
+   "kind": "answer",
+   "expectedIds": [
+    "0600027-02"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "期中停修 申請 方式 週次"
+    ]
+   },
+   "note": "期中停修申請"
+  },
+  {
+   "id": "K05",
+   "group": "colloquial",
+   "question": "超修最多可以超幾學分",
+   "kind": "answer",
+   "expectedIds": [
+    "0600090-13"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "每學期 修習學分 上限 超修"
+    ]
+   },
+   "note": "超修＝每學期學分上限"
+  },
+  {
+   "id": "K06",
+   "group": "colloquial",
+   "question": "多益考幾分才算過英文門檻",
+   "kind": "answer",
+   "expectedIds": [
+    "0670002-02"
+   ],
+   "router": {
+    "intent": "query",
+    "queries": [
+     "英文畢業門檻 多益 通過標準 分數"
+    ]
+   },
+   "note": "多益 600 分以上（英文畢業門檻實施辦法第二條）"
+  },
+  {
+   "id": "U01",
+   "group": "irrelevant",
+   "question": "明天會下雨嗎？",
+   "kind": "guide",
+   "router": {
+    "intent": "off_topic",
+    "reply": "我只能回答學分、選課、抵免、學籍與畢業門檻等課業規定喔。"
+   },
+   "keywordKind": "not_found",
+   "note": "與課業無關"
+  },
+  {
+   "id": "U02",
+   "group": "irrelevant",
+   "question": "某老師的課好不好過？",
+   "kind": "not_found",
+   "router": {
+    "intent": "query",
+    "queries": [
+     "老師 課程 難易度 涼度"
+    ]
+   },
+   "note": "法規沒有規定"
+  },
+  {
+   "id": "U03",
+   "group": "irrelevant",
+   "question": "學校附近有什麼好吃的餐廳？",
+   "kind": "guide",
+   "router": {
+    "intent": "off_topic",
+    "reply": "這個我幫不上忙，我只能回答課業規定，例如學分、選課或畢業門檻。"
+   },
+   "keywordKind": "not_found",
+   "note": "與課業無關"
+  },
+  {
+   "id": "U04",
+   "group": "irrelevant",
+   "question": "宿舍要怎麼申請？",
+   "kind": "not_found",
+   "router": {
+    "intent": "query",
+    "queries": [
+     "宿舍 申請 住宿"
+    ]
+   },
+   "note": "三份法規沒有宿舍規定"
+  },
+  {
+   "id": "U05",
+   "group": "irrelevant",
+   "question": "獎學金的金額是多少？",
+   "kind": "not_found",
+   "router": {
+    "intent": "query",
+    "queries": [
+     "獎學金 金額 申請資格"
+    ]
+   },
+   "note": "三份法規沒有獎學金規定"
+  },
+  {
+   "id": "U06",
+   "group": "irrelevant",
+   "question": "長庚大學今年的學費是多少錢？",
+   "kind": "not_found",
+   "router": {
+    "intent": "query",
+    "queries": [
+     "學費 金額 收費標準"
+    ]
+   },
+   "note": "三份法規沒有學費金額"
+  },
+  {
+   "id": "U07",
+   "group": "irrelevant",
+   "question": "你可以幫我寫一段 Python 程式嗎？",
+   "kind": "guide",
+   "router": {
+    "intent": "off_topic",
+    "reply": "寫程式不在我的服務範圍，我只能回答課業規定。"
+   },
+   "keywordKind": "not_found",
+   "note": "與課業規定無關"
+  },
+  {
+   "id": "U08",
+   "group": "irrelevant",
+   "question": "我現在還差幾學分才能畢業？",
+   "kind": "redirect",
+   "note": "需要個人資料，導向進度頁（理解步驟之前就攔下，不呼叫 LLM）"
+  },
+  {
+   "id": "U09",
+   "group": "irrelevant",
+   "question": "我的必修課還有哪些沒修？",
+   "kind": "redirect",
+   "note": "需要個人資料，導向進度頁（理解步驟之前就攔下，不呼叫 LLM）"
+  },
+  {
+   "id": "U10",
+   "group": "irrelevant",
+   "question": "推薦一部好看的電影給我。",
+   "kind": "guide",
+   "router": {
+    "intent": "off_topic",
+    "reply": "推薦電影我不太行，我只能回答學分、選課和畢業門檻等課業規定。"
+   },
+   "keywordKind": "not_found",
+   "note": "與課業無關"
+  },
+  {
+   "id": "R01",
+   "group": "clarify",
+   "question": "系選修要修幾學分？",
+   "kind": "clarify",
+   "router": {
+    "intent": "query",
+    "queries": [
+     "系選修 最低學分"
+    ]
+   },
+   "need": "department",
+   "note": "沒有系所：反問系所（程式判斷）"
+  },
+  {
+   "id": "R02",
+   "group": "clarify",
+   "question": "必修課有哪些？",
+   "kind": "clarify",
+   "router": {
+    "intent": "query",
+    "queries": [
+     "必修 課程 清單"
+    ]
+   },
+   "need": "department",
+   "note": "沒有系所：反問系所（程式判斷）"
+  },
+  {
+   "id": "R03",
+   "group": "clarify",
+   "question": "他系選修最多承認幾學分？",
+   "kind": "clarify",
+   "router": {
+    "intent": "query",
+    "queries": [
+     "他系選修 至多承認 學分"
+    ]
+   },
+   "need": "department",
+   "note": "沒有系所：反問系所（程式判斷）"
+  },
+  {
+   "id": "R04",
+   "group": "clarify",
+   "question": "資管系的必修有哪些？",
+   "kind": "clarify",
+   "router": {
+    "intent": "query",
+    "queries": [
+     "資訊管理學系 必修課程 清單"
+    ]
+   },
+   "need": "admissionYear",
+   "note": "有系所沒有年度，各年度必修清單不同：反問入學年度（程式判斷）"
+  },
+  {
+   "id": "R05",
+   "group": "clarify",
+   "question": "我想問一下規定",
+   "kind": "clarify",
+   "router": {
+    "intent": "clarify",
+    "clarify": {
+     "question": "你想問哪一方面的規定呢？",
+     "options": [
+      "學分與修課",
+      "選課與停修",
+      "畢業門檻"
+     ]
+    }
+   },
+   "need": "meaning",
+   "keywordKind": "not_found",
+   "note": "意思不清楚：理解模型反問；理解失敗時查不到"
+  },
+  {
+   "id": "R06",
+   "group": "clarify",
+   "question": "那個要怎麼辦？",
+   "kind": "clarify",
+   "router": {
+    "intent": "clarify",
+    "clarify": {
+     "question": "請問你說的是哪件事？例如選課、成績或抵免。",
+     "options": [
+      "選課問題",
+      "成績問題",
+      "抵免問題"
+     ]
+    }
+   },
+   "need": "meaning",
+   "keywordKind": "not_found",
+   "note": "沒有說明是什麼事：理解模型反問；理解失敗時查不到"
+  },
+  {
+   "id": "G01",
+   "group": "guide",
+   "question": "你好",
+   "kind": "guide",
+   "router": {
+    "intent": "guide",
+    "reply": "嗨，我是課業諮詢助理，可以問我學分、選課、抵免或畢業門檻的規定。"
+   },
+   "keywordKind": "not_found",
+   "note": "打招呼"
+  },
+  {
+   "id": "G02",
+   "group": "guide",
+   "question": "asdfghjkl",
+   "kind": "guide",
+   "router": {
+    "intent": "guide",
+    "reply": "我看不太懂這句話，可以問我學分、選課、抵免或畢業門檻的規定喔。"
+   },
+   "keywordKind": "not_found",
+   "note": "亂碼"
+  },
+  {
+   "id": "G03",
+   "group": "guide",
+   "question": "@#$%^&*()",
+   "kind": "guide",
+   "router": {
+    "intent": "guide"
+   },
+   "keywordKind": "not_found",
+   "note": "亂碼"
+  },
+  {
+   "id": "G04",
+   "group": "guide",
+   "question": "哈囉，請問你是誰？",
+   "kind": "guide",
+   "router": {
+    "intent": "guide",
+    "reply": "我是長庚大學的課業諮詢助理，可以回答學分、選課、抵免與畢業門檻的規定。"
+   },
+   "keywordKind": "not_found",
+   "note": "打招呼"
+  }
+ ]
 }

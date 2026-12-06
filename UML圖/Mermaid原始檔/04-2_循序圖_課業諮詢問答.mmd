@@ -1,43 +1,84 @@
 sequenceDiagram
 accTitle: 循序圖－課業諮詢問答
-accDescr: 聊天框把問題送到問答控制器；控制器先限流，再由法規檢索服務從法規條文檔挑出相關條文。相關度不足時直接回覆查不到；足夠時組成只含條文的提示詞，呼叫外部 LLM 服務，檢查引用條號後回傳回答與出處。
+accDescr: 聊天框把問題與最近 6 則問答送到問答控制器，控制器以串流事件回報處理階段。問答服務限流與判斷個人資料後，先請理解模型把問題改寫成查詢字詞並抓出系所與入學年度，失敗就改用關鍵字；再向知識段落索引檢索法規、科目表與全校共同規則，索引的適用年度與沿用來源來自適用版本解析。相關度不足回覆查不到，缺系所或年度時反問，否則請回答模型只依檢索到的段落回答，呼叫失敗或空白時重送一次；依段落編號驗證出處，不合格時附原因請回答模型重寫一次；通過後把編號換成正式出處名稱回傳，仍失敗就退回原文摘錄。
 autonumber
 
 actor student as 學生
 participant widget as 聊天框（React）
 participant controller as 問答控制器
-participant search as 法規檢索服務
-participant articles as regulations.json
-participant llm as «外部» LLM 服務
+participant chat as 問答服務
+participant llmR as «外部» 理解模型
+participant index as 知識段落索引
+participant resolver as 適用版本解析
+participant llmA as «外部» 回答模型
 
-student->>widget: 輸入課業規定問題
-widget->>controller: POST /api/chat（問題）
-controller->>controller: 檢查同一來源的發問次數
+student->>widget: 輸入問題（可選系所、入學年度）
+widget->>controller: POST /api/chat（問題、系所、年度、最近 6 則問答）
+controller->>chat: 回答問題
+chat->>chat: 檢查同一來源的發問次數
 alt 超過每分鐘 20 則或每天 100 則
-  controller-->>widget: 429 發問太頻繁
+  controller-->>widget: HTTP 429 發問太頻繁（尚未開始串流）
   widget-->>student: 請稍後再試
 else 未超過
-  controller->>search: 檢索相關條文
-  activate search
-  search->>articles: 讀取條文（啟動時載入）
-  articles-->>search: 89 條條文
-  search->>search: 關鍵字與主題標籤計分，取前幾條
-  search-->>controller: 候選條文與最高分
-  deactivate search
-  alt 查無相關條文或問題與規定無關
-    controller-->>widget: 查不到，列出洽詢單位
-  else 有相關條文
-    controller->>controller: 組成提示詞：只依條文、附出處、學則優先
-    controller->>llm: 送出提示詞（金鑰只在後端）
-    activate llm
-    llm-->>controller: 回答文字或錯誤
-    deactivate llm
-    alt LLM 呼叫失敗
-      controller-->>widget: 暫時無法回答
-    else 呼叫成功
-      controller->>controller: 檢查引用條號都在候選條文中
-      controller-->>widget: 回答、出處、法規修正日期
+  chat->>chat: 判斷是否需要個人資料（正規式）
+  alt 需要個人資料
+    chat-->>controller: 引導到學分進度頁
+  else 不需要
+    opt 已設定 LLM
+      chat-->>widget: event: stage（理解問題中）
+      chat->>llmR: 問題、最近問答、系所清單
+      activate llmR
+      llmR-->>chat: JSON（意圖、查詢字詞、系所、年度）或逾時、錯誤
+      deactivate llmR
+      chat->>chat: 重新檢查輸出，不合格視為理解失敗
+    end
+    alt 意圖為個人資料、閒聊、無關或意思不清楚
+      chat-->>controller: 引導或反問（附 2～3 個選項），不含規定內容
+    else 規定查詢，或理解失敗而改用關鍵字與同義詞
+      chat->>chat: 決定系所與入學年度（問題、對話、聊天框）
+      chat-->>widget: event: stage（查詢資料中）
+      chat->>index: 檢索（原問題與改寫字詞，依系所與年度限縮）
+      activate index
+      opt 第一次使用
+        index->>resolver: 取得各科目表的適用入學年度與沿用來源
+        resolver-->>index: 適用對照
+        index->>index: 法規、科目表、全校共同規則整理成段落並快取
+      end
+      index-->>chat: 段落、段落標示與分數
+      deactivate index
+      alt 相關度不足
+        chat-->>controller: 查不到，列出洽詢單位
+      else 有相關段落
+        chat->>chat: 判斷缺系所、缺年度、各年度內容是否相同
+        alt 缺系所，或必修清單等長內容缺年度
+          chat-->>controller: 反問系所或入學年度（附選項）
+        else 可以回答
+          chat-->>widget: event: stage（整理回答中）
+          chat->>llmA: 問題、最近問答與段落（每段附編號 S1、S2…）
+          activate llmA
+          llmA-->>chat: 回答文字或錯誤
+          deactivate llmA
+          opt 呼叫失敗或內容空白，且時間足夠
+            chat->>llmA: 同一請求重送一次
+            llmA-->>chat: 回答文字或錯誤
+          end
+          chat->>chat: 依段落編號驗證出處（編號都是本次提供的段落）
+          opt 編號不合格，且時間足夠
+            chat->>llmA: 附上原回答與不合格原因，請重寫一次
+            llmA-->>chat: 重寫後的回答
+            chat->>chat: 再驗證一次編號
+          end
+          alt 驗證通過
+            chat->>chat: 編號換成 [1][2]，出處名稱取自段落
+            chat-->>controller: 回答（AI 整理）與出處
+          else 未設定、仍失敗、逾時或驗證未通過
+            chat->>chat: 記錄重試次數、退回原因與模型原文
+            chat-->>controller: 原文摘錄與退回原因
+          end
+        end
+      end
     end
   end
-  widget-->>student: 顯示回答與免責聲明
+  controller-->>widget: event: result（回答、出處、模式、來源日期）
+  widget-->>student: 顯示回答、模式標籤、出處與免責聲明
 end

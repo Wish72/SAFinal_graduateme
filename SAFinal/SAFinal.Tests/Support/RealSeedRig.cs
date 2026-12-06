@@ -23,7 +23,7 @@ internal sealed class TestEnv : IHostEnvironment
 }
 
 /// <summary>
-/// 實際規則檔匯入後的資料庫與服務：種子目錄只複製必要檔案（不含法規與開課班級，加快速度），
+/// 實際規則檔匯入後的資料庫與服務：種子目錄只複製必要檔案（不含開課班級，加快速度），
 /// 再以 InMemory 資料庫匯入 Data/Seed 下全部規則檔，透過真實的進度服務與課程清單服務驗證。
 /// 規則檔的核對狀態多為未核對，需要「已核對」的情境以 <see cref="Confirm"/> 標記。
 /// </summary>
@@ -46,7 +46,7 @@ internal sealed class RealSeedRig
         var root = _root = Path.Combine(Path.GetTempPath(), "safinal-mc-" + Guid.NewGuid().ToString("N"));
         var seedDir = Path.Combine(root, "Data", "Seed");
         Directory.CreateDirectory(seedDir);
-        foreach (var f in new[] { "curriculum-sources.json", "student-id-dept-codes.json", "common-rules.json", "course-names-en.json" })
+        foreach (var f in new[] { "curriculum-sources.json", "student-id-dept-codes.json", "common-rules.json", "course-names-en.json", "regulations.json" })
             File.Copy(Path.Combine(real, f), Path.Combine(seedDir, f));
         foreach (var f in CurriculumRuleFile.FindAll(real)) File.Copy(f, Path.Combine(seedDir, Path.GetFileName(f)));
 

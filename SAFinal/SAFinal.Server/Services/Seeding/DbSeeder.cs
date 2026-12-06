@@ -55,7 +55,8 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         await Step("全校共同規則", () => Task.FromResult(false), SeedCommonRulesAsync);
         // 英文課名：每次啟動都檢查（便宜），讓既有課程也補上；對照檔更新後重啟即可同步
         await Step("英文課名", () => Task.FromResult(false), SeedCourseNamesEnAsync);
-        await Step("法規條文", () => db.RegulationArticles.AnyAsync(), SeedRegulationsAsync);
+        // 每次啟動補建缺少的條文（新增的法規會補進既有資料庫；已存在的條文不動、不重複）
+        await Step("法規條文", () => Task.FromResult(false), SeedRegulationsAsync);
         await Step("開課班級", () => db.CourseSections.AnyAsync(), SeedCourseSectionsAsync);
     }
 
@@ -493,14 +494,18 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         var file = await ReadAsync<RegulationFile>(path);
         if (file is null) { log.LogWarning("找不到 {Path}，略過法規條文", path); return null; }
 
+        var existing = (await db.RegulationArticles.Select(a => a.Id).ToListAsync()).ToHashSet();
+        var missing = file.Articles.Where(a => !existing.Contains(a.Id)).ToList();
+        if (missing.Count == 0) return null;
+
         var topicsJson = new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-        db.RegulationArticles.AddRange(file.Articles.Select(a => new RegulationArticle
+        db.RegulationArticles.AddRange(missing.Select(a => new RegulationArticle
         {
             Id = a.Id, RegulationCode = a.Code, RegulationName = a.Regulation, AmendedOn = a.Amended, Chapter = a.Chapter,
             ArticleNo = a.Article, Title = a.Title, Cite = a.Cite, TopicsJson = JsonSerializer.Serialize(a.Topics, topicsJson), Text = a.Text,
         }));
         await db.SaveChangesAsync();
-        return $"{file.Articles.Count} 條";
+        return $"新增 {missing.Count} 條（檔案共 {file.Articles.Count} 條）";
     }
 
     #endregion

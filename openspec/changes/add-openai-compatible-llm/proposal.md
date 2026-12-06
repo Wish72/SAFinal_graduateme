@@ -2,7 +2,7 @@
 
 ## Why
 
-課業諮詢的 LLM 模式目前只會呼叫 Anthropic Messages API，但專題要改用學校提供的 AI 服務（設定區段 `CGU_AIR_API`），它是 OpenAI 相容的 API，預計使用 gpt 6 luna 模型。把學校服務的金鑰放進現有設定，呼叫一定失敗並默默退回摘錄模式，LLM 模式等於無法使用。
+課業諮詢的 LLM 模式目前只會呼叫 Anthropic Messages API，但專題要改用學校提供的 AI 服務（設定區段 `LLM`），它是 OpenAI 相容的 API，預計使用 gpt 6 luna 模型。把學校服務的金鑰放進現有設定，呼叫一定失敗並默默退回摘錄模式，LLM 模式等於無法使用。
 
 ## What Changes
 
@@ -26,7 +26,7 @@
 
 - 程式：`SAFinal/SAFinal.Server/Services/Chat/`（新增 OpenAI 相容用戶端、調整 `LlmOptions`）、`Program.cs`（依 `Provider` 選用戶端、啟動記錄）；`ChatService` 不變。
 - 測試：`SAFinal/SAFinal.Tests` 新增 OpenAI 相容用戶端的 HTTP stub 測試；既有 89 個測試須維持通過。
-- 設定：`CGU_AIR_API` 區段新增 `Provider`、`BaseUrl`、`Temperature`；`ApiKey` 仍只放使用者祕密。
+- 設定：`LLM` 區段新增 `Provider`、`BaseUrl`、`Temperature`；`ApiKey` 仍只放使用者祕密。
 - 文件：`SAFinal/docs/ARCHITECTURE.md` 3.6 節與 LLM 設定說明。
 - 外部服務：學校 OpenAI 相容服務（網址與模型名稱以學校文件為準，由使用者填入設定）。
 - 相依套件：不新增，沿用 `HttpClient`。

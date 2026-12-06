@@ -253,19 +253,46 @@ export interface Progress {
     ruleVersion: RuleVersion | null;
 }
 
+export type ChatSourceType = 'regulation' | 'curriculum' | 'common';
 export interface Citation {
     articleId: string;
     cite: string;
     excerpt: string;
+    sourceType: ChatSourceType;
+    sourceUrl?: string | null;
+}
+export type ChatFallbackReason = 'not_configured' | 'llm_error' | 'timeout' | 'citation_mismatch';
+export interface ChatClarify {
+    question: string;
+    need: 'department' | 'admissionYear' | 'meaning';
+    options: string[];
+}
+export interface ChatSource {
+    name: string;
+    date: string | null;
+    type: ChatSourceType;
 }
 export interface ChatResponse {
-    kind: 'answer' | 'not_found' | 'redirect';
+    kind: 'answer' | 'not_found' | 'redirect' | 'clarify' | 'guide';
     answer: string;
     mode: 'llm' | 'extract';
+    fallbackReason?: ChatFallbackReason | null;
     citations: Citation[];
+    clarify?: ChatClarify | null;
     redirectTo?: string | null;
     disclaimer: string;
-    regulations: { name: string; amended: string }[];
+    sources: ChatSource[];
+}
+export type ChatStage = 'understanding' | 'searching' | 'answering';
+export interface ChatHistoryItem {
+    role: 'user' | 'assistant';
+    text: string;
+}
+export interface ChatRequest {
+    question: string;
+    department?: string;
+    admissionYear?: number;
+    history?: ChatHistoryItem[];
 }
 
 /* ---------- 全校共同（GET /api/common） ---------- */

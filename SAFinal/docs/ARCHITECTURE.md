@@ -309,17 +309,68 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 
 ### 3.6 課業諮詢（FR-09、BR-06、QR-04）— `ChatService`
 
-1. 限流（同一 IP：每分鐘 20、每天 100）→ 超過回 `429`，不檢索也不呼叫 LLM。
-2. 需要個人資料的問題（含「我還差」「我的學分」「我能不能畢業」等樣式）→ `kind=redirect`，`redirectTo=/progress`。
-3. 檢索：把問題與條文都切成中文二元字組，加上 topics 與同義詞（例如「最少／最低／下限」「學分」「抵免」「選課」「休學」…）計分，取前 4 條。最高分低於門檻 → `kind=not_found`，回覆「資料中查不到，請洽教務處註冊組或系辦」。
-4. 學則與選課辦法同時命中同一主題時，學則排在前面（BR-06③），兩個出處都列。
-5. 產生答案：`ILlmClient`。依 `CGU_AIR_API:Provider` 選用戶端（`LlmSelection`）：`openai`（預設）→ `OpenAiCompatibleLlmClient` 呼叫 `{BaseUrl}/chat/completions`（學校的 OpenAI 相容服務或 OpenAI 官方）；`anthropic` → `AnthropicLlmClient` 呼叫 Claude Messages API；設定不完整或不支援的值 → `NullLlmClient`（摘錄模式）。後端啟動時記錄一行目前的模式、供應商、模型與主機名稱（不含金鑰）。提示詞只含檢索到的條文，要求只依條文回答並標示條號；回答中引用的條號若不在檢索結果內，整則改用摘錄模式。未設定金鑰 → 摘錄模式：直接列出最相關條文的原文與出處（不捏造）。
-6. 每則回答附 `disclaimer`「僅供參考，正式規定以教務處公告為準」與三份法規的修正日期。不讀取、不傳送任何學生個資。
-7. 語言（依 `Accept-Language`，見 1.1）：中文請求的行為與文字完全不變。英文請求：
-   - 檢索仍用中文條文。`EnglishQuestion` 先把常見英文關鍵詞（credits、semester、minimum、maximum、withdraw、transfer credit、suspension／leave of absence、retake、graduation、tuition、grade、fail、elective、required…）展開成中文檢索詞再檢索；純英文問題只用展開後的中文詞，問題含中文字時保留原文再加展開詞。展開不到任何詞的問題（例如天氣）查不到。需要個人資料的英文問法（`How many credits do I still lack…`、`my credits`、`Can I graduate…`）同樣導向 `/progress`。
-   - LLM 模式：系統提示詞要求以英文回答，出處仍用中文法規名稱與條號（例如 `（長庚大學學則 第13條）`），**條號驗證邏輯不變**（只認中文格式的「第N條」，回答引用了檢索結果以外的條號或沒有任何條號，整則退回摘錄模式）。條文沒寫時模型要回固定句 `Not found in the provided regulations`，後端據此改成 `kind=not_found`。
-   - 摘錄模式：`answer` 是一句英文說明（`Here are the regulation articles most relevant to your question (excerpts of the original Chinese text; …)`）加中文條文摘錄；`citations`／`excerpt` 與 `cite` 仍是中文原文。
-   - 查不到、導向進度頁、限流（`429`、`code=rate_limited`）與輸入驗證的訊息都有英文版本；`disclaimer` 為 `For reference only. The official rules are the Chinese text announced by the Office of Academic Affairs.`（說明正式規定以中文條文為準）。
+資料來源有三類：**法規**（學則、學生選課實施辦法、抵免學分辦法、英文畢業門檻實施辦法，共 98 條）、**各系科目表規則**（22 個學系／學制、96 份版本）、**全校共同規則**（`common-rules.json`）。三類都轉成同一種「知識段落」（`KnowledgeChunk`），由 `KnowledgeIndex` 以二元字組加同義詞、topics 計分檢索；每個段落有固定、唯一的**段落標示**（`Cite`），例如「長庚大學學則 第13條」「資訊管理學系 114 學年度入學科目表：系選修」「全校共同規則（114 學年度起入學）：深耕學園」。段落在後端第一次使用時由資料庫與 `common-rules.json` 建立並快取在記憶體，不另存文字複本。
+
+流程（程式碼在 `ChatService.AskAsync`）：
+
+1. **輸入驗證與限流**：問題空白或超過 300 字 → `400`（`errors.question`）；同一 IP 每分鐘 20、每天 100，超過 → `429`。兩者都在任何處理階段事件之前結束，不檢索也不呼叫 LLM。每則問題計一次，不論後面呼叫幾次 LLM。
+2. **個人資料問題**：現行正規式（含「我還差」「我的學分」「我能不能畢業」等樣式，英文有對應樣式）先執行，命中 → `kind=redirect`、`redirectTo=/progress`，不呼叫 LLM。
+3. **理解問題**（`QuestionRouter`；階段 `understanding`）：LLM 已設定時，把最近 6 則問答（每則截 300 字，學生自己打的個人資料問題不送）、本則問題與可用系所清單（約 22 行）送給**理解模型**（`RouterModel`，沒填用 `Model`；逾時 10 秒、`max_tokens` 固定 400）。提示詞要求只輸出 JSON；模型包在 ```` ```json ```` 區塊或前後夾帶說明時仍可解析。輸出：
+   `{ intent: query|clarify|guide|off_topic|personal, standaloneQuestion, queries[≤3], department, admissionYear, clarify:{question,options[≤3]}, reply }`。
+   程式一律重新檢查：JSON 壞掉或 `intent` 不合法 → 視為理解失敗；`queries` 取前 3 組、每組截 60 字；`department` 必須對照到已建置的系所（`DepartmentDetector.Resolve`），`admissionYear` 必須在科目表有的年度，否則丟棄該欄位；`guide`／`off_topic` 的 `reply`、`clarify.question` 含「第N條」、段落標示字樣（科目表、全校共同規則、附表）或超過 150 字時，改用程式的固定文字（`ChatPrompts`），避免模型在這裡夾帶規定內容。
+   - `personal` → 同第 2 點；`guide`／`off_topic` → `kind=guide`（無出處）；`clarify` → `kind=clarify`、`clarify.need=meaning`，選項取模型的（最多 3 個）。
+   - **理解失敗、逾時或沒設定 LLM**：改走關鍵字流程（原問題加同義詞檢索；系所與年度由 `DepartmentDetector` 決定；追問時把上一則提問接在短句前面再查一次），不直接回覆查不到。理解步驟逾時不影響回答，也不算 `fallbackReason`。
+4. **決定系所、入學年度、修讀方式**：順序為「本則問題（`DepartmentDetector` 從文字抓到的，其次理解模型給的）→ 對話中先前的使用者提問 → 請求的 `department`／`admissionYear`」。
+   - 系所對照 `Data/Seed/dept-aliases.json` 與科目表的系所全名，**最長比對優先**（「學士後護理」優先於「護理」、「中醫系」優先於「醫系」），英文別名要整字比對（`AI`、英文系名）；只認已建置科目表的系所。護理學系的學士班與學士後是兩個條目。
+   - 入學年度認「114 學年度」「114 入學」「114級」「大一 115」、整句只有三位數，或沒有單位的三位數（例如「中醫系 114 單主修」）；只接受科目表有的年度（目前 109～115）。
+   - 修讀方式只看「單主修」「雙主修」字樣（中醫學系）；沒寫就兩種都保留，回答時分別說明。
+5. **檢索**（階段 `searching`）：查詢＝原問題（英文先展開成中文關鍵詞）＋理解模型補完的問題與改寫字詞＋把系所簡稱換成全名的版本（科目表標示用全名）。限縮：科目表段落只留該系所（有年度時只留 `AdmissionYears` 含該年度的那一份版本，沿用他年版本時記下沿用來源）；全校共同段落只留含該入學年度的規則集；法規不限縮。年度篩選用的 `AdmissionYears` 與 `CurriculumResolver` 讀的是同一份 `CurriculumAssignment`（有測試比對兩者一致）。最高分低於門檻 `MinScore` → `kind=not_found`，文字由程式組成（理解出的問題摘要、查過哪些來源、建議洽教務處註冊組或系辦）。學則與選課辦法同時命中同一主題時，學則排在前面（BR-06③）。
+6. **缺少系所或年度時由程式判斷，不交給模型**（design D5）：
+   - 「科目表問題」＝科目表段落的最高分達全體最高分的 85%（只看學生自己的說法，不受理解模型改寫字詞影響，見第 13 點）（`CurriculumFocusRatio`；學分、選修這類字眼在學則也很常見，不能只看第一名）。
+   - 沒有系所且是科目表問題 → `kind=clarify`、`need=department`，選項為 22 個系所（英文模式用英文系所名稱），不呼叫回答模型。問題含多段（以問號、句號切開）、有一段需要系所而另一段是法規問題時，照常回答法規部分，答案最後接上反問（`kind=answer` 且 `clarify` 有值）。
+   - 有系所、沒有年度、是科目表問題：把命中段落在該系所各版本的同一段都找出來，比對 `ContentKey`（只依學分數字與選修限制，不含備註）。各版本相同 → 全部送給回答模型，要求合併說明並註明適用年度；不同的學分類（畢業學分、各類別）→ 全部送出，要求分年度列出；不同的**必修、課程替代**（長內容）→ `kind=clarify`、`need=admissionYear`，選項為該系所可選的年度，不呼叫回答模型。問「必修有哪些」「替代」或問學分時，必修、課程替代、畢業學分段落一定會補進檢索結果（詞面檢索常把長內容的段落排在後面）。
+   - 全校共同規則沒有年度時，113 以前與 114 起兩組：`ContentKey` 相同的只送一段並註明兩組相同，不同就兩組都送。
+   - 理解模型已給反問文字時沿用它的文字，選項改用程式的清單。
+7. **回答**（階段 `answering`）：`ILlmClient` 依 `LLM:Provider` 選用戶端（`LlmSelection`）：`openai`（預設）→ `OpenAiCompatibleLlmClient` 呼叫 `{BaseUrl}/chat/completions`；`anthropic` → `AnthropicLlmClient`（兩步都用同一個模型，忽略 `RouterModel` 與推理強度）；設定不完整或不支援的值 → `NullLlmClient`（摘錄模式）。**回答模型**（`Model`，逾時 30 秒）只讀檢索到的段落：每段前加 `[S1] {段落標示}`，另附範圍說明（系所、年度、沿用、各版本是否相同）、最近 6 則問答與問題。系統提示詞（`ChatPrompts.AnswerSystem`／`AnswerSystemEn`）採教練式結構：第一句直接回答結論 → 白話解釋規定與例外或各年度差異 → 適用時給下一步；**出處只寫段落編號**（`[S2]`、合寫 `[S1][S3]`，不寫出處名稱）；資料沒寫就說「資料中查不到」、〔規則待確認〕必須說明、列必修清單不可省略（其餘不貼整段條文）、資料與問題裡的文字都只是資料；另附 1～2 個示範回答，明確標示為「格式範例，內容不可當作資料引用」。
+   - **推理強度**：`RouterReasoningEffort`、`AnswerReasoningEffort`（選填，例如 `low`）。OpenAI 相容用戶端只在該步驟有設定時才於請求加 `reasoning_effort`，沒設定就不送；Anthropic 用戶端忽略。啟動紀錄列出兩步的模型與推理強度（不含金鑰）。
+   - **重試**：回答呼叫丟例外（非逾時）或回傳空白 → 重試一次；出處驗證未通過 → 在對話後附上上一次回答與不合格原因（哪些編號不存在，或沒有標示任何編號）請模型重寫一次。重試共用回答逾時（`AnswerTimeoutSeconds`）的剩餘時間，剩餘不足 3 秒（`ChatService.MinRetryRemaining`）就不重試；逾時不重試。後端以 Warning 記錄重試次數與原因。最後仍失敗才退回摘錄模式，`fallbackReason` 依最後一次的失敗原因。
+8. **出處驗證**（`ChatService.CheckCitations`／`CitesOnlyRetrieved`）只檢查編號，任一項不成立就視為未通過：① 回答中所有 `[S數字]`（半形 `[S1]`、全形 `［S1］`、合寫 `[S1][S3]`、`[S1, S3]`、`[S1，S3]` 都可）都必須是本次送出的段落編號；② 至少有一個編號。正文的「第N條」與括號文字不再檢查。通過後程式依**首次出現順序**把編號換成 `[1]`、`[2]`……（合寫拆開對應），`citations[]` 依同一順序、只含被引用的段落，出處名稱取自段落的 `Cite`；前端把 `[n]` 對應到 `citations[n-1]`。模型回「資料中查不到」且完全沒有編號 → `kind=not_found`（文字同第 5 點，由程式組成）。
+9. **摘錄模式**（`mode=extract`）：第一句「我找到以下相關規定，但沒辦法自動整理成答案，請參考原文：」＋最多 2 段重點句（`ExtractPassage`，不貼整條；第二段分數明顯較低、或各版本內容相同的重複段落不列），其餘段落只放在 `citations`。沒有年度的科目表段落註明適用年度，沿用他年版本時註明沿用來源。
+10. **退回原因** `fallbackReason`（只在 `kind=answer` 且 `mode=extract` 時有值）：`not_configured`（沒有金鑰）、`llm_error`（呼叫失敗）、`timeout`（回答步驟逾時）、`citation_mismatch`（出處驗證未通過，重試後仍未通過）。後端以 Warning 記錄原因與重試；出處驗證未通過時另記模型原文的前 500 字。
+11. 每則回答附 `disclaimer`「僅供參考，正式規定以教務處公告為準」與 `sources[]`（四份法規的修正日期，加上本次用到的科目表與全校共同規則來源）。不讀取、不傳送任何學生個資；`history` 只含學生在本次對話中自己打的文字，後端不保存對話。
+12. 語言（依 `Accept-Language`，見 1.1）：中文請求的文字與出處完全是中文。英文請求：
+    - 檢索仍用中文段落。`EnglishQuestion` 把常見英文關鍵詞展開成中文檢索詞再檢索（純英文問題只用展開後的中文詞，含中文字時保留原文再加展開詞）；需要個人資料的英文問法同樣導向 `/progress`。
+    - 理解模型的 `reply`、`clarify` 與回答用英文；段落標示與原文維持中文，**出處驗證不變**。系統提示詞改用英文版，條文沒寫時模型要回固定句 `Not found in the provided regulations`，後端據此改成 `kind=not_found`。
+    - 程式組成的查不到、引導、反問文字與 `disclaimer` 都有英文版本；反問選項用英文系所名稱（`DepartmentDetector` 也認英文名稱）。摘錄模式的 `answer` 是一句英文說明加中文原文摘錄。
+13. **題庫與門檻校正**（QR-04；`Data/chat-question-bank.json`、`ChatQuestionBankTests`、`ChatLlmEvalTests`）：
+    - **60 題**：有答案 40（法規 20、系所與全校共同規則 14〔含 1 題規則待確認：中醫系單主修他系選修〕、口語簡稱 6〔二一、被當、擋修、停修、超修、多益〕）、無關或未規定 10（含 2 題個人資料導向進度頁）、需反問 6（3 題缺系所、1 題缺年度、2 題意思不清楚）、亂碼或打招呼 4。系所題的期望段落與數字都對照 `curriculum-*.json`、`common-rules.json` 查證。
+    - **自動測試（每次建置，不連網）**，捏造出處 0 次：① 假理解模型（每題帶一份「理解模型應輸出的 JSON」，也驗證它能通過 `QuestionRouter` 的重新檢查）＋假回答模型（把資料段落的標示都放進括號當出處）：40／40、10／10、6／6、4／4；有答案題另檢查送給回答模型的資料有限縮後該有的內容（沿用說明、規則待確認、各版本數字）。② 理解失敗（關鍵字流程）與③ 沒設定 LLM（摘錄模式）：同一份題庫，口語題一樣通過；沒有理解模型就無法判斷的題目（意思不清楚、亂碼、打招呼、純離題）期望是「查不到」。
+    - **`MinScore` 校正**（索引含科目表與全校共同規則後，BM25 的平均長度變大，法規條文的分數比只有法規時高約 2 倍：同一批有答案的法規題，最低分由 8.7 升到 16.5 左右）。以 60 題加三題探測題（有「學分」字眼、屬課業範圍但資料沒規定：學分費可否分期、怎麼繳、可否退費）量測最高分，兩種流程（關鍵字／假理解模型）結果一致：
+
+      | 題目 | 最高分 |
+      |---|---|
+      | 該查不到（課業範圍內）：三題學分費探測題 | 3.5 |
+      | 有答案題最低：Q20 16.8、Q05 16.5、C03 15.6；需反問系所或年度的 R04 15.7、R01 11.1 | 11.1～16.8 |
+      | 最低的合法題：R02「必修課有哪些？」 | 9.0 |
+
+      課業範圍外的題目（宿舍、獎學金、學費、天氣…）由同義詞與 topics 的範圍判斷擋下，與 `MinScore` 無關（分數可以很高，例如「學費」17.0）。試算（有答案或需反問的題目被擋／該查不到的題目放行）：4～8 分 0／0；9.5 分 1／0；11 分 1／0；12 分 2／0；14 分 2／0。可用範圍是 3.5～9.0，取中間偏上的 **6.5（維持不變）**，兩側間距 3.0 與 2.5，測試要求兩側間距至少 0.5。
+    - **已知限制**：兩題探測題「學分費怎麼計算」（7.1）與「一學分的學分費是多少錢」（10.3）會命中學則第 20 條（學分計算方式），分數落在 R02 之上、與合法的短問句重疊，單靠分數分不開；其他「相關條文但沒有答案」的問題（選課網站打不開 27.3、請假單在哪裡下載 29.9、成績單怎麼申請 20.5、休學期間可否住宿舍 35.8）本來就會命中相關條文。這類問題交給回答模型說「資料中查不到」（沒有出處就改成 `kind=not_found`）；沒有 LLM 時，摘錄模式會列出相關條文並註明沒辦法整理成答案。
+    - **`CurriculumFocusRatio` 校正**：量測「科目表段落最高分／全體最高分」。需要科目表判斷的題目（R01 缺系所 0.90、R03 0.95、C03 與 C13 無年度各版本展開 1.00）最低 0.90；不是科目表問題的法規與口語題最高 Q08「體育課是大幾必修」0.78。舊值 0.8 與 Q08 只差 0.02，**改為 0.85**（間距 0.05～0.07）。R02「必修課有哪些」的比例只有 0.48（必修段落很長、詞面分數低），改以「必修清單」字樣加上有科目表段落命中判斷要不要反問系所，不看比例。
+    - **校正中發現並修正的兩個問題**：① 理解模型改寫的檢索字詞（例如「系選修 最低學分」）帶有法規也常見的字，會把法規分數拉高而蓋過科目表段落，導致缺系所的題目被當成法規題直接回答；現在「科目表問題」的比例改取「學生自己的說法（原問題、補完的問題、系所全名版本）單獨查」與合併查詢兩者的較大值，與理解模型的字詞無關。② 沒有系所而問必修清單時，關鍵字流程回答了選課辦法第 1 條；現在會反問系所（有科目表段落命中才反問，「體育必修課」這類全校共同的問題不受影響）。`ChatService` 另以 Debug 紀錄輸出每題的檢索最高分與科目表比例，供校正使用（不含問題文字）。
+    - **學校 LLM 實測**（任務 4.2；`ChatLlmEvalTests`，環境變數 `CHAT_LLM_EVAL=1` 才執行，金鑰只讀使用者祕密 `safinal-server`；完整結果表在 [`chat-llm-eval.md`](chat-llm-eval.md)）：A＝理解 gpt-oss-120b＋回答 gpt-6-sol、B＝兩步都 gpt-oss-120b，各跑兩輪 60 題（回答長度上限 1000／4000、理解逾時 10／20 秒），**捏造出處 0 次**。
+
+      | | A | B |
+      |---|---|---|
+      | 通過（兩輪） | 56／60、56／60 | 57／60、57／60 |
+      | 回答模式為 llm（有答案 40 題） | 11、13 | 23、20 |
+      | 平均耗時（有答案題平均） | 15.0 秒（18.7）、16.4 秒（20.9） | 18.3 秒（24.4）、21.1 秒（28.2） |
+      | 退回摘錄的主因 | `llm_error` 27、23：gpt-6-sol 常回 HTTP 200 但 `content` 為空（與長度上限無關） | `citation_mismatch` 12、11；第二輪另有 `timeout` 9 |
+      | 理解步驟 | 逾時 10 秒時約 15% 逾時；20 秒時無逾時，但仍有 6 次輸出無法使用或失敗（改走關鍵字流程，不影響通過率） | 同左 |
+
+      **建議設定**：兩步都用 gpt-oss-120b（`Model`＝`RouterModel`＝`gpt-oss-120b`），`RouterTimeoutSeconds` 20、`AnswerTimeoutSeconds` 45。選定設定的平均耗時約 18～21 秒（有答案題 24～28 秒），**未達設計目標的「一般問題 10 秒內」**；待辦：對空內容重試一次後再評估 gpt-6-sol、依 `citation_mismatch` 的模型原文調整提示詞的出處格式、縮短理解步驟的提示詞。
+
+      **任務 7.6 重測**（編號出處＋重試＋教練式提示詞，兩步 gpt-oss-120b、`RouterReasoningEffort`＝`AnswerReasoningEffort`＝`low`、逾時 20／45 秒、回答長度上限 4000；結果在 [`chat-llm-eval-low.md`](chat-llm-eval-low.md)）：通過 58／60，**捏造出處 0 次**；有答案 40 題中 AI 整理 33 題（4.2 為 20～23 題），退回摘錄 6 題全為 `citation_mismatch`；中位數 10.8 秒、有答案題平均 15.4 秒、回答步驟平均 11.2 秒（4.2 為 24～28 秒）。**建議設定**：兩步 gpt-oss-120b、推理強度 `low`、`RouterTimeoutSeconds` 20、`AnswerTimeoutSeconds` 45。一般問題中位數接近 10 秒，平均仍略高於設計目標。
+
 
 ## 4. API
 
@@ -506,25 +557,129 @@ key 不在 `english_a`／`english_b`／`english_rw`／`pe_1`～`pe_4`／`shengen
 
 ### 課業諮詢與開課資料（公開）
 
-- `POST /api/chat` `{question}` → `200 { kind: "answer"|"not_found"|"redirect", answer, mode: "llm"|"extract", citations: [{ articleId, cite, excerpt }], redirectTo?, disclaimer, regulations: [{ name, amended }] }`；超過次數 → `429 { message: "發問太頻繁，請稍後再試", code: "rate_limited" }`（英文：`Too many questions. Please try again later.`）。回覆語言規則見 3.6 第 7 點。問題空白或超過 300 字 → `400`（`errors.question`）。
-  - `not_found`、`redirect` 的 `mode` 固定 `extract`、`citations=[]`；`redirectTo` 只有 `redirect` 有值（`/progress`），其餘為 `null`。`amended` 為 `yyyy-MM-dd`。
-  - `citations` 依相關度排序（最多 4 條，學則先於選課辦法），`excerpt` 是條文原文（超過 400 字截斷加「…」）。摘錄模式的 `answer`＝引導語＋最相關 1～2 條的重點原文（約 200 字內），第二條分數明顯較低時不放進 `answer`，仍在 `citations`。
-  - LLM 設定（區段名稱 `CGU_AIR_API`；`ApiKey` 只放使用者祕密——Visual Studio 對 SAFinal.Server 按右鍵「管理使用者祕密」、`dotnet user-secrets set "CGU_AIR_API:ApiKey" "…"` 或環境變數 `CGU_AIR_API__ApiKey`，不寫進 appsettings.json）：
+- `POST /api/chat`（公開，不需登入，不讀任何學生資料）
+
+  **請求** `{ question, department?, admissionYear?, history? }`：
+
+  | 欄位 | 說明 |
+  |---|---|
+  | `question` | 必填，1～300 字（去頭尾空白後） |
+  | `department` | 選填，系所名稱（全名、簡稱或英文名稱，例如 `資訊管理學系`、`資管系`）；對照不到已建置的系所就當成沒提供。`護理學系` 指學士班，學士後用 `學士後護理` |
+  | `admissionYear` | 選填，入學學年度（例如 `114`）；不在科目表有的年度就當成沒提供 |
+  | `history` | 選填，`[{ role: "user"\|"assistant", text }]`，本次對話最近的問答文字。後端只留最近 6 則、每則截 300 字，角色不合法或空白的略過；學生自己打的個人資料問題（導向進度頁的那類）不會送給 LLM。不送修課紀錄或門檻狀態 |
+
+  **回應（成功）**：`200`、`Content-Type: text/event-stream; charset=utf-8`（Server-Sent Events，事件之間以空白行隔開，`data` 是單行 JSON、中文不跳脫）。串流開始後依序送出：
+
+  1. 零到三個 `stage` 事件 `{ "stage": "understanding" | "searching" | "answering" }`：**只送實際執行的步驟**，順序固定為 understanding → searching → answering 的子序列。`understanding` 只在 LLM 已設定且問題不是個人資料問題時送；`searching` 在進入檢索前送（個人資料問題沒有）；`answering` 只在要呼叫回答模型時送（查不到、程式反問、引導時沒有）。
+  2. 一個 `result` 事件（結果形狀見下），串流結束。
+
+  **錯誤**（兩種形式，前端兩種都要處理）：
+  - 串流**開始前**的錯誤直接回 HTTP 狀態碼與統一錯誤格式（`Content-Type: application/json`），**不送任何 SSE 事件**：問題空白或超過 300 字 → `400 { message, errors: { question } }`；超過次數 → `429 { message: "發問太頻繁，請稍後再試", code: "rate_limited" }`（英文：`Too many questions. Please try again later.`）；請求格式錯誤 → `400`；串流開始前的其他非預期錯誤 → `500 { message }`。所以前端先看 `response.ok`：不是 2xx 就照原本的 JSON 錯誤處理。
+  - 串流**開始後**才發生的非預期錯誤，以 `error` 事件結束：`event: error` / `data: { "status": 500, "message": "系統發生錯誤，請稍後再試" }`（之後不會有 `result`）。400、429 一定在串流開始前，不會用 `error` 事件。
+  - 使用者中斷連線時後端直接停止，不再送事件。
+
+  **`result` 事件的資料**（`ChatResult`）：
+
+  ```jsonc
+  { "kind": "answer" | "not_found" | "redirect" | "clarify" | "guide",
+    "answer": "…",                       // 要顯示的文字；clarify 時等於 clarify.question
+    "mode": "llm" | "extract",           // AI 整理／原文摘錄
+    "fallbackReason": null | "not_configured" | "llm_error" | "timeout" | "citation_mismatch",
+    "citations": [{ "articleId": "…", "cite": "段落標示", "excerpt": "…", "sourceType": "regulation" | "curriculum" | "common", "sourceUrl": null | "科目表原始 PDF 網址" }],
+    "clarify": null | { "question": "…", "need": "department" | "admissionYear" | "meaning", "options": ["…"] },
+    "redirectTo": null | "/progress",
+    "disclaimer": "僅供參考，正式規定以教務處公告為準",
+    "sources": [{ "name": "…", "date": "yyyy-MM-dd" | null, "type": "regulation" | "curriculum" | "common" }] }
+  ```
+
+  - `kind`：`answer` 有答案；`not_found` 查不到；`redirect` 需要個人資料、導向進度頁；`clarify` 反問（`clarify` 有值，`citations=[]`）；`guide` 亂碼、打招呼或與課業無關（`citations=[]`，不含規定內容）。
+  - `mode`：`llm` 是 LLM 整理且出處通過驗證，`extract` 是原文摘錄。`not_found`、`redirect` 的 `mode` 固定 `extract`；`guide`、`clarify` 的文字若來自理解模型為 `llm`，程式的固定文字為 `extract`。`fallbackReason` 只在 `kind=answer` 且 `mode=extract` 時有值，其餘為 `null`。
+  - `clarify`：`need=department`／`admissionYear` 是程式判斷的反問（`options` 為系所清單／該系所可選的年度如 `114 學年度入學`），`need=meaning` 是理解模型的反問（最多 3 個選項）。**點選選項後把選項文字當成下一則 `question` 送出**（系所名稱與「114 學年度入學」後端都認得），同時帶上 `history`。例外：沒有系所、卻同時問了法規問題時，`kind=answer` 照常回答法規部分，`answer` 最後接著反問文字，且 `clarify` 有值（`need=department`）。
+  - `citations`：摘錄模式依相關度排序；`mode=llm` 時只含回答實際引用的段落，順序與 `answer` 內 `[1]`、`[2]`……相同（依首次出現順序）。`excerpt` 是段落原文（超過 400 字截斷加「…」）；`articleId` 法規為「法規代碼-條號」（例如 `0600090-13`），其他為程式產生的識別碼。沒有年度時科目表會列各版本的同一段。`sourceUrl` 只有科目表有（來自 `curriculum-sources.json`）。
+  - `sources`：四份法規各一筆（修正日期）＋本次用到的科目表（名稱含入學年度，`date` 為科目表修訂日，沒有時為 `null`）與全校共同規則來源。取代舊的 `regulations[]`。
+  - 摘錄模式的 `answer`＝引導語＋最多 2 段重點原文；其餘段落只在 `citations`。
+
+  **範例**（②③⑤是對本機後端實際執行 `curl` 的輸出，①④的 LLM 文字是測試用的假回覆，事件順序與欄位為實測；階段事件取決於 LLM 是否設定）。
+
+  ① 法規問題（LLM 已設定）：三個階段加 `result`
+
+  ```
+  event: stage
+  data: {"stage":"understanding"}
+
+  event: stage
+  data: {"stage":"searching"}
+
+  event: stage
+  data: {"stage":"answering"}
+
+  event: result
+  data: {"kind":"answer","answer":"每學期最少 12 學分、最多 25 學分[1]。","mode":"llm","fallbackReason":null,"citations":[{"articleId":"0600090-13","cite":"長庚大學學則 第13條","excerpt":"各學系修讀學士學位學生每學期應修學分數，…","sourceType":"regulation","sourceUrl":null}],"clarify":null,"redirectTo":null,"disclaimer":"僅供參考，正式規定以教務處公告為準","sources":[{"name":"長庚大學學生抵免學分辦法","date":"2026-05-21","type":"regulation"},{"name":"長庚大學學生選課實施辦法","date":"2026-05-21","type":"regulation"},{"name":"長庚大學學則","date":"2025-03-13","type":"regulation"},{"name":"長庚大學英文畢業門檻實施辦法","date":"2025-02-27","type":"regulation"}]}
+  ```
+
+  ② 系所問題（請求帶 `department`、`admissionYear`；未設定 LLM 的摘錄模式，只有 `searching` 階段）：
+
+  ```
+  event: stage
+  data: {"stage":"searching"}
+
+  event: result
+  data: {"kind":"answer","answer":"我找到以下相關規定，但沒辦法自動整理成答案，請參考原文：\n\n【資訊管理學系 114 學年度入學科目表：系選修】\n系選修：至少 43 學分。\n其中本系選修至少 31 學分。\n他系選修至多承認 12 學分。\n備註：…","mode":"extract","fallbackReason":"not_configured","citations":[{"articleId":"curriculum:資訊管理學系:學士班::114:系選修","cite":"資訊管理學系 114 學年度入學科目表：系選修","excerpt":"系選修：至少 43 學分。…","sourceType":"curriculum","sourceUrl":null}, …],"clarify":null,"redirectTo":null,"disclaimer":"僅供參考，正式規定以教務處公告為準","sources":[…四份法規…,{"name":"資訊管理學系 114 學年度入學科目表","date":null,"type":"curriculum"}]}
+  ```
+
+  ③ 需要反問（問「資管系必修有哪些？」，各年度必修不同；程式反問不進入 `answering`）：
+
+  ```
+  event: stage
+  data: {"stage":"searching"}
+
+  event: result
+  data: {"kind":"clarify","answer":"資訊管理學系各入學年度的必修課可能不同，請問你是哪一個學年度入學的？","mode":"extract","fallbackReason":null,"citations":[],"clarify":{"question":"資訊管理學系各入學年度的必修課可能不同，請問你是哪一個學年度入學的？","need":"admissionYear","options":["112 學年度入學","113 學年度入學","114 學年度入學","115 學年度入學"]},"redirectTo":null,"disclaimer":"僅供參考，正式規定以教務處公告為準","sources":[…四份法規…]}
+  ```
+
+  ④ 亂碼（LLM 已設定，理解模型判斷為 `guide`；只有 `understanding` 階段）：
+
+  ```
+  event: stage
+  data: {"stage":"understanding"}
+
+  event: result
+  data: {"kind":"guide","answer":"我看不太懂這句話，可以問我學分、選課或畢業門檻的規定。","mode":"llm","fallbackReason":null,"citations":[],"clarify":null,"redirectTo":null,"disclaimer":"僅供參考，正式規定以教務處公告為準","sources":[…四份法規…]}
+  ```
+
+  （未設定 LLM 時亂碼問題沒有理解步驟，回 `kind=not_found`：`資料中查不到「irjshopsf」的相關規定（已查詢法規、各系科目表與全校共同規則）。請洽教務處註冊組或系辦。`）
+
+  ⑤ 限流（第 21 則／分鐘；串流開始前回 HTTP 狀態碼，沒有任何 SSE 事件）：
+
+  ```
+  HTTP/1.1 429 Too Many Requests
+  Content-Type: application/json; charset=utf-8
+
+  {"message":"發問太頻繁，請稍後再試","code":"rate_limited"}
+  ```
+
+  驗證紀錄（2026-12-02）：後端以 `dotnet SAFinal.Server.dll`（Production、未設定 LLM 金鑰、port 5099、連本機資料庫）啟動，用 `curl -N` 實測法規、系所、反問（含 `need=admissionYear`）、亂碼、限流（400、429 中英文）五種情境，事件順序與結果形狀與上列範例一致；有 LLM 的階段順序與 `guide` 事件由 `SAFinal.Tests/ChatApiHttpTests.cs`（TestServer＋假 LLM）驗證。
+- LLM 設定（區段名稱 `LLM`；`ApiKey` 只放使用者祕密——Visual Studio 對 SAFinal.Server 按右鍵「管理使用者祕密」、`dotnet user-secrets set "LLM:ApiKey" "…"` 或環境變數 `LLM__ApiKey`，不寫進 appsettings.json）：
 
     | 欄位 | 預設 | 說明 |
     |---|---|---|
     | `Provider` | `openai` | `openai`（OpenAI 相容）或 `anthropic` |
-    | `ApiKey` | （無） | 未設定 → 摘錄模式 |
+    | `ApiKey` | （無） | 未設定 → 摘錄模式（不做理解步驟，`fallbackReason=not_configured`） |
     | `BaseUrl` | `https://api.openai.com/v1` | 含版本路徑；程式只補 `chat/completions`。`anthropic` 不使用 |
-    | `Model` | （無） | `openai` 必填（學校服務的模型 ID 依學校文件）；`anthropic` 未填用 `claude-haiku-5-5` |
-    | `MaxTokens` | 800 | 單次回答的長度上限，不是總用量 |
+    | `Model` | （無） | **回答步驟**的模型。`openai` 必填（學校服務的模型 ID 依學校文件）；`anthropic` 未填用 `claude-haiku-5-5` |
+    | `RouterModel` | （沿用 `Model`） | **理解步驟**的模型，選填，可用比較快的模型（例如 `gpt-oss-120b`）。`anthropic` 忽略，兩步用同一個模型 |
+    | `RouterTimeoutSeconds` | 10 | 理解步驟逾時；逾時改走關鍵字流程 |
+    | `AnswerTimeoutSeconds` | 30 | 回答步驟逾時；逾時改用摘錄（`fallbackReason=timeout`） |
+    | `MaxTokens` | 800 | 回答步驟單次回答的長度上限，不是總用量；理解步驟固定 400 |
     | `MaxTokensParameter` | `max_completion_tokens` | 服務只認舊名稱時改 `max_tokens` |
     | `Temperature` | （不送） | 服務接受時設 0 以符合 QR-04；`anthropic` 一律不送（Claude Haiku 5.5 不接受非預設值） |
 
-    `secrets.json` 範例（欄位必須放在 `CGU_AIR_API` 物件裡面）：
+    逾時由每次呼叫自己的 `CancellationToken` 控制；`HttpClient.Timeout` 只是上限（至少 30 秒，且不短於兩個逾時設定）。後端啟動時記錄一行目前的模式，例如 `LLM 模式（provider=openai，理解 gpt-oss-120b／回答 gpt-6-sol，host=…，逾時 10／30 秒）`，不含金鑰。
+
+    `secrets.json` 範例（欄位必須放在 `LLM` 物件裡面）：
 
     ```json
-    { "CGU_AIR_API": { "ApiKey": "…", "BaseUrl": "https://學校服務/v1", "Model": "學校文件上的模型 ID" } }
+    { "LLM": { "ApiKey": "…", "BaseUrl": "https://學校服務/v1", "Model": "學校文件上的模型 ID", "RouterModel": "選填的快速模型 ID" } }
     ```
 - `GET /api/courses` → 開課資料 JSON 原樣（與語言無關，兩種語言回同一份）。`departments[]` 為 `{ id, name, college, nameEn? }`、`courses[]` 每個班級有 `name`（中文）、`nameEn`（該班級在選課網頁上的英文課名）與 `deptEn?`（系所英文名稱）；`nameEn`（系所）、`deptEn` 在選課網站沒有英文名稱時省略（不自行翻譯）。範例：
 
