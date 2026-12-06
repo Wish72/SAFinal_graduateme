@@ -5,13 +5,14 @@ import { collegeName, courseDept, courseName, dayName, deptName, timeLabel, type
 import type { Course, CourseCatalog, Department } from './types';
 import {
     CREDIT_MAX, CREDIT_MIN, CREDIT_MIN_SENIOR, PERIODS,
-    courseColor, findReplaced, isRequired, placeCourse, totalCredits,
+    findReplaced, insertForPlacement, isRequired, movePreference, resolvePreferences,
+    type PrefEntry,
 } from './schedule';
 import './timetable.css';
 
 const LIST_LIMIT = 200;
 
-type Drag = { course: Course; from: 'list' | 'plan' } | null;
+type Drag = { course: Course; from: 'list' | 'plan' | 'pref' } | null;
 type Toast = { message: string; undoIds: string[] } | null;
 
 function load<T>(key: string, fallback: T): T {
@@ -47,25 +48,38 @@ export default function TimetablePage() {
 }
 
 function Planner({ catalog }: { catalog: CourseCatalog }) {
+    // 志願清單：唯一保存的資料（舊版存的課表就是依加入先後的志願）
     const planKey = `timetable-plan-${catalog.term.id}`;
     const byId = useMemo(() => new Map(catalog.courses.map(c => [c.id, c])), [catalog]);
 
-    const [planIds, setPlanIds] = useState<string[]>(() =>
+    const [prefIds, setPrefIds] = useState<string[]>(() =>
         load<string[]>(planKey, []).filter(id => byId.has(id)));
     const [dept, setDept] = useState<string>(() => load('timetable-dept', 'C510'));
     const [year, setYear] = useState('');
+    const [day, setDay] = useState('');
     const [query, setQuery] = useState('');
     const [hideConflicts, setHideConflicts] = useState(false);
     const [drag, setDrag] = useState<Drag>(null);
+    const [dropAt, setDropAt] = useState<number | null>(null);
+    const [hoverId, setHoverId] = useState<string | null>(null);
     const [toast, setToast] = useState<Toast>(null);
     const toastTimer = useRef<number | undefined>(undefined);
 
-    useEffect(() => save(planKey, planIds), [planKey, planIds]);
+    useEffect(() => save(planKey, prefIds), [planKey, prefIds]);
     useEffect(() => save('timetable-dept', dept), [dept]);
 
-    const plan = useMemo(() => planIds.map(id => byId.get(id)!).filter(Boolean), [planIds, byId]);
-    const planSet = useMemo(() => new Set(planIds), [planIds]);
-    const credits = totalCredits(plan);
+    const prefs = useMemo(() => prefIds.map(id => byId.get(id)!).filter(Boolean), [prefIds, byId]);
+    const res = useMemo(() => resolvePreferences(prefs), [prefs]);
+    const plan = res.accepted;
+    const credits = res.credits;
+    const entryById = useMemo(() => new Map(res.entries.map(e => [e.course.id, e])), [res]);
+
+    function reasonText(e: PrefEntry, list: Course[] = prefs): string {
+        if (!e.reason) return '';
+        return e.reason.kind === 'same'
+            ? t('tt.reasonSame', { n: e.reason.by })
+            : t('tt.reasonClash', { n: e.reason.by, name: courseName(list[e.reason.by - 1]) });
+    }
 
     function showToast(message: string, undoIds: string[]) {
         window.clearTimeout(toastTimer.current);
@@ -73,28 +87,46 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
         toastTimer.current = window.setTimeout(() => setToast(null), 7000);
     }
 
+    function commit(next: string[], message: string) {
+        const before = prefIds;
+        setPrefIds(next);
+        showToast(message, before);
+    }
+
+    /** 按「加入」：接在志願清單最後 */
     function addCourse(course: Course) {
-        const before = planIds;
-        const { plan: next, replaced } = placeCourse(plan, course);
-        if (next === plan) return;
-        setPlanIds(next.map(c => c.id));
-        if (replaced.length) {
-            const label = (c: Course) => c.code === course.code
-                ? t('tt.sameCourse', { teacher: c.teacher })
-                : t('tt.clashing', { name: courseName(c) });
-            showToast(t('tt.placed', { name: courseName(course), teacher: course.teacher, replaced: replaced.map(label).join(t('tt.listSep')) }), before);
-        }
+        if (entryById.has(course.id)) return;
+        const next = [...prefs, course];
+        const last = resolvePreferences(next).entries[next.length - 1];
+        commit(next.map(c => c.id), last.status === 'out'
+            ? t('tt.appendedOut', { n: last.rank, name: courseName(course), reason: reasonText(last, next) })
+            : t('tt.appended', { n: last.rank, name: courseName(course) }));
+    }
+
+    /** 拖進課表：優先排入，衝到的課往後並落選 */
+    function placeCourse(course: Course) {
+        if (entryById.get(course.id)?.status === 'in') return;
+        const next = insertForPlacement(prefs, course);
+        const nowIn = new Set(resolvePreferences(next).accepted.map(c => c.id));
+        const lost = plan.filter(c => !nowIn.has(c.id));
+        commit(next.map(c => c.id), lost.length
+            ? t('tt.placedOut', { name: courseName(course), names: lost.map(c => t('tt.quoted', { name: courseName(c) })).join(t('tt.listSep')) })
+            : t('tt.placed', { name: courseName(course) }));
     }
 
     function removeCourse(course: Course) {
-        const before = planIds;
-        setPlanIds(planIds.filter(id => id !== course.id));
-        showToast(t('tt.removed', { name: courseName(course) }), before);
+        commit(prefIds.filter(id => id !== course.id), t('tt.removed', { name: courseName(course) }));
+    }
+
+    function moveCourse(from: number, to: number) {
+        const next = movePreference(prefIds, from, to);
+        if (next === prefIds) return;
+        commit(next, t('tt.moved', { name: courseName(prefs[from]), n: next.indexOf(prefIds[from]) + 1 }));
     }
 
     function undo() {
         if (!toast) return;
-        setPlanIds(toast.undoIds);
+        setPrefIds(toast.undoIds);
         setToast(null);
     }
 
@@ -105,12 +137,13 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
         for (const c of catalog.courses) {
             if (dept && c.deptId !== dept) continue;
             if (year && String(c.year) !== year) continue;
+            if (day === 'none' ? c.slots.length > 0 : day && !c.slots.some(s => String(s.day) === day)) continue;
             if (q && !`${c.name} ${c.nameEn} ${c.teacher} ${c.code} ${c.id}`.toLowerCase().includes(q)) continue;
-            if (hideConflicts && !planSet.has(c.id) && findReplaced(plan, c).length) continue;
+            if (hideConflicts && !entryById.has(c.id) && findReplaced(plan, c).length) continue;
             out.push(c);
         }
         return out.sort((a, b) => a.year - b.year || a.code.localeCompare(b.code));
-    }, [catalog, dept, year, query, hideConflicts, plan, planSet]);
+    }, [catalog, dept, year, day, query, hideConflicts, plan, entryById]);
 
     const deptGroups = useMemo(() => {
         const groups = new Map<string, Department[]>();
@@ -123,25 +156,47 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
     }, [catalog]);
 
     // ---------- 課表格 ----------
-    const preview = drag?.from === 'list' && !planSet.has(drag.course.id) ? drag.course : null;
-    const replacedIds = useMemo(
-        () => new Set(preview ? findReplaced(plan, preview).map(c => c.id) : []),
-        [preview, plan]);
+    const preview = drag?.from === 'list' && entryById.get(drag.course.id)?.status !== 'in' ? drag.course : null;
+    const replacedIds = useMemo(() => {
+        if (!preview) return new Set<string>();
+        const nowIn = new Set(resolvePreferences(insertForPlacement(prefs, preview)).accepted.map(c => c.id));
+        return new Set(plan.filter(c => !nowIn.has(c.id)).map(c => c.id));
+    }, [preview, prefs, plan]);
 
     const usedDays = new Set([...plan, ...(preview ? [preview] : [])].flatMap(c => c.slots.map(s => s.day)));
     const days = [1, 2, 3, 4, 5, ...(usedDays.has(6) ? [6] : []), ...(usedDays.has(0) ? [0] : [])];
-    const col = (day: number) => days.indexOf(day) + 2;
+    const col = (d: number) => days.indexOf(d) + 2;
     const unscheduled = plan.filter(c => c.slots.length === 0);
+    const rankOf = (c: Course) => entryById.get(c.id)?.rank ?? 0;
+    const hoverProps = (c: Course) => ({
+        onMouseEnter: () => setHoverId(c.id),
+        onMouseLeave: () => setHoverId(h => (h === c.id ? null : h)),
+    });
 
     function onGridDrop(e: React.DragEvent) {
         e.preventDefault();
-        if (drag?.from === 'list') addCourse(drag.course);
+        if (drag?.from === 'list') placeCourse(drag.course);
         setDrag(null);
     }
     function onListDrop(e: React.DragEvent) {
         e.preventDefault();
         if (drag?.from === 'plan') removeCourse(drag.course);
         setDrag(null);
+    }
+    function onPrefDragOver(e: React.DragEvent<HTMLLIElement>, index: number) {
+        if (drag?.from !== 'pref') return;
+        e.preventDefault();
+        const r = e.currentTarget.getBoundingClientRect();
+        setDropAt(e.clientY < r.top + r.height / 2 ? index : index + 1);
+    }
+    function onPrefDrop(e: React.DragEvent) {
+        e.preventDefault();
+        if (drag?.from === 'pref' && dropAt !== null) {
+            const from = prefIds.indexOf(drag.course.id);
+            moveCourse(from, dropAt > from ? dropAt - 1 : dropAt);
+        }
+        setDrag(null);
+        setDropAt(null);
     }
 
     const creditState =
@@ -190,10 +245,17 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                                 </optgroup>
                             ))}
                         </select>
-                        <select value={year} onChange={e => setYear(e.target.value)} aria-label={t('tt.yearFilter')}>
-                            <option value="">{t('tt.allYears')}</option>
-                            {[1, 2, 3, 4, 5, 6, 7].map(y => <option key={y} value={y}>{t('tt.yearN', { n: y })}</option>)}
-                        </select>
+                        <div className="tt-filter-row">
+                            <select value={year} onChange={e => setYear(e.target.value)} aria-label={t('tt.yearFilter')}>
+                                <option value="">{t('tt.allYears')}</option>
+                                {[1, 2, 3, 4, 5, 6, 7].map(y => <option key={y} value={y}>{t('tt.yearN', { n: y })}</option>)}
+                            </select>
+                            <select value={day} onChange={e => setDay(e.target.value)} aria-label={t('tt.dayFilter')}>
+                                <option value="">{t('tt.allDays')}</option>
+                                {[1, 2, 3, 4, 5, 6, 0].map(d => <option key={d} value={d}>{dayName(d)}</option>)}
+                                <option value="none">{t('tt.noFixedTime')}</option>
+                            </select>
+                        </div>
                         <input
                             type="search" placeholder={t('tt.search')}
                             value={query} onChange={e => setQuery(e.target.value)}
@@ -207,29 +269,38 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                     <div className="tt-count">{t('tt.count', { n: list.length })}{list.length > LIST_LIMIT && t('tt.countLimit', { limit: LIST_LIMIT })}</div>
                     <ul>
                         {list.slice(0, LIST_LIMIT).map(c => {
-                            const inPlan = planSet.has(c.id);
-                            const clash = inPlan ? [] : findReplaced(plan, c);
+                            const entry = entryById.get(c.id);
+                            const placed = entry?.status === 'in';
+                            let note = '';
+                            let lose = false;
+                            if (entry) {
+                                note = placed ? t('tt.inListIn', { n: entry.rank }) : t('tt.inListOut', { n: entry.rank, reason: reasonText(entry) });
+                                lose = !placed;
+                            } else if (findReplaced(plan, c).length) {
+                                const next = [...prefs, c];
+                                note = t('tt.willLose', { reason: reasonText(resolvePreferences(next).entries[next.length - 1], next) });
+                                lose = true;
+                            }
                             return (
                                 <li
                                     key={c.id}
-                                    className={`tt-card ${inPlan ? 'tt-card--in' : ''}`}
-                                    draggable={!inPlan}
+                                    className={`tt-card ${placed ? 'tt-card--in' : ''} ${hoverId === c.id ? 'tt-card--hover' : ''}`}
+                                    draggable={!placed}
                                     onDragStart={e => {
                                         e.dataTransfer.effectAllowed = 'move';
                                         e.dataTransfer.setData('text/plain', c.id);
                                         setDrag({ course: c, from: 'list' });
                                     }}
                                     onDragEnd={() => setDrag(null)}
-                                    style={{ borderLeftColor: courseColor(c.code) }}
                                 >
                                     <div className="tt-card-top">
                                         <span className={`tt-badge ${isRequired(c) ? 'tt-badge--req' : ''}`}>{typeLabel(c)}</span>
                                         <strong>{courseName(c)}</strong>
                                         <button
-                                            type="button" className="tt-add" disabled={inPlan}
+                                            type="button" className="tt-add" disabled={!!entry}
                                             onClick={() => addCourse(c)}
                                             aria-label={t('tt.addAria', { name: courseName(c) })}
-                                        >{inPlan ? t('tt.added') : t('tt.add')}</button>
+                                        >{entry ? t('tt.added') : t('tt.add')}</button>
                                     </div>
                                     <div className="tt-card-meta">
                                         {t('tt.meta', { teacher: c.teacher, credits: c.credits, year: c.year })}{c.group && t('tt.group', { group: c.group })}
@@ -238,9 +309,7 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                                         {timeLabel(c)}{t('tt.dot')}{courseDept(c)}{t('tt.dot')}{c.code}{t('tt.slash')}{c.id}
                                         {c.capacity ? t('tt.seats', { enrolled: c.enrolled ?? 0, capacity: c.capacity }) : ''}
                                     </div>
-                                    {clash.length > 0 && (
-                                        <div className="tt-card-clash">{t('tt.willReplace', { names: clash.map(courseName).join(t('tt.listSep')) })}</div>
-                                    )}
+                                    {note && <div className={lose ? 'tt-card-clash' : 'tt-card-rank'}>{note}</div>}
                                     {c.note && <div className="tt-card-note">{c.note}</div>}
                                 </li>
                             );
@@ -271,8 +340,8 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                         {plan.flatMap(c => c.slots.map((s, i) => (
                             <div
                                 key={`${c.id}-${i}`}
-                                className={`tt-block ${replacedIds.has(c.id) ? 'tt-block--replaced' : ''}`}
-                                style={{ gridColumn: col(s.day), gridRow: `${s.start + 1} / ${s.end + 2}`, background: courseColor(c.code) }}
+                                className={`tt-block ${isRequired(c) ? 'tt-block--req' : ''} ${replacedIds.has(c.id) ? 'tt-block--replaced' : ''} ${hoverId === c.id ? 'tt-block--hover' : ''}`}
+                                style={{ gridColumn: col(s.day), gridRow: `${s.start + 1} / ${s.end + 2}` }}
                                 draggable
                                 onDragStart={e => {
                                     e.dataTransfer.effectAllowed = 'move';
@@ -280,8 +349,10 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                                     setDrag({ course: c, from: 'plan' });
                                 }}
                                 onDragEnd={() => setDrag(null)}
-                                title={t('tt.blockTitle', { name: courseName(c), teacher: c.teacher, time: timeLabel(c) })}
+                                {...hoverProps(c)}
+                                title={t('tt.blockTitle', { n: rankOf(c), name: courseName(c), teacher: c.teacher, time: timeLabel(c) })}
                             >
+                                <span className="tt-rank">{rankOf(c)}</span>
                                 <button type="button" className="tt-remove" onClick={() => removeCourse(c)} aria-label={t('tt.removeAria', { name: courseName(c) })}>×</button>
                                 <strong>{courseName(c)}</strong>
                                 <span>{c.teacher}</span>
@@ -306,13 +377,44 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                             <h2>{t('tt.unscheduled')}</h2>
                             {preview && preview.slots.length === 0 && <span className="tt-chip tt-chip--ghost">{t('tt.dropAdd', { name: courseName(preview) })}</span>}
                             {unscheduled.map(c => (
-                                <span key={c.id} className="tt-chip" style={{ borderColor: courseColor(c.code) }}>
+                                <span key={c.id} className={`tt-chip ${hoverId === c.id ? 'tt-chip--hover' : ''}`} {...hoverProps(c)}>
+                                    <span className="tt-rank">{rankOf(c)}</span>
                                     {t('tt.chip', { name: courseName(c), credits: c.credits })}
                                     <button type="button" onClick={() => removeCourse(c)} aria-label={t('tt.removeAria', { name: courseName(c) })}>×</button>
                                 </span>
                             ))}
                         </div>
                     )}
+
+                    <section className="tt-prefs" aria-labelledby="tt-prefs-title">
+                        <div className="tt-prefs-head">
+                            <h2 id="tt-prefs-title">{t('tt.prefsTitle')}</h2>
+                            <span>{t('tt.prefsSummary', { n: prefs.length, k: plan.length })}</span>
+                        </div>
+                        <p className="tt-prefs-hint">{prefs.length ? t('tt.prefsHint') : t('tt.prefsEmpty')}</p>
+                        <ol onDrop={onPrefDrop} onDragLeave={e => !e.currentTarget.contains(e.relatedTarget as Node) && setDropAt(null)}>
+                            {res.entries.map((e, i) => (
+                                <PrefRow
+                                    key={e.course.id}
+                                    entry={e}
+                                    reason={reasonText(e)}
+                                    capLine={res.capLineBefore === e.rank}
+                                    dropBefore={dropAt === i}
+                                    dropAfter={dropAt === i + 1 && i === res.entries.length - 1}
+                                    hover={hoverId === e.course.id}
+                                    first={i === 0}
+                                    last={i === res.entries.length - 1}
+                                    dragging={drag?.from === 'pref' && drag.course.id === e.course.id}
+                                    onDragStart={() => setDrag({ course: e.course, from: 'pref' })}
+                                    onDragEnd={() => { setDrag(null); setDropAt(null); }}
+                                    onDragOver={ev => onPrefDragOver(ev, i)}
+                                    onMove={d => moveCourse(i, i + d)}
+                                    onRemove={() => removeCourse(e.course)}
+                                    {...hoverProps(e.course)}
+                                />
+                            ))}
+                        </ol>
+                    </section>
 
                     <p className="tt-disclaimer">
                         {t('tt.disclaimer')}
@@ -327,5 +429,77 @@ function Planner({ catalog }: { catalog: CourseCatalog }) {
                 </div>
             )}
         </div>
+    );
+}
+
+interface PrefRowProps {
+    entry: PrefEntry;
+    reason: string;
+    capLine: boolean;
+    dropBefore: boolean;
+    dropAfter: boolean;
+    hover: boolean;
+    first: boolean;
+    last: boolean;
+    dragging: boolean;
+    onDragStart: () => void;
+    onDragEnd: () => void;
+    onDragOver: (e: React.DragEvent<HTMLLIElement>) => void;
+    onMove: (delta: number) => void;
+    onRemove: () => void;
+    onMouseEnter: () => void;
+    onMouseLeave: () => void;
+}
+
+function PrefRow({ entry: e, reason, capLine, dropBefore, dropAfter, hover, first, last, dragging, onDragStart, onDragEnd, onDragOver, onMove, onRemove, onMouseEnter, onMouseLeave }: PrefRowProps) {
+    const c = e.course;
+    const name = courseName(c);
+    return (
+        <>
+            {capLine && <li className="tt-capline" aria-hidden="true"><span>{t('tt.capLine', { max: CREDIT_MAX })}</span></li>}
+            <li
+                className={[
+                    'tt-pref', `tt-pref--${e.status}`, e.overCap ? 'tt-pref--over' : '',
+                    hover ? 'tt-pref--hover' : '', dragging ? 'tt-pref--dragging' : '',
+                    dropBefore ? 'tt-pref--drop-before' : '', dropAfter ? 'tt-pref--drop-after' : '',
+                ].join(' ')}
+                draggable
+                onDragStart={ev => {
+                    ev.dataTransfer.effectAllowed = 'move';
+                    ev.dataTransfer.setData('text/plain', c.id);
+                    onDragStart();
+                }}
+                onDragEnd={onDragEnd}
+                onDragOver={onDragOver}
+                onMouseEnter={onMouseEnter}
+                onMouseLeave={onMouseLeave}
+            >
+                <span className="tt-pref-rank">{e.rank}</span>
+                <div className="tt-pref-main">
+                    <strong>{name}{isRequired(c) && <span className="tt-badge tt-badge--req">{typeLabel(c)}</span>}</strong>
+                    <span className="tt-pref-meta">
+                        {c.teacher}{t('tt.dot')}{t('tt.credits', { credits: c.credits })}{t('tt.dot')}{timeLabel(c)}
+                    </span>
+                </div>
+                <span className="tt-pref-status">
+                    {e.status === 'in'
+                        ? <>{t('tt.statusIn')}{e.overCap && <em>{t('tt.overCap', { max: CREDIT_MAX })}</em>}</>
+                        : <>{t('tt.statusOut')}<em>{reason}</em></>}
+                </span>
+                <span className="tt-pref-actions">
+                    <button type="button" disabled={first} onClick={() => onMove(-1)} aria-label={t('tt.moveUp', { name })}><Icon d="M4 10l4-4 4 4" /></button>
+                    <button type="button" disabled={last} onClick={() => onMove(1)} aria-label={t('tt.moveDown', { name })}><Icon d="M4 6l4 4 4-4" /></button>
+                    <button type="button" onClick={onRemove} aria-label={t('tt.removeAria', { name })}><Icon d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></button>
+                </span>
+            </li>
+        </>
+    );
+}
+
+function Icon({ d }: { d: string }) {
+    return (
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d={d} />
+        </svg>
     );
 }

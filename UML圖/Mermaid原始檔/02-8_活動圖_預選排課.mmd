@@ -1,60 +1,75 @@
 flowchart TB
 accTitle: 活動圖－預選排課
-accDescr: 學生篩選最新學期開課清單，把課程拖進週課表。系統找出時間衝突與同科目的其他班，有的話以新課取代並提供復原；接著重算學分並依上下限提醒，最後把課表存在學生自己的瀏覽器。
+accDescr: 學生篩選最新學期開課清單，把課加入條列式志願清單、拖進週課表或調整志願順序。系統從第 1 志願往下推導週課表：與已排入的課衝堂或同科目的課標為落選並寫原因；接著重算排入課程的學分與 25 學分線並提醒上下限，最後把志願清單存在學生自己的瀏覽器，每次操作都可復原一次。
 
   start@{ shape: f-circ }
-  filter("依系所、年級、關鍵字篩選課程")
-  drag("`把課程拖進週課表
-（手機按「加入」）`")
-  decideUndo{"按「復原」？"}
-  more{"繼續排課？"}
-  finish@{ shape: fr-circ }
   load("`載入最新學期開課資料
-還原瀏覽器中已存的課表`")
-  preview("`拖曳經過時預覽位置
-可放為綠色、會取代為紅色`")
+還原瀏覽器中已存的志願清單`")
+  filter("依系所、年級、星期、關鍵字篩選課程")
+  action{"選擇操作"}
+  add("按「加入」：接在志願清單最後")
+  drag("`把課拖進週課表
+（預覽會落選的課）`")
+  insert("`插在它衝到的已排入課程中
+志願最前面的那一門之前`")
+  reorder("`在志願清單拖拉
+或按上移、下移`")
+  remove("移除課程")
+  next(["取下一個志願"])
   hasTime{"有固定上課時間？"}
-  unscheduled("列在課表下方，不參與衝突判斷")
-  clash{"`與已排課衝突
-或同科目另一班？`"}
-  replace("`以新課取代衝突的課
-顯示「已取代○○」與復原按鈕`")
-  place("放入課表")
-  restore("還原被取代的課，移除新課")
-  credits("重新加總學分")
+  conflict{"`與已排入的課衝堂
+或同科目？`"}
+  reject("標為落選，寫出原因與擋住它的志願序號")
+  accept("排入週課表")
+  unscheduled("排入，列在課表下方")
+  moreItem{"還有下一個志願？"}
+  credits("加總排入課程的學分，畫出 25 學分線")
   range{"`學分在 12（最高年級 9）
 ～25 之間？`"}
   warn("顯示學分過低或過高提醒，但不阻止排課")
-  save("存到本人瀏覽器")
+  save("`存到本人瀏覽器
+顯示結果與「復原」`")
+  decideUndo{"按「復原」？"}
+  restore("志願清單回到這次操作之前")
+  more{"繼續排課？"}
+  finish@{ shape: fr-circ }
 
-placeMerge{" "}
+opMerge{" "}
+itemMerge{" "}
 creditMerge{" "}
 loopMerge{" "}
-start --> load --> loopMerge --> filter --> drag --> preview --> hasTime
-hasTime -->|否| unscheduled --> placeMerge
-hasTime -->|是| clash
-clash -->|是| replace --> decideUndo
-decideUndo -->|是| restore --> placeMerge
-decideUndo -->|否| placeMerge
-clash -->|否| place --> placeMerge
-placeMerge --> credits --> range
+start --> load --> loopMerge --> filter --> action
+action -->|加入| add --> opMerge
+action -->|拖進課表| drag --> insert --> opMerge
+action -->|調整順序| reorder --> opMerge
+action -->|移除| remove --> opMerge
+opMerge --> next --> hasTime
+hasTime -->|否| unscheduled --> itemMerge
+hasTime -->|是| conflict
+conflict -->|是| reject --> itemMerge
+conflict -->|否| accept --> itemMerge
+itemMerge --> moreItem
+moreItem -->|是| next
+moreItem -->|否| credits --> range
 range -->|否| warn --> creditMerge
 range -->|是| creditMerge
-creditMerge --> save --> more
+creditMerge --> save --> decideUndo
+decideUndo -->|是| restore --> more
+decideUndo -->|否| more
 more -->|是| loopMerge
 more -->|否| finish
 
 classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
 classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
 classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
-class hasTime,clash,decideUndo,range,more decision
-class replace,warn attention
+class action,hasTime,conflict,moreItem,range,decideUndo,more decision
+class reject,warn attention
 
 classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
-class filter,drag studentAction
+class filter,add,drag,reorder,remove studentAction
 
 classDef initial fill:#172c43,stroke:#172c43
 class start initial
 
 classDef merge fill:#ffffff,stroke:#788b9c
-class placeMerge,creditMerge,loopMerge merge
+class opMerge,itemMerge,creditMerge,loopMerge merge
