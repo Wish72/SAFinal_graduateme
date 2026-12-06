@@ -1,16 +1,18 @@
 import { del, get, post, put } from './client';
 import type {
     Applicability, ChatResponse, CreditTransferInput, CurriculumCourse, DepartmentMeta, Enrollment, EnrollmentCreate,
-    EnrollmentUpdate, Me, Progress, ProfileInput, RegisterResult, ResendResult,
+    EnrollmentUpdate, Me, Progress, ProfileInput, RegisterResult, ResendResult, RegisterInput, StudentNoPreview, AdmissionOptions,
     Common, CommonCourse, CommonCourseCreate, CommonItem, CommonItemInput, CommonStatus,
 } from './types';
 
 export const authApi = {
     me: () => get<Me>('/api/auth/me'),
-    login: (studentNo: string, password: string) => post<Me>('/api/auth/login', { studentNo, password }),
+    login: (email: string, password: string) => post<Me>('/api/auth/login', { email, password }),
     logout: () => post('/api/auth/logout'),
-    register: (studentNo: string, password: string) => post<RegisterResult>('/api/auth/register', { studentNo, password }),
-    resend: (studentNo: string) => post<ResendResult>('/api/auth/resend', { studentNo }),
+    register: (input: RegisterInput) => post<RegisterResult>('/api/auth/register', input),
+    resend: (email: string) => post<ResendResult>('/api/auth/resend', { email }),
+    studentNoPreview: (studentNo: string) =>
+        get<StudentNoPreview>(`/api/auth/student-no-preview?studentNo=${encodeURIComponent(studentNo)}`),
     verify: (userId: string, token: string) => post<{ message: string }>('/api/auth/verify', { userId, token }),
 };
 
@@ -21,6 +23,7 @@ export const accountApi = {
 
 export const metaApi = {
     departments: () => get<DepartmentMeta[]>('/api/meta/departments'),
+    admissionOptions: () => get<AdmissionOptions>('/api/meta/admission-options'),
     saveProfile: (p: ProfileInput) => put<Me>('/api/profile', p),
     applicability: () => get<Applicability>('/api/curriculum/applicability'),
     courses: () => curriculumApi.courses(),

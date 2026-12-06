@@ -230,3 +230,9 @@
     color: var(--notdone);
     font-weight: 600;
 }
+
+.pf-readonly {
+    background: var(--surface-2);
+    color: var(--muted);
+    cursor: default;
+}

@@ -69,7 +69,7 @@ function Category({ c }: { c: CreditCategory }) {
                                 <StatusBadge state={s.state} />
                                 {s.inProgress > 0 && <span className="pr-items-meta num">{t('credits.subInProgress', { n: fmt(s.inProgress) })}</span>}
                                 {s.pending > 0 && <span className="pr-items-meta num">{t('credits.subPending', { n: fmt(s.pending) })}</span>}
-                                {s.notes.length > 0 && <span className="pr-sub-note">{s.notes.join('；')}</span>}
+                                {s.notes.length > 0 && <span className="pr-sub-note">{s.notes.join(t('common.clauseSep'))}</span>}
                             </div>
                         ))}
                         <Link className="ui-link pr-sub-link" to="/common#cm-english">{t('credits.subManage')}</Link>

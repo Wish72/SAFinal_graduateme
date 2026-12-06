@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using SAFinal.Server.Models;
 using SAFinal.Server.Services;
+using SAFinal.Tests.Support;
 using Xunit;
 
 namespace SAFinal.Tests;
@@ -44,7 +45,7 @@ public class ProfileServiceTests
         var users = new UserManager<Student>(new UserStore<Student>(db), Options.Create(new IdentityOptions()),
             new PasswordHasher<Student>(), [], [], new UpperInvariantLookupNormalizer(), new IdentityErrorDescriber(),
             null!, NullLogger<UserManager<Student>>.Instance);
-        var accounts = new AccountService(db, users, new NoMail(), TimeProvider.System,
+        var accounts = new AccountService(db, users, new NoMail(), new FakeTime(new DateTimeOffset(2026, 12, 5, 4, 0, 0, TimeSpan.Zero)),
             Options.Create(new AuthOptions()), new TestEnv(), NullLogger<AccountService>.Instance);
         return (accounts, db, student);
     }
@@ -53,7 +54,7 @@ public class ProfileServiceTests
     public async Task 合法資料_儲存到學生()
     {
         var (accounts, db, s) = Create();
-        await accounts.UpdateProfileAsync(s, new ProfileRequest(" 王小明 ", "資訊管理學系", null, null, "乙組", 113));
+        await accounts.UpdateProfileAsync(s, new ProfileRequest(" 王小明 ", "資訊管理學系", null, null, "乙組", 113, 3));
 
         var saved = await db.Users.AsNoTracking().SingleAsync(u => u.Id == "s1");
         Assert.Equal("王小明", saved.Name);
@@ -61,6 +62,7 @@ public class ProfileServiceTests
         Assert.Equal("乙組", saved.Track);
         Assert.Null(saved.StudyMode);   // 該系沒有修讀方式：忽略
         Assert.Equal(113, saved.AdmissionYear);
+        Assert.Equal(3, saved.Grade);
     }
 
     [Fact]
@@ -68,11 +70,11 @@ public class ProfileServiceTests
     {
         var (accounts, db, s) = Create();
         var ex = await Assert.ThrowsAsync<ServiceException>(() =>
-            accounts.UpdateProfileAsync(s, new ProfileRequest(new string('名', 41), "資訊管理學系", "學士班", null, "丙組", 99)));
+            accounts.UpdateProfileAsync(s, new ProfileRequest(new string('名', 41), "資訊管理學系", "學士班", null, "丙組", 99, 8)));
 
         Assert.Equal(400, ex.Status);
         Assert.NotNull(ex.Errors);
-        Assert.Equal(["admissionYear", "name", "track"], ex.Errors!.Keys.Order().ToArray());
+        Assert.Equal(["admissionYear", "grade", "name", "track"], ex.Errors!.Keys.Order().ToArray());
         var saved = await db.Users.AsNoTracking().SingleAsync(u => u.Id == "s1");
         Assert.Equal(114, saved.AdmissionYear);
         Assert.Null(saved.Track);
@@ -83,7 +85,45 @@ public class ProfileServiceTests
     {
         var (accounts, _, s) = Create();
         var ex = await Assert.ThrowsAsync<ServiceException>(() =>
-            accounts.UpdateProfileAsync(s, new ProfileRequest(null, "不存在學系", null, null, null, 113)));
+            accounts.UpdateProfileAsync(s, new ProfileRequest("王小明", "不存在學系", null, null, null, 113, 3)));
         Assert.Contains("department", ex.Errors!.Keys);
+    }
+
+    [Theory]
+    [InlineData(106)]
+    [InlineData(116)]
+    public async Task 年度超出107到目前學年度_被拒(int year)
+    {
+        var (accounts, db, s) = Create();
+        var ex = await Assert.ThrowsAsync<ServiceException>(() =>
+            accounts.UpdateProfileAsync(s, new ProfileRequest("王小明", "資訊管理學系", null, null, null, year, 2)));
+        Assert.Equal(["admissionYear"], ex.Errors!.Keys.ToArray());
+        Assert.Equal(114, (await db.Users.AsNoTracking().SingleAsync(u => u.Id == "s1")).AdmissionYear);
+    }
+
+    [Fact]
+    public async Task 年級8_被拒()
+    {
+        var (accounts, _, s) = Create();
+        var ex = await Assert.ThrowsAsync<ServiceException>(() =>
+            accounts.UpdateProfileAsync(s, new ProfileRequest("王小明", "資訊管理學系", null, null, null, 114, 8)));
+        Assert.Equal(["grade"], ex.Errors!.Keys.ToArray());
+    }
+
+    [Fact]
+    public async Task 不支援的年度109_照常保存()
+    {
+        var (accounts, db, s) = Create();
+        await accounts.UpdateProfileAsync(s, new ProfileRequest("王小明", "資訊管理學系", null, null, null, 109, 7));
+        Assert.Equal(109, (await db.Users.AsNoTracking().SingleAsync(u => u.Id == "s1")).AdmissionYear);
+    }
+
+    [Fact]
+    public async Task 姓名空白_被拒()
+    {
+        var (accounts, _, s) = Create();
+        var ex = await Assert.ThrowsAsync<ServiceException>(() =>
+            accounts.UpdateProfileAsync(s, new ProfileRequest("  ", "資訊管理學系", null, null, null, 114, 2)));
+        Assert.Equal(["name"], ex.Errors!.Keys.ToArray());
     }
 }

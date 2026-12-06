@@ -44,7 +44,7 @@ export default function VerifyPage() {
 }
 
 function Failed() {
-    const [studentNo, setStudentNo] = useState('');
+    const [email, setEmail] = useState('');
     const [busy, setBusy] = useState(false);
     const [msg, setMsg] = useState('');
     const [devUrl, setDevUrl] = useState('');
@@ -54,7 +54,7 @@ function Failed() {
         setBusy(true);
         setMsg('');
         try {
-            const r = await authApi.resend(studentNo.trim().toUpperCase());
+            const r = await authApi.resend(email.trim());
             setMsg(r.message || t('verify.resendOk'));
             setDevUrl(r.devVerifyUrl ?? '');
         } catch (err) {
@@ -69,15 +69,15 @@ function Failed() {
             <h1 className="au-ok-title">{t('verify.failedTitle')}</h1>
             <p className="au-lede">{t('verify.failedLede')}</p>
             <form className="au-form" onSubmit={onSubmit} noValidate>
-                <Field label={t('common.studentNo')}>
+                <Field label={t('login.email')} hint={t('login.emailHint')}>
                     {p => (
                         <input
-                            {...p} className="ui-input num" autoCapitalize="characters"
-                            value={studentNo} onChange={e => setStudentNo(e.target.value)}
+                            {...p} className="ui-input num" type="email" autoComplete="username" autoCapitalize="none"
+                            value={email} onChange={e => setEmail(e.target.value)}
                         />
                     )}
                 </Field>
-                <Button type="submit" variant="primary" loading={busy} disabled={!studentNo.trim()}>{t('common.resendVerify')}</Button>
+                <Button type="submit" variant="primary" loading={busy} disabled={!email.trim()}>{t('common.resendVerify')}</Button>
             </form>
             <div aria-live="polite" style={{ marginTop: 'var(--s-3)' }}>{msg && <p className="ui-formnote">{msg}</p>}</div>
             {devUrl && <DevVerifyBox url={devUrl} />}

@@ -128,7 +128,7 @@ function HoursForm({ sg, item, reload, onClear }: { sg: ShengengForm; item?: Com
         <form className="cm-form" onSubmit={onSubmit} noValidate>
             <div className="cm-fields">
                 {HOUR_FIELDS.map(k => (
-                    <Field key={k} label={`${t(`cm.sg.${k}`)}（${t('cm.sg.hours')}）`} error={errs[k]} hint={hints[k]}>
+                    <Field key={k} label={t('common.withUnit', { label: t(`cm.sg.${k}`), unit: t('cm.sg.hours') })} error={errs[k]} hint={hints[k]}>
                         {p => (
                             <input
                                 {...p} className="ui-input num" type="number" step="any" inputMode="decimal" placeholder="0"
@@ -364,7 +364,7 @@ function EnglishForm({ methods, item, reload, onClear }: { methods: EnglishMetho
                         ))}
                     </div>
                     {m.groups.length > 0 && (
-                        <p className="ui-hint">{m.groups.map(g => t('cm.et.groupMin', { name: g.name, min: fmt(g.min) })).join('；')}</p>
+                        <p className="ui-hint">{m.groups.map(g => t('cm.et.groupMin', { name: g.name, min: fmt(g.min) })).join(t('common.clauseSep'))}</p>
                     )}
                 </>
             )}

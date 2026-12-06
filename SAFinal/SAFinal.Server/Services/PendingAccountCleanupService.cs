@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using SAFinal.Server.Models;
 
 namespace SAFinal.Server.Services;
 
-/// <summary>BR-09③：每 10 分鐘刪除逾期未驗證的帳號，避免有人先註冊卻無法驗證而佔住學號。</summary>
-public class PendingAccountCleanupService(IServiceScopeFactory scopes, TimeProvider clock, ILogger<PendingAccountCleanupService> log)
+/// <summary>BR-09③（只在 Auth:RequireEmailVerification 開啟時）：每 10 分鐘刪除逾期未驗證的帳號，避免有人先註冊卻無法驗證而佔住學號。</summary>
+public class PendingAccountCleanupService(IServiceScopeFactory scopes, TimeProvider clock, IOptions<AuthOptions> authOptions, ILogger<PendingAccountCleanupService> log)
     : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -20,8 +21,10 @@ public class PendingAccountCleanupService(IServiceScopeFactory scopes, TimeProvi
         } while (await timer.WaitForNextTickAsync(stoppingToken));
     }
 
+    /// <summary>不要求信箱驗證時不執行（不會產生待驗證帳號）。</summary>
     public async Task<int> CleanupOnceAsync(CancellationToken ct = default)
     {
+        if (!authOptions.Value.RequireEmailVerification) return 0;
         using var scope = scopes.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<SAFinalContext>();
         var now = clock.GetUtcNow();

@@ -1,7 +1,7 @@
 usecase-beta
 direction LR
 accTitle: 長庚大學畢業學分與門檻檢視系統－使用案例圖
-accDescr: 學生以大學部學號註冊並完成學校信箱驗證後登入，可刪除自己的帳號；維護自己的基本資料、修課紀錄與全校共同項目（通識、體育、深耕學園、英文畢業門檻），再查詢畢業進度。另有兩個不需登入的輔助功能：詢問課業規定（由 LLM 服務依檢索到的法規條文產生回答）與預排課表（拖拉排課並檢查衝堂）。
+accDescr: 學生以大學部學號註冊（姓名、學系、入學年度、目前年級；信箱驗證預設關閉，設定開啟時才需驗證學校信箱），之後以學校信箱登入，可刪除自己的帳號；維護自己的基本資料、修課紀錄與全校共同項目（通識、體育、深耕學園、英文畢業門檻），再查詢畢業進度。另有兩個不需登入的輔助功能：詢問課業規定（LLM 服務先理解問題，再依檢索到的法規、各系科目表與全校共同規則段落產生回答）與預排課表（拖拉排課並檢查衝堂）。
 
 actor student("學生")
 actor llm("«系統» LLM 服務")
@@ -9,7 +9,8 @@ actor mail("«系統» 寄信服務")
 
 systemBoundary graduationSystem["畢業進度檢視系統"]
   register("註冊帳號")
-  verifyMail("驗證學校信箱")
+  verifyMail("`驗證學校信箱
+（設定開啟時）`")
   login("登入系統")
   deleteAccount("刪除帳號")
   profile("設定基本資料")
@@ -21,7 +22,7 @@ systemBoundary graduationSystem["畢業進度檢視系統"]
   creditCalculation("採計畢業學分")
   requiredCheck("檢查必修要求")
   askRegulation("詢問課業規定")
-  searchArticles("檢索法規條文")
+  searchArticles("檢索規定與科目表")
   planTimetable("預排課表")
   clashCheck("檢查衝堂並置換")
 end

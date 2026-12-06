@@ -5,12 +5,15 @@ export type JudgeState = 'done' | 'not_done' | 'pending' | 'rule_missing';
 
 export interface Me {
     studentNo: string;
+    email: string;
     name: string | null;
     department: string | null;
     program: string | null;
     studyMode: string | null;
     track: string | null;
     admissionYear: number | null;
+    /** 目前年級 1～7；舊帳號可能為 null */
+    grade: number | null;
     deptFromStudentNo: string | null;
     transferred: boolean;
 }
@@ -20,7 +23,31 @@ export interface RegisterResult {
     email: string;
     department: string | null;
     admissionYear: number;
+    verificationRequired: boolean;
     devVerifyUrl?: string;
+}
+export interface RegisterInput {
+    name: string;
+    studentNo: string;
+    department: string;
+    program: string;
+    admissionYear: number;
+    grade: number;
+    password: string;
+}
+export interface StudentNoPreview {
+    studentNo: string;
+    email: string;
+    department: string;
+    program: string;
+    admissionYear: number;
+}
+export interface AdmissionOptions {
+    currentYear: number;
+    minYear: number;
+    maxYear: number;
+    minGrade: number;
+    maxGrade: number;
 }
 export interface ResendResult {
     message: string;
@@ -33,15 +60,18 @@ export interface DepartmentMeta {
     college: string;
     programs: { program: string; studyModes: string[] }[];
     tracks: { year: number; names: string[] }[];
+    /** 系統已建置、可解析到科目表版本（含沿用）的入學年度，由小到大 */
+    admissionYears: number[];
 }
 
 export interface ProfileInput {
-    name?: string;
+    name: string;
     department: string;
     program: string;
     studyMode?: string;
     track?: string;
     admissionYear: number;
+    grade: number;
 }
 
 export type ApplicabilityState = 'ok' | 'unsupported_year' | 'need_study_mode' | 'no_assignment';

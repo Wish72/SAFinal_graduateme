@@ -1,25 +1,22 @@
 import { displayName, t, type MsgKey } from '../i18n';
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import Rich from '../i18n/Rich';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ApiError, fieldError } from '../api/client';
 import { metaApi } from '../api/resources';
 import type { Applicability, DepartmentMeta } from '../api/types';
 import { useAuth } from '../auth/authContext';
-import { collegeName } from '../timetable/labels';
+import { AdmissionYearSelect, DepartmentSelect, GradeSelect } from '../profile/ProfileSelects';
+import { deptOptionGroups, deptValue, splitDeptValue, suggestGrade, useAdmissionOptions, yearInRange } from '../profile/options';
 import Button from '../ui/Button';
 import { btnClass } from '../ui/btnClass';
+import Dialog from '../ui/Dialog';
 import Field from '../ui/Field';
 import { useToast } from '../ui/toastContext';
 import './pages.css';
 
-const SUPPORTED = [112, 115];
-
-/** 學制與修讀方式是後端的資料值，送出時維持中文；只有顯示文字依語言，查不到就顯示原文。 */
+/** 修讀方式是後端的資料值，送出時維持中文；只有顯示文字依語言，查不到就顯示原文。 */
 const VALUE_KEYS: Record<string, MsgKey> = {
-    學士班: 'profile.val.bachelor',
-    碩士班: 'profile.val.master',
-    博士班: 'profile.val.doctoral',
-    學士後護理: 'profile.val.postBacNursing',
     雙主修: 'profile.val.doubleMajor',
     輔系: 'profile.val.minor',
 };
@@ -28,17 +25,21 @@ const valueLabel = (v: string) => (VALUE_KEYS[v] ? t(VALUE_KEYS[v]) : v);
 export default function ProfilePage() {
     const { user, setUser } = useAuth();
     const toast = useToast();
+    const opts = useAdmissionOptions();
 
     const [depts, setDepts] = useState<DepartmentMeta[] | null>(null);
     const [loadError, setLoadError] = useState('');
     const [applic, setApplic] = useState<Applicability | null>(null);
 
+    /** 已儲存的學系＋學制：改學系的確認視窗以它為準，改回原值時不再詢問。 */
+    const savedDept = deptValue(user?.department ?? '', user?.program);
     const [name, setName] = useState(user?.name ?? '');
-    const [department, setDepartment] = useState(user?.department ?? '');
-    const [program, setProgram] = useState(user?.program ?? '');
+    const [dept, setDept] = useState(savedDept);
     const [studyMode, setStudyMode] = useState(user?.studyMode ?? '');
     const [track, setTrack] = useState(user?.track ?? '');
-    const [year, setYear] = useState(user?.admissionYear ? String(user.admissionYear) : '');
+    const [year, setYear] = useState<number | null>(user?.admissionYear ?? null);
+    const [grade, setGrade] = useState<number | null>(user?.grade ?? null);
+    const [pendingDept, setPendingDept] = useState<string | null>(null);
     const [errs, setErrs] = useState<Record<string, string>>({});
     const [formError, setFormError] = useState('');
     const [busy, setBusy] = useState(false);
@@ -60,39 +61,42 @@ export default function ProfilePage() {
         };
     }, [hasDept]);
 
-    const groups = useMemo(() => {
-        const m = new Map<string, DepartmentMeta[]>();
-        for (const d of depts ?? []) m.set(d.college, [...(m.get(d.college) ?? []), d]);
-        return [...m.entries()];
-    }, [depts]);
+    // 舊帳號沒有年級：依已存的入學年度預填，儲存後才寫入
+    const shownGrade = grade ?? (year != null && opts && yearInRange(year, opts) ? suggestGrade(year, opts) : null);
 
+    const { department, program } = splitDeptValue(dept);
     const deptMeta = depts?.find(d => d.department === department);
     const programMeta = deptMeta?.programs.find(p => p.program === program);
-    const yearNum = Number(year);
-    const trackNames = deptMeta?.tracks.find(t => t.year === yearNum)?.names ?? [];
+    const trackNames = deptMeta?.tracks.find(x => x.year === year)?.names ?? [];
     const transferred = !!user?.deptFromStudentNo && !!department && department !== user.deptFromStudentNo;
 
     const fromMeta = depts?.find(d => d.department === user?.deptFromStudentNo);
     const transferredName = fromMeta ? displayName({ name: fromMeta.department, nameEn: fromMeta.nameEn }) : (user?.deptFromStudentNo ?? '');
+    const optionLabel = (value: string) =>
+        deptOptionGroups(depts ?? []).flatMap(([, list]) => list).find(o => o.value === value)?.label ?? splitDeptValue(value).department;
 
-    function onDeptChange(v: string) {
-        setDepartment(v);
-        const meta = depts?.find(d => d.department === v);
-        setProgram(meta?.programs.find(p => p.program === '學士班')?.program ?? meta?.programs[0]?.program ?? '');
+    function applyDept(v: string) {
+        setDept(v);
         setStudyMode('');
         setTrack('');
     }
-    function onProgramChange(v: string) {
-        setProgram(v);
-        setStudyMode('');
+    function onDeptChange(v: string) {
+        // 改成與已儲存不同的學系＝轉系：先確認並提醒抵免；改回原值或清空不詢問
+        if (v && v !== savedDept && v !== dept) setPendingDept(v);
+        else applyDept(v);
+    }
+    function onYearChange(y: number | null) {
+        setYear(y);
+        if (y != null && opts) setGrade(suggestGrade(y, opts));
     }
 
     async function onSubmit(e: FormEvent) {
         e.preventDefault();
         const next: Record<string, string> = {};
+        if (!name.trim()) next.name = t('profile.errName');
         if (!department) next.department = t('profile.errDept');
-        if (!program) next.program = t('profile.errProgram');
-        if (!/^\d{3}$/.test(year) || yearNum < 100 || yearNum > 130) next.admissionYear = t('profile.errYear');
+        if (year == null || (opts && !yearInRange(year, opts))) next.admissionYear = t('profile.errYear');
+        if (shownGrade == null) next.grade = t('profile.errGrade');
         setErrs(next);
         setFormError('');
         if (Object.keys(next).length) return;
@@ -100,25 +104,28 @@ export default function ProfilePage() {
         setBusy(true);
         try {
             const me = await metaApi.saveProfile({
-                name: name.trim() || undefined,
+                name: name.trim(),
                 department,
                 program,
                 studyMode: programMeta && programMeta.studyModes.length ? studyMode || undefined : undefined,
                 track: trackNames.length ? track || undefined : undefined,
-                admissionYear: yearNum,
+                admissionYear: year!,
+                grade: shownGrade!,
             });
             setUser(me);
-            setUnsupported(yearNum < SUPPORTED[0] || yearNum > SUPPORTED[1]);
+            setGrade(me.grade);
             toast.show(t('profile.saved'));
             try {
-                setApplic(await metaApi.applicability());
+                const a = await metaApi.applicability();
+                setApplic(a);
+                setUnsupported(a.state === 'unsupported_year');
             } catch {
                 setApplic(null);
             }
         } catch (err) {
             if (err instanceof ApiError) {
                 const mapped: Record<string, string> = {};
-                for (const k of ['department', 'program', 'studyMode', 'track', 'admissionYear', 'name']) {
+                for (const k of ['department', 'studyMode', 'track', 'admissionYear', 'grade', 'name']) {
                     const m = fieldError(err.errors, k);
                     if (m) mapped[k] = m;
                 }
@@ -131,6 +138,8 @@ export default function ProfilePage() {
             setBusy(false);
         }
     }
+
+    const pendingLabel = pendingDept ? optionLabel(pendingDept) : '';
 
     return (
         <div className="ui-page ui-page--narrow">
@@ -145,41 +154,31 @@ export default function ProfilePage() {
 
             <form className="ui-form" onSubmit={onSubmit} noValidate>
                 <Field label={t('profile.name')} error={errs.name}>
-                    {p => <input {...p} className="ui-input" autoComplete="name" value={name} onChange={e => setName(e.target.value)} />}
+                    {p => <input {...p} className="ui-input" autoComplete="name" maxLength={40} value={name} onChange={e => setName(e.target.value)} />}
                 </Field>
+
+                <div className="ui-row">
+                    <Field label={t('profile.studentNo')}>
+                        {p => <input {...p} className="ui-input num pf-readonly" readOnly value={user?.studentNo ?? ''} />}
+                    </Field>
+                    <Field label={t('profile.account')}>
+                        {p => <input {...p} className="ui-input num pf-readonly" readOnly value={user?.email ?? ''} />}
+                    </Field>
+                </div>
 
                 <Field
                     label={t('profile.dept')} error={errs.department}
                     hint={transferred ? t('profile.transferred', { dept: transferredName }) : undefined}
                 >
-                    {p => (
-                        <select {...p} className="ui-select" value={department} onChange={e => onDeptChange(e.target.value)} disabled={!depts}>
-                            <option value="">{depts ? t('profile.errDept') : t('common.loading')}</option>
-                            {groups.map(([college, list]) => (
-                                <optgroup key={college} label={collegeName(college)}>
-                                    {list.map(d => <option key={d.department} value={d.department}>{displayName({ name: d.department, nameEn: d.nameEn })}</option>)}
-                                </optgroup>
-                            ))}
-                        </select>
-                    )}
+                    {p => <DepartmentSelect {...p} depts={depts} value={dept} onChange={onDeptChange} />}
                 </Field>
 
                 <div className="ui-row">
-                    <Field label={t('profile.program')} error={errs.program}>
-                        {p => (
-                            <select {...p} className="ui-select" value={program} onChange={e => onProgramChange(e.target.value)} disabled={!deptMeta}>
-                                <option value="">{t('profile.errProgram')}</option>
-                                {deptMeta?.programs.map(x => <option key={x.program} value={x.program}>{valueLabel(x.program)}</option>)}
-                            </select>
-                        )}
+                    <Field label={t('profile.year')} error={errs.admissionYear}>
+                        {p => <AdmissionYearSelect {...p} opts={opts} value={year} onChange={onYearChange} />}
                     </Field>
-                    <Field label={t('profile.year')} error={errs.admissionYear} hint={t('profile.yearHint')}>
-                        {p => (
-                            <input
-                                {...p} className="ui-input num" inputMode="numeric" maxLength={3}
-                                value={year} onChange={e => setYear(e.target.value.replace(/\D/g, ''))}
-                            />
-                        )}
+                    <Field label={t('profile.grade')} error={errs.grade} hint={t('profile.gradeHint')}>
+                        {p => <GradeSelect {...p} opts={opts} value={shownGrade} onChange={setGrade} />}
                     </Field>
                 </div>
 
@@ -199,7 +198,7 @@ export default function ProfilePage() {
                         {p => (
                             <select {...p} className="ui-select" value={track} onChange={e => setTrack(e.target.value)}>
                                 <option value="">{t('profile.notChosen')}</option>
-                                {trackNames.map(t => <option key={t} value={t}>{t}</option>)}
+                                {trackNames.map(n => <option key={n} value={n}>{n}</option>)}
                             </select>
                         )}
                     </Field>
@@ -207,9 +206,7 @@ export default function ProfilePage() {
 
                 <div aria-live="polite">
                     {formError && <p className="ui-formerror" role="alert">{formError}</p>}
-                    {unsupported && (
-                        <p className="ui-formnote">{t('profile.unsupported')}</p>
-                    )}
+                    {unsupported && <p className="ui-formnote">{t('profile.unsupported')}</p>}
                 </div>
 
                 <div className="ui-actions">
@@ -228,6 +225,27 @@ export default function ProfilePage() {
                         </ul>
                     )}
                 </section>
+            )}
+
+            {pendingDept && (
+                <Dialog title={t('profile.transferTitle', { dept: pendingLabel })} onClose={() => setPendingDept(null)}>
+                    <p>{t('profile.transferBody', { dept: pendingLabel })}</p>
+                    <p style={{ marginTop: 'var(--s-3)' }}>
+                        <Rich k="profile.transferCredit" parts={{ link: <Link className="ui-link" to="/enrollments">{t('profile.transferLink')}</Link> }} />
+                    </p>
+                    <div className="ui-actions" style={{ marginTop: 'var(--s-5)' }}>
+                        <Button
+                            variant="primary"
+                            onClick={() => {
+                                applyDept(pendingDept);
+                                setPendingDept(null);
+                            }}
+                        >
+                            {t('profile.transferConfirm')}
+                        </Button>
+                        <Button variant="secondary" onClick={() => setPendingDept(null)}>{t('common.cancel')}</Button>
+                    </div>
+                </Dialog>
             )}
         </div>
     );

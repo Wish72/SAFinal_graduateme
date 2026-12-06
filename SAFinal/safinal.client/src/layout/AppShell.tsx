@@ -81,14 +81,14 @@ export default function AppShell() {
                             {loading ? null : user ? (
                                 <div className="sh-user" ref={userRef}>
                                     <button
-                                        type="button" className="sh-user-btn num"
+                                        type="button" className={`sh-user-btn ${user.name ? '' : 'num'}`} title={user.name ?? user.studentNo}
                                         aria-expanded={userOpen} aria-haspopup="true"
                                         onClick={() => setUserOpen(o => !o)}
                                     >
-                                        {user.studentNo}
+                                        <span className="sh-user-name">{user.name ?? user.studentNo}</span>
                                         <IconChevron width={16} height={16} />
                                     </button>
-                                    <div className="sh-user-label num">{user.studentNo}</div>
+                                    <div className={`sh-user-label ${user.name ? '' : 'num'}`} title={user.name ?? user.studentNo}>{user.name ?? user.studentNo}</div>
                                     <div className={`sh-pop ${userOpen ? 'sh-pop--open' : ''}`}>
                                         <NavLink to="/profile" className="sh-pop-item" onClick={closeAll}>{t('nav.profile')}</NavLink>
                                         <NavLink to="/settings" className="sh-pop-item" onClick={closeAll}>{t('nav.settings')}</NavLink>
@@ -97,8 +97,7 @@ export default function AppShell() {
                                 </div>
                             ) : (
                                 <div className="sh-auth">
-                                    <Link to="/login" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={closeAll}>{t('nav.login')}</Link>
-                                    <Link to="/register" className="ui-btn ui-btn--primary ui-btn--sm" onClick={closeAll}>{t('nav.register')}</Link>
+                                    <Link to="/login" className="ui-btn ui-btn--primary ui-btn--sm" onClick={closeAll}>{t('nav.login')}</Link>
                                 </div>
                             )}
                         </div>

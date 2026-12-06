@@ -86,7 +86,7 @@ export default function SettingsPage() {
             <div className="ui-pagehead">
                 <div>
                     <h1>{t('settings.title')}</h1>
-                    <p className="ui-lede">{t('settings.signedInAs')} <span className="num">{user?.studentNo}</span></p>
+                    <p className="ui-lede">{t('settings.signedInAs')} <span className="num">{user?.email}</span></p>
                 </div>
             </div>
 

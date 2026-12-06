@@ -329,23 +329,27 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 
 | 方法 | 路徑 | 請求 | 成功 | 失敗 |
 |---|---|---|---|---|
-| POST | `/api/auth/register` 公開 | `{studentNo, password}` | `201 {studentNo, email, department, admissionYear, devVerifyUrl?}` | 400、409 |
-| POST | `/api/auth/resend` 公開 | `{studentNo}` | `200 {message, devVerifyUrl?}`（不論帳號是否存在都回 200） | |
+| GET | `/api/auth/student-no-preview?studentNo=` 公開 | | `200 {studentNo, email, department, program:"學士班", admissionYear}`：依學號預填（BR-08），不透露學號是否已註冊 | `400 請輸入長庚大學部學號`，`errors["studentNo"]` |
+| POST | `/api/auth/register` 公開 | `{name, studentNo, department, program?, admissionYear, grade, password}`；`program` 省略為學士班（學士後護理送 `department:"護理學系", program:"學士後"`）；`admissionYear` 107～目前學年度；`grade` 1～7；姓名必填、最多 40 字 | `201 {studentNo, email, department, admissionYear, verificationRequired, devVerifyUrl?}` | 400（`errors` 鍵：`name`、`studentNo`、`department`、`admissionYear`、`grade`、`password`）、409 此學號已註冊 |
+| POST | `/api/auth/resend` 公開 | `{email}` | `200 {message, devVerifyUrl?}`（不論帳號是否存在都回 200；驗證關閉時不寄信） | |
 | POST | `/api/auth/verify` 公開 | `{userId, token}` | `200 {message}` | `400 連結已失效` |
-| POST | `/api/auth/login` 公開 | `{studentNo, password}` | `200 Me` | 401、403(`code=unverified`) |
+| POST | `/api/auth/login` 公開 | `{email, password}`：`email` 為 `學號@{Auth:EmailDomain}`，不分大小寫；只填學號、網域不符一律當作帳號錯誤 | `200 Me` | 401 帳號或密碼錯誤、403(`code=unverified`，只在驗證開啟時) |
 | POST | `/api/auth/logout` | | `204` | |
 | GET | `/api/auth/me` 公開 | | `200 Me`；未登入 `401` | |
 | GET | `/api/account/summary` | | `200 {enrollmentCount, thresholdRecordCount}`（`thresholdRecordCount`＝全校共同項目列數＋通識課程筆數，欄位名稱沿用） | |
 | DELETE | `/api/account` | `{password, acknowledge: true}` | `200 {message:"帳號已刪除"}` | `400` |
 
-`Me = { studentNo, name, department, program, studyMode, track, admissionYear, deptFromStudentNo, transferred }`（`transferred`＝目前系所與學號系所不同）。
+`Me = { studentNo, email, name, department, program, studyMode, track, admissionYear, grade, deptFromStudentNo, transferred }`（`transferred`＝目前系所與學號系所不同；`grade` 為 1～7，舊帳號可為 `null`）。
+
+**信箱驗證開關** `Auth:RequireEmailVerification`（預設 `false`）：關閉時註冊後帳號立即啟用、不寄驗證信（`verificationRequired:false`），登入不檢查驗證狀態，逾期待驗證帳號的清除排程不執行；開啟時恢復 BR-09 的驗證、重寄與 24 小時清除流程。
 
 ### 基本資料與規則
 
 | 方法 | 路徑 | 說明 |
 |---|---|---|
-| GET | `/api/meta/departments` 公開 | `[{ department, nameEn, college, programs: [{ program, studyModes: string[] }], tracks: [{ year, names: string[] }] }]`。`department` 是中文名（存進資料庫與比對用的值，不隨語言改變）；`nameEn` 是選課網站提供的英文名稱，沒有資料時為 `null`（兩種語言的請求都回傳，由前端決定顯示哪個） |
-| PUT | `/api/profile` | `{name?, department, program, studyMode?, track?, admissionYear}` → `200 Me`。年度可存任何 100～130 的值（不支援的年度資料仍保留）。 |
+| GET | `/api/meta/departments` 公開 | `[{ department, nameEn, college, programs: [{ program, studyModes: string[] }], tracks: [{ year, names: string[] }], admissionYears: number[] }]`。`admissionYears` 是該系已建置適用對照（含沿用他年版本）的入學年度，由小到大、不重複，沒有對照時為空陣列；聊天框年度選單使用（例：醫學系 `[110,111,112,113,114,115]`、中醫學系含 109、多數系所 `[112,113,114,115]`）。範例：`{ "department": "資訊管理學系", "nameEn": "...", "college": "管理學院", "programs": [{ "program": "學士班", "studyModes": [] }], "tracks": [], "admissionYears": [112,113,114,115] }`。`department` 是中文名（存進資料庫與比對用的值，不隨語言改變）；`nameEn` 是選課網站提供的英文名稱，沒有資料時為 `null`（兩種語言的請求都回傳，由前端決定顯示哪個） |
+| GET | `/api/meta/admission-options` 公開 | `{currentYear, minYear:107, maxYear, minGrade:1, maxGrade:7}`。`currentYear` 依伺服器時間（台灣時間 8 月 1 日起換新學年度），`maxYear`＝`currentYear`。註冊與基本資料的入學年度、年級選單使用 |
+| PUT | `/api/profile` | `{name, department, program?, studyMode?, track?, admissionYear, grade}` → `200 Me`。姓名必填、最多 40 字；`admissionYear` 107～目前學年度（不在該系支援範圍的年度照常保存）；`grade` 1～7；學系沒有該學制時錯誤放在 `errors["department"]`。 |
 | GET | `/api/curriculum/applicability` | `Applicability`（見下） |
 | GET | `/api/curriculum/courses?department=` | 適用版本的課程清單 `[{ courseId, name, nameEn, credits, category, categoryName, domain, listedTerm, required, inOwnVersion, sameNameInOwnDept }]`，另含學生自填過的課 `category=null`。`name` 永遠是中文課名；`nameEn` 是選課網頁的英文課名，對不到或學生自填的課為 `null`（兩種語言都回傳，由前端決定顯示哪個）。`categoryName`、`domain`、`listedTerm` 依語言。**`department`（可省略）**：系所全名；省略或與學生本系相同 → 本系清單（`inOwnVersion`、`sameNameInOwnDept` 都是 `false`）；其他系所 → **外系科目表清單**：以學生的學制與入學年度解析該系版本（含沿用其他年度，BR-04），有修讀方式的系（中醫系）合併該年度各修讀方式的全系版本，不附自填課程；`category`／`categoryName` 是該課在外系版本的類別（只作參考）；`inOwnVersion`＝同一門課也在本系適用版本內（同學院的學院共構課，會依本系類別採計）；`sameNameInOwnDept`＝不是同一門課但本系版本有同名同學分的課（只用來提示）。不在學號系所代碼表內 → `400 找不到這個系所`，`errors["department"]`；該系沒有適用版本 → `200 []`；未登入 `401` |
 

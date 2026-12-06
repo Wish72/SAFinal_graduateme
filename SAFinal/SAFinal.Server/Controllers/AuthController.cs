@@ -6,10 +6,10 @@ using SAFinal.Server.Services;
 
 namespace SAFinal.Server.Controllers;
 
-public sealed record RegisterRequest(string? StudentNo, string? Password);
-public sealed record ResendRequest(string? StudentNo);
+public sealed record RegisterRequest(string? Name, string? StudentNo, string? Department, string? Program, int? AdmissionYear, int? Grade, string? Password);
+public sealed record ResendRequest(string? Email);
 public sealed record VerifyRequest(string? UserId, string? Token);
-public sealed record LoginRequest(string? StudentNo, string? Password);
+public sealed record LoginRequest(string? Email, string? Password);
 
 [ApiController]
 [Route("api/auth")]
@@ -19,14 +19,20 @@ public class AuthController(AccountService accounts, SignInManager<Student> sign
     [AllowAnonymous]
     public async Task<IActionResult> Register(RegisterRequest req, CancellationToken ct)
     {
-        var r = await accounts.RegisterAsync(req.StudentNo, req.Password, ct);
+        var r = await accounts.RegisterAsync(new RegisterInput(req.Name, req.StudentNo, req.Department, req.Program, req.AdmissionYear, req.Grade, req.Password), ct);
         return StatusCode(StatusCodes.Status201Created, r);
     }
+
+    /// <summary>註冊頁輸入學號後預填學系、入學年度與帳號；不透露學號是否已註冊。</summary>
+    [HttpGet("student-no-preview")]
+    [AllowAnonymous]
+    public async Task<IActionResult> Preview([FromQuery] string? studentNo, CancellationToken ct) =>
+        Ok(await accounts.PreviewStudentNoAsync(studentNo, ct));
 
     [HttpPost("resend")]
     [AllowAnonymous]
     public async Task<IActionResult> Resend(ResendRequest req, CancellationToken ct) =>
-        Ok(await accounts.ResendAsync(req.StudentNo, ct));
+        Ok(await accounts.ResendAsync(req.Email, ct));
 
     [HttpPost("verify")]
     [AllowAnonymous]
@@ -40,7 +46,7 @@ public class AuthController(AccountService accounts, SignInManager<Student> sign
     [AllowAnonymous]
     public async Task<IActionResult> Login(LoginRequest req)
     {
-        var student = await accounts.AuthenticateAsync(req.StudentNo, req.Password);
+        var student = await accounts.AuthenticateAsync(req.Email, req.Password);
         await signIn.SignInAsync(student, isPersistent: true);
         return Ok(await accounts.BuildMeAsync(student));
     }

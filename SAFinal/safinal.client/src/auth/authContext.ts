@@ -4,7 +4,7 @@ import type { Me } from '../api/types';
 export interface AuthValue {
     user: Me | null;
     loading: boolean;
-    login: (studentNo: string, password: string) => Promise<Me>;
+    login: (email: string, password: string) => Promise<Me>;
     logout: () => Promise<void>;
     refresh: () => Promise<void>;
     setUser: (u: Me | null) => void;

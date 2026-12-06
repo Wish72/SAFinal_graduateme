@@ -40,8 +40,8 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
         loading,
         setUser,
         refresh,
-        login: async (studentNo, password) => {
-            const me = await authApi.login(studentNo, password);
+        login: async (email, password) => {
+            const me = await authApi.login(email, password);
             setUser(me);
             return me;
         },

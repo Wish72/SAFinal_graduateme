@@ -49,6 +49,8 @@ public class Student : IdentityUser
     public string? Track { get; set; }
     /// <summary>入學年度（民國）</summary>
     public int AdmissionYear { get; set; }
+    /// <summary>目前年級 1～7（大一～大七）；舊帳號可為空，學生儲存基本資料時寫入。</summary>
+    public int? Grade { get; set; }
     /// <summary>學號中的系所代碼（入學系所）</summary>
     public string DeptCode { get; set; } = "";
     public StudentIdDeptCode? DeptCodeRef { get; set; }

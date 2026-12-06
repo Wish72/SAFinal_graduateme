@@ -1,24 +1,28 @@
 flowchart TB
 accTitle: 活動圖－登入與基本資料設定
-accDescr: 學生以學號登入，帳號尚未完成學校信箱驗證時不能登入。登入後設定系所、學制、入學年度（系所與年度由學號預填，可修改），必要時選擇修讀方式與分組。系統依這些資料尋找適用對照：未選修讀方式時結果全部待確認；找不到對照時不判定；找到時連結正式公告或沿用的現行版本，並標示規則完整度、文字來源與分組造成的待確認項目。
+accDescr: 學生以學校信箱（學號@cgu.edu.tw）與密碼登入；只有信箱驗證設定開啟時，尚未驗證的帳號不能登入。之後可在基本資料修改姓名、學系（學士後護理列為一個學系，不另選學制）、入學年度與目前年級，必要時選擇修讀方式與分組；改成與已儲存不同的學系時，先確認轉系並提醒到修課紀錄確認學分抵免。系統依這些資料尋找適用對照：未選修讀方式時結果全部待確認；找不到對照時不判定；找到時連結正式公告或沿用的現行版本，並標示規則完整度、文字來源與分組造成的待確認項目。
 
   start@{ shape: f-circ }
-  credentials("輸入學號與密碼")
-  profileInput("`首次使用或需要更正時
-確認學號預填的系所與入學年度
-（轉系可修改），選擇學制
+  credentials("輸入學校信箱與密碼")
+  profileInput("`需要更正時修改姓名、學系、
+入學年度與目前年級
 需要時選擇修讀方式與分組`")
+  deptChanged{"學系與已儲存的不同？"}
+  confirmTransfer("`確認轉系
+提醒到修課紀錄確認學分抵免`")
+  transferOk{"學生確認？"}
+  revertDept("學系恢復原值")
   dashboard("進入個人進度頁面")
   finish@{ shape: fr-circ }
   authenticate("驗證帳號與密碼")
   validLogin{"驗證通過？"}
   loginError("顯示帳號或密碼錯誤")
-  verified{"帳號已完成
-信箱驗證？"}
+  verified{"`驗證設定開啟
+且帳號未驗證？`"}
   verifyHint("`顯示「請先到學校信箱完成驗證」
 可重寄驗證信`")
   session("建立登入狀態並取得本人識別")
-  needsProfile{"需設定基本資料？"}
+  needsProfile{"要修改基本資料？"}
   save("儲存基本資料")
   modeMissing{"須選修讀方式
 但尚未選擇？"}
@@ -39,12 +43,18 @@ accDescr: 學生以學號登入，帳號尚未完成學校信箱驗證時不能�
 credentialMerge{" "}
 sourceMerge{" "}
 profileMerge{" "}
+deptMerge{" "}
 start --> credentialMerge --> credentials --> authenticate --> validLogin
 validLogin -->|否| loginError --> credentialMerge
 validLogin -->|是| verified
-verified -->|否| verifyHint --> credentialMerge
-verified -->|是| session --> needsProfile
-needsProfile -->|是| profileInput --> save --> modeMissing
+verified -->|是| verifyHint --> credentialMerge
+verified -->|否| session --> needsProfile
+needsProfile -->|是| profileInput --> deptChanged
+deptChanged -->|否| deptMerge
+deptChanged -->|是| confirmTransfer --> transferOk
+transferOk -->|是| deptMerge
+transferOk -->|否| revertDept --> deptMerge
+deptMerge --> save --> modeMissing
 needsProfile -->|否| profileMerge
 modeMissing -->|是| modePending --> profileMerge
 modeMissing -->|否| lookup --> found
@@ -58,8 +68,8 @@ dashboard --> finish
 classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
 classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
 classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
-class validLogin,verified,needsProfile,modeMissing,found,source decision
-class loginError,verifyHint,unsupported,modePending,inherited attention
+class validLogin,verified,needsProfile,deptChanged,transferOk,modeMissing,found,source decision
+class loginError,verifyHint,unsupported,modePending,inherited,confirmTransfer attention
 
 classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
 class credentials,profileInput,dashboard studentAction
@@ -68,4 +78,4 @@ classDef initial fill:#172c43,stroke:#172c43
 class start initial
 
 classDef merge fill:#ffffff,stroke:#788b9c
-class credentialMerge,sourceMerge,profileMerge merge
+class credentialMerge,sourceMerge,profileMerge,deptMerge merge

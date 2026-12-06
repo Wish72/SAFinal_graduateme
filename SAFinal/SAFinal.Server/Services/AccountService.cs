@@ -10,16 +10,22 @@ public class AuthOptions
 {
     public string EmailDomain { get; set; } = "cgu.edu.tw";
     public string ClientBaseUrl { get; set; } = "https://localhost:4567";
+    /// <summary>是否要求學校信箱驗證（BR-09②）。目前沒有學校寄信服務，預設關閉：註冊後帳號立即啟用。</summary>
+    public bool RequireEmailVerification { get; set; }
 }
 
 // devVerifyUrl 只在 Development 出現，Production 不輸出這個欄位
-public sealed record RegisterResult(string StudentNo, string Email, string Department, int AdmissionYear,
+public sealed record RegisterResult(string StudentNo, string Email, string Department, int AdmissionYear, bool VerificationRequired,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? DevVerifyUrl);
 public sealed record ResendResult(string Message,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? DevVerifyUrl);
-public sealed record MeDto(string StudentNo, string? Name, string Department, string Program, string? StudyMode,
-    string? Track, int AdmissionYear, string DeptFromStudentNo, bool Transferred);
-public sealed record ProfileRequest(string? Name, string? Department, string? Program, string? StudyMode, string? Track, int? AdmissionYear);
+public sealed record MeDto(string StudentNo, string Email, string? Name, string Department, string Program, string? StudyMode,
+    string? Track, int AdmissionYear, int? Grade, string DeptFromStudentNo, bool Transferred);
+public sealed record ProfileRequest(string? Name, string? Department, string? Program, string? StudyMode, string? Track, int? AdmissionYear, int? Grade = null);
+public sealed record RegisterInput(string? Name, string? StudentNo, string? Department, string? Program, int? AdmissionYear, int? Grade, string? Password);
+/// <summary>註冊頁輸入學號後的預填資料（不透露學號是否已註冊）。</summary>
+public sealed record StudentNoPreview(string StudentNo, string Email, string Department, string Program, int AdmissionYear);
+public sealed record AdmissionOptions(int CurrentYear, int MinYear, int MaxYear, int MinGrade, int MaxGrade);
 public sealed record AccountSummary(int EnrollmentCount, int ThresholdRecordCount);
 
 /// <summary>註冊、驗證、登入檢查、基本資料、刪除帳號（FR-01、FR-02、FR-11、BR-08、BR-09）。不依賴 HttpContext；簽發 Cookie 由 Controller 負責。</summary>
@@ -34,20 +40,51 @@ public class AccountService(
 {
     private static readonly TimeSpan VerifyWindow = TimeSpan.FromHours(24);
 
-    public async Task<RegisterResult> RegisterAsync(string? studentNo, string? password, CancellationToken ct = default)
+    private bool RequireVerification => authOptions.Value.RequireEmailVerification;
+
+    public AdmissionOptions GetAdmissionOptions()
     {
-        // BR-08：格式與代碼表都過了才算大學部學號
+        var current = AcademicYear.Current(clock);
+        return new AdmissionOptions(current, AcademicYear.MinAdmissionYear, current, AcademicYear.MinGrade, AcademicYear.MaxGrade);
+    }
+
+    private static ServiceException InvalidStudentNo() =>
+        ServiceException.Invalid(Msg.T("請輸入長庚大學部學號", "Please enter a valid CGU undergraduate student ID."), "studentNo");
+
+    /// <summary>BR-08：格式與代碼表都過了才算大學部學號。</summary>
+    private async Task<(ParsedStudentNo Parsed, StudentIdDeptCode Dept)> ParseStudentNoAsync(string? studentNo, CancellationToken ct)
+    {
         var parsed = StudentNoParser.Parse(studentNo);
         var dept = parsed is null ? null : await db.StudentIdDeptCodes.FindAsync([parsed.DeptCode], ct);
-        if (parsed is null || dept is null)
-            throw ServiceException.Invalid(Msg.T("請輸入長庚大學部學號", "Please enter a valid CGU undergraduate student ID."), "studentNo");
-        if (string.IsNullOrEmpty(password) || password.Length < 8)
-            throw ServiceException.Invalid(Msg.T("密碼至少 8 碼", "Password must be at least 8 characters."), "password");
+        if (parsed is null || dept is null) throw InvalidStudentNo();
+        return (parsed, dept);
+    }
+
+    private string EmailOf(string studentNo) => $"{studentNo}@{authOptions.Value.EmailDomain}";
+
+    /// <summary>註冊頁依學號預填學系、入學年度與帳號（student-account「依學號預填」）。</summary>
+    public async Task<StudentNoPreview> PreviewStudentNoAsync(string? studentNo, CancellationToken ct = default)
+    {
+        var (parsed, dept) = await ParseStudentNoAsync(studentNo, ct);
+        return new StudentNoPreview(parsed.StudentNo, EmailOf(parsed.StudentNo), dept.Department, "學士班", parsed.AdmissionYear);
+    }
+
+    public async Task<RegisterResult> RegisterAsync(RegisterInput req, CancellationToken ct = default)
+    {
+        var errors = new Dictionary<string, string>();
+        ParsedStudentNo? parsed = null;
+        StudentIdDeptCode? deptCode = null;
+        try { (parsed, deptCode) = await ParseStudentNoAsync(req.StudentNo, ct); }
+        catch (ServiceException ex) { errors["studentNo"] = ex.Message; }
+        if (string.IsNullOrEmpty(req.Password) || req.Password.Length < 8) errors["password"] = Msg.T("密碼至少 8 碼", "Password must be at least 8 characters.");
+
+        var fields = await ValidateProfileFieldsAsync(req.Name, req.Department, req.Program, null, null, req.AdmissionYear, req.Grade, errors, ct);
+        if (errors.Count > 0) throw new ServiceException(400, Msg.T("資料有誤，請檢查標示的欄位", "Some fields are invalid. Please check the marked fields."), null, errors);
 
         var now = clock.GetUtcNow();
 
         // BR-09③：舊的待驗證帳號逾期就先刪除，讓學號可以重新註冊
-        var existing = await users.FindByNameAsync(parsed.StudentNo);
+        var existing = await users.FindByNameAsync(parsed!.StudentNo);
         if (existing is not null)
         {
             var expired = !existing.EmailConfirmed && existing.VerificationDeadline is { } d && d <= now;
@@ -55,22 +92,25 @@ public class AccountService(
             await users.DeleteAsync(existing);
         }
 
+        var verify = RequireVerification;
         var student = new Student
         {
             UserName = parsed.StudentNo,
-            Email = $"{parsed.StudentNo}@{authOptions.Value.EmailDomain}",
-            EmailConfirmed = false,
-            Department = dept.Department,
-            Program = "學士班",
-            AdmissionYear = parsed.AdmissionYear,
-            DeptCode = dept.Code,
-            VerificationDeadline = now + VerifyWindow,
+            Email = EmailOf(parsed.StudentNo),
+            EmailConfirmed = !verify,
+            Name = fields.Name,
+            Department = fields.Department,
+            Program = fields.Program,
+            AdmissionYear = fields.AdmissionYear,
+            Grade = fields.Grade,
+            DeptCode = deptCode!.Code,
+            VerificationDeadline = verify ? now + VerifyWindow : null,
             CreatedAt = now,
         };
 
         try
         {
-            var result = await users.CreateAsync(student, password);
+            var result = await users.CreateAsync(student, req.Password!);
             if (!result.Succeeded)
             {
                 // BR-09①：重複學號；兩人同時註冊時輸的一方會走到這裡或下面的 DbUpdateException（T-06）
@@ -84,19 +124,30 @@ public class AccountService(
             throw new ServiceException(409, Msg.T("此學號已註冊", "This student ID is already registered."));
         }
 
-        var url = await SendVerificationAsync(student, ct, deleteOnFailure: true);
-        return new RegisterResult(student.UserName!, student.Email!, student.Department, student.AdmissionYear,
+        string? url = null;
+        if (verify) url = await SendVerificationAsync(student, ct, deleteOnFailure: true);
+        return new RegisterResult(student.UserName!, student.Email!, student.Department, student.AdmissionYear, verify,
             env.IsDevelopment() ? url : null);
     }
 
-    /// <summary>重寄驗證信：不論帳號是否存在都回同樣內容，避免被用來探測學號。</summary>
-    public async Task<ResendResult> ResendAsync(string? studentNo, CancellationToken ct = default)
+    /// <summary>學校信箱 → 學號：網域須等於設定（不分大小寫），本地部分須是合法學號格式；不合格回 null。</summary>
+    private string? StudentNoFromEmail(string? email)
     {
-        var msg = Msg.T("若此學號已註冊且尚未驗證，驗證信已重新寄出", "If this student ID is registered and not yet verified, the verification email has been sent again.");
-        var no = studentNo?.Trim().ToUpperInvariant();
+        var e = email?.Trim();
+        var at = e?.LastIndexOf('@') ?? -1;
+        if (e is null || at <= 0) return null;
+        if (!string.Equals(e[(at + 1)..], authOptions.Value.EmailDomain, StringComparison.OrdinalIgnoreCase)) return null;
+        return StudentNoParser.Parse(e[..at])?.StudentNo;
+    }
+
+    /// <summary>重寄驗證信：不論帳號是否存在都回同樣內容，避免被用來探測學號。</summary>
+    public async Task<ResendResult> ResendAsync(string? email, CancellationToken ct = default)
+    {
+        var msg = Msg.T("若此信箱已註冊且尚未驗證，驗證信已重新寄出", "If this email is registered and not yet verified, the verification email has been sent again.");
+        var no = StudentNoFromEmail(email);
         var student = string.IsNullOrEmpty(no) ? null : await users.FindByNameAsync(no);
         var now = clock.GetUtcNow();
-        if (student is null || student.EmailConfirmed || student.VerificationDeadline is not { } d || d <= now)
+        if (!RequireVerification || student is null || student.EmailConfirmed || student.VerificationDeadline is not { } d || d <= now)
             return new ResendResult(msg, null);
 
         // 新權杖有效 24 小時，期限同步延長，兩者才一致
@@ -123,32 +174,36 @@ public class AccountService(
     }
 
     /// <summary>驗證帳密與信箱狀態。帳號不存在與密碼錯誤不區分（T-11）。</summary>
-    public async Task<Student> AuthenticateAsync(string? studentNo, string? password)
+    public async Task<Student> AuthenticateAsync(string? email, string? password)
     {
-        var no = studentNo?.Trim().ToUpperInvariant();
-        var student = string.IsNullOrEmpty(no) ? null : await users.FindByNameAsync(no);
+        var no = StudentNoFromEmail(email);
+        var student = no is null ? null : await users.FindByNameAsync(no);
         if (student is null || string.IsNullOrEmpty(password) || !await users.CheckPasswordAsync(student, password))
-            throw new ServiceException(401, Msg.T("帳號或密碼錯誤", "Incorrect student ID or password."));
-        // RequireConfirmedEmail 的效果：密碼正確但尚未驗證 → 403（FR-01）
-        if (!student.EmailConfirmed)
+            throw new ServiceException(401, Msg.T("帳號或密碼錯誤", "Incorrect email or password."));
+        // 要求驗證時：密碼正確但尚未驗證 → 403（FR-01）
+        if (RequireVerification && !student.EmailConfirmed)
             throw new ServiceException(403, Msg.T("請先到學校信箱完成驗證", "Please verify your school email first."), "unverified");
         return student;
     }
 
-    /// <summary>FR-02、類別圖 Student.updateProfile(基本資料)：驗證系所、學制、修讀方式、分組與入學年度後儲存。
-    /// 年度可存 100～130 任何值，不支援的年度由適用判定處理。</summary>
-    public async Task UpdateProfileAsync(Student student, ProfileRequest req, CancellationToken ct = default)
+    private sealed record ProfileFields(string? Name, string Department, string Program, string? StudyMode, string? Track, int AdmissionYear, int Grade);
+
+    /// <summary>註冊與基本資料共用的欄位檢查：姓名、學系＋學制、修讀方式、分組、入學年度、年級。錯誤寫進 errors。</summary>
+    private async Task<ProfileFields> ValidateProfileFieldsAsync(string? rawName, string? rawDept, string? rawProgram, string? rawMode, string? rawTrack,
+        int? admissionYear, int? grade, Dictionary<string, string> errors, CancellationToken ct)
     {
-        var errors = new Dictionary<string, string>();
+        var department = rawDept?.Trim();
+        var program = string.IsNullOrWhiteSpace(rawProgram) ? "學士班" : rawProgram.Trim();
+        var studyMode = string.IsNullOrWhiteSpace(rawMode) ? null : rawMode.Trim();
+        var track = string.IsNullOrWhiteSpace(rawTrack) ? null : rawTrack.Trim();
+        var name = string.IsNullOrWhiteSpace(rawName) ? null : rawName.Trim();
 
-        var department = req.Department?.Trim();
-        var program = string.IsNullOrWhiteSpace(req.Program) ? "學士班" : req.Program.Trim();
-        var studyMode = string.IsNullOrWhiteSpace(req.StudyMode) ? null : req.StudyMode.Trim();
-        var track = string.IsNullOrWhiteSpace(req.Track) ? null : req.Track.Trim();
-        var name = string.IsNullOrWhiteSpace(req.Name) ? null : req.Name.Trim();
-
-        if (req.AdmissionYear is not (>= 100 and <= 130)) errors["admissionYear"] = Msg.T("入學年度需為 100～130", "Admission year must be between 100 and 130");
-        if (name is { Length: > 40 }) errors["name"] = Msg.T("姓名最多 40 字", "Name must be at most 40 characters");
+        if (name is null) errors["name"] = Msg.T("請輸入姓名", "Please enter your name");
+        else if (name.Length > 40) errors["name"] = Msg.T("姓名最多 40 字", "Name must be at most 40 characters");
+        if (!AcademicYear.IsValidAdmissionYear(admissionYear, clock))
+            errors["admissionYear"] = Msg.T($"入學年度需為 {AcademicYear.MinAdmissionYear}～{AcademicYear.Current(clock)}",
+                $"Admission year must be between {AcademicYear.MinAdmissionYear} and {AcademicYear.Current(clock)}");
+        if (!AcademicYear.IsValidGrade(grade)) errors["grade"] = Msg.T("請選擇目前年級", "Please select your current year of study");
 
         if (string.IsNullOrEmpty(department) || !await db.StudentIdDeptCodes.AnyAsync(c => c.Department == department, ct))
         {
@@ -160,7 +215,7 @@ public class AccountService(
                 .Select(v => new { v.Program, v.StudyMode, v.Track }).ToListAsync(ct);
             var programs = vs.Select(v => v.Program).Distinct().ToList();
             if (programs.Count == 0) programs.Add("學士班");
-            if (!programs.Contains(program)) errors["program"] = Msg.T("此系所沒有這個學制", "This department does not offer this program");
+            if (!programs.Contains(program)) errors["department"] = Msg.T("此系所沒有這個學制", "This department does not offer this program");
             else
             {
                 var modes = vs.Where(v => v.Program == program && v.StudyMode != null).Select(v => v.StudyMode!).Distinct().ToList();
@@ -172,14 +227,24 @@ public class AccountService(
                 else if (track is not null && !tracks.Contains(track)) errors["track"] = Msg.T("此系所沒有這個分組", "This department does not offer this track");
             }
         }
+        return new ProfileFields(name, department ?? "", program, studyMode, track, admissionYear ?? 0, grade ?? 0);
+    }
+
+    /// <summary>FR-02、類別圖 Student.updateProfile(基本資料)：驗證姓名、學系＋學制、修讀方式、分組、入學年度與年級後儲存。
+    /// 入學年度須在 107～目前學年度；不在該系支援範圍的年度照常保存，由適用判定處理。</summary>
+    public async Task UpdateProfileAsync(Student student, ProfileRequest req, CancellationToken ct = default)
+    {
+        var errors = new Dictionary<string, string>();
+        var f = await ValidateProfileFieldsAsync(req.Name, req.Department, req.Program, req.StudyMode, req.Track, req.AdmissionYear, req.Grade, errors, ct);
         if (errors.Count > 0) throw new ServiceException(400, Msg.T("資料有誤，請檢查標示的欄位", "Some fields are invalid. Please check the marked fields."), null, errors);
 
-        student.Name = name;
-        student.Department = department!;
-        student.Program = program;
-        student.StudyMode = studyMode;
-        student.Track = track;
-        student.AdmissionYear = req.AdmissionYear!.Value;
+        student.Name = f.Name;
+        student.Department = f.Department;
+        student.Program = f.Program;
+        student.StudyMode = f.StudyMode;
+        student.Track = f.Track;
+        student.AdmissionYear = f.AdmissionYear;
+        student.Grade = f.Grade;
         var result = await users.UpdateAsync(student);
         if (!result.Succeeded) throw new ServiceException(500, Msg.T("儲存失敗，請稍後再試", "Could not save. Please try again later."));
     }
@@ -188,8 +253,8 @@ public class AccountService(
     {
         var deptFromNo = await db.StudentIdDeptCodes.Where(c => c.Code == s.DeptCode)
             .Select(c => c.Department).FirstOrDefaultAsync() ?? s.Department;
-        return new MeDto(s.UserName!, s.Name, s.Department, s.Program, s.StudyMode, s.Track, s.AdmissionYear,
-            deptFromNo, s.Department != deptFromNo);
+        return new MeDto(s.UserName!, s.Email ?? EmailOf(s.UserName!), s.Name, s.Department, s.Program, s.StudyMode, s.Track, s.AdmissionYear,
+            s.Grade, deptFromNo, s.Department != deptFromNo);
     }
 
     public async Task<AccountSummary> GetSummaryAsync(Student s) => new(

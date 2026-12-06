@@ -1,11 +1,20 @@
 flowchart TB
 accTitle: 活動圖－註冊帳號與學校信箱驗證
-accDescr: 學生輸入學號與密碼註冊。系統檢查學號格式與系所代碼，並確認這個學號沒有已啟用的帳號；接著建立待驗證帳號，寄驗證信到學校信箱。學生在 24 小時內點連結才啟用帳號，逾時未驗證的帳號會被刪除，學號可以重新註冊。
+accDescr: 學生在註冊頁輸入學號，系統檢查學號格式與系所代碼後帶入帳號（學號@學校信箱，唯讀）、學系與入學年度，並依入學年度預填目前年級；學生填姓名、密碼，可修改學系、入學年度與年級後送出。系統確認這個學號沒有已啟用的帳號後建立帳號：信箱驗證設定關閉（預設）時帳號立即啟用並導向登入頁；開啟時建立待驗證帳號並寄驗證信，學生在 24 小時內點連結才啟用，逾時未驗證的帳號會被刪除，學號可以重新註冊。
 
   start@{ shape: f-circ }
-  input("輸入學號、密碼與確認密碼")
+  input("輸入學號")
   format{"`學號符合 B＋7 碼
 且系所代碼存在？`"}
+  prefill("`帶入帳號（學號@學校信箱）、學系、入學年度
+依入學年度預填目前年級`")
+  fill("`填姓名、密碼與確認密碼
+需要時修改學系、入學年度、年級`")
+  fieldsOk{"`姓名、年度 107～目前學年度
+年級 1～7 都合格？`"}
+  fieldError("在欄位旁顯示原因")
+  verifyOn{"信箱驗證設定開啟？"}
+  activeNow("帳號立即啟用")
   formatError("`顯示「請輸入長庚大學部學號」
 不建立帳號`")
   exists{"這個學號已有帳號？"}
@@ -16,7 +25,7 @@ accDescr: 學生輸入學號與密碼註冊。系統檢查學號格式與系所�
   removeOld("刪除逾時的待驗證帳號")
   stillPending("`顯示「驗證信已寄出」
 可重寄驗證信`")
-  create("`建立待驗證帳號
+  create("`建立帳號
 （資料庫學號唯一限制）`")
   dup{"同時註冊造成重複？"}
   send("寄驗證連結到「學號＠學校信箱」")
@@ -24,17 +33,19 @@ accDescr: 學生輸入學號與密碼註冊。系統檢查學號格式與系所�
   inTime{"連結在 24 小時內且未使用？"}
   linkExpired("`顯示「連結已失效」
 可重新註冊或重寄`")
-  activate("`啟用帳號
-依學號預填系所與入學年度`")
+activate("啟用帳號")
   done("導向登入頁")
   finish@{ shape: fr-circ }
 
 inputMerge{" "}
+fillMerge{" "}
 freshMerge{" "}
 takenMerge{" "}
 start --> inputMerge --> input --> format
 format -->|否| formatError --> inputMerge
-format -->|是| exists
+format -->|是| prefill --> fillMerge --> fill --> fieldsOk
+fieldsOk -->|否| fieldError --> fillMerge
+fieldsOk -->|是| exists
 exists -->|否| freshMerge
 exists -->|是| activeCheck
 activeCheck -->|是| takenMerge --> taken --> finish
@@ -43,7 +54,9 @@ expired -->|否| stillPending --> finish
 expired -->|是| removeOld --> freshMerge
 freshMerge --> create --> dup
 dup -->|是| takenMerge
-dup -->|否| send --> openLink --> inTime
+dup -->|否| verifyOn
+verifyOn -->|否| activeNow --> done
+verifyOn -->|是| send --> openLink --> inTime
 inTime -->|否| linkExpired --> finish
 inTime -->|是| activate --> done --> finish
 
@@ -51,15 +64,15 @@ classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
 classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
 classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
 classDef success fill:#eaf6f3,stroke:#28796d,color:#123e38
-class format,exists,activeCheck,expired,dup,inTime decision
-class formatError,taken,stillPending,linkExpired attention
-class activate success
+class format,fieldsOk,exists,activeCheck,expired,dup,verifyOn,inTime decision
+class formatError,fieldError,taken,stillPending,linkExpired attention
+class activate,activeNow success
 
 classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
-class input,openLink studentAction
+class input,fill,openLink studentAction
 
 classDef initial fill:#172c43,stroke:#172c43
 class start initial
 
 classDef merge fill:#ffffff,stroke:#788b9c
-class inputMerge,freshMerge,takenMerge merge
+class inputMerge,fillMerge,freshMerge,takenMerge merge

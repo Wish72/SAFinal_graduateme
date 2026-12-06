@@ -3,6 +3,14 @@
     margin: 0 auto;
     padding: var(--s-7) var(--s-4) var(--s-8);
 }
+.au--wide {
+    max-width: 600px;
+}
+.au input[readonly] {
+    background: var(--surface-2);
+    color: var(--muted);
+    cursor: default;
+}
 .au h1 {
     font-size: 1.75rem;
     margin-bottom: var(--s-2);

@@ -17,10 +17,11 @@ const HAN = /[㐀-鿿＀-￯　-〿]/;
 const ALLOW = [
     ['src/auth/authContext.ts', /./, '開發者看的錯誤訊息（元件沒包在 AuthProvider 內），不是使用者介面文字'],
     ['src/layout/DisplayControls.tsx', /中文/, '語言切換鈕：語言名稱以該語言自稱（「中文」「繁體中文」），不隨介面語言變動'],
-    ['src/pages/ProfilePage.tsx', /'學士班'/, '學制是後端的資料值，用來比對預設選項，不是顯示文字'],
-    ['src/pages/ProfilePage.tsx', /VALUE_KEYS|學士班:|碩士班:|博士班:|學士後護理:|雙主修:|輔系:/, '學制與修讀方式的資料值對照表（中文值 → 語系鍵），查表後才顯示'],
+    ['src/pages/ProfilePage.tsx', /VALUE_KEYS|雙主修:|輔系:/, '修讀方式的資料值對照表（中文值 → 語系鍵），查表後才顯示'],
+    ['src/profile/options.ts', /'學士班'|'學士後'/, '學制是後端的資料值，用來組學系選單的值與選擇顯示文字，不是顯示文字'],
     ['src/pages/ProgressPage.tsx', /沿用\|carried over/, '比對後端回傳的適用版本說明（中文或英文），不是顯示文字'],
     ['src/timetable/labels.ts', /系定必修|系定選修|校定必修|校定選修|醫學院|工學院|管理學院|智慧運算學院|通識中心/, '開課資料的課別與學院是中文資料值，這裡是「資料值 → 語系鍵」的對照鍵'],
+    ['src/chat/ChatWidget.tsx', /學年度入學/, '比對聊天機器人回傳的反問選項（後端中文資料值），用來帶入年度，不是顯示文字'],
     ['src/timetable/schedule.ts', /'必修'/, '開課資料的課別資料值比對，不是顯示文字'],
 ];
 

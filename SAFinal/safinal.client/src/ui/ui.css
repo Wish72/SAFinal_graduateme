@@ -154,6 +154,7 @@
 }
 .ui-field {
     display: grid;
+    align-content: start; /* 同一列另一欄有提示文字時，控制項不被撐高 */
     gap: var(--s-1);
     min-width: 0;
 }

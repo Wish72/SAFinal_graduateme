@@ -15,9 +15,10 @@ export default function LoginPage() {
     const [params] = useSearchParams();
     const location = useLocation();
     const next = safeNext(params.get('next'));
-    const notice = (location.state as { notice?: string } | null)?.notice;
+    const state = location.state as { notice?: string; email?: string } | null;
+    const notice = state?.notice;
 
-    const [studentNo, setStudentNo] = useState('');
+    const [email, setEmail] = useState(state?.email ?? '');
     const [password, setPassword] = useState('');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
@@ -36,7 +37,7 @@ export default function LoginPage() {
         setDevUrl('');
         setBusy(true);
         try {
-            await login(studentNo.trim().toUpperCase(), password);
+            await login(email.trim(), password);
         } catch (err) {
             if (err instanceof ApiError && err.status === 403 && err.code === 'unverified') {
                 setUnverified(true);
@@ -55,7 +56,7 @@ export default function LoginPage() {
         setResendBusy(true);
         setResendMsg('');
         try {
-            const r = await authApi.resend(studentNo.trim().toUpperCase());
+            const r = await authApi.resend(email.trim());
             setResendMsg(r.message || t('common.resendOk'));
             setDevUrl(r.devVerifyUrl ?? '');
         } catch (err) {
@@ -72,11 +73,11 @@ export default function LoginPage() {
             {notice && <p className="ui-formok" role="status" style={{ marginBottom: 'var(--s-4)' }}>{notice}</p>}
 
             <form className="au-form" onSubmit={onSubmit} noValidate>
-                <Field label={t('common.studentNo')}>
+                <Field label={t('login.email')} hint={t('login.emailHint')}>
                     {p => (
                         <input
-                            {...p} className="ui-input num" autoComplete="username" autoCapitalize="characters"
-                            value={studentNo} onChange={e => setStudentNo(e.target.value)} required
+                            {...p} className="ui-input num" type="email" autoComplete="username" autoCapitalize="none" spellCheck={false}
+                            value={email} onChange={e => setEmail(e.target.value)} required
                         />
                     )}
                 </Field>
@@ -93,12 +94,12 @@ export default function LoginPage() {
                     {error && <p className="ui-formerror" role="alert">{error}</p>}
                 </div>
 
-                <Button type="submit" variant="primary" loading={busy} disabled={!studentNo.trim() || !password}>{t('login.submit')}</Button>
+                <Button type="submit" variant="primary" loading={busy} disabled={!email.trim() || !password}>{t('login.submit')}</Button>
             </form>
 
             {unverified && (
                 <div className="au-stack" style={{ marginTop: 'var(--s-4)' }}>
-                    <Button variant="secondary" loading={resendBusy} onClick={onResend} disabled={!studentNo.trim()}>
+                    <Button variant="secondary" loading={resendBusy} onClick={onResend} disabled={!email.trim()}>
                         {t('common.resendVerify')}
                     </Button>
                     <div aria-live="polite">

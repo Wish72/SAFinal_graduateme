@@ -6,20 +6,20 @@
       "file": "01_使用案例圖.png",
       "width": 1180,
       "nativeWidth": 965.125,
-      "nativeHeight": 1436.5,
+      "nativeHeight": 1489,
       "renderedWidth": 965.125,
       "pixelWidth": 2360,
-      "pixelHeight": 3583,
+      "pixelHeight": 3742,
       "textWarnings": []
     },
     {
       "file": "02-1_活動圖_登入與基本資料.png",
       "width": 1180,
-      "nativeWidth": 1059.25,
-      "nativeHeight": 3363,
-      "renderedWidth": 1059.25,
+      "nativeWidth": 829.125,
+      "nativeHeight": 4307,
+      "renderedWidth": 829.125,
       "pixelWidth": 2360,
-      "pixelHeight": 7429,
+      "pixelHeight": 9317,
       "textWarnings": []
     },
     {
@@ -34,12 +34,12 @@
     },
     {
       "file": "02-2_活動圖_修課紀錄管理.png",
-      "width": 1180,
-      "nativeWidth": 977.7916870117188,
-      "nativeHeight": 2601,
-      "renderedWidth": 977.7916870117188,
-      "pixelWidth": 2360,
-      "pixelHeight": 5905,
+      "width": 1360,
+      "nativeWidth": 1259.2916259765625,
+      "nativeHeight": 2726.5,
+      "renderedWidth": 1256,
+      "pixelWidth": 2720,
+      "pixelHeight": 6141,
       "textWarnings": []
     },
     {
@@ -76,20 +76,20 @@
       "file": "02-6_活動圖_畢業門檻判定.png",
       "width": 2044,
       "nativeWidth": 1943.693115234375,
-      "nativeHeight": 2682,
+      "nativeHeight": 2653.5,
       "renderedWidth": 1940,
       "pixelWidth": 4088,
-      "pixelHeight": 6002,
+      "pixelHeight": 5945,
       "textWarnings": []
     },
     {
       "file": "02-7_活動圖_課業諮詢問答.png",
-      "width": 1265,
-      "nativeWidth": 1164.329345703125,
-      "nativeHeight": 2445.5,
-      "renderedWidth": 1161,
-      "pixelWidth": 2530,
-      "pixelHeight": 5525,
+      "width": 2200,
+      "nativeWidth": 2709.677001953125,
+      "nativeHeight": 6121,
+      "renderedWidth": 2096,
+      "pixelWidth": 4400,
+      "pixelHeight": 10118,
       "textWarnings": []
     },
     {
@@ -105,21 +105,21 @@
     {
       "file": "02-9_活動圖_註冊與信箱驗證.png",
       "width": 1180,
-      "nativeWidth": 887.299560546875,
-      "nativeHeight": 3306.5625,
-      "renderedWidth": 887.299560546875,
+      "nativeWidth": 842.4323120117188,
+      "nativeHeight": 4419.359375,
+      "renderedWidth": 842.4323120117188,
       "pixelWidth": 2360,
-      "pixelHeight": 7261,
+      "pixelHeight": 9548,
       "textWarnings": []
     },
     {
       "file": "03_類別圖_領域模型.png",
       "width": 2200,
-      "nativeWidth": 5674.466796875,
-      "nativeHeight": 2681.75,
+      "nativeWidth": 5740.82177734375,
+      "nativeHeight": 3710.25,
       "renderedWidth": 2096,
       "pixelWidth": 4400,
-      "pixelHeight": 2629,
+      "pixelHeight": 3358,
       "textWarnings": []
     },
     {
@@ -134,12 +134,12 @@
     },
     {
       "file": "04-2_循序圖_課業諮詢問答.png",
-      "width": 1422,
-      "nativeWidth": 1322,
-      "nativeHeight": 1561,
-      "renderedWidth": 1318,
-      "pixelWidth": 2844,
-      "pixelHeight": 3761,
+      "width": 2200,
+      "nativeWidth": 2590,
+      "nativeHeight": 3401,
+      "renderedWidth": 2096,
+      "pixelWidth": 4400,
+      "pixelHeight": 6153,
       "textWarnings": []
     },
     {
