@@ -334,6 +334,31 @@
 .ui-badge--pending { color: var(--pending); background: var(--pending-bg); }
 .ui-badge--rule_missing { color: var(--missing); background: var(--missing-bg); }
 
+/* 課程類別標籤：色點＋文字，和帶圖示的狀態徽章區分 */
+.ui-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px var(--s-2);
+    border-radius: var(--r-sm);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text);
+}
+.ui-cat::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: currentColor;
+}
+.ui-cat--req { color: var(--cat-req); background: var(--cat-req-bg); }
+.ui-cat--elec { color: var(--cat-elec); background: var(--cat-elec-bg); }
+.ui-cat--other { color: var(--cat-other); background: var(--cat-other-bg); }
+.ui-cat--plain::before { background: var(--border-strong, var(--muted)); }
+
 /* ---------- 進度環與進度條 ---------- */
 .ui-ring {
     position: relative;

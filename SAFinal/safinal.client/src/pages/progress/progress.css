@@ -1,17 +1,9 @@
 .pr-applic {
     margin-top: var(--s-2);
     max-width: 72ch;
-}
-.pr-applic-label {
     font-size: 1rem;
     font-weight: 600;
     color: var(--text-h);
-}
-.pr-applic-notes {
-    margin: var(--s-1) 0 0;
-    padding-left: var(--s-5);
-    color: var(--text);
-    font-size: 0.875rem;
 }
 
 .pr-section {
@@ -30,14 +22,6 @@
 }
 .pr-section-head .pr-h2 {
     margin-bottom: 0;
-}
-.pr-toggle {
-    padding: 0;
-    min-height: 40px;
-    align-items: center;
-}
-.pr-sec-sub {
-    margin-bottom: var(--s-3);
 }
 
 /* 學分 */
@@ -101,13 +85,13 @@
 }
 .pr-stats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--s-3);
     margin: 0;
-    max-width: 520px;
+    max-width: 640px;
 }
 .pr-stats dt {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     color: var(--muted);
 }
 .pr-stats dd {
@@ -116,20 +100,10 @@
     font-weight: 600;
     color: var(--text-h);
 }
-.pr-cat-note {
-    font-size: 0.875rem;
-    color: var(--muted);
-}
 .pr-cat-body {
     display: grid;
     gap: var(--s-4);
     padding: 0 0 var(--s-5);
-}
-.pr-cat-notes {
-    margin: 0;
-    padding-left: var(--s-5);
-    font-size: 0.875rem;
-    color: var(--text);
 }
 .pr-sub {
     display: grid;
@@ -150,15 +124,10 @@
 .pr-sub-link {
     font-size: 0.875rem;
 }
-.pr-sub-note {
-    flex-basis: 100%;
-    font-size: 0.8125rem;
-    color: var(--muted);
-}
 .pr-items h4 {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    color: var(--muted);
+    color: var(--text-h);
     margin-bottom: var(--s-1);
 }
 .pr-items ul {
@@ -169,18 +138,17 @@
 .pr-items li {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 0 var(--s-3);
     padding: var(--s-1) 0;
     font-size: 0.9375rem;
 }
 .pr-items-meta {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--muted);
 }
 .pr-items-reason {
-    flex-basis: 100%;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--text);
 }
 .pr-uncat {
@@ -190,17 +158,6 @@
 }
 .pr-uncat h3 {
     font-size: 1rem;
-}
-
-/* 必修 */
-.pr-req-note {
-    font-size: 0.875rem;
-}
-.pr-req-note > * {
-    display: block;
-}
-.pr-req-sub {
-    color: var(--text);
 }
 
 /* 門檻 */
@@ -231,7 +188,7 @@
     display: inline-block;
     min-width: 5em;
     color: var(--muted);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
 }
 .pr-th-count {
     font-size: 0.8125rem;
@@ -241,7 +198,7 @@
 .pr-disclaimer {
     padding-top: var(--s-4);
     border-top: 1px solid var(--border);
-    color: var(--muted);
+    color: var(--text);
     font-size: 0.875rem;
 }
 
@@ -252,7 +209,7 @@
         gap: var(--s-4);
     }
     .pr-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -283,8 +240,4 @@
     font-weight: 600;
     color: var(--text-h);
 }
-.pr-th-item-note {
-    flex-basis: 100%;
-    font-size: 0.8125rem;
-    color: var(--muted);
-}
+

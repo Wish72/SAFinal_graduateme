@@ -12,6 +12,17 @@ type Credits = NonNullable<Progress['credits']>;
 /** 有逐門必修清單的學分類別；其他類別每人選法不同，不列缺的課。 */
 const REQUIRED_CATEGORY_KEYS: readonly string[] = ['college_required', 'dept_required'];
 
+/**
+ * 尚未取得學分的必修後面標示的狀態。API 只給 state 與備註，依欄位推斷：
+ * 待確認照 state；未完成而有對應紀錄是修習中，沒有紀錄但有備註是未通過，其餘是還沒修（不標）。
+ */
+function gapBadge(i: RequiredItem) {
+    if (i.state === 'pending' || i.state === 'rule_missing') return <StatusBadge state="pending" />;
+    if (i.enrollmentId !== null) return <StatusBadge state="rule_missing" label={t('credits.reqInProgress')} />;
+    if (i.note) return <StatusBadge state="not_done" label={t('credits.reqFailed')} />;
+    return null;
+}
+
 function RequiredGaps({ items }: { items: RequiredItem[] }) {
     const missing = items.filter(i => i.state !== 'done');
     if (missing.length === 0) {
@@ -29,7 +40,7 @@ function RequiredGaps({ items }: { items: RequiredItem[] }) {
                                 ? t('credits.reqMeta', { credits: fmt(i.credits), term: i.listedTerm })
                                 : t('credits.reqMetaNoTerm', { credits: fmt(i.credits) })}
                         </span>
-                        {i.note && <span className="pr-sub-note">{i.note}</span>}
+                        {gapBadge(i)}
                     </li>
                 ))}
             </ul>
@@ -48,7 +59,6 @@ function Items({ title, items, showReason }: { title: string; items: CreditItem[
                         <Link className="ui-link" to={`/enrollments#e${i.enrollmentId}`}>{courseLabel(i.courseName, i.courseNameEn)}</Link>
                         <span className="pr-items-meta num">{t('credits.itemMeta', { term: i.term, credits: fmt(i.credits) })}</span>
                         {showReason && i.reason && <span className="pr-items-reason">{i.reason}</span>}
-                        {i.note && <span className="pr-sub-note">{i.note}</span>}
                     </li>
                 ))}
             </ul>
@@ -80,16 +90,14 @@ function Category({ c, required }: { c: CreditCategory; required: RequiredItem[]
                         <div><dt>{t('credits.missing')}</dt><dd className="num">{fmt(c.missing)}</dd></div>
                     )}
                     <div><dt>{t('credits.pending')}</dt><dd className="num">{fmt(c.pending)}</dd></div>
+                    {c.inProgress > 0 && (
+                        <div><dt>{t('credits.inProgress')}</dt><dd className="num">{fmt(c.inProgress)}</dd></div>
+                    )}
                 </dl>
-                {missingRule && <p className="pr-cat-note">{t('credits.ruleMissing')}</p>}
-                {c.inProgress > 0 && <p className="pr-cat-note"><Rich k="credits.inProgressNote" parts={{ n: <span className="num">{fmt(c.inProgress)}</span> }} /></p>}
             </summary>
 
             <div className="pr-cat-body">
                 {reqItems && reqItems.length > 0 && <RequiredGaps items={reqItems} />}
-                {c.notes.length > 0 && (
-                    <ul className="pr-cat-notes">{c.notes.map(n => <li key={n}>{n}</li>)}</ul>
-                )}
                 {c.subItems.length > 0 && (
                     <div className="pr-sub" aria-label={t('credits.subTitle')} role="group">
                         {c.subItems.map(s => (
@@ -99,7 +107,6 @@ function Category({ c, required }: { c: CreditCategory; required: RequiredItem[]
                                 <StatusBadge state={s.state} />
                                 {s.inProgress > 0 && <span className="pr-items-meta num">{t('credits.subInProgress', { n: fmt(s.inProgress) })}</span>}
                                 {s.pending > 0 && <span className="pr-items-meta num">{t('credits.subPending', { n: fmt(s.pending) })}</span>}
-                                {s.notes.length > 0 && <span className="pr-sub-note">{s.notes.join(t('common.clauseSep'))}</span>}
                             </div>
                         ))}
                         <Link className="ui-link pr-sub-link" to="/common#cm-english">{t('credits.subManage')}</Link>
@@ -112,7 +119,6 @@ function Category({ c, required }: { c: CreditCategory; required: RequiredItem[]
                                 <span>{s.name}</span>
                                 <span className="num">{fmt(s.confirmed)} / {fmt(s.required)}</span>
                                 <StatusBadge state={s.state} />
-                                {s.note && <span className="pr-sub-note">{s.note}</span>}
                             </div>
                         ))}
                     </div>
@@ -120,7 +126,7 @@ function Category({ c, required }: { c: CreditCategory; required: RequiredItem[]
                 <Items title={t('credits.counted')} items={c.counted} />
                 <Items title={t('credits.notCounted')} items={c.notCounted} showReason />
                 <Items title={t('credits.pendingItems')} items={c.pendingItems} showReason />
-                {c.counted.length + c.notCounted.length + c.pendingItems.length === 0 && c.sub.length === 0 && c.subItems.length === 0 && c.notes.length === 0 && (
+                {c.counted.length + c.notCounted.length + c.pendingItems.length === 0 && c.sub.length === 0 && c.subItems.length === 0 && (!reqItems || reqItems.length === 0) && (
                     <p className="ui-sub">{t('credits.noRecords')}</p>
                 )}
             </div>
@@ -151,15 +157,6 @@ export default function CreditsSection({ credits, required }: { credits: Credits
                                 confirmed: <strong className="num">{fmt(tot.confirmed)}</strong>,
                                 required: <span className="num">{fmt(tot.required)}</span>,
                                 missing: <strong className="num">{fmt(tot.missing)}</strong>,
-                            }}
-                        />
-                    </p>
-                    <p className="ui-sub">
-                        <Rich
-                            k="credits.totalSub"
-                            parts={{
-                                pending: <span className="num">{fmt(tot.pending)}</span>,
-                                inProgress: <span className="num">{fmt(tot.inProgress)}</span>,
                             }}
                         />
                     </p>

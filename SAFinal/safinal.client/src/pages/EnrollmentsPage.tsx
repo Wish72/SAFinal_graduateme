@@ -6,6 +6,8 @@ import { ApiError, fieldError } from '../api/client';
 import { curriculumApi, enrollmentApi, metaApi } from '../api/resources';
 import type { CourseStatus, CurriculumCourse, DepartmentMeta, Enrollment } from '../api/types';
 import { useAuth } from '../auth/authContext';
+import CategoryTag from '../ui/CategoryTag';
+import { categoryTone } from '../ui/categoryTone';
 import { collegeName } from '../timetable/labels';
 import {
     CATEGORY_LABEL, STATUS_LABEL, STATUS_ORDER,
@@ -132,7 +134,7 @@ export default function EnrollmentsPage() {
                         <tr>
                             <th scope="col">{t('enr.course')}</th>
                             <th scope="col" className="ui-right">{t('enr.credits')}</th>
-                            <th scope="col">{t('enr.category')}</th>
+                            <th scope="col" className="rc-cell-cat">{t('enr.category')}</th>
                             <th scope="col">{t('enr.term')}</th>
                             <th scope="col">{t('common.status')}</th>
                             <th scope="col"><span className="rc-sr">{t('common.actions')}</span></th>
@@ -143,8 +145,8 @@ export default function EnrollmentsPage() {
                             <tr key={e.id} id={`e${e.id}`} className={hl === String(e.id) ? 'rc-row-hl' : ''}>
                                 <td className="rc-cell-main"><span className="rc-name">{courseLabel(e.courseName, e.courseNameEn)}</span></td>
                                 <td className="ui-right num" data-label={t('enr.credits')}>{fmt(e.credits)}</td>
-                                <td data-label={t('enr.category')}>
-                                    {categoryOf(e)}
+                                <td className="rc-cell-cat" data-label={t('enr.category')}>
+                                    <CategoryTag tone={categoryTone(e.category, e.declaredCategory)}>{categoryOf(e)}</CategoryTag>
                                     {e.legacyCategory && <span className="rc-sub">{t('enr.legacy')}</span>}
                                     <TransferNote enrollment={e} />
                                 </td>

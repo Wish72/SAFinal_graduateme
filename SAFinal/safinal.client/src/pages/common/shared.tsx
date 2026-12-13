@@ -7,14 +7,13 @@ import Dialog from '../../ui/Dialog';
 import StatusBadge from '../../ui/StatusBadge';
 import { errText } from './helpers';
 
-/** 區塊：標題列顯示進度與狀態徽章，下面是說明與內容 */
-export function SectionFrame({ id, title, progress, sub, state, notes, children }: {
+/** 區塊：標題列顯示進度與狀態徽章，下面是內容（備註由 API 回傳，介面不顯示） */
+export function SectionFrame({ id, title, progress, sub, state, children }: {
     id: string;
     title: string;
     progress: string;
     sub?: string;
     state: JudgeState;
-    notes?: string[];
     children?: ReactNode;
 }) {
     return (
@@ -27,7 +26,6 @@ export function SectionFrame({ id, title, progress, sub, state, notes, children 
                     <StatusBadge state={state} />
                 </div>
             </header>
-            {notes && notes.length > 0 && <ul className="cm-notes">{notes.map(n => <li key={n}>{n}</li>)}</ul>}
             {children}
         </section>
     );
@@ -86,15 +84,14 @@ export function ConfirmDialog({ title, children, confirmLabel, onConfirm, onClos
     );
 }
 
-/** 判定結果：徽章、說明與各分項 */
-export function Judgement({ th, extra }: { th: ThresholdProgress | undefined; extra?: ReactNode }) {
+/** 判定結果：徽章、尚缺與各分項 */
+export function Judgement({ th }: { th: ThresholdProgress | undefined }) {
     if (!th) return null;
     return (
         <div className="cm-result" aria-live="polite">
             <h3 className="cm-sub-h">{t('cm.result')}</h3>
             <div className="cm-result-main">
                 <StatusBadge state={th.state} />
-                {th.detail && <span>{th.detail}</span>}
             </div>
             {th.shortfall !== null && th.shortfall > 0 && (
                 <p className="cm-result-line">
@@ -113,12 +110,10 @@ export function Judgement({ th, extra }: { th: ThresholdProgress | undefined; ex
                                 </span>
                             )}
                             <StatusBadge state={i.state} />
-                            {i.note && <span className="cm-items-note">{i.note}</span>}
                         </li>
                     ))}
                 </ul>
             )}
-            {extra}
         </div>
     );
 }

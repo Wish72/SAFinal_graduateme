@@ -77,7 +77,7 @@ export default function CourseSection({ data, reload, group }: SectionProps & { 
             id={id} title={t(gk === 'core' ? 'cm.sec.core' : 'cm.sec.diverse')}
             progress={t('cm.progCredits', { a: fmt(group.confirmed), b: fmt(group.required) })}
             sub={group.inProgress > 0 ? t('cm.inProgressCredits', { n: fmt(group.inProgress) }) : undefined}
-            state={group.state} notes={group.notes}
+            state={group.state}
         >
             {conds.length > 0 && <p className="cm-conds">{conds.map(c => <span key={c} className="num">{c}</span>)}</p>}
 
@@ -95,7 +95,7 @@ export default function CourseSection({ data, reload, group }: SectionProps & { 
             )}
 
             <div className="cm-picker">
-                <Field label={t('cm.search')} hint={t('cm.searchHint')}>
+                <Field label={t('cm.search')}>
                     {p => <input {...p} className="ui-input" type="search" autoComplete="off" value={q} onChange={e => setQ(e.target.value)} />}
                 </Field>
 
@@ -123,7 +123,6 @@ export default function CourseSection({ data, reload, group }: SectionProps & { 
                                     : t('cm.domain.summaryFree', { total: fmt(cur.total), n: cur.courseCount })}
                             </span>
                             {cur.inProgress > 0 && <span className="num"> {t('cm.domain.inProgress', { n: fmt(cur.inProgress) })}</span>}
-                            {cur.note && <span className="cm-domain-note"> {cur.note}</span>}
                         </p>
                     )}
                     <h3 className="cm-sub-h">{kw ? t('cm.catalogAll') : t('cm.catalog', { domain: cur ? displayName(cur) : '' })}</h3>
@@ -150,11 +149,10 @@ export default function CourseSection({ data, reload, group }: SectionProps & { 
                                             >
                                                 {t('cm.pick')}
                                             </Button>
+                                        ) : c.excludedReason ? (
+                                            <StatusBadge state="rule_missing" label={c.excludedReason} />
                                         ) : null}
                                     </div>
-                                    {c.recordId === null && !c.selectable && c.excludedReason && (
-                                        <p className="cm-cat-reason">{c.excludedReason}</p>
-                                    )}
                                     {open && (
                                         <div className="cm-pick" role="group" aria-label={t('cm.pickStatus', { name: c.name })}>
                                             <span className="cm-pick-label">{t('cm.pickStatus', { name: c.name })}</span>
@@ -238,7 +236,6 @@ function RegRow({ c, group, busy, onChange, onDelete }: {
                         <option value="">{t('cm.custom.domainPick')}</option>
                         {group.domains.map(d => <option key={d.name} value={d.name}>{displayName(d)}</option>)}
                     </select>
-                    <p className="ui-hint">{t('cm.reg.needsDomainHint')}</p>
                 </div>
             )}
             <div className="cm-reg-act">
@@ -306,7 +303,6 @@ function CustomForm({ group, onDone }: { group: GeGroup & { key: 'core' | 'diver
     return (
         <form className="cm-custom" onSubmit={onSubmit} noValidate>
             <h3 className="cm-sub-h">{t('cm.custom.title')}</h3>
-            <p className="ui-hint">{t('cm.custom.hint')}</p>
             <div className="cm-fields">
                 <Field label={t('cm.custom.name')} error={errs.name} className="cm-f-wide">
                     {p => <input {...p} className="ui-input" maxLength={80} value={name} onChange={e => setName(e.target.value)} />}

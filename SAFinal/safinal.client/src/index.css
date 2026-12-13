@@ -20,7 +20,7 @@
   /* 文字 */
   --text-h: light-dark(#1d1912, #f5f0e6);
   --text: light-dark(#4d463a, #c5bdae);
-  --muted: light-dark(#7b7264, #91887a);
+  --muted: light-dark(#6b6355, #91887a);
 
   /* 強調 */
   --accent: #e39800;
@@ -37,8 +37,16 @@
   --notdone-bg: light-dark(rgba(179, 67, 43, 0.1), rgba(236, 138, 114, 0.14));
   --pending: light-dark(#44688c, #8fb2d6);
   --pending-bg: light-dark(rgba(68, 104, 140, 0.12), rgba(143, 178, 214, 0.14));
-  --missing: light-dark(#7b7264, #91887a);
-  --missing-bg: light-dark(rgba(123, 114, 100, 0.12), rgba(145, 136, 122, 0.16));
+  --missing: light-dark(#6b6355, #a0978a);
+  --missing-bg: light-dark(rgba(107, 99, 85, 0.12), rgba(160, 151, 138, 0.16));
+
+  /* 課程類別（修課紀錄的類別標籤）：刻意避開狀態的綠、紅、藍灰、灰與強調色琥珀 */
+  --cat-req: light-dark(#5f4bb0, #b7a6ee);
+  --cat-req-bg: light-dark(rgba(95, 75, 176, 0.1), rgba(183, 166, 238, 0.16));
+  --cat-elec: light-dark(#16707c, #6cc7cf);
+  --cat-elec-bg: light-dark(rgba(22, 112, 124, 0.1), rgba(108, 199, 207, 0.16));
+  --cat-other: light-dark(#9c3a73, #e891c4);
+  --cat-other-bg: light-dark(rgba(156, 58, 115, 0.1), rgba(232, 145, 196, 0.16));
 
   /* 既有排課頁沿用的名稱 */
   --ok: var(--done);

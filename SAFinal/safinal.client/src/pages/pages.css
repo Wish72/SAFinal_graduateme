@@ -42,6 +42,12 @@
     color: var(--muted);
     font-size: 0.875rem;
 }
+/* 學分欄靠右、類別欄緊接在後：桌機版拉開距離 */
+@media (min-width: 721px) {
+    .ui-table .rc-cell-cat {
+        padding-left: var(--s-6);
+    }
+}
 .rc-row-hl {
     background: var(--accent-bg);
 }

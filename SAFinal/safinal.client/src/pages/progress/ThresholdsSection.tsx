@@ -21,7 +21,6 @@ export default function ThresholdsSection({ items }: { items: ThresholdProgress[
                                 <span className="pr-th-name">{th.name}</span>
                                 <StatusBadge state={th.state} />
                             </div>
-                            {th.detail && <p className="pr-th-line"><span className="pr-th-key">{t('thresholds.detail')}</span>{th.detail}</p>}
                             {th.shortfall !== null && th.shortfall > 0 && (
                                 <p className="pr-th-line">
                                     <span className="pr-th-key">{t('thresholds.shortfall')}</span>
@@ -38,7 +37,6 @@ export default function ThresholdsSection({ items }: { items: ThresholdProgress[
                                                 {i.target !== null && ` / ${fmt(i.target)}`}{i.unit ? ` ${i.unit}` : ''}
                                             </span>
                                             <StatusBadge state={i.state} />
-                                            {i.note && <span className="pr-th-item-note">{i.note}</span>}
                                         </li>
                                     ))}
                                 </ul>

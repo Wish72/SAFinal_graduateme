@@ -77,7 +77,7 @@ export function EnglishSection({ reload, group }: Pick<SectionProps, 'reload'> &
         <SectionFrame
             id="cm-english" title={t('cm.sec.english')}
             progress={t('cm.progCredits', { a: fmt(group.confirmed), b: fmt(group.required) })}
-            state={group.state} notes={group.notes}
+            state={group.state}
         >
             <Rows rows={rows} onError={setError} reload={reload} />
             {error && <p className="ui-formerror" role="alert">{error}</p>}
@@ -100,7 +100,6 @@ export function PhysicalEdSection({ data, reload }: SectionProps) {
         >
             <Rows rows={rows} onError={setError} reload={reload} />
             {error && <p className="ui-formerror" role="alert">{error}</p>}
-            {th?.detail && <p className="cm-result-line"><span className="cm-key">{t('cm.result')}</span>{th.detail}</p>}
         </SectionFrame>
     );
 }

@@ -49,9 +49,6 @@ export function ShengengSection({ data, reload }: SectionProps) {
             progress={th && th.items.length > 0 ? t('cm.progItems', { a: done, b: th.items.length }) : t('cm.progNone')}
             state={th?.state ?? 'not_done'}
         >
-            <p className="cm-lead">{t(sg.mode === 'hours' ? 'cm.sg.hoursMode' : 'cm.sg.scoreMode')}</p>
-            <p className="ui-hint">{t('cm.sg.note')}</p>
-
             {sg.mode === 'hours'
                 ? <HoursForm key={item?.updatedAt ?? 'none'} sg={sg} item={item} reload={reload} onClear={() => setClearing(true)} />
                 : <ScoreForm key={item?.updatedAt ?? 'none'} sg={sg} item={item} reload={reload} onClear={() => setClearing(true)} />}
@@ -128,7 +125,7 @@ function HoursForm({ sg, item, reload, onClear }: { sg: ShengengForm; item?: Com
         <form className="cm-form" onSubmit={onSubmit} noValidate>
             <div className="cm-fields">
                 {HOUR_FIELDS.map(k => (
-                    <Field key={k} label={t('common.withUnit', { label: t(`cm.sg.${k}`), unit: t('cm.sg.hours') })} error={errs[k]} hint={hints[k]}>
+                    <Field key={k} label={hints[k] ? t('common.withReq', { label: t(`cm.sg.${k}`), req: hints[k] }) : t('common.withUnit', { label: t(`cm.sg.${k}`), unit: t('cm.sg.hours') })} error={errs[k]}>
                         {p => (
                             <input
                                 {...p} className="ui-input num" type="number" step="any" inputMode="decimal" placeholder="0"
@@ -138,7 +135,6 @@ function HoursForm({ sg, item, reload, onClear }: { sg: ShengengForm; item?: Com
                     </Field>
                 ))}
             </div>
-            {sg.artTotalMin !== null && <p className="ui-hint">{t('cm.sg.hintArtTotal', { n: fmt(sg.artTotalMin) })}</p>}
             <div aria-live="polite">{formError && <p className="ui-formerror" role="alert">{formError}</p>}</div>
             <FormActions busy={busy} hasItem={!!item} onClear={onClear} />
         </form>
@@ -184,8 +180,8 @@ function ScoreForm({ sg, item, reload, onClear }: { sg: ShengengForm; item?: Com
         <form className="cm-form" onSubmit={onSubmit} noValidate>
             <div className="cm-fields">
                 <Field
-                    label={t('cm.sg.score')} error={errs.value}
-                    hint={t('cm.sg.scoreHint', { max: fmt(max), min: fmt(sg.minScore) })}
+                    label={t('common.withReq', { label: t('cm.sg.score'), req: t('cm.sg.scoreHint', { max: fmt(max), min: fmt(sg.minScore) }) })}
+                    error={errs.value}
                 >
                     {p => (
                         <input
@@ -205,7 +201,6 @@ function ScoreForm({ sg, item, reload, onClear }: { sg: ShengengForm; item?: Com
                         </label>
                     ))}
                 </div>
-                {sg.minTimesEach !== null && <p className="ui-hint">{t('cm.sg.catsHint', { n: sg.minTimesEach })}</p>}
             </fieldset>
             <div aria-live="polite">{formError && <p className="ui-formerror" role="alert">{formError}</p>}</div>
             <FormActions busy={busy} hasItem={!!item} onClear={onClear} />
@@ -230,10 +225,7 @@ export function EnglishTestSection({ data, reload }: SectionProps) {
 
             <EnglishForm key={item?.updatedAt ?? 'none'} methods={et.methods} item={item} reload={reload} onClear={() => setClearing(true)} />
 
-            <Judgement
-                th={th}
-                extra={<p className={th?.state === 'done' ? 'ui-formnote' : 'ui-hint'}>{t('cm.et.register')}</p>}
-            />
+            <Judgement th={th} />
 
             {clearing && (
                 <ConfirmDialog
@@ -321,13 +313,13 @@ function EnglishForm({ methods, item, reload, onClear }: { methods: EnglishMetho
                 </Field>
             </div>
 
-            {m && <p className="ui-hint">{t('cm.et.article', { article: m.article })}</p>}
-
             {m?.type === 'min_score' && (
                 <div className="cm-fields">
                     <Field
-                        label={`${t('cm.et.score')}${unit(m.unit)}`} error={errs.score}
-                        hint={m.min !== null ? t('cm.et.standard', { min: fmt(m.min), unit: unit(m.unit) }) : undefined}
+                        label={m.min !== null
+                            ? t('common.withReq', { label: `${t('cm.et.score')}${unit(m.unit)}`, req: t('cm.et.standard', { min: fmt(m.min), unit: unit(m.unit) }) })
+                            : `${t('cm.et.score')}${unit(m.unit)}`}
+                        error={errs.score}
                     >
                         {p => (
                             <input
@@ -345,7 +337,6 @@ function EnglishForm({ methods, item, reload, onClear }: { methods: EnglishMetho
                         <input type="checkbox" checked={passed} onChange={e => setPassed(e.target.checked)} />
                         <span>{t('cm.et.passed')}</span>
                     </label>
-                    <p className="ui-hint">{t('cm.et.passedHint')}</p>
                 </div>
             )}
 
@@ -353,7 +344,7 @@ function EnglishForm({ methods, item, reload, onClear }: { methods: EnglishMetho
                 <>
                     <div className="cm-fields">
                         {m.parts.map(p => (
-                            <Field key={p.key} label={p.name} error={errs[p.key]} hint={t('cm.et.partMin', { min: fmt(p.min) })}>
+                            <Field key={p.key} label={t('common.withReq', { label: p.name, req: t('cm.et.partMin', { min: fmt(p.min) }) })} error={errs[p.key]}>
                                 {c => (
                                     <input
                                         {...c} className="ui-input num" type="number" step="any" inputMode="decimal"
@@ -363,13 +354,8 @@ function EnglishForm({ methods, item, reload, onClear }: { methods: EnglishMetho
                             </Field>
                         ))}
                     </div>
-                    {m.groups.length > 0 && (
-                        <p className="ui-hint">{m.groups.map(g => t('cm.et.groupMin', { name: g.name, min: fmt(g.min) })).join(t('common.clauseSep'))}</p>
-                    )}
                 </>
             )}
-
-            {m?.type === 'review' && <p className="ui-formnote">{t('cm.et.reviewNote')}</p>}
 
             <div aria-live="polite">{formError && <p className="ui-formerror" role="alert">{formError}</p>}</div>
             <FormActions busy={busy} hasItem={!!item} onClear={onClear} />
