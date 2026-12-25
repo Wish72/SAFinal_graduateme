@@ -7,7 +7,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "SVG向量檔" / "02-2b_活動圖_新增修課紀錄_泳道版.svg"
 
-W, H = 1140, 1250
+W, H = 1140, 1360
 LANE_X = 470          # boundary between 學生 and 系統
 SX, MX, EX = 235, 660, 990   # student / system main / system exception centre x
 INK = "#172c43"
@@ -68,7 +68,7 @@ add(f'<text x="{(LANE_X+W)/2}" y="24" text-anchor="middle" dominant-baseline="mi
 
 # --- rows (y centres) --------------------------------------------------
 Y = dict(start=80, open=140, load=215, add=290, merge=360, fill=435, decide=525,
-         req=630, dup=740, save=840, saved=930, recalc=1025, view=1110, end=1185)
+         req=630, dup=740, rep=850, save=950, saved=1040, recalc=1135, view=1220, end=1295)
 
 start(SX, Y["start"])
 box(SX, Y["open"], "1. 開啟我的修課紀錄", "stu")
@@ -83,6 +83,8 @@ diamond(MX, Y["req"], "4. 必填欄位齊全？", w=230)
 box(EX, Y["req"], "E2. 標出缺少的欄位", "err", w=220)
 diamond(MX, Y["dup"], "4. 同課同學期已有紀錄？", w=270, h=80)
 box(EX, Y["dup"], "E1. 顯示「同課程同學期\n已有紀錄」，筆數不變", "err", w=220)
+diamond(MX, Y["rep"], "4. 其他學期已通過或修習中？", w=320, h=84)
+box(EX, Y["rep"], "E5. 顯示已通過或修習中\n的學期，筆數不變", "err", w=220)
 box(MX, Y["save"], "5. 儲存紀錄（屬於登入者）")
 diamond(MX, Y["saved"], "儲存成功？")
 box(EX, Y["saved"], "E3. 顯示「儲存失敗」\n保留原有資料", "err", w=220)
@@ -104,12 +106,15 @@ path([(SX, Y["decide"] + 37), (SX, Y["req"]), (MX - 115, Y["req"])], "〔送出�
 path([(MX + 115, Y["req"]), (EX - 110, Y["req"])], "〔否〕", (MX + 122, Y["req"] - 10))
 path([(MX, Y["req"] + 37), (MX, Y["dup"] - 40)], "〔是〕", (MX + 10, Y["req"] + 62))
 path([(MX + 135, Y["dup"]), (EX - 110, Y["dup"])], "〔是〕", (MX + 140, Y["dup"] - 10))
-path([(MX, Y["dup"] + 40), (MX, Y["save"] - 22)], "〔否〕", (MX + 10, Y["dup"] + 62))
+path([(MX, Y["dup"] + 40), (MX, Y["rep"] - 42)], "〔否〕", (MX + 10, Y["dup"] + 62))
+path([(MX + 160, Y["rep"]), (EX - 110, Y["rep"])], "〔是〕", (MX + 163, Y["rep"] - 10))
+path([(MX, Y["rep"] + 42), (MX, Y["save"] - 22)], "〔否〕", (MX + 10, Y["rep"] + 62))
 # E1 / E2 → back to merge (回到步驟 2 修正)
 RX = W - 22
 path([(EX + 110, Y["req"]), (RX, Y["req"]), (RX, Y["merge"]), (SX + 20, Y["merge"])],
      "回到步驟 2 修正", (RX - 10, Y["merge"] - 10), "end")
 path([(EX + 110, Y["dup"]), (RX, Y["dup"]), (RX, Y["req"] + 2)])
+path([(EX + 110, Y["rep"]), (RX, Y["rep"]), (RX, Y["dup"] + 2)])
 path([(MX, Y["save"] + 22), (MX, Y["saved"] - 37)])
 path([(MX + 105, Y["saved"]), (EX - 110, Y["saved"])], "〔否〕", (MX + 112, Y["saved"] - 10))
 path([(EX, Y["saved"] + 33), (EX, Y["saved"] + 59)])

@@ -1,82 +1,74 @@
 flowchart LR
-accTitle: 部署圖－React 與 ASP.NET Core Web API 建議方案
-accDescr: 學生的瀏覽器載入 Vite 伺服器（https 4567）提供的 React 前端，/api 請求由 Vite 代理轉到 ASP.NET Core Web API（http 5081）。API 使用 EF Core 經 TCP 1433 存取 SQL Server，並讀取法規條文與開課資料檔；問答 API 另經 HTTPS 443 呼叫學校 AI 服務；註冊時經寄信服務寄出學校信箱驗證信。開課資料由組員電腦上的擷取腳本從學校公開課程查詢取得。展示時應用程式主機與資料庫主機合在同一台筆電。
+accTitle: 部署圖－實際部署在 Microsoft Azure
+accDescr: 學生的瀏覽器以 HTTPS 443 連到 Azure App Service（cgu-safinal，Windows，日本東部），同一個網站提供 wwwroot 內的 React 建置檔與 /api。ASP.NET Core 8 Web API 以 IIS in-process 執行，自封式 win-x86；啟動時 Migrate 並匯入 Data 資料夾的種子 JSON。API 經 EF Core 以 TCP 1433（TLS）連到 Azure SQL Database（無伺服器，閒置自動暫停）。連線字串與 SMTP 帳密放在 App Service 應用程式設定；有設定 Smtp:Host 才經 SMTP 寄信。組員以 Visual Studio Web Deploy 發佈；開課資料由組員電腦上的擷取腳本從學校公開課程查詢取得，隨發佈一起上傳。
 
 subgraph clientDevice ["«device» 學生電腦或手機"]
   subgraph browserRuntime ["«executionEnvironment» 網頁瀏覽器"]
-    spa["`«artifact» React 前端（Vite 建置）
-畢業進度頁面
-課業諮詢聊天框
-預選排課週課表`"]
+    spa["`«artifact» React 前端
+由 App Service 下載
+畢業進度頁面、預選排課週課表`"]
     local["`«artifact» 瀏覽器本機儲存
-預排課表、對話紀錄`"]
+預排課表`"]
   end
 end
 
-subgraph applicationHost ["«device» 應用程式主機"]
-  subgraph viteRuntime ["«executionEnvironment» Node.js（Vite 開發伺服器）"]
-    vite["`«artifact» 前端靜態檔與 /api 代理
-https://localhost:4567`"]
+subgraph azure ["«cloud» Microsoft Azure（日本東部，資源群組 rg-SAFinal）"]
+  subgraph appService ["«device» Azure App Service：cgu-safinal（Windows）"]
+    subgraph aspnet ["«executionEnvironment» IIS＋ASP.NET Core 8（in-process）"]
+      static["`«artifact» wwwroot
+React 建置檔（index.html、assets）`"]
+      website["`«artifact» SAFinal.Server.exe（自封式 win-x86）
+Web API、Identity 帳號驗證
+畢業進度計算服務、課程 API
+EF Core 資料存取`"]
+      files["`«artifact» Data：種子 JSON
+courses-latest.json、科目表與共同規則`"]
+      settings["`«artifact» 應用程式設定
+連線字串、SMTP 帳密（不進版控）`"]
+    end
   end
-  subgraph applicationRuntime ["«executionEnvironment» ASP.NET Core"]
-    website["`«artifact» 畢業進度 Web API
-Identity 帳號驗證
-畢業進度計算服務
-問答 API 與法規檢索
-課程 API
-EF Core 資料存取
-http://localhost:5081`"]
-    files["`«artifact» 資料檔
-regulations.json
-courses-latest.json`"]
-  end
-end
-
-subgraph databaseHost ["«device» 資料庫主機"]
-  subgraph databaseRuntime ["«executionEnvironment» SQL Server"]
-    database["`«artifact» 專題資料庫
+  subgraph sqlHost ["«device» Azure SQL Database"]
+    subgraph sqlRuntime ["«executionEnvironment» SQL Database（無伺服器，閒置自動暫停）"]
+      database["`«artifact» 專題資料庫
 帳號與學生資料
 課程、規則與替代關係
-個人修課紀錄、通識課程紀錄<br/>全校共同項目狀態`"]
+個人修課紀錄、全校共同項目狀態`"]
+    end
   end
 end
 
 subgraph external ["外部服務"]
-  llm["`«device» 學校 AI 服務
-OpenAI 相容 API`"]
   mail["`«device» 寄信服務（SMTP）
 寄送驗證信到學校信箱`"]
   catalog["`«device» 學校公開課程查詢
 catalog.cgu.edu.tw`"]
 end
 
-subgraph devMachine ["«device» 組員電腦"]
+subgraph devMachine ["«device» 組員開發電腦"]
+  publish["`«artifact» Visual Studio 發佈設定檔
+cgu-safinal - Web Deploy`"]
   scripts["`«artifact» 資料擷取腳本
-fetch_courses.py
-build_regulations.py`"]
+fetch_courses.py`"]
 end
 
 spa --- local
-spa <-->|HTTPS 4567：頁面與 /api JSON| vite
-vite <-->|HTTP 5081：/api 代理（同一台主機）| website
+spa <-->|HTTPS 443：頁面與 /api| static
+static --- website
 website --- files
-website <-->|TCP 1433：SQL 連線（帳號 SAFinal）| database
-website <-->|HTTPS 443，金鑰只在後端；連不上改摘錄模式| llm
-website -->|SMTP over TLS（Production）；Development 不寄信| mail
+website --- settings
+website <-->|TCP 1433（TLS）| database
+website -->|SMTP（有設定才寄）| mail
 scripts -->|新學期擷取一次| catalog
-scripts -.->|產生並部署| files
-
-note["展示配置：應用程式主機與資料庫主機合在同一台筆電<br/>（localhost:4567／5081／127.0.0.1:1433）"]
-applicationHost ~~~ note
+scripts -.->|產生資料檔| files
+publish -->|Web Deploy| appService
 
 classDef default fill:#ffffff,stroke:#385879,color:#172c43
 style clientDevice fill:#f3f7fb,stroke:#7890aa,color:#172c43
 style browserRuntime fill:#ffffff,stroke:#416b95,color:#172c43
-style applicationHost fill:#f0f8f5,stroke:#6b9b8d,color:#123e38
-style applicationRuntime fill:#ffffff,stroke:#28796d,color:#123e38
-style databaseHost fill:#f6f4fb,stroke:#9782ac,color:#47365e
-style databaseRuntime fill:#ffffff,stroke:#82669f,color:#47365e
+style azure fill:#f7fafd,stroke:#1f3a5a,color:#1f3a5a,stroke-dasharray: 8 5
+style appService fill:#f0f8f5,stroke:#6b9b8d,color:#123e38
+style aspnet fill:#ffffff,stroke:#28796d,color:#123e38
+style sqlHost fill:#f6f4fb,stroke:#9782ac,color:#47365e
+style sqlRuntime fill:#ffffff,stroke:#82669f,color:#47365e
 style external fill:#fdf6ea,stroke:#b5893b,color:#573c13
 style devMachine fill:#f6f6f6,stroke:#8a8a8a,color:#333333
-style viteRuntime fill:#ffffff,stroke:#28796d,color:#123e38
-style note fill:#fffbea,stroke:#b5893b,color:#573c13

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2330 730" width="2330" height="730" role="img" aria-label="活動圖－預選排課（簡報版）">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#1f3a5a"/></marker>
+<style>text{font-family:"Microsoft JhengHei",sans-serif;font-size:22px;fill:#1f3a5a}
+.lane{font-size:24px;font-weight:700} .guard{font-size:20px;font-weight:700;fill:#1f3a5a}</style></defs>
+<rect x="1" y="1" width="2328" height="278" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="1" y="1" width="70" height="278" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="36" y="125.0" text-anchor="middle" dominant-baseline="central" class="lane"><tspan x="36" dy="0">學</tspan><tspan x="36" dy="30">生</tspan></text>
+<rect x="1" y="281" width="2328" height="448" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="1" y="281" width="70" height="448" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="36" y="475.0" text-anchor="middle" dominant-baseline="central" class="lane"><tspan x="36" dy="0">瀏</tspan><tspan x="36" dy="30">覽</tspan><tspan x="36" dy="30">器</tspan></text>
+<circle cx="130" cy="140" r="14" fill="#1f3a5a"/>
+<rect x="200.0" y="99.0" width="280" height="82" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="340" y="126.0" text-anchor="middle" dominant-baseline="central" >加入志願、拖進課表</text>
+<text x="340" y="154.0" text-anchor="middle" dominant-baseline="central" >或調整志願順序</text>
+<rect x="215.0" y="369.0" width="250" height="82" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="340" y="396.0" text-anchor="middle" dominant-baseline="central" >取下一個志願</text>
+<text x="340" y="424.0" text-anchor="middle" dominant-baseline="central" >（從第 1 志願開始）</text>
+<polygon points="660,345.0 810.0,410 660,475.0 510.0,410" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="660" y="396.0" text-anchor="middle" dominant-baseline="central" >與已排入的課</text>
+<text x="660" y="424.0" text-anchor="middle" dominant-baseline="central" >衝堂或同科目？</text>
+<rect x="530.0" y="583.0" width="260" height="54" rx="16" fill="#fdf1e3" stroke="#b8742b" stroke-width="2"/>
+<text x="660" y="610.0" text-anchor="middle" dominant-baseline="central" >標為候補，寫出原因</text>
+<rect x="880.0" y="383.0" width="180" height="54" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="970" y="410.0" text-anchor="middle" dominant-baseline="central" >排入週課表</text>
+<polygon points="1250,350.0 1360.0,410 1250,470.0 1140.0,410" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1250" y="396.0" text-anchor="middle" dominant-baseline="central" >還有下一個</text>
+<text x="1250" y="424.0" text-anchor="middle" dominant-baseline="central" >志願？</text>
+<rect x="1425.0" y="369.0" width="210" height="82" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1530" y="396.0" text-anchor="middle" dominant-baseline="central" >估算學分</text>
+<text x="1530" y="424.0" text-anchor="middle" dominant-baseline="central" >畫出 25 學分線</text>
+<polygon points="1830,345.0 1955.0,410 1830,475.0 1705.0,410" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1830" y="396.0" text-anchor="middle" dominant-baseline="central" >學分在</text>
+<text x="1830" y="424.0" text-anchor="middle" dominant-baseline="central" >12～25 之間？</text>
+<rect x="1700.0" y="569.0" width="260" height="82" rx="16" fill="#fdf1e3" stroke="#b8742b" stroke-width="2"/>
+<text x="1830" y="596.0" text-anchor="middle" dominant-baseline="central" >提醒學分過低或過高</text>
+<text x="1830" y="624.0" text-anchor="middle" dominant-baseline="central" >（不阻止排課）</text>
+<rect x="2035.0" y="369.0" width="150" height="82" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="2110" y="396.0" text-anchor="middle" dominant-baseline="central" >存到本人</text>
+<text x="2110" y="424.0" text-anchor="middle" dominant-baseline="central" >瀏覽器</text>
+<rect x="2005.0" y="99.0" width="210" height="82" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="2110" y="126.0" text-anchor="middle" dominant-baseline="central" >查看課表結果</text>
+<text x="2110" y="154.0" text-anchor="middle" dominant-baseline="central" >（可按復原）</text>
+<circle cx="2280" cy="140" r="17" fill="#fff" stroke="#1f3a5a" stroke-width="2.5"/>
+<circle cx="2280" cy="140" r="9" fill="#1f3a5a"/>
+<path d="M144,140 L200,140" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M340,181.0 L340,368" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M465,410 L510,410" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M660,475 L660,582" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="672" y="520" text-anchor="start" class="guard">〔是〕</text>
+<path d="M810,410 L880,410" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="812" y="396" text-anchor="start" class="guard">〔否〕</text>
+<path d="M1060,410 L1140,410" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M790,610 L1250,610 L1250,470" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1250,350 L1250,305 L400,305 L400,368" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1238" y="330" text-anchor="end" class="guard">〔是〕</text>
+<path d="M1360,410 L1425,410" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1365" y="396" text-anchor="start" class="guard">〔否〕</text>
+<path d="M1635,410 L1705,410" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1830,475 L1830,568" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1842" y="520" text-anchor="start" class="guard">〔否〕</text>
+<path d="M1955,410 L2035,410" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1962" y="396" text-anchor="start" class="guard">〔是〕</text>
+<path d="M1960,610 L2110,610 L2110,452" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M2110,368 L2110,182" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M2215,140 L2262,140" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

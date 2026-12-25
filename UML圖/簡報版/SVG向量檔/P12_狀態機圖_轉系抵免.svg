@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1060" width="1900" height="1060" role="img" aria-label="狀態機圖－轉系與抵免（簡報版）">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1f3a5a" stroke-width="1.6"/></marker>
+<style>text{font-family:"Microsoft JhengHei",sans-serif;font-size:24px;fill:#1f3a5a}
+.b{font-weight:700} .s{font-size:21px} .m{font-size:22px}</style></defs>
+<defs><marker id="openf" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#b8742b" stroke-width="1.6"/></marker></defs>
+<circle cx="380" cy="70" r="15" fill="#1f3a5a"/>
+<polyline points="380,85 380,402" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="364" y="230" text-anchor="end" class="s">新增修課紀錄</text>
+<polygon points="380,404 406,430 380,456 354,430" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="160" y="640" width="340" height="120" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="330.0" y="684" text-anchor="middle" class="b">照原課程採計</text>
+<line x1="160" y1="702" x2="500" y2="702" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="330.0" y="734" text-anchor="middle" class="s">依新版本的類別採計</text>
+<polyline points="380,456 380,638" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="366" y="560" text-anchor="end" class="s">[原課程在版本內]</text>
+<rect x="820" y="60" width="740" height="820" rx="18" fill="#f5f8fc" stroke="#1f3a5a" stroke-width="2.5"/>
+<line x1="820" y1="116" x2="1560" y2="116" stroke="#1f3a5a" stroke-width="1.8"/>
+<text x="1190.0" y="97" text-anchor="middle" class="b">原課程不在適用版本內</text>
+<rect x="856" y="136" width="668" height="110" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1190.0" y="176" text-anchor="middle" class="b">未分類待確認</text>
+<line x1="856" y1="194" x2="1524" y2="194" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="1190.0" y="226" text-anchor="middle" class="s">不計入已確認學分</text>
+<polyline points="510,191.0 854,191.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="665.0" y="179.0" text-anchor="middle" class="s">[無抵免結果]</text>
+<rect x="856" y="286" width="668" height="110" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1190.0" y="326" text-anchor="middle" class="b">抵免新系課程</text>
+<line x1="856" y1="344" x2="1524" y2="344" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="1190.0" y="376" text-anchor="middle" class="s">以抵免對象的課程與學分採計</text>
+<polyline points="510,341.0 854,341.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="665.0" y="329.0" text-anchor="middle" class="s">[抵免新系 ∧ 對象在版本內]</text>
+<rect x="856" y="436" width="668" height="110" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1190.0" y="476" text-anchor="middle" class="b">抵免對象不在版本內</text>
+<line x1="856" y1="494" x2="1524" y2="494" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="1190.0" y="526" text-anchor="middle" class="s">同未分類待確認，可重新登錄</text>
+<polyline points="510,491.0 854,491.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="665.0" y="479.0" text-anchor="middle" class="s">[抵免新系 ∧ 對象在版本外]</text>
+<rect x="856" y="586" width="668" height="110" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1190.0" y="626" text-anchor="middle" class="b">以他系選修承認</text>
+<line x1="856" y1="644" x2="1524" y2="644" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="1190.0" y="676" text-anchor="middle" class="s">原課程學分併入他系選修</text>
+<polyline points="510,641.0 854,641.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="665.0" y="629.0" text-anchor="middle" class="s">[以他系選修承認]</text>
+<rect x="856" y="736" width="668" height="110" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1190.0" y="776" text-anchor="middle" class="b">不予抵免</text>
+<line x1="856" y1="794" x2="1524" y2="794" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="1190.0" y="826" text-anchor="middle" class="s">不計入畢業學分</text>
+<polyline points="510,791.0 854,791.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="665.0" y="779.0" text-anchor="middle" class="s">[不予抵免]</text>
+<line x1="406" y1="430" x2="510" y2="430" stroke="#1f3a5a" stroke-width="2.2"/>
+<line x1="510" y1="191.0" x2="510" y2="791.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="458.0" y="416" text-anchor="middle" class="s">[版本外]</text>
+<polyline points="920,880 920,960 100,960 100,430 352,430" fill="none" stroke="#b8742b" stroke-width="3.4" marker-end="url(#openf)"/>
+<polyline points="160,700.0 100,700.0" fill="none" stroke="#b8742b" stroke-width="3.4"/>
+<circle cx="100" cy="700.0" r="6" fill="#b8742b"/>
+<rect x="300" y="898" width="460" height="44" rx="8" fill="#fde9c4" stroke="#b8742b" stroke-width="1.6"/>
+<text x="530" y="928" text-anchor="middle" class="m b">轉系或改入學年度（適用版本改變）</text>
+<polyline points="1560,566 1772,566" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="1667.0" y="520" text-anchor="middle" class="s">學生登錄</text>
+<text x="1667.0" y="546" text-anchor="middle" class="s">抵免結果</text>
+<polygon points="1800,540 1826,566 1800,592 1774,566" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.5"/>
+<polyline points="1800,540 1800,341.0 1526,341.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="1670.0" y="329.0" text-anchor="middle" class="s">[對象在版本內]</text>
+<polyline points="1800,592 1800,641.0 1526,641.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<polyline points="1800,641.0 1800,791.0 1526,791.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="1670.0" y="629.0" text-anchor="middle" class="s">[以他系選修承認]</text>
+<text x="1670.0" y="779.0" text-anchor="middle" class="s">[不予抵免]</text>
+<polyline points="1560,252 1650,252 1650,191.0 1526,191.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="1666" y="195.0" text-anchor="start" class="s">學生清除</text>
+<text x="1666" y="221.0" text-anchor="start" class="s">抵免結果</text>
+<path d="M1000,905 H1854 L1880,931 V1015 H1000 Z" fill="#fdf1e3" stroke="#b8742b" stroke-width="2"/>
+<text x="1020" y="943" text-anchor="start" class="s">登錄與清除的守衛：紀錄屬於登入者 ∧ 已通過；</text>
+<text x="1020" y="983" text-anchor="start" class="s">抵免對象 ∈ 目前適用版本（C13）。不成立 ⇒ 400／非本人 403，紀錄不變</text>
+</svg>

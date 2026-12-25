@@ -1,7 +1,7 @@
 classDiagram
 direction TB
 accTitle: 領域類別圖 v02－畢業進度檢視系統
-accDescr: 115-12-05 依 change revise-account-registration-and-profile：學生加上目前年級（1～7，可空）與帳號（學校信箱），帳號狀態註明信箱驗證可由設定關閉；register 參數改為姓名、學號、學系、入學年度、年級、密碼，新增 login(學校信箱, 密碼)；學制保留為屬性，但由學系選單決定（學士後護理）。115-12-02 依 change add-transfer-credit-result：修課紀錄加上抵免結果（可空）、抵免對象（可空）與操作 registerCreditTransfer，課程以「抵免對象」0..1 對 0..* 連到修課紀錄，新增限制 C13（只有已通過、未分類的科目表課程紀錄可登錄抵免結果，抵免對象屬目前適用版本；FR-03、BR-03）。同日依 change expand-advising-chat-knowledge-sources：新增知識段落 KnowledgeChunk，由法規條文、畢業規則版本、全校共同規則集「整理自」，供課業諮詢檢索；新增限制 C12 { 回答標的段落編號 ∈ 本次提供的段落編號 }。115-11-30 依第 4 週互動圖檢查：畢業規則版本補上操作 coversCourse(課程)，判斷課程是否在該版本的採計分類內（對應循序圖 04-3）。115-11-29 依 change add-other-dept-course-picker：課程加上開課單位（學院共構課屬學院、其他課屬系所、學生自填為空），新增限制 C11：同開課單位內同名同學分是同一門課，不同開課單位即使同名也不認列（BR-03）；課程代碼可為空，isSameCourse 以同一筆課程判斷；C1 註明從外系科目表選的課宣告為他系選修。同日依 change restructure-university-common-requirements：移除畢業門檻要求與學生門檻紀錄，改由全校共同規則集（依入學學年度選 ge-112／ge-114）定義通識群組要求、通識課程清單與門檻規則，學生以通識課程紀錄與全校共同項目狀態登錄，新增限制 C9、C10，C1 註明自填課程為他系選修，C7 改掛在項目狀態。依第 3 週學習單修訂：每個類別補上操作，核心七個類別（學生、修課紀錄、課程、適用對照、畢業規則版本、學分要求、必修要求）以深色標示，並以附註寫出八條 { } 限制 C1～C8，分別對應 FR-03、FR-05、BR-01、BR-02、BR-03、BR-04、BR-05、BR-08、BR-09 與 T-09。115-11-23 新增領域子條件 CreditSubRequirement（例如醫管系選修含系管理四選二至少 6 學分）；同日擴充為選修限制條件，涵蓋領域任選（資工四大領域任選二各 12 學分）、門數條件與計入上限（電機＋選修實驗課至少 4 門），課程採計規則加上多領域標記與「列入他系選修」（工學院共構選修）。其餘屬性與關聯沿用 v01。
+accDescr: 115-12-20 依 change block-repeat-enrollment：限制 C1 補上「同一學生同一門課，狀態為已通過或修習中的紀錄至多一筆」（FR-03、T-27）。115-12-18 依 change timetable-general-ed-domains（BR-07⑦）：全校共同規則集新增每學期通識上限（核心門數，兩個核心領域合計；多元學分）與不屬核心或多元課名（榮譽學程英文專修學習）；新增通識開課對照 GeneralEdSection（學校課程查詢的通識領域結果，以開課序號對到群組與領域）；預排課表依入學學年度套用規則集，限制 C14 補上通識上限與候補不占名額，領域類別由 24 個增為 25 個。115-12-17 依程式核對：限制 C15 的總學分要求補上「只加入判定成功的加修」，找不到輔系規則或雙主修科目表年度不支援時，該加修不加入總學分（對應 ProgressService.WithAddOnTotal）。115-12-16 依 change allow-custom-dept-elective：修課紀錄「宣告類別」可為他系選修或系選修（自填課程），限制 C1 補充。115-12-14 依 change add-double-major-and-minor（FR-12、BR-10）：學生新增加修類別（雙主修／輔系，可空）、加修學系、申請學年度與雙主修科目表年度；新增輔系規則 MinorRule 與其組成的 MinorRuleItem、MinorRuleGroup、MinorRuleSubstitution 四個類別，限制 C15（加修欄位）與 C16（輔系規則自洽與核對），領域類別由 20 個增為 24 個。同日依第 5 週類別圖檢查（屬性、操作、限制三要素）：修課紀錄補上 C1、C13 引用的「宣告類別」屬性；學生的 register、login、verifyEmail 補上回傳型別，register 參數合併為基本資料（欄位見操作契約表），deleteAccount 補上「確認」參數（已勾選了解無法復原）；C5 擴及課程採計規則與課程替代規則；新增 C14（預排課表的衝突、同科目與學分提醒，BR-07）；主要操作的前置條件與後置條件寫在圖稿說明的「類別圖 03 操作契約」表。115-12-12 依 change remove-advising-chat：課業諮詢功能移除，刪除法規條文 RegulationArticle 與知識段落 KnowledgeChunk 兩個類別及其關聯，限制 C12 一併移除（其餘限制編號不變），領域類別由 22 個減為 20 個。115-12-05 依 change revise-account-registration-and-profile：學生加上目前年級（1～7，可空）與帳號（學校信箱），帳號狀態註明信箱驗證可由設定關閉；register 參數改為姓名、學號、學系、入學年度、年級、密碼，新增 login(學校信箱, 密碼)；學制保留為屬性，但由學系選單決定（學士後護理）。115-12-02 依 change add-transfer-credit-result：修課紀錄加上抵免結果（可空）、抵免對象（可空）與操作 registerCreditTransfer，課程以「抵免對象」0..1 對 0..* 連到修課紀錄，新增限制 C13（只有已通過、未分類的科目表課程紀錄可登錄抵免結果，抵免對象屬目前適用版本；FR-03、BR-03）。（同日 change expand-advising-chat-knowledge-sources 新增的知識段落 KnowledgeChunk 與限制 C12，已隨課業諮詢功能移除。）115-11-30 依第 4 週互動圖檢查：畢業規則版本補上操作 coversCourse(課程)，判斷課程是否在該版本的採計分類內（對應循序圖 04-3）。115-11-29 依 change add-other-dept-course-picker：課程加上開課單位（學院共構課屬學院、其他課屬系所、學生自填為空），新增限制 C11：同開課單位內同名同學分是同一門課，不同開課單位即使同名也不認列（BR-03）；課程代碼可為空，isSameCourse 以同一筆課程判斷；C1 註明從外系科目表選的課宣告為他系選修。同日依 change restructure-university-common-requirements：移除畢業門檻要求與學生門檻紀錄，改由全校共同規則集（依入學學年度選 ge-112／ge-114）定義通識群組要求、通識課程清單與門檻規則，學生以通識課程紀錄與全校共同項目狀態登錄，新增限制 C9、C10，C1 註明自填課程為他系選修，C7 改掛在項目狀態。依第 3 週學習單修訂：每個類別補上操作，核心七個類別（學生、修課紀錄、課程、適用對照、畢業規則版本、學分要求、必修要求）以深色標示，並以附註寫出八條 { } 限制 C1～C8，分別對應 FR-03、FR-05、BR-01、BR-02、BR-03、BR-04、BR-05、BR-08、BR-09 與 T-09。115-11-23 新增領域子條件 CreditSubRequirement（例如醫管系選修含系管理四選二至少 6 學分）；同日擴充為選修限制條件，涵蓋領域任選（資工四大領域任選二各 12 學分）、門數條件與計入上限（電機＋選修實驗課至少 4 門），課程採計規則加上多領域標記與「列入他系選修」（工學院共構選修）。其餘屬性與關聯沿用 v01。
 
 class Student["學生 Student"] {
   +string 學號
@@ -12,16 +12,44 @@ class Student["學生 Student"] {
   +string 分組（可空）
   +int 入學年度
   +int 目前年級（1～7，可空）
+  +string 雙主修學系（可空）
+  +int 雙主修申請學年度（可空）
+  +int 雙主修科目表年度（可空）
+  +string 輔系學系（可空）
+  +int 輔系申請學年度（可空）
   +string 帳號（學號@學校信箱）
-  +string 帳號狀態（待驗證／已啟用；驗證關閉時註冊即啟用）
+  +string 帳號狀態（待驗證／已啟用）
   +datetime 驗證期限（可空）
-  +register(姓名, 學號, 學系, 入學年度, 年級, 密碼)
-  +login(學校信箱, 密碼)
-  +verifyEmail(權杖)
-  +updateProfile(基本資料)
+  +register(基本資料, 學號, 密碼) 學生
+  +login(學校信箱, 密碼) bool
+  +verifyEmail(權杖) bool
+  +updateProfile(基本資料, 加修)
   +addEnrollment(課程, 學期, 狀態)
   +setCommonItem(項目代碼, 內容)
-  +deleteAccount(密碼)
+  +deleteAccount(密碼, 確認)
+}
+class MinorRule["輔系規則 MinorRule"] {
+  +string 加修學系
+  +int 申請學年度
+  +decimal 至少修習學分
+  +bool 規則已核對
+  +string 待確認原因（可空）
+  +string 說明（不檢核）
+  +isSelfConsistent() bool
+  +evaluate(修課紀錄[]) 輔系進度
+}
+class MinorRuleItem["輔系科目 MinorRuleItem"] {
+  +bool 是否必修
+  +string 必修編號（可空）
+  +int 排序
+}
+class MinorRuleGroup["輔系選修群組 MinorRuleGroup"] {
+  +string 名稱
+  +string 方式（學分／N選M）
+  +decimal 門檻
+}
+class MinorRuleSubstitution["輔系替代科目 MinorRuleSubstitution"] {
+  +string 依據
 }
 class StudentIdDeptCode["學號系所代碼 StudentIdDeptCode"] {
   +string 代碼（2 或 3 碼）
@@ -65,6 +93,7 @@ class Enrollment["修課紀錄 Enrollment"] {
   +CourseStatus 修課狀態
   +datetime 更新時間
   +string 資料來源
+  +enum 宣告類別（可空：他系選修／系選修）
   +enum 抵免結果（可空）
   +Course 抵免對象（可空）
   +correct(學期, 狀態)
@@ -114,6 +143,9 @@ class CommonRuleSet["全校共同規則集 CommonRuleSet"] {
   +int 適用入學年度迄（可空）
   +string 來源文件與版本日期
   +date 取得日期
+  +int 每學期核心至多門數（兩領域合計）
+  +decimal 每學期多元至多學分
+  +string[] 不屬核心或多元課名
   +selectFor(入學年度) 規則集
 }
 class GeneralEdGroupRule["通識群組要求 GeneralEdGroupRule"] {
@@ -142,32 +174,6 @@ class CommonThresholdRule["門檻規則 CommonThresholdRule"] {
   +bool 需人工審核的方式
   +evaluate(項目狀態[]) 門檻結果
 }
-class RegulationArticle["法規條文 RegulationArticle"] {
-  +string 規章編號
-  +string 法規名稱
-  +date 修正日期
-  +string 章（可空）
-  +int 條號
-  +string 引用標示
-  +string[] 主題標籤
-  +string 條文內容
-  +relevanceTo(問題) decimal
-}
-class KnowledgeChunk["知識段落 KnowledgeChunk"] {
-  +string 段落標示
-  +string 來源類型
-  +string 系所（可空）
-  +string 學制或修讀方式（可空）
-  +int[] 適用入學年度（可空）
-  +string 段落名
-  +string 段落文字
-  +string[] 主題標籤
-  +string 來源名稱與日期
-  +bool 規則已確認
-  +string 待確認原因（可空）
-  +appliesTo(系所, 入學年度) bool
-  +scoreFor(查詢字詞) decimal
-}
 class CourseSection["開課班級 CourseSection"] {
   +string 學期
   +string 開課序號
@@ -177,6 +183,13 @@ class CourseSection["開課班級 CourseSection"] {
   +string 備註
   +int 人數上限（可空）
   +conflictsWith(開課班級) bool
+}
+class GeneralEdSection["通識開課對照 GeneralEdSection"] {
+  +string 學期
+  +string 開課序號
+  +string 群組（核心／多元）
+  +string 領域
+  +string 資料來源（學校課程查詢）
 }
 class ClassMeeting["上課時段 ClassMeeting"] {
   +int 星期
@@ -189,7 +202,7 @@ class PlannedTimetable["預排課表 PlannedTimetable"] {
   +datetime 更新時間
   +string 儲存位置（本人瀏覽器）
   +開課班級[] 志願序（有序）
-  +resolve() 排入與落選[]
+  +resolve(通識規則集) 排入與候補[]
   +placeFirst(開課班級)
   +move(序號, 新序號)
   +undo()
@@ -229,6 +242,14 @@ CurriculumVersion "1" -- "0..*" CreditRequirement : 定義
 CreditRequirement "1" -- "0..*" CourseCreditRule : 採計依據
 CreditRequirement "1" *-- "0..*" CreditSubRequirement : 限制條件
 Course "1" -- "0..*" CourseCreditRule : 可依不同年度分類
+Student "0..*" -- "0..1" MinorRule : 登記輔系時適用（加修學系＋申請學年度）
+MinorRule "1" *-- "1..*" MinorRuleItem : 科目
+MinorRule "1" *-- "0..*" MinorRuleGroup : 選修群組
+MinorRuleGroup "1" o-- "1..*" MinorRuleItem : 群組內科目
+MinorRule "1" *-- "0..*" MinorRuleSubstitution : 可替代科目
+MinorRuleSubstitution "0..*" -- "1" MinorRuleItem : 替代的必修
+Course "1" -- "0..*" MinorRuleItem : 對應課程
+Course "1" -- "0..*" MinorRuleSubstitution : 替代課程
 CommonRuleSet "0..1" -- "0..*" Student : 依入學年度適用
 CommonRuleSet "1" *-- "1..*" GeneralEdGroupRule : 通識架構
 CommonRuleSet "1" *-- "0..*" GeneralEdCatalogCourse : 課程清單
@@ -238,26 +259,30 @@ Student "1" *-- "0..*" GeneralEdRecord : 擁有
 Student "1" *-- "0..*" CommonItemState : 擁有
 GeneralEdCatalogCourse "0..1" -- "0..*" GeneralEdRecord : 選自清單
 CommonThresholdRule "1" -- "0..*" CommonItemState : 判定
-KnowledgeChunk "0..*" --> "0..1" RegulationArticle : 整理自
-KnowledgeChunk "0..*" --> "0..1" CurriculumVersion : 整理自
-KnowledgeChunk "0..*" --> "0..1" CommonRuleSet : 整理自
 Course "1" -- "0..*" CourseSection : 開設
 CourseSection "1" *-- "0..*" ClassMeeting : 上課時段
 PlannedTimetable "0..*" -- "0..*" CourseSection : 志願 {ordered}
+CourseSection "1" -- "0..1" GeneralEdSection : 通識領域
+GeneralEdCatalogCourse "0..1" .. "0..*" CourseSection : 對不到開課序號時以課名比對
+PlannedTimetable "0..*" -- "0..1" CommonRuleSet : 依入學學年度套用通識上限
 
-note for Enrollment "C1 {（學生, 課程, 修課學期）唯一；<br/>自填課程 ∨ 課程不在適用版本內（外系科目表）⇒ 宣告 ＝ 他系選修}<br/>FR-03、T-02<br/>C13 {登錄抵免結果時 ⇒ 已通過 ∧ 科目表課程<br/>∧ 未分類（無宣告類別且原課程不在適用版本內）；<br/>抵免對象 ∈ 目前適用版本；<br/>抵免對象有值 ⇔ 抵免結果 ＝ 抵免新系課程}<br/>FR-03、BR-03"
+note for Enrollment "C1 {（學生, 課程, 修課學期）唯一；<br/>課程不在適用版本內（外系科目表）⇒ 宣告 ＝ 他系選修；<br/>自填課程 ⇒ 宣告 ∈ {他系選修（預設）, 系選修}，<br/>系選修 ⇒ 適用版本有系選修類別，採計為本系選修、不進他系承認上限；<br/>同一學生同一門課，狀態為已通過或修習中的紀錄至多一筆}<br/>FR-03、BR-01、T-02、T-25、T-27<br/>C13 {登錄抵免結果時 ⇒ 已通過 ∧ 科目表課程<br/>∧ 未分類（無宣告類別且原課程不在適用版本內）；<br/>抵免對象 ∈ 目前適用版本；<br/>抵免對象有值 ⇔ 抵免結果 ＝ 抵免新系課程}<br/>FR-03、BR-03"
 note for Course "C11 {（開課單位, 課程名稱, 學分, 來源）唯一；<br/>學院共構課 ⇒ 開課單位 ＝ 學院，否則 ＝ 系所；<br/>isSameCourse ⇔ 同一筆課程，不同開課單位同名不認列}　BR-03"
-note for CreditRequirement "C2 {系選修 ＝ 本系選修 ＋ min(他系選修, 版本的他系承認上限)；<br/>他系選修含列入他系的學院共構選修；<br/>通識、體育、全民國防不計入他系承認學分}　BR-02<br/>C5 {規則已確認 ＝ false ⇒ 判定 ＝ 待確認}　BR-03"
+note for CreditRequirement "C2 {系選修 ＝ 本系選修 ＋ min(他系選修, 版本的他系承認上限)；<br/>他系選修含列入他系的學院共構選修；<br/>通識、體育、全民國防不計入他系承認學分}　BR-02<br/>C5 {規則已確認 ＝ false ⇒ 判定 ＝ 待確認；<br/>同樣適用於課程採計規則與課程替代規則：<br/>未確認的替代只能使必修為待確認，不判定已完成}　BR-03、T-04"
+note for PlannedTimetable "C14 {排入的班級兩兩不衝突（同一天節次區間重疊，含頭尾同一節）<br/>∧ 同一科目代號只排一班；衝突或同科目 ⇒ 候補，記錄原因與擋住它的志願序號；<br/>沒有固定上課時間的班級不參與衝突判斷；<br/>排入學分 ＜ 12（最高年級 9）∨ ＞ 25 ⇒ 提醒但不阻止；<br/>排入的核心門數 ≤ 規則集上限（ge-114 合計 2 門、ge-112 合計 1 門，不分領域）<br/>∧ 排入的多元學分 ≤ 8，超過 ⇒ 候補；候補不占名額；領域待確認<br/>與規則集列為不屬核心或多元的課（英文專修學習）不計入}<br/>BR-07、T-16、T-17、T-26"
+note "操作契約（每個操作的前置條件與後置條件）<br/>見《圖稿說明》的「類別圖 03 操作契約」表"
 note for CurriculumAssignment "C3 {每組（系所, 學制, 修讀方式, 入學年度）<br/>只對應一份版本，且版本狀態 ＝ 現行}<br/>BR-04、BR-05①"
 note for Student "C4 {學號 唯一 ∧ 學號符合 B＋7 碼<br/>∧ 系所代碼 ∈ 學號系所代碼}　BR-08、BR-09①<br/>C6 {帳號狀態 ＝ 待驗證 ∧ 現在 ＞ 驗證期限<br/>⇒ 帳號可刪除}　BR-09③"
+note for MinorRule "C16 {必修學分 ＋ Σ 各群組門檻 ≥ 至少修習學分 ∧ 群組 M ≤ N；<br/>替代科目 → 存在的必修 ∧ 同版本課名不重複；<br/>規則已核對 ＝ false ∨ 待確認原因有值 ⇒ 輔系判定 ＝ 待確認（已確認學分照算）；<br/>已計入本系必修的紀錄不計入輔系；輔系課算本系選修，不佔他系承認上限}<br/>FR-12、BR-10①②③⑦、T-23"
+note for Student "C15 {雙主修學系有值 ⇒ 申請學年度 ∧ 科目表年度必填且 ∈ 加修學系支援年度；輔系學系有值 ⇒ 申請學年度必填；<br/>系所 ∉ {醫學系, 中醫學系} ∧ 加修學系 ∉ {系所, 醫學系, 中醫學系}；<br/>入學年度＋1 ≤ 申請學年度 ≤ 目前學年度；雙主修與輔系可同時登記，但兩項學系不可相同；<br/>一筆紀錄只計入一個加修（雙主修優先）；雙主修專用紀錄不計入本系任何類別與畢業總學分；<br/>總學分要求 ＝ 本系最低畢業學分 ＋ Σ 判定成功（有規則且年度支援）的加修要求；<br/>找不到輔系規則或雙主修科目表年度不支援 ⇒ 該加修不加入總學分}<br/>FR-12、BR-10④⑤⑥⑧⑨、T-24"
 note for CommonItemState "C7 {（學生, 項目代碼）唯一 ∧（數值 ＝ 空值 ∨ 數值 ≥ 0）<br/>∧ 深耕總分 ∈ [0, 100]}　FR-07、T-09"
 note for GeneralEdRecord "C9 {（學生, 課程名稱）唯一 ∧ 學分 ＞ 0；<br/>領域 ＝ 空值 ⇒ 待確認，不計學分與領域數；<br/>選自清單 ⇒ 課程不在本系不得選修之列}　FR-03、BR-03"
 note for CommonRuleSet "C10 {各規則集的適用入學年度不重疊；<br/>入學 ≤ 113 ⇒ ge-112，入學 ≥ 114 ⇒ ge-114}<br/>BR-01、FR-08"
-note for KnowledgeChunk "C12 {段落標示唯一；LLM 只標本次提供的段落編號，<br/>系統驗證編號並產生出處名稱，不合格則重寫一次、仍不合格改為原文摘錄；<br/>不含學生個資}　FR-09、BR-06、QR-04"
 note for CreditSubRequirement "C8 {類別判定已完成 ⇒ 每個限制條件達成；<br/>多領域課程在同一條件只計入一個領域}　FR-05、BR-01"
 
 
 
+style MinorRule fill:#eef5fc,stroke:#416b95
 style Student fill:#dce9f7,stroke:#1f4e79,stroke-width:3px
 style Enrollment fill:#dce9f7,stroke:#1f4e79,stroke-width:3px
 style Course fill:#dce9f7,stroke:#1f4e79,stroke-width:3px

@@ -40,11 +40,19 @@ else 已登入
         s->>c: isSameCourse(課程)
         c-->>s: true／false
       end
+      Note over s,c: ★ 規則檢查點 C1（補充）：同一門課最多一筆已通過或修習中
+      loop 本人其他學期同一門課的紀錄
+        s->>s: 狀態是已通過或修習中？
+      end
     end
     alt 已有同課同學期紀錄（E1）
       s-->>ctrl: 拒絕：同課程同學期已有紀錄
       ctrl-->>page: 409
       page-->>student: 顯示「同課程同學期已有紀錄」，筆數不變
+    else 同一門課其他學期已有已通過或修習中的紀錄（E5）
+      s-->>ctrl: 拒絕：這門課已通過或修習中（學期）
+      ctrl-->>page: 409 code=repeat_course
+      page-->>student: 顯示「這門課在 113-1 已通過，不能再新增」，筆數不變
     else 沒有重複
       s->>e: «create» 修課紀錄(課程, 學期, 狀態)
       s->>db: 儲存（交易）

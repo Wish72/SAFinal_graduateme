@@ -1,0 +1,32 @@
+stateDiagram-v2
+direction LR
+accTitle: 狀態機圖－轉系與抵免（簡報版）
+accDescr: 依適用版本判斷六種採計狀態；轉系後重新判斷，學生可登錄或清除抵免結果。
+
+state resolve <<choice>>
+state registerChoice <<choice>>
+
+state "照原課程採計" as original
+state "原課程不在適用版本內" as outside {
+  state "未分類待確認" as unclassified
+  state "抵免新系課程" as transferCourse
+  state "抵免對象不在版本內" as targetMissing
+  state "以他系選修承認" as otherDept
+  state "不予抵免" as notGranted
+}
+
+[*] --> resolve : 新增修課紀錄
+resolve --> original : [原課程在版本內]
+resolve --> unclassified : [版本外，尚無抵免結果]
+resolve --> transferCourse : [抵免新系課程，對象在版本內]
+resolve --> targetMissing : [抵免新系課程，對象不在版本內]
+resolve --> otherDept : [以他系選修承認]
+resolve --> notGranted : [不予抵免]
+
+original --> resolve : 轉系（適用版本改變）
+outside --> resolve : 轉系（適用版本改變）
+outside --> registerChoice : 學生登錄抵免結果
+registerChoice --> transferCourse : [抵免新系課程，對象在版本內]
+registerChoice --> otherDept : [以他系選修承認]
+registerChoice --> notGranted : [不予抵免]
+outside --> unclassified : 清除抵免結果

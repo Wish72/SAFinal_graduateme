@@ -1,0 +1,39 @@
+---
+config:
+  sequence:
+    mirrorActors: false
+---
+sequenceDiagram
+  autonumber
+  actor stu as 學生
+  participant ui as :學分進度頁
+  participant ctl as :ProgressController
+  participant svc as :ProgressService
+  participant db as :資料庫
+
+  stu->>ui: 開啟學分進度
+  ui->>ctl: GET /api/progress
+  Note over ctl: 未登入回 401，前端導向登入頁
+  ctl->>svc: GetAsync(本人)
+  svc->>db: 找適用的科目表版本
+  db-->>svc: 版本或找不到
+  alt 沒有適用版本
+    svc-->>ctl: 只回提示，不做判定
+  else 有適用版本
+    svc->>db: 讀取規則與本人紀錄
+    db-->>svc: 規則、修課紀錄、共同項目
+    rect rgb(253, 233, 196)
+      opt 已登記雙主修或輔系（需求變動 FR-12）
+        svc->>db: 讀取雙主修科目表或輔系規則
+        db-->>svc: 加修規則
+        svc->>svc: 判定加修進度
+      end
+    end
+    rect rgb(253, 241, 227)
+      Note over svc,db: 規則檢查點：學分去重與上限、<br/>必修與替代、畢業門檻、<br/>總學分加上判定成功的加修
+      svc->>svc: 計算進度
+    end
+    svc-->>ctl: 進度結果
+  end
+  ctl-->>ui: 200 進度結果或提示
+  ui-->>stu: 顯示學分、必修、門檻與加修進度

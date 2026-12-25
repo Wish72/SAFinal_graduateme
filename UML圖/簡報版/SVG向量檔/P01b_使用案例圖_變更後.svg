@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1040" width="1500" height="1040" role="img" aria-label="使用案例圖（變更後）">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1f3a5a" stroke-width="1.6"/></marker>
+<style>text{font-family:"Microsoft JhengHei",sans-serif;font-size:24px;fill:#1f3a5a}
+.b{font-weight:700} .s{font-size:21px} .m{font-size:22px}</style></defs>
+<rect x="330" y="30" width="500" height="900" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="580.0" y="72" text-anchor="middle" class="b">畢業進度檢視系統</text>
+<line x1="190" y1="460" x2="395.0" y2="150" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="190" y1="460" x2="395.0" y2="290" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="190" y1="460" x2="395.0" y2="430" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="190" y1="460" x2="395.0" y2="570" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="190" y1="460" x2="395.0" y2="710" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="190" y1="460" x2="395.0" y2="850" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="765.0" y1="150" x2="1010" y2="150" stroke="#1f3a5a" stroke-width="2"/>
+<ellipse cx="580.0" cy="150" rx="185" ry="50" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="580.0" y="150" text-anchor="middle" dominant-baseline="central">管理帳號</text>
+<ellipse cx="580.0" cy="290" rx="185" ry="50" fill="#fde9c4" stroke="#b8742b" stroke-width="3.5"/>
+<text x="580.0" y="290" text-anchor="middle" dominant-baseline="central">管理修課紀錄</text>
+<ellipse cx="580.0" cy="430" rx="185" ry="50" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="580.0" y="430" text-anchor="middle" dominant-baseline="central">填寫全校共同項目</text>
+<ellipse cx="580.0" cy="570" rx="185" ry="50" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="580.0" y="570" text-anchor="middle" dominant-baseline="central">查詢畢業進度</text>
+<ellipse cx="580.0" cy="710" rx="185" ry="50" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="580.0" y="710" text-anchor="middle" dominant-baseline="central">預排課表</text>
+<circle cx="150" cy="360" r="20" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/><line x1="150" y1="380" x2="150" y2="435" stroke="#1f3a5a" stroke-width="2.5"/><line x1="116" y1="400" x2="184" y2="400" stroke="#1f3a5a" stroke-width="2.5"/><line x1="150" y1="435" x2="122" y2="475" stroke="#1f3a5a" stroke-width="2.5"/><line x1="150" y1="435" x2="178" y2="475" stroke="#1f3a5a" stroke-width="2.5"/><text x="150" y="512" text-anchor="middle">學生</text>
+<circle cx="1060" cy="90" r="20" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/><line x1="1060" y1="110" x2="1060" y2="165" stroke="#1f3a5a" stroke-width="2.5"/><line x1="1026" y1="130" x2="1094" y2="130" stroke="#1f3a5a" stroke-width="2.5"/><line x1="1060" y1="165" x2="1032" y2="205" stroke="#1f3a5a" stroke-width="2.5"/><line x1="1060" y1="165" x2="1088" y2="205" stroke="#1f3a5a" stroke-width="2.5"/><text x="1060" y="242" text-anchor="middle">寄信服務</text>
+<line x1="730.0" y1="179" x2="890" y2="296" stroke="#c62828" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="890" y="268" width="370" height="56" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2.5"/>
+<text x="908" y="296" dominant-baseline="central" style="fill:#c62828;font-size:22px;font-weight:700">＋ 登記雙主修／輔系（FR-12）</text>
+<line x1="765.0" y1="570" x2="890" y2="570" stroke="#c62828" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="890" y="542" width="270" height="56" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2.5"/>
+<text x="908" y="570" dominant-baseline="central" style="fill:#c62828;font-size:22px;font-weight:700">＋ 加修進度（FR-12）</text>
+<ellipse cx="580.0" cy="850" rx="185" ry="50" fill="#fdecea" stroke="#c62828" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="580.0" y="850" text-anchor="middle" dominant-baseline="central" style="fill:#c62828">詢問課業規定</text>
+<line x1="480.0" y1="850" x2="680.0" y2="850" stroke="#c62828" stroke-width="2.5"/>
+<text x="900" y="832" style="fill:#c62828;font-size:22px;font-weight:700">刪除（FR-09）</text>
+<line x1="765.0" y1="850" x2="1226" y2="850" stroke="#c62828" stroke-width="2" stroke-dasharray="10 7"/>
+<circle cx="1260" cy="790" r="20" fill="#fdecea" stroke="#c62828" stroke-width="2.5"/>
+<line x1="1260" y1="810" x2="1260" y2="865" stroke="#c62828" stroke-width="2.5"/>
+<line x1="1226" y1="830" x2="1294" y2="830" stroke="#c62828" stroke-width="2.5"/>
+<line x1="1260" y1="865" x2="1232" y2="905" stroke="#c62828" stroke-width="2.5"/>
+<line x1="1260" y1="865" x2="1288" y2="905" stroke="#c62828" stroke-width="2.5"/>
+<text x="1260" y="942" text-anchor="middle" style="fill:#c62828">LLM 服務</text>
+<line x1="1247" y1="777" x2="1273" y2="803" stroke="#c62828" stroke-width="4"/>
+<line x1="1273" y1="777" x2="1247" y2="803" stroke="#c62828" stroke-width="4"/>
+<text x="1240" y="1010" style="fill:#c62828;font-size:22px;font-weight:700">紅字＝需求變動</text>
+</svg>

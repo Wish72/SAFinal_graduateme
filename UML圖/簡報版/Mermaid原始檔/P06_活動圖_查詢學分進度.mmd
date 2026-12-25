@@ -1,0 +1,13 @@
+flowchart TB
+  start((開始)) --> load[讀取本人修課與規則]
+  load --> ok{資料可讀？}
+  ok -->|否| fail((顯示讀取失敗))
+  ok -->|是| version{有適用版本？}
+  version -->|否| unsupported((不做判定))
+  version -->|是| evaluate[檢查狀態、分類與上限]
+  evaluate --> result[顯示學分、必修與門檻進度]
+
+  classDef node fill:#e8f1fa,stroke:#1f3a5a,color:#1f3a5a,stroke-width:1.5px
+  classDef decision fill:#fde9c4,stroke:#b8860b,color:#1f3a5a,stroke-width:1.5px
+  class start,fail,unsupported,load,evaluate,result node
+  class ok,version decision

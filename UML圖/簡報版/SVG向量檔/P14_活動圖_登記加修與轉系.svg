@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1720 750" width="1720" height="750" role="img" aria-label="活動圖－登記雙主修、輔系與轉系（簡報版）">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#1f3a5a"/></marker>
+<style>text{font-family:"Microsoft JhengHei",sans-serif;font-size:22px;fill:#1f3a5a}
+.lane{font-size:24px;font-weight:700} .guard{font-size:20px;font-weight:700;fill:#1f3a5a}</style></defs>
+<rect x="1" y="1" width="1718" height="278" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="1" y="1" width="70" height="278" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="36" y="125.0" text-anchor="middle" dominant-baseline="central" class="lane"><tspan x="36" dy="0">學</tspan><tspan x="36" dy="30">生</tspan></text>
+<rect x="1" y="281" width="1718" height="468" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="1" y="281" width="70" height="468" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="36" y="500.0" text-anchor="middle" dominant-baseline="central" class="lane"><tspan x="36" dy="0">系</tspan><tspan x="36" dy="30">統</tspan></text>
+<circle cx="110" cy="140" r="14" fill="#1f3a5a"/>
+<rect x="195.0" y="99.0" width="270" height="82" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="330" y="126.0" text-anchor="middle" dominant-baseline="central" >修改學系、入學年度</text>
+<text x="330" y="154.0" text-anchor="middle" dominant-baseline="central" >或加修欄位後儲存</text>
+<polygon points="330,365.0 450.0,420 330,475.0 210.0,420" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="330" y="406.0" text-anchor="middle" dominant-baseline="central" >學系與已儲存</text>
+<text x="330" y="434.0" text-anchor="middle" dominant-baseline="central" >不同？</text>
+<rect x="185.0" y="579.0" width="290" height="82" rx="16" fill="#fdf1e3" stroke="#b8742b" stroke-width="2"/>
+<text x="330" y="606.0" text-anchor="middle" dominant-baseline="central" >確認轉系，提醒到</text>
+<text x="330" y="634.0" text-anchor="middle" dominant-baseline="central" >修課紀錄確認學分抵免</text>
+<polygon points="520,400.0 540.0,420 520,440.0 500.0,420" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="520" y="420.0" text-anchor="middle" dominant-baseline="central" ></text>
+<polygon points="680,360.0 800.0,420 680,480.0 560.0,420" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="680" y="406.0" text-anchor="middle" dominant-baseline="central" >雙主修或輔系</text>
+<text x="680" y="434.0" text-anchor="middle" dominant-baseline="central" >選「有」？</text>
+<rect x="860.0" y="99.0" width="320" height="82" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1020" y="126.0" text-anchor="middle" dominant-baseline="central" >選加修學系、申請學年度</text>
+<text x="1020" y="154.0" text-anchor="middle" dominant-baseline="central" >雙主修另選科目表年度</text>
+<polygon points="1020,355.0 1185.0,420 1020,485.0 855.0,420" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1020" y="406.0" text-anchor="middle" dominant-baseline="central" >通過加修驗證？</text>
+<text x="1020" y="434.0" text-anchor="middle" dominant-baseline="central" >兩項學系不可重複</text>
+<rect x="870.0" y="579.0" width="300" height="82" rx="16" fill="#fdf1e3" stroke="#b8742b" stroke-width="2"/>
+<text x="1020" y="606.0" text-anchor="middle" dominant-baseline="central" >拒絕儲存，在欄位顯示</text>
+<text x="1020" y="634.0" text-anchor="middle" dominant-baseline="central" >錯誤，原資料不變</text>
+<rect x="1300.0" y="379.0" width="200" height="82" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1400" y="406.0" text-anchor="middle" dominant-baseline="central" >儲存基本資料</text>
+<text x="1400" y="434.0" text-anchor="middle" dominant-baseline="central" >與加修</text>
+<rect x="1290.0" y="99.0" width="220" height="82" rx="16" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1400" y="126.0" text-anchor="middle" dominant-baseline="central" >查看學分進度</text>
+<text x="1400" y="154.0" text-anchor="middle" dominant-baseline="central" >（含加修進度）</text>
+<circle cx="1620" cy="140" r="17" fill="#fff" stroke="#1f3a5a" stroke-width="2.5"/>
+<circle cx="1620" cy="140" r="9" fill="#1f3a5a"/>
+<path d="M124,140 L195,140" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M330,181.0 L330,364" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M330,475 L330,578" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="342" y="520" text-anchor="start" class="guard">〔是〕轉系</text>
+<path d="M450,420 L500,420" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="454" y="406" text-anchor="start" class="guard">〔否〕</text>
+<path d="M475,620 L520,620 L520,440" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540,420 L560,420" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M680,360 L680,140 L860,140" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="692" y="325" text-anchor="start" class="guard">〔是〕</text>
+<path d="M680,480 L680,705 L1400,705 L1400,462" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="692" y="515" text-anchor="start" class="guard">〔否〕</text>
+<text x="1050" y="693" class="guard">清除該項加修欄位</text>
+<path d="M1020,181.0 L1020,355" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1020,485 L1020,578" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1032" y="525" text-anchor="start" class="guard">〔否〕</text>
+<path d="M870,620 L830,620 L830,215 L900,215 L900,181.0" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="842" y="560" text-anchor="start" class="guard">回到欄位修正</text>
+<path d="M1185,420 L1300,420" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1192" y="406" text-anchor="start" class="guard">〔是〕</text>
+<path d="M1400,378 L1400,182" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1510,140 L1602,140" fill="none" stroke="#1f3a5a" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

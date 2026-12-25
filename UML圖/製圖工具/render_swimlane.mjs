@@ -18,7 +18,7 @@ const file = '02-2b_活動圖_新增修課紀錄_泳道版';
 const item = {
   type: '活動圖 2b（第 2 週學習單）',
   title: '新增修課紀錄（泳道版）',
-  subtitle: '對應用例規格書第二份：左側學生泳道、右側系統泳道，例外 E1～E4 都走到明確結果。',
+  subtitle: '對應用例規格書第二份：左側學生泳道、右側系統泳道，例外 E1～E5 都走到明確結果。',
   footer: '由 02-2「個人修課紀錄管理」改寫：只保留新增流程，加入泳道與 E4 取消路徑；修改與刪除仍見 02-2。'
 };
 const svg = await fs.readFile(path.join(outputDir, 'SVG向量檔', `${file}.svg`), 'utf8');

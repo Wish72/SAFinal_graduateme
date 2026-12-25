@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="類別圖－修課紀錄與加修（簡報版）">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1f3a5a" stroke-width="1.6"/></marker>
+<style>text{font-family:"Microsoft JhengHei",sans-serif;font-size:24px;fill:#1f3a5a}
+.b{font-weight:700} .s{font-size:21px} .m{font-size:22px}</style></defs>
+<rect x="30" y="60" width="440" height="310" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<line x1="30" y1="118" x2="470" y2="118" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="30" y1="280" x2="470" y2="280" stroke="#1f3a5a" stroke-width="2"/>
+<text x="250.0" y="89.0" text-anchor="middle" dominant-baseline="central" class="b">學生 Student</text>
+<text x="48" y="145.0" dominant-baseline="central" class="m">+學號: string</text>
+<text x="48" y="181.0" dominant-baseline="central" class="m">+系所: string</text>
+<text x="48" y="217.0" dominant-baseline="central" class="m">+雙主修學系: string（可空）</text>
+<text x="48" y="253.0" dominant-baseline="central" class="m">+輔系學系: string（可空）</text>
+<text x="48" y="307.0" dominant-baseline="central" class="m">+addEnrollment(課程, 學期, 狀態)</text>
+<text x="48" y="343.0" dominant-baseline="central" class="m">+updateProfile(基本資料, 加修)</text>
+<rect x="580" y="60" width="440" height="274" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<line x1="580" y1="118" x2="1020" y2="118" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="580" y1="244" x2="1020" y2="244" stroke="#1f3a5a" stroke-width="2"/>
+<text x="800.0" y="89.0" text-anchor="middle" dominant-baseline="central" class="b">修課紀錄 Enrollment</text>
+<text x="598" y="145.0" dominant-baseline="central" class="m">+修課學期: string</text>
+<text x="598" y="181.0" dominant-baseline="central" class="m">+修課狀態: CourseStatus</text>
+<text x="598" y="217.0" dominant-baseline="central" class="m">+抵免結果（可空）</text>
+<text x="598" y="271.0" dominant-baseline="central" class="m">+correct(學期, 狀態)</text>
+<text x="598" y="307.0" dominant-baseline="central" class="m">+registerCreditTransfer(結果, 對象)</text>
+<rect x="1130" y="60" width="440" height="166" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<line x1="1130" y1="118" x2="1570" y2="118" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="1130" y1="172" x2="1570" y2="172" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1350.0" y="89.0" text-anchor="middle" dominant-baseline="central" class="b">課程 Course</text>
+<text x="1148" y="145.0" dominant-baseline="central" class="m">+學分: decimal</text>
+<text x="1148" y="199.0" dominant-baseline="central" class="m">+isSameCourse(課程): bool</text>
+<rect x="580" y="540" width="440" height="202" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<line x1="580" y1="598" x2="1020" y2="598" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="580" y1="688" x2="1020" y2="688" stroke="#1f3a5a" stroke-width="2"/>
+<text x="800.0" y="569.0" text-anchor="middle" dominant-baseline="central" class="b">學分要求 CreditRequirement</text>
+<text x="598" y="625.0" dominant-baseline="central" class="m">+學分類別: string</text>
+<text x="598" y="661.0" dominant-baseline="central" class="m">+最低學分: decimal</text>
+<text x="598" y="715.0" dominant-baseline="central" class="m">+evaluate(修課紀錄[]): 學分結果</text>
+<rect x="30" y="540" width="440" height="202" fill="#fde9c4" stroke="#b8742b" stroke-width="2.5"/>
+<line x1="30" y1="598" x2="470" y2="598" stroke="#1f3a5a" stroke-width="2"/>
+<line x1="30" y1="688" x2="470" y2="688" stroke="#1f3a5a" stroke-width="2"/>
+<text x="250.0" y="569.0" text-anchor="middle" dominant-baseline="central" class="b">輔系規則 MinorRule</text>
+<text x="48" y="625.0" dominant-baseline="central" class="m">+加修學系: string</text>
+<text x="48" y="661.0" dominant-baseline="central" class="m">+至少修習學分: decimal</text>
+<text x="48" y="715.0" dominant-baseline="central" class="m">+evaluate(修課紀錄[]): 輔系進度</text>
+<polygon points="470,180 488,170 506,180 488,190" fill="#1f3a5a"/>
+<line x1="506" y1="180" x2="580" y2="180" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="484" y="218" class="s">1</text>
+<text x="568" y="218" text-anchor="end" class="s">0..*</text>
+<text x="525.0" y="162" text-anchor="middle" class="s">擁有</text>
+<line x1="1020" y1="180" x2="1130" y2="180" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="1032" y="218" class="s">0..*</text>
+<text x="1118" y="218" text-anchor="end" class="s">1</text>
+<text x="1075.0" y="162" text-anchor="middle" class="s">修習</text>
+<line x1="250.0" y1="370" x2="250.0" y2="540" stroke="#b8742b" stroke-width="2.5"/>
+<text x="236.0" y="402" text-anchor="end" class="s">0..*</text>
+<text x="236.0" y="526" text-anchor="end" class="s">0..1</text>
+<text x="266.0" y="463.0" class="s">登記輔系時適用</text>
+<line x1="800.0" y1="540" x2="800.0" y2="338" stroke="#1f3a5a" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#open)"/>
+<text x="816.0" y="445.0" class="s">«use» 採計</text>
+<text x="1150" y="600" class="m">{ 同一學生、同一課程、</text>
+<text x="1164" y="636" class="m">同一學期只有一筆修課紀錄 }</text>
+<line x1="1270" y1="570" x2="1020" y2="294" stroke="#1f3a5a" stroke-width="1.8" stroke-dasharray="4 6"/>
+<rect x="1150" y="830" width="34" height="24" fill="#fde9c4" stroke="#b8742b" stroke-width="2"/>
+<text x="1196" y="850" class="s">需求變動新增（雙主修／輔系，FR-12）</text>
+</svg>

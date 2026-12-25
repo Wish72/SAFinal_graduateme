@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1060" width="1900" height="1060" role="img" aria-label="狀態機圖－修課紀錄（簡報版）">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1f3a5a" stroke-width="1.6"/></marker>
+<style>text{font-family:"Microsoft JhengHei",sans-serif;font-size:24px;fill:#1f3a5a}
+.b{font-weight:700} .s{font-size:21px} .m{font-size:22px}</style></defs>
+<circle cx="60" cy="430" r="15" fill="#1f3a5a"/>
+<polyline points="75,430 574,430" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="330" y="305" text-anchor="middle" class="s">學生新增並儲存</text>
+<text x="330" y="333" text-anchor="middle" class="s">[已登入 ∧ 必填齊全</text>
+<text x="330" y="361" text-anchor="middle" class="s">∧ 學期格式正確</text>
+<text x="330" y="389" text-anchor="middle" class="s">∧ 同課同學期無紀錄]</text>
+<text x="330" y="417" text-anchor="middle" class="s">/ 寫入紀錄</text>
+<polygon points="600,404 626,430 600,456 574,430" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="840" y="60" width="480" height="740" rx="18" fill="#f5f8fc" stroke="#1f3a5a" stroke-width="2.5"/>
+<line x1="840" y1="116" x2="1320" y2="116" stroke="#1f3a5a" stroke-width="1.8"/>
+<text x="1080.0" y="97" text-anchor="middle" class="b">已儲存的修課紀錄</text>
+<rect x="876" y="146" width="408" height="120" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1080.0" y="192" text-anchor="middle" class="b">修習中</text>
+<line x1="876" y1="210" x2="1284" y2="210" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="1080.0" y="244" text-anchor="middle" class="s">另列修習中，不採計已完成學分</text>
+<polyline points="690,206.0 874,206.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="789.0" y="194.0" text-anchor="middle" class="s">[修習中]</text>
+<rect x="876" y="306" width="408" height="120" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1080.0" y="352" text-anchor="middle" class="b">已通過</text>
+<line x1="876" y1="370" x2="1284" y2="370" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="1080.0" y="404" text-anchor="middle" class="s">送交採計規則判定</text>
+<polyline points="690,366.0 874,366.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="789.0" y="354.0" text-anchor="middle" class="s">[已通過]</text>
+<rect x="876" y="466" width="408" height="120" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1080.0" y="512" text-anchor="middle" class="b">未通過</text>
+<line x1="876" y1="530" x2="1284" y2="530" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="1080.0" y="564" text-anchor="middle" class="s">保留紀錄，不採計已完成學分</text>
+<polyline points="690,526.0 874,526.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="789.0" y="514.0" text-anchor="middle" class="s">[未通過]</text>
+<rect x="876" y="626" width="408" height="120" rx="22" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1080.0" y="672" text-anchor="middle" class="b">尚未確認</text>
+<line x1="876" y1="690" x2="1284" y2="690" stroke="#1f3a5a" stroke-width="1.2"/>
+<text x="1080.0" y="724" text-anchor="middle" class="s">標示待確認，不採計已確認學分</text>
+<polyline points="690,686.0 874,686.0" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="789.0" y="674.0" text-anchor="middle" class="s">[尚未確認]</text>
+<line x1="626" y1="430" x2="690" y2="430" stroke="#1f3a5a" stroke-width="2.2"/>
+<line x1="690" y1="206.0" x2="690" y2="686.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<polyline points="1080.0,800 1080.0,880 600,880 600,458" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="880.0" y="920" text-anchor="middle" class="s">學生更正並儲存</text>
+<text x="880.0" y="950" text-anchor="middle" class="s">[紀錄屬於登入者 ∧ 更正後不重複]</text>
+<text x="880.0" y="980" text-anchor="middle" class="s">/ 更新學期、狀態與時間</text>
+<polyline points="1320,250 1821,250" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="1580.0" y="152" text-anchor="middle" class="s">學生確認刪除</text>
+<text x="1580.0" y="182" text-anchor="middle" class="s">[紀錄屬於登入者 ∧ 按「確認」]</text>
+<text x="1580.0" y="212" text-anchor="middle" class="s">/ 刪除紀錄</text>
+<circle cx="1840" cy="250" r="17" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.5"/>
+<circle cx="1840" cy="250" r="10" fill="#1f3a5a"/>
+<polyline points="1320,520 1821,520" fill="none" stroke="#1f3a5a" stroke-width="2.2" marker-end="url(#open)"/>
+<text x="1580.0" y="422" text-anchor="middle" class="s">帳號刪除</text>
+<text x="1580.0" y="452" text-anchor="middle" class="s">[密碼正確 ∧ 已勾選無法復原]</text>
+<text x="1580.0" y="482" text-anchor="middle" class="s">/ 同一交易串聯刪除</text>
+<circle cx="1840" cy="520" r="17" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.5"/>
+<circle cx="1840" cy="520" r="10" fill="#1f3a5a"/>
+<path d="M1380,640 H1844 L1870,666 V830 H1380 Z" fill="#fdf1e3" stroke="#b8742b" stroke-width="2"/>
+<text x="1400" y="678" text-anchor="start" class="s">守衛不成立時，轉換不發生：</text>
+<text x="1400" y="716" text-anchor="start" class="s">E1 重複、E2 必填未填：不建立</text>
+<text x="1400" y="754" text-anchor="start" class="s">非本人（QR-02）：回 403，不變</text>
+<text x="1400" y="792" text-anchor="start" class="s">E3 儲存失敗：整筆還原</text>
+<line x1="1380" y1="730" x2="1320" y2="730" stroke="#b8742b" stroke-width="1.8" stroke-dasharray="4 6"/>
+</svg>

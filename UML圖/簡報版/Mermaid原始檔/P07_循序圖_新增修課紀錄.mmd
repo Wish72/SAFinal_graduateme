@@ -1,0 +1,33 @@
+sequenceDiagram
+accTitle: 循序圖－新增修課紀錄（簡報版）
+accDescr: 依原圖 04-3 簡化：控制器請學生物件 addEnrollment，學生物件逐筆以 Course.isSameCourse 比對本人同學期紀錄（C1 檢查點），重複時回 409，否則存入資料庫並回 201。
+autonumber
+
+actor student as 學生
+participant page as :修課紀錄頁
+participant ctrl as :EnrollmentsController
+participant s as s:Student
+participant c as c:Course
+participant db as :資料庫
+
+student->>page: 選課程、學期、狀態，按送出
+page->>ctrl: POST /api/enrollments
+ctrl->>s: addEnrollment(課程, 學期, 狀態)
+rect rgb(253, 233, 196)
+  Note over s,c: 規則檢查點：不可重複
+  loop 本人同學期紀錄
+    s->>c: isSameCourse(課程)
+    c-->>s: true／false
+  end
+end
+alt 已有同課同學期紀錄（E1）
+  s-->>ctrl: 拒絕
+  ctrl-->>page: 409
+  page-->>student: 顯示「同課程同學期已有紀錄」
+else 沒有重複
+  s->>db: 儲存修課紀錄
+  db-->>s: 已儲存
+  s-->>ctrl: 新的修課紀錄
+  ctrl-->>page: 201
+  page-->>student: 列表多一筆
+end

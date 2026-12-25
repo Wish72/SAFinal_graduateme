@@ -1,0 +1,8 @@
+flowchart LR
+  student[學生] -->|操作與查詢| system[畢業進度檢視系統]
+  catalog[科目表與課程資料] -->|匯入資料| system
+  system -->|驗證信| mail[寄信服務]
+  system <-->|瀏覽器本機志願草稿| timetable[預選排課頁面]
+
+  classDef node fill:#e8f1fa,stroke:#1f3a5a,color:#1f3a5a,stroke-width:1.5px
+  class student,catalog,system,mail,timetable node

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2410 1030" width="2410" height="1030" role="img" aria-label="部署圖（簡報版）">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1f3a5a" stroke-width="1.6"/></marker>
+<style>text{font-family:"Microsoft JhengHei",sans-serif;font-size:24px;fill:#1f3a5a}
+.b{font-weight:700} .s{font-size:21px} .m{font-size:22px}</style></defs>
+<polygon points="30,200 50,180 480,180 460,200" fill="#c9dcef" stroke="#1f3a5a" stroke-width="2.2"/>
+<polygon points="460,200 480,180 480,680 460,700" fill="#a9c8e6" stroke="#1f3a5a" stroke-width="2.2"/>
+<rect x="30" y="200" width="430" height="500" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="50" y="236" class="b">«device» 學生電腦或手機</text>
+<rect x="55" y="250" width="380" height="425" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="71" y="282" class="s">«executionEnvironment» 網頁瀏覽器</text>
+<rect x="80" y="300" width="330" height="120" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<path d="M376,310 H392 L400,318 V340 H376 Z" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+<text x="235.0" y="352.0" text-anchor="middle" class="m">«artifact» React 前端</text>
+<text x="235.0" y="384.0" text-anchor="middle" class="m">由 App Service 下載</text>
+<rect x="80" y="520" width="330" height="120" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<path d="M376,530 H392 L400,538 V560 H376 Z" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+<text x="235.0" y="572.0" text-anchor="middle" class="m">«artifact»</text>
+<text x="235.0" y="604.0" text-anchor="middle" class="m">本機儲存：預排課表</text>
+<rect x="700" y="30" width="1260" height="970" rx="30" fill="#f7fafd" stroke="#1f3a5a" stroke-width="2.4" stroke-dasharray="14 8"/>
+<text x="730" y="72" class="b">«cloud» Microsoft Azure（日本東部，資源群組 rg-SAFinal）</text>
+<polygon points="740,120 760,100 1340,100 1320,120" fill="#c9dcef" stroke="#1f3a5a" stroke-width="2.2"/>
+<polygon points="1320,120 1340,100 1340,940 1320,960" fill="#a9c8e6" stroke="#1f3a5a" stroke-width="2.2"/>
+<rect x="740" y="120" width="580" height="840" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="760" y="156" class="b">«device» App Service：cgu-safinal（Windows）</text>
+<rect x="770" y="170" width="520" height="760" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="786" y="202" class="s">«executionEnvironment» IIS＋ASP.NET Core 8</text>
+<rect x="800" y="230" width="460" height="120" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<path d="M1226,240 H1242 L1250,248 V270 H1226 Z" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+<text x="1020.0" y="282.0" text-anchor="middle" class="m">«artifact» wwwroot：React 建置檔</text>
+<text x="1020.0" y="314.0" text-anchor="middle" class="m">index.html、assets</text>
+<rect x="800" y="390" width="460" height="160" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<path d="M1226,400 H1242 L1250,408 V430 H1226 Z" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+<text x="1020.0" y="446.0" text-anchor="middle" class="m">«artifact» SAFinal.Server.exe</text>
+<text x="1020.0" y="478.0" text-anchor="middle" class="m">Web API、Identity、計算服務</text>
+<text x="1020.0" y="510.0" text-anchor="middle" class="m">EF Core（自封式 win-x86）</text>
+<rect x="800" y="590" width="460" height="120" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<path d="M1226,600 H1242 L1250,608 V630 H1226 Z" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+<text x="1020.0" y="642.0" text-anchor="middle" class="m">«artifact» Data：種子 JSON</text>
+<text x="1020.0" y="674.0" text-anchor="middle" class="m">courses-latest.json、科目表規則</text>
+<rect x="800" y="750" width="460" height="120" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<path d="M1226,760 H1242 L1250,768 V790 H1226 Z" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+<text x="1020.0" y="802.0" text-anchor="middle" class="m">«artifact» 應用程式設定</text>
+<text x="1020.0" y="834.0" text-anchor="middle" class="m">連線字串、SMTP 帳密（不進版控）</text>
+<polyline points="1030,550 1030,590" fill="none" stroke="#1f3a5a" stroke-width="2.4"/>
+<polygon points="1460,330 1480,310 1940,310 1920,330" fill="#c9dcef" stroke="#1f3a5a" stroke-width="2.2"/>
+<polygon points="1920,330 1940,310 1940,680 1920,700" fill="#a9c8e6" stroke="#1f3a5a" stroke-width="2.2"/>
+<rect x="1460" y="330" width="460" height="370" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="1480" y="366" class="b">«device» Azure SQL Database</text>
+<rect x="1480" y="380" width="420" height="295" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1496" y="412" class="s">«executionEnvironment» SQL Database</text>
+<rect x="1520" y="440" width="340" height="180" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<path d="M1826,450 H1842 L1850,458 V480 H1826 Z" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+<text x="1680.0" y="506.0" text-anchor="middle" class="m">«artifact» 專題資料庫</text>
+<text x="1680.0" y="538.0" text-anchor="middle" class="m">帳號、規則、修課紀錄</text>
+<text x="1680.0" y="570.0" text-anchor="middle" class="m">無伺服器：閒置自動暫停</text>
+<polygon points="2040,850 2060,830 2400,830 2380,850" fill="#c9dcef" stroke="#1f3a5a" stroke-width="2.2"/>
+<polygon points="2380,850 2400,830 2400,930 2380,950" fill="#a9c8e6" stroke="#1f3a5a" stroke-width="2.2"/>
+<rect x="2040" y="850" width="340" height="100" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="2060" y="886" class="b">«device» 寄信服務（SMTP）</text>
+<polygon points="30,800 50,780 480,780 460,800" fill="#c9dcef" stroke="#1f3a5a" stroke-width="2.2"/>
+<polygon points="460,800 480,780 480,970 460,990" fill="#a9c8e6" stroke="#1f3a5a" stroke-width="2.2"/>
+<rect x="30" y="800" width="430" height="190" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<text x="50" y="836" class="b">«device» 組員開發電腦</text>
+<rect x="60" y="850" width="370" height="120" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2"/>
+<path d="M396,860 H412 L420,868 V890 H396 Z" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+<text x="235.0" y="902.0" text-anchor="middle" class="m">«artifact» Visual Studio</text>
+<text x="235.0" y="934.0" text-anchor="middle" class="m">發佈設定檔（Web Deploy）</text>
+<polyline points="410,360 560,360 560,290 800,290" fill="none" stroke="#1f3a5a" stroke-width="2.4"/>
+<text x="492" y="216" text-anchor="start" class="s">HTTPS 443</text>
+<text x="492" y="244" text-anchor="start" class="s">azurewebsites.net</text>
+<text x="492" y="272" text-anchor="start" class="s">頁面與 /api</text>
+<polyline points="1260,500 1520,500" fill="none" stroke="#1f3a5a" stroke-width="2.4"/>
+<text x="1400" y="455" text-anchor="middle" class="s">TCP 1433</text>
+<text x="1400" y="483" text-anchor="middle" class="s">（TLS）</text>
+<polyline points="1260,530 1400,530 1400,900 2040,900" fill="none" stroke="#1f3a5a" stroke-width="2.4"/>
+<text x="1420" y="885" text-anchor="start" class="s">SMTP over TLS（有設定 Smtp:Host 才寄）</text>
+<polyline points="430,915 740,915" fill="none" stroke="#1f3a5a" stroke-width="2.4"/>
+<text x="585" y="868" text-anchor="middle" class="s">Web Deploy</text>
+<text x="585" y="896" text-anchor="middle" class="s">（HTTPS 443）</text>
+</svg>

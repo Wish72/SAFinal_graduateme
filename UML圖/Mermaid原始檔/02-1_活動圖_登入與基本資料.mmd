@@ -1,6 +1,6 @@
 flowchart TB
 accTitle: 活動圖－登入與基本資料設定
-accDescr: 學生以學校信箱（學號@cgu.edu.tw）與密碼登入；只有信箱驗證設定開啟時，尚未驗證的帳號不能登入。之後可在基本資料修改姓名、學系（學士後護理列為一個學系，不另選學制）、入學年度與目前年級，必要時選擇修讀方式與分組；改成與已儲存不同的學系時，先確認轉系並提醒到修課紀錄確認學分抵免。系統依這些資料尋找適用對照：未選修讀方式時結果全部待確認；找不到對照時不判定；找到時連結正式公告或沿用的現行版本，並標示規則完整度、文字來源與分組造成的待確認項目。
+accDescr: 學生以學校信箱（學號@cgu.edu.tw）與密碼登入；只有信箱驗證設定開啟時，尚未驗證的帳號不能登入。之後可在基本資料修改姓名、學系（學士後護理列為一個學系，不另選學制）、入學年度與目前年級，必要時選擇修讀方式與分組，也可登記加修（無、雙主修、輔系）並選加修學系與申請學年度，雙主修另選科目表年度，系統驗證欄位後才儲存；改成與已儲存不同的學系時，先確認轉系並提醒到修課紀錄確認學分抵免。系統依這些資料尋找適用對照：未選修讀方式時結果全部待確認；找不到對照時不判定；找到時連結正式公告或沿用的現行版本，並標示規則完整度、文字來源與分組造成的待確認項目。
 
   start@{ shape: f-circ }
   credentials("輸入學校信箱與密碼")
@@ -23,6 +23,16 @@ accDescr: 學生以學校信箱（學號@cgu.edu.tw）與密碼登入；只有�
 可重寄驗證信`")
   session("建立登入狀態並取得本人識別")
   needsProfile{"要修改基本資料？"}
+  addOnChoice{"`雙主修、輔系
+各選無或有？`"}
+  clearAddOn("`清除選「無」的項目欄位
+另一項不受影響`")
+  addOnInput("`選「有」的項目才出現下拉選單
+加修學系（兩項不可重複）與申請學年度
+雙主修另選科目表年度`")
+  addOnValid{"通過加修驗證？"}
+  addOnError("`拒絕儲存，在欄位顯示錯誤
+原資料不變`")
   save("儲存基本資料")
   modeMissing{"須選修讀方式
 但尚未選擇？"}
@@ -44,6 +54,7 @@ credentialMerge{" "}
 sourceMerge{" "}
 profileMerge{" "}
 deptMerge{" "}
+addOnMerge{" "}
 start --> credentialMerge --> credentials --> authenticate --> validLogin
 validLogin -->|否| loginError --> credentialMerge
 validLogin -->|是| verified
@@ -54,7 +65,12 @@ deptChanged -->|否| deptMerge
 deptChanged -->|是| confirmTransfer --> transferOk
 transferOk -->|是| deptMerge
 transferOk -->|否| revertDept --> deptMerge
-deptMerge --> save --> modeMissing
+deptMerge --> addOnChoice
+addOnChoice -->|都選無| clearAddOn --> addOnMerge
+addOnChoice -->|至少一項選有| addOnInput --> addOnValid
+addOnValid -->|否| addOnError --> profileInput
+addOnValid -->|是| addOnMerge
+addOnMerge --> save --> modeMissing
 needsProfile -->|否| profileMerge
 modeMissing -->|是| modePending --> profileMerge
 modeMissing -->|否| lookup --> found
@@ -68,14 +84,14 @@ dashboard --> finish
 classDef default fill:#eef5fc,stroke:#416b95,color:#172c43
 classDef decision fill:#fff7e7,stroke:#b5893b,color:#573c13
 classDef attention fill:#fff1ed,stroke:#b56950,color:#713c29
-class validLogin,verified,needsProfile,deptChanged,transferOk,modeMissing,found,source decision
-class loginError,verifyHint,unsupported,modePending,inherited,confirmTransfer attention
+class validLogin,verified,needsProfile,deptChanged,transferOk,addOnChoice,addOnValid,modeMissing,found,source decision
+class loginError,verifyHint,unsupported,modePending,inherited,confirmTransfer,addOnError attention
 
 classDef studentAction fill:#ffffff,stroke:#788b9c,color:#172c43
-class credentials,profileInput,dashboard studentAction
+class credentials,profileInput,addOnInput,dashboard studentAction
 
 classDef initial fill:#172c43,stroke:#172c43
 class start initial
 
 classDef merge fill:#ffffff,stroke:#788b9c
-class credentialMerge,sourceMerge,profileMerge,deptMerge merge
+class credentialMerge,sourceMerge,profileMerge,deptMerge,addOnMerge merge

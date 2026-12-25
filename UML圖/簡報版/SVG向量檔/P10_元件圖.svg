@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2240 1290" width="2240" height="1290" role="img" aria-label="元件圖（簡報版）">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1f3a5a" stroke-width="1.6"/></marker>
+<style>text{font-family:"Microsoft JhengHei",sans-serif;font-size:24px;fill:#1f3a5a}
+.b{font-weight:700} .s{font-size:21px} .m{font-size:22px}</style></defs>
+<rect x="60" y="20" width="2120" height="230" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="76" y="52" class="s">«瀏覽器»</text>
+<rect x="100" y="70" width="1600" height="150" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="1646" y="86" width="34" height="42" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="1637" y="95" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="1637" y="111" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="124" y="110" class="b">學生畫面（React）</text>
+<text x="124" y="152" text-anchor="start" class="m">修課紀錄、學分進度、全校共同、基本資料等頁面</text>
+<rect x="1760" y="70" width="380" height="150" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="2086" y="86" width="34" height="42" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="2077" y="95" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="2077" y="111" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1784" y="110" class="b">預排課表</text>
+<text x="1784" y="152" text-anchor="start" class="m">志願序、衝堂候補、學分提醒</text>
+<text x="1784" y="184" text-anchor="start" class="m">只存在瀏覽器，不送出選課</text>
+<rect x="60" y="300" width="2120" height="970" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="76" y="332" class="s"></text>
+<text x="2164" y="334" text-anchor="end" class="s">«App Service» 伺服器內的功能元件</text>
+<rect x="100" y="560" width="340" height="180" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="386" y="576" width="34" height="42" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="377" y="585" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="377" y="601" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="124" y="600" class="b">帳號與寄信</text>
+<text x="124" y="642" text-anchor="start" class="m">註冊、驗證信、登入、</text>
+<text x="124" y="674" text-anchor="start" class="m">基本資料、登記加修</text>
+<rect x="520" y="560" width="360" height="180" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="826" y="576" width="34" height="42" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="817" y="585" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="817" y="601" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="544" y="600" class="b">修課紀錄</text>
+<text x="544" y="642" text-anchor="start" class="m">新增、更正、刪除、</text>
+<text x="544" y="674" text-anchor="start" class="m">登錄抵免（C1 擋重複）</text>
+<rect x="960" y="560" width="320" height="180" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="1226" y="576" width="34" height="42" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="1217" y="585" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="1217" y="601" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="984" y="600" class="b">全校共同</text>
+<text x="984" y="642" text-anchor="start" class="m">通識、體育、深耕、</text>
+<text x="984" y="674" text-anchor="start" class="m">英文門檻</text>
+<rect x="1440" y="560" width="700" height="260" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="2086" y="576" width="34" height="42" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="2077" y="585" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="2077" y="601" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1464" y="600" class="b">進度判定</text>
+<rect x="1464" y="630" width="200" height="70" rx="8" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1564.0" y="674" text-anchor="middle" class="m">學分採計</text>
+<rect x="1686" y="630" width="200" height="70" rx="8" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1786.0" y="674" text-anchor="middle" class="m">必修與替代</text>
+<rect x="1908" y="630" width="200" height="70" rx="8" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="2008.0" y="674" text-anchor="middle" class="m">畢業門檻</text>
+<rect x="1464" y="720" width="200" height="70" rx="8" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1564.0" y="764" text-anchor="middle" class="m">轉系抵免</text>
+<rect x="1686" y="720" width="200" height="70" rx="8" fill="#fde9c4" stroke="#b8742b" stroke-width="2"/>
+<text x="1786.0" y="764" text-anchor="middle" class="m">加修</text>
+<text x="1908" y="764" class="s" style="fill:#b8742b">← 需求變動新增</text>
+<line x1="270" y1="560" x2="270" y2="414.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<circle cx="270" cy="398.0" r="16" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.2"/>
+<line x1="270" y1="220" x2="270" y2="372.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<path d="M244,398.0 A26,26 0 0 1 296,398.0" fill="none" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="316" y="406.0" class="m">/api/auth、/api/profile</text>
+<line x1="700" y1="560" x2="700" y2="414.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<circle cx="700" cy="398.0" r="16" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.2"/>
+<line x1="700" y1="220" x2="700" y2="372.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<path d="M674,398.0 A26,26 0 0 1 726,398.0" fill="none" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="746" y="406.0" class="m">/api/enrollments</text>
+<line x1="1120" y1="560" x2="1120" y2="414.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<circle cx="1120" cy="398.0" r="16" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.2"/>
+<line x1="1120" y1="220" x2="1120" y2="372.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<path d="M1094,398.0 A26,26 0 0 1 1146,398.0" fill="none" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1166" y="406.0" class="m">/api/common</text>
+<line x1="1560" y1="560" x2="1560" y2="414.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<circle cx="1560" cy="398.0" r="16" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.2"/>
+<line x1="1560" y1="220" x2="1560" y2="372.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<path d="M1534,398.0 A26,26 0 0 1 1586,398.0" fill="none" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1606" y="406.0" class="m">/api/progress</text>
+<line x1="1280" y1="650" x2="1344" y2="650" stroke="#1f3a5a" stroke-width="2.2"/>
+<circle cx="1360" cy="650" r="16" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.2"/>
+<line x1="1440" y1="650" x2="1386" y2="650" stroke="#1f3a5a" stroke-width="2.2"/>
+<path d="M1360,624 A26,26 0 0 1 1360,676" fill="none" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1360" y="610" text-anchor="middle" class="m">門檻結果</text>
+<rect x="1440" y="1000" width="700" height="150" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="2086" y="1016" width="34" height="42" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="2077" y="1025" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="2077" y="1041" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="1464" y="1040" class="b">科目表版本對照</text>
+<text x="1464" y="1082" text-anchor="start" class="m">依學系、學制、入學年度找適用版本</text>
+<text x="1464" y="1114" text-anchor="start" class="m">（也提供 /api/curriculum）</text>
+<line x1="1790" y1="1000" x2="1790" y2="934.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<circle cx="1790" cy="918.0" r="16" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.2"/>
+<line x1="1790" y1="820" x2="1790" y2="892.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<path d="M1764,918.0 A26,26 0 0 1 1816,918.0" fill="none" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="1836" y="926.0" class="m">適用版本</text>
+<polyline points="700,740 700,1075 1438,1075" fill="none" stroke="#1f3a5a" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#open)"/>
+<text x="730" y="1060" class="s">«use» 登錄抵免時檢查抵免對象在版本內（C13）</text>
+<line x1="270" y1="1000" x2="270" y2="894.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<circle cx="270" cy="878.0" r="16" fill="#ffffff" stroke="#1f3a5a" stroke-width="2.2"/>
+<line x1="270" y1="740" x2="270" y2="852.0" stroke="#1f3a5a" stroke-width="2.2"/>
+<path d="M244,878.0 A26,26 0 0 1 296,878.0" fill="none" stroke="#1f3a5a" stroke-width="2.2"/>
+<text x="316" y="886.0" class="m">IEmailSender</text>
+<rect x="100" y="1000" width="500" height="150" fill="#e8f1fa" stroke="#1f3a5a" stroke-width="2.5"/>
+<rect x="546" y="1016" width="34" height="42" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="537" y="1025" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<rect x="537" y="1041" width="18" height="9" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+<text x="124" y="1040" class="b">寄信實作（二選一）</text>
+<text x="124" y="1082" text-anchor="start" class="m">開發信箱：未設定 Smtp:Host</text>
+<text x="124" y="1114" text-anchor="start" class="m">SMTP 寄信：正式環境</text>
+<text x="100" y="1230" class="s">各元件都經 EF Core 讀寫 Azure SQL；科目表與共同規則由 JSON 種子資料匯入。預排課表的開課資料取自 /api/courses。</text>
+</svg>
