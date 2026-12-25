@@ -23,3 +23,5 @@ HANDOFF.md
 SAFinal/publish/
 SAFinal/publish.zip
 *.pubxml.user
+# 課程學習單（含組員姓名，只留本機）
+SAD_W*_Student_Workbook_*
