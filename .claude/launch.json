@@ -4,22 +4,65 @@
     {
       "name": "safinal-client",
       "runtimeExecutable": "cmd",
-      "runtimeArgs": ["/c", "cd SAFinal\\safinal.client && set ASPNETCORE_URLS=http://localhost:5081&& npm run dev"],
+      "runtimeArgs": [
+        "/c",
+        "cd SAFinal\\safinal.client && set ASPNETCORE_URLS=http://localhost:5081&& npm run dev"
+      ],
       "port": 4567,
       "url": "https://localhost:4567"
     },
     {
       "name": "safinal-api-verify",
       "runtimeExecutable": "cmd",
-      "runtimeArgs": ["/c", "set ASPNETCORE_ENVIRONMENT=Development&& set Auth__ClientBaseUrl=https://localhost:4568&& dotnet run --project SAFinal\\SAFinal.Server -c Release --no-launch-profile --urls http://localhost:5199"],
+      "runtimeArgs": [
+        "/c",
+        "set ASPNETCORE_ENVIRONMENT=Development&& set Auth__ClientBaseUrl=https://localhost:4568&& dotnet run --project SAFinal\\SAFinal.Server -c Release --no-launch-profile --urls http://localhost:5199"
+      ],
       "port": 5199
     },
     {
       "name": "safinal-client-verify",
       "runtimeExecutable": "cmd",
-      "runtimeArgs": ["/c", "cd SAFinal\\safinal.client && set ASPNETCORE_URLS=http://localhost:5199&& set DEV_SERVER_PORT=4568&& npm run dev"],
+      "runtimeArgs": [
+        "/c",
+        "cd SAFinal\\safinal.client && set ASPNETCORE_URLS=http://localhost:5199&& set DEV_SERVER_PORT=4568&& npm run dev"
+      ],
       "port": 4568,
       "url": "https://localhost:4568"
+    },
+    {
+      "name": "safinal-api-verify2",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set ASPNETCORE_ENVIRONMENT=Development&& set Auth__ClientBaseUrl=https://localhost:4569&& dotnet run --project SAFinal\\SAFinal.Server -c Debug --no-launch-profile --urls http://localhost:5198"
+      ],
+      "port": 5198
+    },
+    {
+      "name": "safinal-api-verify3",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set ASPNETCORE_ENVIRONMENT=Development&& set Auth__ClientBaseUrl=https://localhost:4569&& dotnet run --project SAFinal\\SAFinal.Server -c Debug --artifacts-path %TEMP%\\safinal-verify3 --no-launch-profile --urls http://localhost:5198"
+      ],
+      "port": 5198
+    },
+    {
+      "name": "safinal-client-verify2",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd SAFinal\\safinal.client && set ASPNETCORE_URLS=http://localhost:5198&& set DEV_SERVER_PORT=4569&& npm run dev"
+      ],
+      "port": 4569,
+      "url": "https://localhost:4569"
+    },
+    {
+      "name": "html-slides",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "簡報/HTML版"],
+      "port": 8765
     }
   ]
 }
