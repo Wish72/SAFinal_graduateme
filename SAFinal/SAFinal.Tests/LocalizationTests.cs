@@ -1,7 +1,6 @@
 using System.Text.Json;
 using SAFinal.Server.Models;
 using SAFinal.Server.Services;
-using SAFinal.Server.Services.Chat;
 using SAFinal.Server.Services.Progress;
 using SAFinal.Server.Services.Seeding;
 using SAFinal.Tests.Support;
@@ -10,14 +9,12 @@ using Xunit;
 namespace SAFinal.Tests;
 
 /// <summary>
-/// 依 Accept-Language 回傳文字（Msg）、資料對照表、英文課名對照、課業諮詢英文模式。
+/// 依 Accept-Language 回傳文字（Msg）、資料對照表、英文課名對照。
 /// 專案沒有 WebApplicationFactory 整合測試基礎，所以用設定 CultureInfo.CurrentUICulture 的方式模擬 RequestLocalization
 /// 的結果（TestCulture 會在結束後還原，且文化隨非同步流程保存，平行測試互不影響）。
 /// </summary>
 public class LocalizationTests
 {
-    private const string Ip = "10.0.1.1";
-
     #region Msg 與錯誤訊息
 
     [Fact]
@@ -43,20 +40,6 @@ public class LocalizationTests
         Assert.Equal("You do not have permission to access this record.", TestCulture.En(() => ServiceException.Forbidden().Message));
         // 明確給的訊息不被改寫
         Assert.Equal("自訂", ServiceException.NotFound("自訂").Message);
-    }
-
-    [Fact]
-    public async Task 同一個驗證錯誤_英文回英文_未指定回中文()
-    {
-        var zh = await Assert.ThrowsAsync<ServiceException>(() => ChatFixtures.Service().AskAsync("", Ip));
-        Assert.Equal("請輸入問題", zh.Message);
-        Assert.Equal("請輸入問題", zh.Errors!["question"]);
-
-        var en = await TestCulture.EnAsync(async () =>
-            await Assert.ThrowsAsync<ServiceException>(() => ChatFixtures.Service().AskAsync("", Ip)));
-        Assert.Equal("Please enter a question", en.Message);
-        Assert.Equal("Please enter a question", en.Errors!["question"]);
-        Assert.Equal(400, en.Status);
     }
 
     [Fact]
@@ -374,148 +357,4 @@ public class LocalizationTests
 
     #endregion
 
-    #region 課業諮詢英文模式
-
-    [Fact]
-    public async Task 英文_摘錄模式_中文條文加英文說明_出處與數字不變()
-    {
-        var zh = await ChatFixtures.Service().AskAsync("一般學生每學期最少要修幾學分？最多呢？", Ip);
-        var en = await TestCulture.EnAsync(() => ChatFixtures.Service().AskAsync("What is the minimum and maximum number of credits per semester?", Ip));
-
-        Assert.Equal(ChatKinds.Answer, en.Kind);
-        Assert.Equal(ChatModes.Extract, en.Mode);
-        Assert.StartsWith("I found the following relevant rules", en.Answer);
-        Assert.Contains("十二學分", en.Answer);     // 摘錄仍是中文原文
-        Assert.Contains("二十五學分", en.Answer);
-        var ids = en.Citations.Select(c => c.ArticleId).ToList();
-        Assert.Contains("0600090-13", ids);
-        Assert.Contains("0600027-09", ids);
-        Assert.Contains("長庚大學學則 第13條", en.Citations.Select(c => c.Cite));
-        // 英文與中文提問檢索到同樣的核心條文
-        Assert.Contains("0600090-13", zh.Citations.Select(c => c.ArticleId));
-        Assert.Contains("official rules", en.Disclaimer);
-        Assert.Contains("Chinese text", en.Disclaimer);
-        Assert.Equal(4, en.Sources.Count);
-        Assert.Contains(en.Sources, x => x.Name == "長庚大學學則" && x.Type == "regulation");
-    }
-
-    [Fact]
-    public async Task 英文_LLM模式_系統提示要求英文_條號驗證不變()
-    {
-        var ok = new FakeLlm(_ => "A full-time student takes at least 12 and at most 25 credits per semester [S1].");
-        var r = await TestCulture.EnAsync(() => ChatFixtures.Service(ok).AskAsync("What is the maximum number of credits per semester?", Ip));
-        Assert.Equal(ChatModes.Llm, r.Mode);
-        Assert.Equal(ChatKinds.Answer, r.Kind);
-        Assert.Contains("Answer in English", ok.LastSystem);
-        Assert.Contains("[S1]", ok.LastSystem);   // 出處只寫編號
-        Assert.Contains("official rules", r.Disclaimer);
-
-        // 引用了檢索結果以外的條號 → 退回摘錄模式（與中文相同）
-        var bad = new FakeLlm(_ => "You may take 40 credits [S99].");
-        var r2 = await TestCulture.EnAsync(() => ChatFixtures.Service(bad).AskAsync("What is the maximum number of credits per semester?", Ip));
-        Assert.Equal(ChatModes.Extract, r2.Mode);
-        Assert.StartsWith("I found the following relevant rules", r2.Answer);
-        Assert.NotEmpty(r2.Citations);
-
-        // LLM 失敗（回 null）→ 摘錄模式
-        var failing = new FakeLlm(_ => null);
-        var r3 = await TestCulture.EnAsync(() => ChatFixtures.Service(failing).AskAsync("What is the maximum number of credits per semester?", Ip));
-        Assert.Equal(ChatModes.Extract, r3.Mode);
-
-        // 中文請求仍用中文提示詞
-        var zhLlm = new FakeLlm(_ => "每學期最多 25 學分 [S1]。");
-        await ChatFixtures.Service(zhLlm).AskAsync("每學期最多修幾學分？", Ip);
-        Assert.Contains("使用繁體中文", zhLlm.LastSystem);
-        Assert.DoesNotContain("Answer in English", zhLlm.LastSystem);
-    }
-
-    [Fact]
-    public async Task 英文_LLM說條文沒寫_改成英文的查不到()
-    {
-        var llm = new FakeLlm(_ => "Not found in the provided regulations.");
-        var r = await TestCulture.EnAsync(() => ChatFixtures.Service(llm).AskAsync("What is the maximum number of credits per semester?", Ip));
-        Assert.Equal(ChatKinds.NotFound, r.Kind);
-        Assert.StartsWith("No relevant regulation was found", r.Answer);
-        Assert.Empty(r.Citations);
-    }
-
-    [Fact]
-    public async Task 英文_查不到_與課業無關的問題回英文查不到_不呼叫LLM()
-    {
-        var llm = new FakeLlm(_ => "不會被呼叫");
-        var r = await TestCulture.EnAsync(() => ChatFixtures.Service(llm).AskAsync("Will it rain tomorrow?", Ip));
-        Assert.Equal(ChatKinds.NotFound, r.Kind);
-        Assert.Contains("Registration Division", r.Answer);
-        Assert.Contains("department office", r.Answer);
-        Assert.Empty(r.Citations);
-        Assert.Equal(0, llm.Calls);
-        Assert.Contains("official rules", r.Disclaimer);
-
-        // 同一題換成中文仍是中文的查不到
-        var zh = await ChatFixtures.Service(llm).AskAsync("明天會下雨嗎", Ip);
-        Assert.Contains("教務處註冊組或系辦", zh.Answer);
-        Assert.Equal("僅供參考，正式規定以教務處公告為準", zh.Disclaimer);
-    }
-
-    [Theory]
-    [InlineData("How many credits do I still lack to graduate?")]
-    [InlineData("Do I have enough credits to graduate?")]
-    [InlineData("What are my credits so far?")]
-    [InlineData("Can I graduate this year?")]
-    public async Task 英文_需要個人資料的問題導向進度頁(string q)
-    {
-        var llm = new FakeLlm(_ => "不會被呼叫");
-        var r = await TestCulture.EnAsync(() => ChatFixtures.Service(llm).AskAsync(q, Ip));
-        Assert.Equal(ChatKinds.Redirect, r.Kind);
-        Assert.Equal("/progress", r.RedirectTo);
-        Assert.StartsWith("This question needs your own course records", r.Answer);
-        Assert.Equal(0, llm.Calls);
-    }
-
-    [Theory]
-    [InlineData("How many credits do I need to take per semester?")]
-    [InlineData("How do I apply for a leave of absence?")]
-    public async Task 英文_規則型問題不被誤判成個人資料(string q) =>
-        Assert.NotEqual(ChatKinds.Redirect, (await TestCulture.EnAsync(() => ChatFixtures.Service().AskAsync(q, Ip))).Kind);
-
-    [Fact]
-    public async Task 英文_限流訊息是英文_狀態碼與代碼不變()
-    {
-        var clock = new FakeTime(DateTimeOffset.Parse("2026-11-17T00:00:00Z"));
-        var chat = ChatFixtures.Service(limiter: new ChatRateLimiter(clock), clock: clock);
-        for (var i = 0; i < ChatRateLimiter.PerMinute; i++) await chat.AskAsync("每學期最少要修幾學分？", "10.0.9.9");
-
-        var ex = await TestCulture.EnAsync(async () =>
-            await Assert.ThrowsAsync<ServiceException>(() => chat.AskAsync("每學期最少要修幾學分？", "10.0.9.9")));
-        Assert.Equal(429, ex.Status);
-        Assert.Equal("rate_limited", ex.Code);
-        Assert.Equal("Too many questions. Please try again later.", ex.Message);
-
-        var zh = await Assert.ThrowsAsync<ServiceException>(() => chat.AskAsync("每學期最少要修幾學分？", "10.0.9.9"));
-        Assert.Equal("發問太頻繁，請稍後再試", zh.Message);
-    }
-
-    [Theory]
-    [InlineData("What happens if I withdraw from a course?", "停修")]
-    [InlineData("Can I transfer credits from another school?", "抵免")]
-    [InlineData("How do I take a leave of absence?", "休學")]
-    [InlineData("What is the minimum number of credits per semester", "學分")]
-    [InlineData("When can I retake a failed course?", "重修")]
-    [InlineData("What are the graduation requirements?", "畢業")]
-    [InlineData("What happens if I fail a required course?", "必修")]
-    public void 英文關鍵詞展開成中文檢索詞(string q, string expected) =>
-        Assert.Contains(expected, EnglishQuestion.ChineseKeywords(q));
-
-    [Fact]
-    public void 英文關鍵詞_沒有命中回空字串_純英文問題只用中文詞檢索()
-    {
-        Assert.Equal("", EnglishQuestion.ChineseKeywords("Will it rain tomorrow?"));
-        Assert.Equal("Will it rain tomorrow?", EnglishQuestion.SearchQuery("Will it rain tomorrow?"));
-        Assert.DoesNotContain("credits", EnglishQuestion.SearchQuery("minimum credits per semester"));
-        Assert.Contains("學分", EnglishQuestion.SearchQuery("minimum credits per semester"));
-        // 問題含中文字時保留原文
-        Assert.StartsWith("學則 credits", EnglishQuestion.SearchQuery("學則 credits"));
-    }
-
-    #endregion
 }

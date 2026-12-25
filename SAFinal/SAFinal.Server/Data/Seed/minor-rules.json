@@ -1,0 +1,5134 @@
+[
+  {
+    "department": "人工智慧學系",
+    "applicationYear": 112,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "可替代科目：人工智慧↔智慧計算導論（必修R2）、直譯式程式語言↔AI程式語言（R3）、資料科學與探勘↔資料探勘（R5）；六選二群組內：機器學習及其醫學應用↔機器學習、決策分析↔自然語言處理與應用，替代課已加入同一群組（系統不檢核原課與替代課不得重複計）。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "大腦與認知科學",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "人工智慧",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "直譯式程式語言",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "深度學習",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "資料科學與探勘",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下科目六選二",
+        "kind": "courses",
+        "min": 2,
+        "courses": [
+          {
+            "name": "機器學習與其醫學應用",
+            "credits": 3
+          },
+          {
+            "name": "精準醫學",
+            "credits": 3
+          },
+          {
+            "name": "決策分析",
+            "credits": 3
+          },
+          {
+            "name": "智慧工廠",
+            "credits": 3
+          },
+          {
+            "name": "生醫訊號分析",
+            "credits": 3
+          },
+          {
+            "name": "智慧製造",
+            "credits": 3
+          },
+          {
+            "name": "機器學習",
+            "credits": 3
+          },
+          {
+            "name": "自然語言處理與應用",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "requiredCode": "R2",
+        "name": "智慧計算導論",
+        "credits": 3,
+        "basis": "可替代科目"
+      },
+      {
+        "requiredCode": "R3",
+        "name": "AI程式語言",
+        "credits": 3,
+        "basis": "可替代科目"
+      },
+      {
+        "requiredCode": "R5",
+        "name": "資料探勘",
+        "credits": 3,
+        "basis": "可替代科目"
+      }
+    ],
+    "sourceNames": {
+      "機器學習與其醫學應用": "機器學習及其醫學應用(六選二)",
+      "精準醫學": "精準醫學(六選二)",
+      "決策分析": "決策分析(六選二)",
+      "智慧工廠": "智慧工廠(六選二)",
+      "生醫訊號分析": "生醫訊號分析(六選二)",
+      "智慧製造": "智慧製造(六選二)"
+    }
+  },
+  {
+    "department": "人工智慧學系",
+    "applicationYear": 113,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "可替代科目：智慧運算導論↔智慧計算導論（R2）、自然語言處理↔自然語言處理與應用（R3）；六選二群組內：多代理人處理↔多代理人系統／多代理人系統導論擇一、作業系統與雲端計算↔作業系統(選修)／雲端系統(必修)擇一，替代課已加入同一群組（系統不檢核擇一）。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "資料探勘",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "智慧運算導論",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "自然語言處理",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "深度學習",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "AI程式語言",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下科目六選二",
+        "kind": "courses",
+        "min": 2,
+        "courses": [
+          {
+            "name": "機器學習",
+            "credits": 3
+          },
+          {
+            "name": "電腦視覺",
+            "credits": 3
+          },
+          {
+            "name": "醫學影像處理",
+            "credits": 3
+          },
+          {
+            "name": "多代理人處理",
+            "credits": 3
+          },
+          {
+            "name": "作業系統與雲端計算",
+            "credits": 3
+          },
+          {
+            "name": "大腦與認知科學",
+            "credits": 3
+          },
+          {
+            "name": "多代理人系統導論",
+            "credits": 3
+          },
+          {
+            "name": "多代理人系統",
+            "credits": 3
+          },
+          {
+            "name": "作業系統",
+            "credits": 3
+          },
+          {
+            "name": "雲端系統",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "requiredCode": "R2",
+        "name": "智慧計算導論",
+        "credits": 3,
+        "basis": "可替代科目"
+      },
+      {
+        "requiredCode": "R3",
+        "name": "自然語言處理與應用",
+        "credits": 3,
+        "basis": "可替代科目"
+      }
+    ],
+    "sourceNames": {}
+  },
+  {
+    "department": "人工智慧學系",
+    "applicationYear": 114,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "可替代科目：六選二群組內 多代理人系統導論↔多代理人系統，替代課已加入同一群組（系統不檢核擇一）。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "資料探勘",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "智慧計算導論",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "自然語言處理與應用",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "深度學習",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "AI程式語言",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下科目六選二",
+        "kind": "courses",
+        "min": 2,
+        "courses": [
+          {
+            "name": "機器學習",
+            "credits": 3
+          },
+          {
+            "name": "電腦視覺",
+            "credits": 3
+          },
+          {
+            "name": "醫學影像處理",
+            "credits": 3
+          },
+          {
+            "name": "多代理人系統導論",
+            "credits": 3
+          },
+          {
+            "name": "多代理人系統",
+            "credits": 3
+          },
+          {
+            "name": "作業系統",
+            "credits": 3
+          },
+          {
+            "name": "大腦與認知科學",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "人工智慧學系",
+    "applicationYear": 115,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "資料探勘",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "智慧計算導論",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "自然語言處理與應用",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "深度學習",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "AI程式語言",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下科目六選二",
+        "kind": "courses",
+        "min": 2,
+        "courses": [
+          {
+            "name": "機器學習",
+            "credits": 3
+          },
+          {
+            "name": "電腦視覺",
+            "credits": 3
+          },
+          {
+            "name": "醫學影像處理",
+            "credits": 3
+          },
+          {
+            "name": "多代理人系統導論",
+            "credits": 3
+          },
+          {
+            "name": "作業系統",
+            "credits": 3
+          },
+          {
+            "name": "大腦與認知科學",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "工商管理學系",
+    "applicationYear": 112,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "備註原表無。財務管理 先修：會計學(1)+(2)（3+3 學分）。表末「以上課程，任選20學分」。",
+    "required": [],
+    "groups": [
+      {
+        "name": "以上課程，任選20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "會計學(1)",
+            "credits": 3
+          },
+          {
+            "name": "會計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "數位商業模式概論",
+            "credits": 2
+          },
+          {
+            "name": "財務管理",
+            "credits": 3
+          },
+          {
+            "name": "行銷管理",
+            "credits": 2
+          },
+          {
+            "name": "管理科學模式",
+            "credits": 3
+          },
+          {
+            "name": "生產與作業管理",
+            "credits": 2
+          },
+          {
+            "name": "人力資源管理",
+            "credits": 2
+          },
+          {
+            "name": "平台策略",
+            "credits": 3
+          },
+          {
+            "name": "管理數學",
+            "credits": 3
+          },
+          {
+            "name": "資訊管理",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "工商管理學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": "行銷管理、生產與作業管理、人力資源管理表列學分為「2 or 3」、合計為「20~23」，取較小值（2 學分、20 學分），系統未檢核",
+    "notes": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目（平台策略、管理數學、資訊管理）。(註2) 行銷管理、生產與作業管理、人力資源管理、資訊管理，因開課學分異動，自113學年度起課程由2學分改為3學分。學生可選修工商系不同年級所開之同名課程，修讀學分總計超過20學分即可符合工商系輔系規定。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "會計學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "會計學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "數位商業模式概論",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "財務管理",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "行銷管理",
+        "credits": 2
+      },
+      {
+        "code": "R6",
+        "name": "管理科學模式",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "生產與作業管理",
+        "credits": 2
+      },
+      {
+        "code": "R8",
+        "name": "人力資源管理",
+        "credits": 2
+      }
+    ],
+    "groups": [],
+    "substitutions": [
+      {
+        "requiredCode": "R1",
+        "name": "平台策略",
+        "credits": 3,
+        "basis": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目"
+      },
+      {
+        "requiredCode": "R1",
+        "name": "管理數學",
+        "credits": 3,
+        "basis": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目"
+      },
+      {
+        "requiredCode": "R1",
+        "name": "資訊管理",
+        "credits": 2,
+        "basis": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目"
+      }
+    ],
+    "sourceNames": {}
+  },
+  {
+    "department": "工商管理學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": "行銷管理、生產與作業管理、人力資源管理表列學分為「2 or 3」、合計為「20~23」，取較小值（2 學分、20 學分），系統未檢核",
+    "notes": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目（平台策略、管理數學、資訊管理）。(註2) 行銷管理、生產與作業管理、人力資源管理、資訊管理，因開課學分異動，自113學年度起課程由2學分改為3學分。學生可選修工商系不同年級所開之同名課程，修讀學分總計超過20學分即可符合工商系輔系規定。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "會計學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "會計學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "數位商業模式概論",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "財務管理",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "行銷管理",
+        "credits": 2
+      },
+      {
+        "code": "R6",
+        "name": "管理科學模式",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "生產與作業管理",
+        "credits": 2
+      },
+      {
+        "code": "R8",
+        "name": "人力資源管理",
+        "credits": 2
+      }
+    ],
+    "groups": [],
+    "substitutions": [
+      {
+        "requiredCode": "R1",
+        "name": "平台策略",
+        "credits": 3,
+        "basis": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目"
+      },
+      {
+        "requiredCode": "R1",
+        "name": "管理數學",
+        "credits": 3,
+        "basis": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目"
+      },
+      {
+        "requiredCode": "R1",
+        "name": "資訊管理",
+        "credits": 2,
+        "basis": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目"
+      }
+    ],
+    "sourceNames": {}
+  },
+  {
+    "department": "工商管理學系",
+    "applicationYear": 115,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "(註) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目（平台策略、管理數學、資訊管理）。生產與作業管理可由營運管理替代。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "會計學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "會計學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "財務管理",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "行銷管理",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "管理科學模式",
+        "credits": 3
+      },
+      {
+        "code": "R6",
+        "name": "生產與作業管理",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "人力資源管理",
+        "credits": 3
+      }
+    ],
+    "groups": [],
+    "substitutions": [
+      {
+        "requiredCode": "R1",
+        "name": "平台策略",
+        "credits": 3,
+        "basis": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目"
+      },
+      {
+        "requiredCode": "R1",
+        "name": "管理數學",
+        "credits": 3,
+        "basis": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目"
+      },
+      {
+        "requiredCode": "R1",
+        "name": "資訊管理",
+        "credits": 3,
+        "basis": "(註1) 主修學系「會計學(1)」、「會計學(2)」為必修之學生，可選修替代科目"
+      },
+      {
+        "requiredCode": "R6",
+        "name": "營運管理",
+        "credits": 3,
+        "basis": "可替代科目"
+      }
+    ],
+    "sourceNames": {}
+  },
+  {
+    "department": "生物醫學工程學系",
+    "applicationYear": 112,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "備註：1.【解剖學】於113學年度起調整為2學分(原為3學分)，不足之1學分須修本系【研究方法】補足總學分數。2.輔系課程均視為該生選修科目且不得與主學系課程相同，不接受抵免學分。3.須修習必修4學分與選修17學分，合計21學分。工程數學(1)可替代科目：工程數學(微分方程)（已一併列入同一選修群組，系統不檢核二者擇一）。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "醫工概論-創意實作(1)",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "醫工概論-創意實作(2)",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修17學分",
+        "kind": "credits",
+        "min": 17,
+        "courses": [
+          {
+            "name": "生理學",
+            "credits": 3
+          },
+          {
+            "name": "解剖學",
+            "credits": 3
+          },
+          {
+            "name": "儀器分析",
+            "credits": 3
+          },
+          {
+            "name": "生物統計學",
+            "credits": 2
+          },
+          {
+            "name": "臨床工程概論",
+            "credits": 1
+          },
+          {
+            "name": "生醫科技創新設計",
+            "credits": 2
+          },
+          {
+            "name": "材料科學導論",
+            "credits": 3
+          },
+          {
+            "name": "電路學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程力學",
+            "credits": 3
+          },
+          {
+            "name": "訊號與系統",
+            "credits": 3
+          },
+          {
+            "name": "生物力學導論",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(微分方程)",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "生物力學導論": "生物力學"
+    }
+  },
+  {
+    "department": "生物醫學工程學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "備註：1.至少須修習必修4學分與選修16學分，合計20學分。2.轉系課程均視為該生選修科目且不得與主學系課程相同。3.不接受抵免學分。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "醫工概論-創意實作(1)",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "醫工概論-創意實作(2)",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修16學分",
+        "kind": "credits",
+        "min": 16,
+        "courses": [
+          {
+            "name": "生理學",
+            "credits": 3
+          },
+          {
+            "name": "解剖學",
+            "credits": 2
+          },
+          {
+            "name": "儀器分析",
+            "credits": 3
+          },
+          {
+            "name": "生物統計學",
+            "credits": 2
+          },
+          {
+            "name": "臨床工程概論",
+            "credits": 1
+          },
+          {
+            "name": "生醫科技創新設計",
+            "credits": 2
+          },
+          {
+            "name": "材料科學導論",
+            "credits": 3
+          },
+          {
+            "name": "電路學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程力學",
+            "credits": 3
+          },
+          {
+            "name": "訊號與系統",
+            "credits": 3
+          },
+          {
+            "name": "生物力學導論",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(微分方程)",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "生物醫學工程學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "備註：1.至少須修習必修4學分與選修16學分，合計20學分。2.轉系課程均視為該生選修科目且不得與主學系課程相同。3.不接受抵免學分。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "醫工概論-創意實作(1)",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "醫工概論-創意實作(2)",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修16學分",
+        "kind": "credits",
+        "min": 16,
+        "courses": [
+          {
+            "name": "材料科學導論",
+            "credits": 3
+          },
+          {
+            "name": "計算機概論",
+            "credits": 3
+          },
+          {
+            "name": "電路學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(微分方程)",
+            "credits": 3
+          },
+          {
+            "name": "工程力學",
+            "credits": 3
+          },
+          {
+            "name": "生物統計學",
+            "credits": 2
+          },
+          {
+            "name": "解剖學",
+            "credits": 2
+          },
+          {
+            "name": "電路學實驗",
+            "credits": 1
+          },
+          {
+            "name": "工程數學(線性代數)",
+            "credits": 3
+          },
+          {
+            "name": "生理學",
+            "credits": 3
+          },
+          {
+            "name": "研究方法",
+            "credits": 2
+          },
+          {
+            "name": "基礎細胞分子生物學",
+            "credits": 3
+          },
+          {
+            "name": "生理學實驗",
+            "credits": 1
+          },
+          {
+            "name": "臨床工程概論",
+            "credits": 1
+          },
+          {
+            "name": "醫材專利與法規",
+            "credits": 2
+          },
+          {
+            "name": "生醫科技創新設計",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "生物醫學工程學系",
+    "applicationYear": 115,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "醫工概論-創意實作(1)",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "醫工概論-創意實作(2)",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程16學分",
+        "kind": "credits",
+        "min": 16,
+        "courses": [
+          {
+            "name": "材料科學導論",
+            "credits": 3
+          },
+          {
+            "name": "計算機概論",
+            "credits": 3
+          },
+          {
+            "name": "電路學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(微分方程)",
+            "credits": 3
+          },
+          {
+            "name": "工程力學",
+            "credits": 3
+          },
+          {
+            "name": "生物統計學",
+            "credits": 2
+          },
+          {
+            "name": "解剖學",
+            "credits": 2
+          },
+          {
+            "name": "電路學實驗",
+            "credits": 1
+          },
+          {
+            "name": "工程數學(線性代數)",
+            "credits": 3
+          },
+          {
+            "name": "生理學",
+            "credits": 3
+          },
+          {
+            "name": "研究方法",
+            "credits": 2
+          },
+          {
+            "name": "基礎細胞分子生物學",
+            "credits": 3
+          },
+          {
+            "name": "生理學實驗",
+            "credits": 1
+          },
+          {
+            "name": "臨床工程概論",
+            "credits": 1
+          },
+          {
+            "name": "醫材專利與法規",
+            "credits": 2
+          },
+          {
+            "name": "生醫科技創新設計",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "生物醫學系",
+    "applicationYear": 112,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "原表合計51學分，修習學分數不得少於20。分子生物學實驗 先修：普通生物學實驗/普通生物學實驗(1)/普通生物學實驗(2) 至少一門；專題研究(1)(2) 先修：分子生物學實驗；高等生物化學 先修：生物化學",
+    "required": [],
+    "groups": [
+      {
+        "name": "任選課程至少20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "普通生物學(1)",
+            "credits": 2
+          },
+          {
+            "name": "普通生物學(2)",
+            "credits": 2
+          },
+          {
+            "name": "普通生物學實驗",
+            "credits": 1
+          },
+          {
+            "name": "普通生物學實驗(1)",
+            "credits": 1
+          },
+          {
+            "name": "普通生物學實驗(2)",
+            "credits": 1
+          },
+          {
+            "name": "生物化學",
+            "credits": 4
+          },
+          {
+            "name": "分子生物學",
+            "credits": 2
+          },
+          {
+            "name": "細胞生物學",
+            "credits": 2
+          },
+          {
+            "name": "遺傳學",
+            "credits": 3
+          },
+          {
+            "name": "生理學",
+            "credits": 3
+          },
+          {
+            "name": "微生物學",
+            "credits": 2
+          },
+          {
+            "name": "生物免疫學",
+            "credits": 2
+          },
+          {
+            "name": "生物統計學導論",
+            "credits": 2
+          },
+          {
+            "name": "生物人的程式設計入門",
+            "credits": 2
+          },
+          {
+            "name": "分子生物學實驗",
+            "credits": 2
+          },
+          {
+            "name": "體學概論",
+            "credits": 2
+          },
+          {
+            "name": "專題研究(1)",
+            "credits": 2
+          },
+          {
+            "name": "專題研究(2)",
+            "credits": 2
+          },
+          {
+            "name": "臨床試驗設計與方法概論",
+            "credits": 2
+          },
+          {
+            "name": "臨床試驗藥物動力與藥效學",
+            "credits": 3
+          },
+          {
+            "name": "生物科技管理概論",
+            "credits": 3
+          },
+          {
+            "name": "生技產業導論",
+            "credits": 2
+          },
+          {
+            "name": "高等生物化學",
+            "credits": 2
+          },
+          {
+            "name": "英文科學寫作與報告",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "臨床試驗設計與方法概論": "臨床實驗設計與方法概論"
+    }
+  },
+  {
+    "department": "生物醫學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "原表合計51學分，修習學分數不得少於20。分子生物學實驗 先修：普通生物學實驗/普通生物學實驗(1)/普通生物學實驗(2) 至少一門；專題研究(1)(2) 先修：分子生物學實驗；高等生物化學 先修：生物化學",
+    "required": [],
+    "groups": [
+      {
+        "name": "任選課程至少20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "普通生物學(1)",
+            "credits": 2
+          },
+          {
+            "name": "普通生物學(2)",
+            "credits": 2
+          },
+          {
+            "name": "普通生物學實驗",
+            "credits": 1
+          },
+          {
+            "name": "普通生物學實驗(1)",
+            "credits": 1
+          },
+          {
+            "name": "普通生物學實驗(2)",
+            "credits": 1
+          },
+          {
+            "name": "生物化學",
+            "credits": 4
+          },
+          {
+            "name": "分子生物學",
+            "credits": 2
+          },
+          {
+            "name": "細胞生物學",
+            "credits": 2
+          },
+          {
+            "name": "遺傳學",
+            "credits": 3
+          },
+          {
+            "name": "生理學",
+            "credits": 3
+          },
+          {
+            "name": "微生物學",
+            "credits": 2
+          },
+          {
+            "name": "生物免疫學",
+            "credits": 2
+          },
+          {
+            "name": "生物統計學導論",
+            "credits": 2
+          },
+          {
+            "name": "生物人的程式設計入門",
+            "credits": 2
+          },
+          {
+            "name": "分子生物學實驗",
+            "credits": 2
+          },
+          {
+            "name": "體學概論",
+            "credits": 2
+          },
+          {
+            "name": "專題研究(1)",
+            "credits": 2
+          },
+          {
+            "name": "專題研究(2)",
+            "credits": 2
+          },
+          {
+            "name": "臨床試驗設計與方法概論",
+            "credits": 2
+          },
+          {
+            "name": "臨床試驗藥物動力與藥效學",
+            "credits": 3
+          },
+          {
+            "name": "生物科技管理概論",
+            "credits": 3
+          },
+          {
+            "name": "生技產業導論",
+            "credits": 2
+          },
+          {
+            "name": "高等生物化學",
+            "credits": 2
+          },
+          {
+            "name": "英文科學寫作與報告",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "生物醫學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "原表合計51學分，修習學分數不得少於20。分子生物學實驗 先修：普通生物學實驗/普通生物學實驗(1)/普通生物學實驗(2) 至少一門；專題研究(1)(2) 先修：分子生物學實驗；高等生物化學 先修：生物化學",
+    "required": [],
+    "groups": [
+      {
+        "name": "任選課程至少20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "普通生物學(1)",
+            "credits": 2
+          },
+          {
+            "name": "普通生物學(2)",
+            "credits": 2
+          },
+          {
+            "name": "普通生物學實驗",
+            "credits": 1
+          },
+          {
+            "name": "普通生物學實驗(1)",
+            "credits": 1
+          },
+          {
+            "name": "普通生物學實驗(2)",
+            "credits": 1
+          },
+          {
+            "name": "生物化學",
+            "credits": 4
+          },
+          {
+            "name": "分子生物學",
+            "credits": 2
+          },
+          {
+            "name": "細胞生物學",
+            "credits": 2
+          },
+          {
+            "name": "遺傳學",
+            "credits": 3
+          },
+          {
+            "name": "生理學",
+            "credits": 3
+          },
+          {
+            "name": "微生物學",
+            "credits": 2
+          },
+          {
+            "name": "生物免疫學",
+            "credits": 2
+          },
+          {
+            "name": "生物統計學導論",
+            "credits": 2
+          },
+          {
+            "name": "生物人的程式設計入門",
+            "credits": 2
+          },
+          {
+            "name": "分子生物學實驗",
+            "credits": 2
+          },
+          {
+            "name": "體學概論",
+            "credits": 2
+          },
+          {
+            "name": "專題研究(1)",
+            "credits": 2
+          },
+          {
+            "name": "專題研究(2)",
+            "credits": 2
+          },
+          {
+            "name": "臨床試驗設計與方法概論",
+            "credits": 2
+          },
+          {
+            "name": "臨床試驗藥物動力與藥效學",
+            "credits": 3
+          },
+          {
+            "name": "生物科技管理概論",
+            "credits": 3
+          },
+          {
+            "name": "生技產業導論",
+            "credits": 2
+          },
+          {
+            "name": "高等生物化學",
+            "credits": 2
+          },
+          {
+            "name": "英文科學寫作與報告",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "生物醫學系",
+    "applicationYear": 115,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "原表合計52學分，修習學分數不得少於20。分子生物學實驗 先修：普通生物學實驗(1)/(2) 至少一門；專題研究(1)(2) 先修：分子生物學實驗；臨床試驗藥物動力與藥效學 先修：藥理學概論；高等生物化學 先修：生物化學",
+    "required": [],
+    "groups": [
+      {
+        "name": "任選課程至少20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "普通生物學(1)",
+            "credits": 2
+          },
+          {
+            "name": "普通生物學(2)",
+            "credits": 2
+          },
+          {
+            "name": "普通生物學實驗(1)",
+            "credits": 1
+          },
+          {
+            "name": "普通生物學實驗(2)",
+            "credits": 1
+          },
+          {
+            "name": "生物化學",
+            "credits": 4
+          },
+          {
+            "name": "分子生物學",
+            "credits": 2
+          },
+          {
+            "name": "細胞生物學",
+            "credits": 2
+          },
+          {
+            "name": "遺傳學",
+            "credits": 3
+          },
+          {
+            "name": "生理學",
+            "credits": 3
+          },
+          {
+            "name": "微生物學",
+            "credits": 2
+          },
+          {
+            "name": "生物免疫學",
+            "credits": 2
+          },
+          {
+            "name": "生物統計學導論",
+            "credits": 2
+          },
+          {
+            "name": "生物人的程式設計入門",
+            "credits": 2
+          },
+          {
+            "name": "分子生物學實驗",
+            "credits": 2
+          },
+          {
+            "name": "體學概論",
+            "credits": 2
+          },
+          {
+            "name": "專題研究(1)",
+            "credits": 2
+          },
+          {
+            "name": "專題研究(2)",
+            "credits": 2
+          },
+          {
+            "name": "臨床試驗原理與方法",
+            "credits": 2
+          },
+          {
+            "name": "藥理學概論",
+            "credits": 2
+          },
+          {
+            "name": "臨床試驗藥物動力與藥效學",
+            "credits": 3
+          },
+          {
+            "name": "生物科技管理概論",
+            "credits": 3
+          },
+          {
+            "name": "生技產業導論",
+            "credits": 2
+          },
+          {
+            "name": "高等生物化學",
+            "credits": 2
+          },
+          {
+            "name": "英文科學寫作與報告",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "化工與材料工程學系",
+    "applicationYear": 112,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "表頭：修習下列課程滿20學分（未分必修/選修，表列合計45學分）。",
+    "required": [],
+    "groups": [
+      {
+        "name": "修習下列課程滿20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "質能平衡",
+            "credits": 3
+          },
+          {
+            "name": "有機化學(1)",
+            "credits": 3
+          },
+          {
+            "name": "有機化學(2)",
+            "credits": 3
+          },
+          {
+            "name": "物理化學(1)",
+            "credits": 3
+          },
+          {
+            "name": "物理化學(2)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(2)",
+            "credits": 3
+          },
+          {
+            "name": "材料工程(1)",
+            "credits": 3
+          },
+          {
+            "name": "材料工程(2)",
+            "credits": 3
+          },
+          {
+            "name": "單元操作與輸送現象(1)",
+            "credits": 3
+          },
+          {
+            "name": "單元操作與輸送現象(2)",
+            "credits": 3
+          },
+          {
+            "name": "單元操作與輸送現象(3)",
+            "credits": 3
+          },
+          {
+            "name": "熱力學",
+            "credits": 3
+          },
+          {
+            "name": "反應工程",
+            "credits": 3
+          },
+          {
+            "name": "有機化學實驗",
+            "credits": 1
+          },
+          {
+            "name": "材料工程實驗",
+            "credits": 1
+          },
+          {
+            "name": "物理化學實驗",
+            "credits": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "有機化學(1)": "有機化學(1)(2)",
+      "有機化學(2)": "有機化學(1)(2)",
+      "物理化學(1)": "物理化學(1)(2)",
+      "物理化學(2)": "物理化學(1)(2)",
+      "工程數學(1)": "工程數學(1)(2)",
+      "工程數學(2)": "工程數學(1)(2)",
+      "材料工程(1)": "材料工程(1)(2)",
+      "材料工程(2)": "材料工程(1)(2)",
+      "單元操作與輸送現象(1)": "單元操作與輸送現象(1)(2)(3)",
+      "單元操作與輸送現象(2)": "單元操作與輸送現象(1)(2)(3)",
+      "單元操作與輸送現象(3)": "單元操作與輸送現象(1)(2)(3)"
+    }
+  },
+  {
+    "department": "化工與材料工程學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "材料工程(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "單元操作與輸送現象(1)",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程14學分",
+        "kind": "credits",
+        "min": 14,
+        "courses": [
+          {
+            "name": "質能平衡",
+            "credits": 3
+          },
+          {
+            "name": "有機化學(1)",
+            "credits": 3
+          },
+          {
+            "name": "有機化學(2)",
+            "credits": 3
+          },
+          {
+            "name": "物理化學(1)",
+            "credits": 3
+          },
+          {
+            "name": "物理化學(2)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(2)",
+            "credits": 3
+          },
+          {
+            "name": "材料工程(2)",
+            "credits": 3
+          },
+          {
+            "name": "單元操作與輸送現象(2)",
+            "credits": 3
+          },
+          {
+            "name": "單元操作與輸送現象(3)",
+            "credits": 3
+          },
+          {
+            "name": "熱力學",
+            "credits": 3
+          },
+          {
+            "name": "反應工程",
+            "credits": 3
+          },
+          {
+            "name": "有機化學實驗",
+            "credits": 1
+          },
+          {
+            "name": "材料工程實驗",
+            "credits": 1
+          },
+          {
+            "name": "物理化學實驗",
+            "credits": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "有機化學(1)": "有機化學(1)(2)",
+      "有機化學(2)": "有機化學(1)(2)",
+      "物理化學(1)": "物理化學(1)(2)",
+      "物理化學(2)": "物理化學(1)(2)",
+      "工程數學(1)": "工程數學(1)(2)",
+      "工程數學(2)": "工程數學(1)(2)",
+      "材料工程(2)": "材料工程(1)(2)",
+      "單元操作與輸送現象(2)": "單元操作與輸送現象(2)(3)",
+      "單元操作與輸送現象(3)": "單元操作與輸送現象(2)(3)"
+    }
+  },
+  {
+    "department": "化工與材料工程學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "材料工程(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "單元操作與輸送現象(1)",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程14學分",
+        "kind": "credits",
+        "min": 14,
+        "courses": [
+          {
+            "name": "質能平衡",
+            "credits": 3
+          },
+          {
+            "name": "有機化學(1)",
+            "credits": 3
+          },
+          {
+            "name": "有機化學(2)",
+            "credits": 3
+          },
+          {
+            "name": "物理化學(1)",
+            "credits": 3
+          },
+          {
+            "name": "物理化學(2)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(2)",
+            "credits": 3
+          },
+          {
+            "name": "材料工程(2)",
+            "credits": 3
+          },
+          {
+            "name": "單元操作與輸送現象(2)",
+            "credits": 3
+          },
+          {
+            "name": "單元操作與輸送現象(3)",
+            "credits": 3
+          },
+          {
+            "name": "熱力學",
+            "credits": 3
+          },
+          {
+            "name": "反應工程",
+            "credits": 3
+          },
+          {
+            "name": "有機化學實驗",
+            "credits": 1
+          },
+          {
+            "name": "材料工程實驗",
+            "credits": 1
+          },
+          {
+            "name": "物理化學實驗",
+            "credits": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "有機化學(1)": "有機化學(1)(2)",
+      "有機化學(2)": "有機化學(1)(2)",
+      "物理化學(1)": "物理化學(1)(2)",
+      "物理化學(2)": "物理化學(1)(2)",
+      "工程數學(1)": "工程數學(1)(2)",
+      "工程數學(2)": "工程數學(1)(2)",
+      "材料工程(2)": "材料工程(1)(2)",
+      "單元操作與輸送現象(2)": "單元操作與輸送現象(2)(3)",
+      "單元操作與輸送現象(3)": "單元操作與輸送現象(2)(3)"
+    }
+  },
+  {
+    "department": "化工與材料工程學系",
+    "applicationYear": 115,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "熱力學或材料熱力學（擇一）：二者擇一修習，僅計一門學分（系統以同一選修群組列出兩門，無法限制只計一門）。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "材料工程(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "單元操作與輸送現象(1)",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程14學分",
+        "kind": "credits",
+        "min": 14,
+        "courses": [
+          {
+            "name": "質能平衡",
+            "credits": 3
+          },
+          {
+            "name": "有機化學(1)",
+            "credits": 3
+          },
+          {
+            "name": "有機化學(2)",
+            "credits": 3
+          },
+          {
+            "name": "物理化學(1)",
+            "credits": 3
+          },
+          {
+            "name": "物理化學(2)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(2)",
+            "credits": 3
+          },
+          {
+            "name": "材料工程(2)",
+            "credits": 3
+          },
+          {
+            "name": "單元操作與輸送現象(2)",
+            "credits": 3
+          },
+          {
+            "name": "單元操作與輸送現象(3)",
+            "credits": 3
+          },
+          {
+            "name": "熱力學",
+            "credits": 3
+          },
+          {
+            "name": "材料熱力學",
+            "credits": 3
+          },
+          {
+            "name": "反應工程",
+            "credits": 3
+          },
+          {
+            "name": "有機化學實驗",
+            "credits": 1
+          },
+          {
+            "name": "材料工程實驗",
+            "credits": 1
+          },
+          {
+            "name": "物理化學實驗",
+            "credits": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "有機化學(1)": "有機化學(1)(2)",
+      "有機化學(2)": "有機化學(1)(2)",
+      "物理化學(1)": "物理化學(1)(2)",
+      "物理化學(2)": "物理化學(1)(2)",
+      "工程數學(1)": "工程數學(1)(2)",
+      "工程數學(2)": "工程數學(1)(2)",
+      "材料工程(2)": "材料工程(1)(2)",
+      "單元操作與輸送現象(2)": "單元操作與輸送現象(2)(3)",
+      "單元操作與輸送現象(3)": "單元操作與輸送現象(2)(3)"
+    }
+  },
+  {
+    "department": "資訊工程學系",
+    "applicationYear": 112,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "計算機概論(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "計算機概論(2)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "數位電路",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "資料結構與演算法(1)",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "資料結構與演算法(2)",
+        "credits": 3
+      },
+      {
+        "code": "R6",
+        "name": "作業系統",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程3學分",
+        "kind": "credits",
+        "min": 3,
+        "courses": [
+          {
+            "name": "計算機網路",
+            "credits": 3
+          },
+          {
+            "name": "系統程式",
+            "credits": 3
+          },
+          {
+            "name": "計算機架構",
+            "credits": 3
+          },
+          {
+            "name": "軟體工程",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "資訊工程學系",
+    "applicationYear": 113,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "計算機概論(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "計算機概論(2)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "數位電路",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "資料結構與演算法(1)",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "資料結構與演算法(2)",
+        "credits": 3
+      },
+      {
+        "code": "R6",
+        "name": "作業系統",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程3學分",
+        "kind": "credits",
+        "min": 3,
+        "courses": [
+          {
+            "name": "計算機網路",
+            "credits": 3
+          },
+          {
+            "name": "系統程式",
+            "credits": 3
+          },
+          {
+            "name": "計算機架構",
+            "credits": 3
+          },
+          {
+            "name": "軟體工程",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "資訊工程學系",
+    "applicationYear": 114,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "計算機概論",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "程式設計",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "數位電路",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "資料結構與演算法",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "演算法設計",
+        "credits": 3
+      },
+      {
+        "code": "R6",
+        "name": "作業系統",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程3學分",
+        "kind": "credits",
+        "min": 3,
+        "courses": [
+          {
+            "name": "計算機網路",
+            "credits": 3
+          },
+          {
+            "name": "系統程式",
+            "credits": 3
+          },
+          {
+            "name": "計算機架構",
+            "credits": 3
+          },
+          {
+            "name": "軟體工程",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "資訊工程學系",
+    "applicationYear": 115,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "計算機概論",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "程式設計",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "數位電路",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "資料結構與演算法",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "演算法設計",
+        "credits": 3
+      },
+      {
+        "code": "R6",
+        "name": "作業系統",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程3學分",
+        "kind": "credits",
+        "min": 3,
+        "courses": [
+          {
+            "name": "計算機網路",
+            "credits": 3
+          },
+          {
+            "name": "系統程式",
+            "credits": 3
+          },
+          {
+            "name": "計算機架構",
+            "credits": 3
+          },
+          {
+            "name": "軟體工程",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "數位金融科技學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：金融數位轉型 先修金融科技導論；資料結構 先修Python程式設計；金融科技APP(2)：專題 先修金融科技APP(1)：開發。備註：1.修習必修9學分，選修11學分，合計20學分。 2.輔系課程均視為該生選修科目且不得與主學系必修課程相同。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "資本市場與投資",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "理財機器人",
+        "credits": 2
+      },
+      {
+        "code": "R3",
+        "name": "金融數位轉型",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "數位金融工作坊-金融創新",
+        "credits": 1
+      },
+      {
+        "code": "R5",
+        "name": "數位金融工作坊-套利交易",
+        "credits": 1
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下應選修11學分",
+        "kind": "credits",
+        "min": 11,
+        "courses": [
+          {
+            "name": "永續金融導論",
+            "credits": 2
+          },
+          {
+            "name": "財務管理",
+            "credits": 3
+          },
+          {
+            "name": "貨幣銀行學",
+            "credits": 3
+          },
+          {
+            "name": "財務報表分析",
+            "credits": 3
+          },
+          {
+            "name": "金融創新實務演講",
+            "credits": 1
+          },
+          {
+            "name": "資料結構",
+            "credits": 3
+          },
+          {
+            "name": "金融科技APP(1)：開發",
+            "credits": 3
+          },
+          {
+            "name": "金融科技APP(2)：專題",
+            "credits": 3
+          },
+          {
+            "name": "財務金融深度學習",
+            "credits": 2
+          },
+          {
+            "name": "數位金融創新模式",
+            "credits": 2
+          },
+          {
+            "name": "程式交易演算",
+            "credits": 3
+          },
+          {
+            "name": "大數據分析方法",
+            "credits": 3
+          },
+          {
+            "name": "區塊鏈技術基礎與應用",
+            "credits": 3
+          },
+          {
+            "name": "創業財務:創投、避險、與私募基金",
+            "credits": 3
+          },
+          {
+            "name": "金融數位行銷",
+            "credits": 2
+          },
+          {
+            "name": "法遵科技與風險管理",
+            "credits": 2
+          },
+          {
+            "name": "財務時間數列分析",
+            "credits": 3
+          },
+          {
+            "name": "行為財務學",
+            "credits": 3
+          },
+          {
+            "name": "金融資料探勘與機器學習",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "金融科技APP(1)：開發": "金融科技APP(1):開發",
+      "金融科技APP(2)：專題": "金融科技APP(2):專題"
+    }
+  },
+  {
+    "department": "數位金融科技學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：金融數位轉型 先修金融科技導論；資料結構 先修Python程式設計；金融科技APP(2)：專題 先修金融科技APP(1)：開發。備註：1.修習必修9學分，選修11學分，合計20學分。 2.輔系課程均視為該生選修科目且不得與主學系必修課程相同。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "資本市場與投資",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "理財機器人",
+        "credits": 2
+      },
+      {
+        "code": "R3",
+        "name": "金融數位轉型",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "數位金融工作坊-金融創新",
+        "credits": 1
+      },
+      {
+        "code": "R5",
+        "name": "數位金融工作坊-套利交易",
+        "credits": 1
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下應選修11學分",
+        "kind": "credits",
+        "min": 11,
+        "courses": [
+          {
+            "name": "財務管理",
+            "credits": 3
+          },
+          {
+            "name": "貨幣銀行學",
+            "credits": 3
+          },
+          {
+            "name": "資料結構",
+            "credits": 3
+          },
+          {
+            "name": "金融科技APP(1)：開發",
+            "credits": 3
+          },
+          {
+            "name": "金融科技APP(2)：專題",
+            "credits": 3
+          },
+          {
+            "name": "財務金融深度學習",
+            "credits": 2
+          },
+          {
+            "name": "數位金融創新模式",
+            "credits": 2
+          },
+          {
+            "name": "金融數位行銷",
+            "credits": 2
+          },
+          {
+            "name": "法遵科技與風險管理",
+            "credits": 2
+          },
+          {
+            "name": "金融資料探勘與機器學習",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "金融科技APP(1)：開發": "金融科技APP(1):開發",
+      "金融科技APP(2)：專題": "金融科技APP(2):專題"
+    }
+  },
+  {
+    "department": "數位金融科技學系",
+    "applicationYear": 115,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：金融數位轉型 先修金融科技導論；資料結構 先修Python程式設計；金融科技APP(2)：專題 先修金融科技APP(1)：開發。備註：1.修習必修9學分，選修11學分，合計20學分。 2.輔系課程均視為該生選修科目且不得與主學系必修課程相同。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "資本市場與投資",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "理財機器人",
+        "credits": 2
+      },
+      {
+        "code": "R3",
+        "name": "金融數位轉型",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "數位金融工作坊-金融創新",
+        "credits": 1
+      },
+      {
+        "code": "R5",
+        "name": "數位金融工作坊-套利交易",
+        "credits": 1
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下應選修11學分",
+        "kind": "credits",
+        "min": 11,
+        "courses": [
+          {
+            "name": "財務管理",
+            "credits": 3
+          },
+          {
+            "name": "貨幣銀行學",
+            "credits": 3
+          },
+          {
+            "name": "資料結構",
+            "credits": 3
+          },
+          {
+            "name": "金融科技APP(1)：開發",
+            "credits": 3
+          },
+          {
+            "name": "金融科技APP(2)：專題",
+            "credits": 3
+          },
+          {
+            "name": "財務金融深度學習",
+            "credits": 2
+          },
+          {
+            "name": "數位金融創新模式",
+            "credits": 2
+          },
+          {
+            "name": "金融數位行銷",
+            "credits": 2
+          },
+          {
+            "name": "法遵科技與風險管理",
+            "credits": 2
+          },
+          {
+            "name": "區塊鏈技術基礎與應用",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "金融科技APP(1)：開發": "金融科技APP(1):開發",
+      "金融科技APP(2)：專題": "金融科技APP(2):專題"
+    }
+  },
+  {
+    "department": "電機工程學系",
+    "applicationYear": 112,
+    "minCredits": 23,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "邏輯設計",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "電路學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "電路學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "電子學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "電子學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R6",
+        "name": "訊號與系統",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "電子學實驗(1)",
+        "credits": 1
+      },
+      {
+        "code": "R8",
+        "name": "電子學實驗(2)",
+        "credits": 1
+      }
+    ],
+    "groups": [
+      {
+        "name": "下列科目五擇一",
+        "kind": "courses",
+        "min": 1,
+        "courses": [
+          {
+            "name": "通訊原理",
+            "credits": 3
+          },
+          {
+            "name": "VLSI設計導論",
+            "credits": 3
+          },
+          {
+            "name": "電機機械",
+            "credits": 3
+          },
+          {
+            "name": "控制工程",
+            "credits": 3
+          },
+          {
+            "name": "醫學電子導論",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "電路學(1)": "電路學（一）",
+      "電路學(2)": "電路學（二）",
+      "電子學(1)": "電子學（一）",
+      "電子學(2)": "電子學（二）",
+      "電子學實驗(1)": "電子學實驗（一）",
+      "電子學實驗(2)": "電子學實驗（二）"
+    }
+  },
+  {
+    "department": "電機工程學系",
+    "applicationYear": 113,
+    "minCredits": 23,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "邏輯設計",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "電路學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "電路學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "電子學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "電子學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R6",
+        "name": "訊號與系統",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "電子學實驗(1)",
+        "credits": 1
+      },
+      {
+        "code": "R8",
+        "name": "電子學實驗(2)",
+        "credits": 1
+      }
+    ],
+    "groups": [
+      {
+        "name": "下列科目五擇一",
+        "kind": "courses",
+        "min": 1,
+        "courses": [
+          {
+            "name": "通訊原理",
+            "credits": 3
+          },
+          {
+            "name": "VLSI設計導論",
+            "credits": 3
+          },
+          {
+            "name": "電機機械",
+            "credits": 3
+          },
+          {
+            "name": "控制工程",
+            "credits": 3
+          },
+          {
+            "name": "醫學電子導論",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "電機工程學系",
+    "applicationYear": 114,
+    "minCredits": 23,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "",
+    "required": [
+      {
+        "code": "R1",
+        "name": "邏輯設計",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "電路學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "電路學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "電子學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "電子學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R6",
+        "name": "訊號與系統",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "電子學實驗(1)",
+        "credits": 1
+      },
+      {
+        "code": "R8",
+        "name": "電子學實驗(2)",
+        "credits": 1
+      }
+    ],
+    "groups": [
+      {
+        "name": "下列科目九擇一",
+        "kind": "courses",
+        "min": 1,
+        "courses": [
+          {
+            "name": "通訊原理",
+            "credits": 3
+          },
+          {
+            "name": "VLSI設計導論",
+            "credits": 3
+          },
+          {
+            "name": "電機機械",
+            "credits": 3
+          },
+          {
+            "name": "控制工程",
+            "credits": 3
+          },
+          {
+            "name": "醫學電子導論",
+            "credits": 3
+          },
+          {
+            "name": "物件導向程式設計",
+            "credits": 3
+          },
+          {
+            "name": "數值方法",
+            "credits": 3
+          },
+          {
+            "name": "類比積體電路設計導論",
+            "credits": 3
+          },
+          {
+            "name": "深度學習基礎概論",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "電機工程學系",
+    "applicationYear": 115,
+    "minCredits": 23,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "1.申請本系為輔系，在本系以外之學系修讀同名稱且同學分之輔系規定課程，事先應經本系認可始可抵免。2.抵免學分以不超過輔系規定學分二分之一為限。3.抵免課程後仍須修習至少23學分，以符合修讀本系為輔系規定。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "邏輯設計",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "電路學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "電路學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "電子學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R5",
+        "name": "電子學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R6",
+        "name": "訊號與系統",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "電子學實驗(1)",
+        "credits": 1
+      },
+      {
+        "code": "R8",
+        "name": "電子學實驗(2)",
+        "credits": 1
+      }
+    ],
+    "groups": [
+      {
+        "name": "下列科目九擇一",
+        "kind": "courses",
+        "min": 1,
+        "courses": [
+          {
+            "name": "通訊原理",
+            "credits": 3
+          },
+          {
+            "name": "VLSI設計導論",
+            "credits": 3
+          },
+          {
+            "name": "電機機械",
+            "credits": 3
+          },
+          {
+            "name": "控制工程",
+            "credits": 3
+          },
+          {
+            "name": "醫學電子導論",
+            "credits": 3
+          },
+          {
+            "name": "物件導向程式設計",
+            "credits": 3
+          },
+          {
+            "name": "數值方法",
+            "credits": 3
+          },
+          {
+            "name": "類比積體電路設計導論",
+            "credits": 3
+          },
+          {
+            "name": "深度學習基礎概論",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "電子工程學系",
+    "applicationYear": 112,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "需修習必修18學分,選修3學分,合計21學分",
+    "required": [
+      {
+        "code": "R1",
+        "name": "電路學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "電路學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "電子電路實驗(1)",
+        "credits": 1
+      },
+      {
+        "code": "R4",
+        "name": "電子電路實驗(2)",
+        "credits": 1
+      },
+      {
+        "code": "R5",
+        "name": "電子電路實驗(3)",
+        "credits": 1
+      },
+      {
+        "code": "R6",
+        "name": "電子學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "電子學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R8",
+        "name": "電子學(3)",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下任選一門",
+        "kind": "courses",
+        "min": 1,
+        "courses": [
+          {
+            "name": "半導體元件物理導論",
+            "credits": 3
+          },
+          {
+            "name": "超大型積體電路設計導論",
+            "credits": 3
+          },
+          {
+            "name": "邏輯設計",
+            "credits": 3
+          },
+          {
+            "name": "電磁學(1)",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "電路學(1)": "電路學(一)(二)",
+      "電路學(2)": "電路學(一)(二)",
+      "電子電路實驗(1)": "電子電路學實驗(一)(二)(三)",
+      "電子電路實驗(2)": "電子電路學實驗(一)(二)(三)",
+      "電子電路實驗(3)": "電子電路學實驗(一)(二)(三)",
+      "電子學(1)": "電子學(一)(二)(三)",
+      "電子學(2)": "電子學(一)(二)(三)",
+      "電子學(3)": "電子學(一)(二)(三)"
+    }
+  },
+  {
+    "department": "電子工程學系",
+    "applicationYear": 113,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "需修習必修18學分,選修3學分,合計21學分",
+    "required": [
+      {
+        "code": "R1",
+        "name": "電路學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "電路學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "電子電路實驗(1)",
+        "credits": 1
+      },
+      {
+        "code": "R4",
+        "name": "電子電路實驗(2)",
+        "credits": 1
+      },
+      {
+        "code": "R5",
+        "name": "電子電路實驗(3)",
+        "credits": 1
+      },
+      {
+        "code": "R6",
+        "name": "電子學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "電子學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R8",
+        "name": "電子學(3)",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下任選一門",
+        "kind": "courses",
+        "min": 1,
+        "courses": [
+          {
+            "name": "半導體元件物理導論",
+            "credits": 3
+          },
+          {
+            "name": "超大型積體電路設計導論",
+            "credits": 3
+          },
+          {
+            "name": "邏輯設計",
+            "credits": 3
+          },
+          {
+            "name": "電磁學(1)",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "電路學(1)": "電路學(1)(2)",
+      "電路學(2)": "電路學(1)(2)",
+      "電子電路實驗(1)": "電子電路實驗(1)(2)(3)",
+      "電子電路實驗(2)": "電子電路實驗(1)(2)(3)",
+      "電子電路實驗(3)": "電子電路實驗(1)(2)(3)",
+      "電子學(1)": "電子學(1)(2)(3)",
+      "電子學(2)": "電子學(1)(2)(3)",
+      "電子學(3)": "電子學(1)(2)(3)"
+    }
+  },
+  {
+    "department": "電子工程學系",
+    "applicationYear": 114,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "需修習必修18學分，選修3學分，合計21學分",
+    "required": [
+      {
+        "code": "R1",
+        "name": "電路學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "電路學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "電子電路實驗(1)",
+        "credits": 1
+      },
+      {
+        "code": "R4",
+        "name": "電子電路實驗(2)",
+        "credits": 1
+      },
+      {
+        "code": "R5",
+        "name": "電子電路實驗(3)",
+        "credits": 1
+      },
+      {
+        "code": "R6",
+        "name": "電子學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "電子學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R8",
+        "name": "電子學(3)",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下任選一門",
+        "kind": "courses",
+        "min": 1,
+        "courses": [
+          {
+            "name": "半導體元件物理導論",
+            "credits": 3
+          },
+          {
+            "name": "超大型積體電路設計導論",
+            "credits": 3
+          },
+          {
+            "name": "邏輯設計",
+            "credits": 3
+          },
+          {
+            "name": "電磁學(1)",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "電路學(1)": "電路學(1)(2)",
+      "電路學(2)": "電路學(1)(2)",
+      "電子電路實驗(1)": "電子電路實驗(1)(2)(3)",
+      "電子電路實驗(2)": "電子電路實驗(1)(2)(3)",
+      "電子電路實驗(3)": "電子電路實驗(1)(2)(3)",
+      "電子學(1)": "電子學(1)(2)(3)",
+      "電子學(2)": "電子學(1)(2)(3)",
+      "電子學(3)": "電子學(1)(2)(3)"
+    }
+  },
+  {
+    "department": "電子工程學系",
+    "applicationYear": 115,
+    "minCredits": 21,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "需修習必修18學分，選修3學分，合計21學分",
+    "required": [
+      {
+        "code": "R1",
+        "name": "電路學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "電路學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "電子電路實驗(1)",
+        "credits": 1
+      },
+      {
+        "code": "R4",
+        "name": "電子電路實驗(2)",
+        "credits": 1
+      },
+      {
+        "code": "R5",
+        "name": "電子電路實驗(3)",
+        "credits": 1
+      },
+      {
+        "code": "R6",
+        "name": "電子學(1)",
+        "credits": 3
+      },
+      {
+        "code": "R7",
+        "name": "電子學(2)",
+        "credits": 3
+      },
+      {
+        "code": "R8",
+        "name": "電子學(3)",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "以下任選一門",
+        "kind": "courses",
+        "min": 1,
+        "courses": [
+          {
+            "name": "半導體元件物理導論",
+            "credits": 3
+          },
+          {
+            "name": "超大型積體電路設計導論",
+            "credits": 3
+          },
+          {
+            "name": "邏輯設計",
+            "credits": 3
+          },
+          {
+            "name": "電磁學(1)",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "電路學(1)": "電路學(1)(2)",
+      "電路學(2)": "電路學(1)(2)",
+      "電子電路實驗(1)": "電子電路實驗(1)(2)(3)",
+      "電子電路實驗(2)": "電子電路實驗(1)(2)(3)",
+      "電子電路實驗(3)": "電子電路實驗(1)(2)(3)",
+      "電子學(1)": "電子學(1)(2)(3)",
+      "電子學(2)": "電子學(1)(2)(3)",
+      "電子學(3)": "電子學(1)(2)(3)"
+    }
+  },
+  {
+    "department": "醫務管理學系",
+    "applicationYear": 112,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：會計學(2) 先修會計學(1)；統計學(2) 先修統計學(1)；流行病學導論 先修統計學(1)；健康經濟學導論 先修經濟學(1)。健康保險制度可替代必修公共衛生學，同時亦列於選修清單。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "醫務管理概論",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "公共衛生學",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "醫院管理",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "下列課程選修11學分",
+        "kind": "credits",
+        "min": 11,
+        "courses": [
+          {
+            "name": "普通心理學",
+            "credits": 2
+          },
+          {
+            "name": "會計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "生物醫學詞彙",
+            "credits": 3
+          },
+          {
+            "name": "統計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "健康保險制度",
+            "credits": 3
+          },
+          {
+            "name": "經濟學(2)",
+            "credits": 3
+          },
+          {
+            "name": "流行病學導論",
+            "credits": 3
+          },
+          {
+            "name": "醫療資訊管理",
+            "credits": 3
+          },
+          {
+            "name": "研究方法",
+            "credits": 3
+          },
+          {
+            "name": "健康經濟學導論",
+            "credits": 3
+          },
+          {
+            "name": "專業倫理",
+            "credits": 2
+          },
+          {
+            "name": "專案管理",
+            "credits": 3
+          },
+          {
+            "name": "醫事法規",
+            "credits": 2
+          },
+          {
+            "name": "智慧醫療管理決策",
+            "credits": 3
+          },
+          {
+            "name": "健康產業",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "requiredCode": "R2",
+        "name": "健康保險制度",
+        "credits": 3,
+        "basis": "可替代科目"
+      }
+    ],
+    "sourceNames": {}
+  },
+  {
+    "department": "醫務管理學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：會計學(2) 先修會計學(1)；統計學(2) 先修統計學(1)；流行病學導論 先修統計學(1)；健康經濟學導論 先修經濟學(1)。健康保險制度可替代必修公共衛生學，同時亦列於選修清單。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "醫務管理概論",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "公共衛生學",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "醫院管理",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "下列課程選修11學分",
+        "kind": "credits",
+        "min": 11,
+        "courses": [
+          {
+            "name": "普通心理學",
+            "credits": 2
+          },
+          {
+            "name": "會計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "生物醫學詞彙",
+            "credits": 3
+          },
+          {
+            "name": "統計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "健康保險制度",
+            "credits": 3
+          },
+          {
+            "name": "經濟學(2)",
+            "credits": 3
+          },
+          {
+            "name": "流行病學導論",
+            "credits": 3
+          },
+          {
+            "name": "醫療資訊管理",
+            "credits": 3
+          },
+          {
+            "name": "研究方法",
+            "credits": 3
+          },
+          {
+            "name": "健康經濟學導論",
+            "credits": 3
+          },
+          {
+            "name": "專業倫理",
+            "credits": 2
+          },
+          {
+            "name": "專案管理",
+            "credits": 3
+          },
+          {
+            "name": "醫事法規",
+            "credits": 2
+          },
+          {
+            "name": "智慧醫療管理決策",
+            "credits": 3
+          },
+          {
+            "name": "健康產業",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "requiredCode": "R2",
+        "name": "健康保險制度",
+        "credits": 3,
+        "basis": "可替代科目"
+      }
+    ],
+    "sourceNames": {}
+  },
+  {
+    "department": "醫務管理學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：會計學(2) 先修會計學(1)；統計學(2) 先修統計學(1)；流行病學導論 先修統計學(1)；健康經濟學導論 先修經濟學(1)。健康保險制度可替代必修公共衛生學，同時亦列於選修清單。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "醫務管理概論",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "公共衛生學",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "醫院管理",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "下列課程選修11學分",
+        "kind": "credits",
+        "min": 11,
+        "courses": [
+          {
+            "name": "普通心理學",
+            "credits": 2
+          },
+          {
+            "name": "會計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "生物醫學詞彙",
+            "credits": 3
+          },
+          {
+            "name": "統計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "健康保險制度",
+            "credits": 3
+          },
+          {
+            "name": "經濟學(2)",
+            "credits": 3
+          },
+          {
+            "name": "流行病學導論",
+            "credits": 3
+          },
+          {
+            "name": "醫療資訊管理",
+            "credits": 3
+          },
+          {
+            "name": "研究方法",
+            "credits": 3
+          },
+          {
+            "name": "健康經濟學導論",
+            "credits": 3
+          },
+          {
+            "name": "專業倫理",
+            "credits": 2
+          },
+          {
+            "name": "專案管理",
+            "credits": 3
+          },
+          {
+            "name": "醫事法規",
+            "credits": 2
+          },
+          {
+            "name": "智慧醫療管理決策",
+            "credits": 3
+          },
+          {
+            "name": "健康產業",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "requiredCode": "R2",
+        "name": "健康保險制度",
+        "credits": 3,
+        "basis": "可替代科目"
+      }
+    ],
+    "sourceNames": {}
+  },
+  {
+    "department": "醫務管理學系",
+    "applicationYear": 115,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：會計學(2) 先修會計學(1)；統計學(2) 先修統計學(1)；流行病學導論 先修統計學(1)；健康經濟學導論 先修經濟學(1)。健康保險制度可替代必修公共衛生學，同時亦列於選修清單。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "醫務管理概論",
+        "credits": 3
+      },
+      {
+        "code": "R2",
+        "name": "公共衛生學",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "醫院管理",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "下列課程選修11學分",
+        "kind": "credits",
+        "min": 11,
+        "courses": [
+          {
+            "name": "普通心理學",
+            "credits": 2
+          },
+          {
+            "name": "會計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "生物醫學詞彙",
+            "credits": 3
+          },
+          {
+            "name": "統計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "健康保險制度",
+            "credits": 3
+          },
+          {
+            "name": "經濟學(2)",
+            "credits": 3
+          },
+          {
+            "name": "流行病學導論",
+            "credits": 3
+          },
+          {
+            "name": "醫療資訊管理",
+            "credits": 3
+          },
+          {
+            "name": "研究方法",
+            "credits": 3
+          },
+          {
+            "name": "健康經濟學導論",
+            "credits": 3
+          },
+          {
+            "name": "專業倫理",
+            "credits": 2
+          },
+          {
+            "name": "專案管理",
+            "credits": 3
+          },
+          {
+            "name": "醫事法規",
+            "credits": 2
+          },
+          {
+            "name": "智慧醫療管理決策",
+            "credits": 3
+          },
+          {
+            "name": "健康產業",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "requiredCode": "R2",
+        "name": "健康保險制度",
+        "credits": 3,
+        "basis": "可替代科目"
+      }
+    ],
+    "sourceNames": {}
+  },
+  {
+    "department": "工業設計學系",
+    "applicationYear": 112,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "合計修習學分數不得少於20。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "工業設計(1)",
+        "credits": 5
+      },
+      {
+        "code": "R2",
+        "name": "工業設計(2)",
+        "credits": 5
+      },
+      {
+        "code": "R3",
+        "name": "工廠實習",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "設計素描",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程任選6學分",
+        "kind": "credits",
+        "min": 6,
+        "courses": [
+          {
+            "name": "互動媒體設計基礎",
+            "credits": 3
+          },
+          {
+            "name": "視覺介面設計",
+            "credits": 3
+          },
+          {
+            "name": "互動媒體設計",
+            "credits": 3
+          },
+          {
+            "name": "立體造型基礎",
+            "credits": 3
+          },
+          {
+            "name": "電腦輔助工業設計",
+            "credits": 3
+          },
+          {
+            "name": "設計心理學",
+            "credits": 3
+          },
+          {
+            "name": "人因工程",
+            "credits": 3
+          },
+          {
+            "name": "福祉設計",
+            "credits": 3
+          },
+          {
+            "name": "設計方法",
+            "credits": 3
+          },
+          {
+            "name": "設計管理",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "工業設計(1)": "工業設計(1)(必修)",
+      "工業設計(2)": "工業設計(2)(必修)",
+      "工廠實習": "工廠實習(必修)",
+      "設計素描": "設計素描(必修)",
+      "電腦輔助工業設計": "CAID",
+      "福祉設計": "福址設計"
+    }
+  },
+  {
+    "department": "工業設計學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "合計修習學分數不得少於20。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "工業設計(1)",
+        "credits": 5
+      },
+      {
+        "code": "R2",
+        "name": "工業設計(2)",
+        "credits": 5
+      },
+      {
+        "code": "R3",
+        "name": "工廠實習",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "設計素描",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程任選6學分",
+        "kind": "credits",
+        "min": 6,
+        "courses": [
+          {
+            "name": "互動媒體設計基礎",
+            "credits": 3
+          },
+          {
+            "name": "視覺介面設計",
+            "credits": 3
+          },
+          {
+            "name": "互動媒體設計",
+            "credits": 3
+          },
+          {
+            "name": "立體造型基礎",
+            "credits": 3
+          },
+          {
+            "name": "電腦輔助工業設計",
+            "credits": 3
+          },
+          {
+            "name": "設計心理學",
+            "credits": 3
+          },
+          {
+            "name": "人因工程",
+            "credits": 3
+          },
+          {
+            "name": "福祉設計",
+            "credits": 3
+          },
+          {
+            "name": "設計方法",
+            "credits": 3
+          },
+          {
+            "name": "設計管理",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "工業設計(1)": "工業設計(1)(必修)",
+      "工業設計(2)": "工業設計(2)(必修)",
+      "工廠實習": "工廠實習(必修)",
+      "設計素描": "設計素描(必修)",
+      "電腦輔助工業設計": "CAID",
+      "福祉設計": "福址設計"
+    }
+  },
+  {
+    "department": "工業設計學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "合計修習學分數不得少於20。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "工業設計(1)",
+        "credits": 5
+      },
+      {
+        "code": "R2",
+        "name": "工業設計(2)",
+        "credits": 5
+      },
+      {
+        "code": "R3",
+        "name": "工廠實習",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "設計素描",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程任選6學分",
+        "kind": "credits",
+        "min": 6,
+        "courses": [
+          {
+            "name": "互動媒體設計基礎",
+            "credits": 3
+          },
+          {
+            "name": "視覺介面設計",
+            "credits": 3
+          },
+          {
+            "name": "互動媒體設計",
+            "credits": 3
+          },
+          {
+            "name": "立體造型基礎",
+            "credits": 3
+          },
+          {
+            "name": "電腦輔助工業設計",
+            "credits": 3
+          },
+          {
+            "name": "設計心理學",
+            "credits": 3
+          },
+          {
+            "name": "人因工程",
+            "credits": 3
+          },
+          {
+            "name": "福祉設計",
+            "credits": 3
+          },
+          {
+            "name": "設計方法",
+            "credits": 3
+          },
+          {
+            "name": "設計管理",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "工業設計(1)": "工業設計(1)(必修)",
+      "工業設計(2)": "工業設計(2)(必修)",
+      "工廠實習": "工廠實習(必修)",
+      "設計素描": "設計素描(必修)",
+      "電腦輔助工業設計": "CAID",
+      "福祉設計": "福址設計"
+    }
+  },
+  {
+    "department": "工業設計學系",
+    "applicationYear": 115,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": "必修 16 學分（工廠實習、設計素描改為各 3）加選修 6 學分共 22 學分，與表上「不得少於20」不一致，以表上 20 為最低學分，系統未檢核",
+    "notes": "合計修習學分數不得少於20。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "工業設計(1)",
+        "credits": 5
+      },
+      {
+        "code": "R2",
+        "name": "工業設計(2)",
+        "credits": 5
+      },
+      {
+        "code": "R3",
+        "name": "工廠實習",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "設計素描",
+        "credits": 3
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程任選6學分",
+        "kind": "credits",
+        "min": 6,
+        "courses": [
+          {
+            "name": "互動媒體設計基礎",
+            "credits": 3
+          },
+          {
+            "name": "視覺介面設計",
+            "credits": 3
+          },
+          {
+            "name": "互動媒體設計",
+            "credits": 3
+          },
+          {
+            "name": "立體造型基礎",
+            "credits": 3
+          },
+          {
+            "name": "電腦輔助工業設計",
+            "credits": 3
+          },
+          {
+            "name": "設計心理學",
+            "credits": 3
+          },
+          {
+            "name": "福祉設計",
+            "credits": 3
+          },
+          {
+            "name": "設計方法",
+            "credits": 3
+          },
+          {
+            "name": "設計管理",
+            "credits": 3
+          },
+          {
+            "name": "AI輔助工業設計",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "工業設計(1)": "工業設計(1)(必修)",
+      "工業設計(2)": "工業設計(2)(必修)",
+      "工廠實習": "工廠實習(必修)",
+      "設計素描": "設計素描(必修)",
+      "電腦輔助工業設計": "CAID",
+      "福祉設計": "福址設計"
+    }
+  },
+  {
+    "department": "資訊管理學系",
+    "applicationYear": 112,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：程式設計(2) 先修程式設計(1)；統計學(2) 先修統計學(1)。備註：1.修習20學分 2.輔系學分應在主修學系規定最低畢業學分以外加修之；輔系課程均視為該生選修科目且不得與主學系課程相同。",
+    "required": [],
+    "groups": [
+      {
+        "name": "任選20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "計算機概論",
+            "credits": 3
+          },
+          {
+            "name": "程式設計(1)",
+            "credits": 3
+          },
+          {
+            "name": "程式設計(2)",
+            "credits": 3
+          },
+          {
+            "name": "統計學(1)",
+            "credits": 3
+          },
+          {
+            "name": "統計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "網頁程式設計(1)",
+            "credits": 3
+          },
+          {
+            "name": "資料結構",
+            "credits": 3
+          },
+          {
+            "name": "管理學",
+            "credits": 3
+          },
+          {
+            "name": "資料庫管理",
+            "credits": 3
+          },
+          {
+            "name": "電腦網路",
+            "credits": 3
+          },
+          {
+            "name": "管理資訊系統",
+            "credits": 3
+          },
+          {
+            "name": "系統分析與設計",
+            "credits": 3
+          },
+          {
+            "name": "資訊倫理與法律",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "系統分析與設計": "系統分析與設計(1)"
+    }
+  },
+  {
+    "department": "資訊管理學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：程式設計(2) 先修程式設計(1)；統計學(2) 先修統計學(1)。備註：1.修習20學分。 2.輔系課程均視為該生選修科目且不得與主學系課程相同。",
+    "required": [],
+    "groups": [
+      {
+        "name": "任選20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "計算機概論",
+            "credits": 3
+          },
+          {
+            "name": "程式設計(1)",
+            "credits": 4
+          },
+          {
+            "name": "程式設計(2)",
+            "credits": 4
+          },
+          {
+            "name": "統計學(1)",
+            "credits": 3
+          },
+          {
+            "name": "統計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "網頁程式設計(1)",
+            "credits": 3
+          },
+          {
+            "name": "資料結構",
+            "credits": 3
+          },
+          {
+            "name": "管理學",
+            "credits": 3
+          },
+          {
+            "name": "資料庫管理",
+            "credits": 3
+          },
+          {
+            "name": "電腦網路",
+            "credits": 3
+          },
+          {
+            "name": "管理資訊系統",
+            "credits": 3
+          },
+          {
+            "name": "系統分析與設計",
+            "credits": 3
+          },
+          {
+            "name": "資訊倫理與法律",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "系統分析與設計": "系統分析與設計(1)"
+    }
+  },
+  {
+    "department": "資訊管理學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "同 113。",
+    "required": [],
+    "groups": [
+      {
+        "name": "任選20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "計算機概論",
+            "credits": 3
+          },
+          {
+            "name": "程式設計(1)",
+            "credits": 4
+          },
+          {
+            "name": "程式設計(2)",
+            "credits": 4
+          },
+          {
+            "name": "統計學(1)",
+            "credits": 3
+          },
+          {
+            "name": "統計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "網頁程式設計(1)",
+            "credits": 3
+          },
+          {
+            "name": "資料結構",
+            "credits": 3
+          },
+          {
+            "name": "管理學",
+            "credits": 3
+          },
+          {
+            "name": "資料庫管理",
+            "credits": 3
+          },
+          {
+            "name": "電腦網路",
+            "credits": 3
+          },
+          {
+            "name": "管理資訊系統",
+            "credits": 3
+          },
+          {
+            "name": "系統分析與設計",
+            "credits": 3
+          },
+          {
+            "name": "資訊倫理與法律",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "系統分析與設計": "系統分析與設計(1)"
+    }
+  },
+  {
+    "department": "資訊管理學系",
+    "applicationYear": 115,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "同 113。",
+    "required": [],
+    "groups": [
+      {
+        "name": "任選20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "計算機概論",
+            "credits": 3
+          },
+          {
+            "name": "程式設計(1)",
+            "credits": 4
+          },
+          {
+            "name": "程式設計(2)",
+            "credits": 4
+          },
+          {
+            "name": "統計學(1)",
+            "credits": 3
+          },
+          {
+            "name": "統計學(2)",
+            "credits": 3
+          },
+          {
+            "name": "網頁程式設計(1)",
+            "credits": 3
+          },
+          {
+            "name": "資料結構",
+            "credits": 3
+          },
+          {
+            "name": "企業概論",
+            "credits": 3
+          },
+          {
+            "name": "資料庫管理",
+            "credits": 3
+          },
+          {
+            "name": "電腦網路",
+            "credits": 3
+          },
+          {
+            "name": "管理資訊系統",
+            "credits": 3
+          },
+          {
+            "name": "系統分析與設計",
+            "credits": 3
+          },
+          {
+            "name": "資訊倫理與法律",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "系統分析與設計": "系統分析與設計(1)"
+    }
+  },
+  {
+    "department": "機械工程學系",
+    "applicationYear": 112,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：工程數學(2) 先修 工程數學(1)。備註：1.至少修習專業必修20學分。2.輔系學分應在主修學系規定最低畢業學分以外加修之；轉系課程均視為該生選修科目且不得與主學系課程相同。3.不接受抵免學分。",
+    "required": [],
+    "groups": [
+      {
+        "name": "14門科目，至少修習專業必修20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "工程圖學",
+            "credits": 2
+          },
+          {
+            "name": "工程數學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(2)",
+            "credits": 3
+          },
+          {
+            "name": "靜力學",
+            "credits": 3
+          },
+          {
+            "name": "動力學",
+            "credits": 3
+          },
+          {
+            "name": "材料力學",
+            "credits": 3
+          },
+          {
+            "name": "熱力學(1)",
+            "credits": 3
+          },
+          {
+            "name": "流體力學",
+            "credits": 3
+          },
+          {
+            "name": "熱傳學",
+            "credits": 3
+          },
+          {
+            "name": "機械材料",
+            "credits": 3
+          },
+          {
+            "name": "機動學",
+            "credits": 3
+          },
+          {
+            "name": "機械製造",
+            "credits": 3
+          },
+          {
+            "name": "機械設計(1)",
+            "credits": 3
+          },
+          {
+            "name": "自動控制",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "工程數學(1)": "工程數學一",
+      "工程數學(2)": "工程數學二"
+    }
+  },
+  {
+    "department": "機械工程學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：工程數學(2) 先修 工程數學(1)。備註：1.至少修習專業必修20學分。2.輔系課程均視為該生選修科目且不得與主學系課程相同。3.不接受抵免學分。",
+    "required": [],
+    "groups": [
+      {
+        "name": "14門科目，至少修習專業必修20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "工程圖學",
+            "credits": 2
+          },
+          {
+            "name": "工程數學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(2)",
+            "credits": 3
+          },
+          {
+            "name": "靜力學",
+            "credits": 3
+          },
+          {
+            "name": "動力學",
+            "credits": 3
+          },
+          {
+            "name": "材料力學",
+            "credits": 3
+          },
+          {
+            "name": "熱力學(1)",
+            "credits": 3
+          },
+          {
+            "name": "流體力學",
+            "credits": 3
+          },
+          {
+            "name": "熱傳學",
+            "credits": 3
+          },
+          {
+            "name": "機械材料",
+            "credits": 3
+          },
+          {
+            "name": "機動學",
+            "credits": 3
+          },
+          {
+            "name": "機械製造",
+            "credits": 3
+          },
+          {
+            "name": "機械設計(1)",
+            "credits": 3
+          },
+          {
+            "name": "自動控制",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "機械工程學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：工程數學(2) 先修 工程數學(1)。備註：1.至少修習專業必修20學分。2.輔系課程均視為該生選修科目且不得與主學系課程相同。3.不接受抵免學分。",
+    "required": [],
+    "groups": [
+      {
+        "name": "14門科目，至少修習專業必修20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "工程圖學",
+            "credits": 2
+          },
+          {
+            "name": "工程數學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(2)",
+            "credits": 3
+          },
+          {
+            "name": "靜力學",
+            "credits": 3
+          },
+          {
+            "name": "動力學",
+            "credits": 3
+          },
+          {
+            "name": "材料力學",
+            "credits": 3
+          },
+          {
+            "name": "熱力學(1)",
+            "credits": 3
+          },
+          {
+            "name": "流體力學",
+            "credits": 3
+          },
+          {
+            "name": "熱傳學",
+            "credits": 3
+          },
+          {
+            "name": "機械材料",
+            "credits": 3
+          },
+          {
+            "name": "機動學",
+            "credits": 3
+          },
+          {
+            "name": "機械製造",
+            "credits": 3
+          },
+          {
+            "name": "機械設計(1)",
+            "credits": 3
+          },
+          {
+            "name": "自動控制",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "機械工程學系",
+    "applicationYear": 115,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "先修：工程數學(2) 先修 工程數學(1)。備註：1.至少修習專業必修20學分。2.輔系課程均視為該生選修科目且不得與主學系課程相同。3.不接受抵免學分。",
+    "required": [],
+    "groups": [
+      {
+        "name": "14門科目，至少修習專業必修20學分",
+        "kind": "credits",
+        "min": 20,
+        "courses": [
+          {
+            "name": "工程圖學",
+            "credits": 2
+          },
+          {
+            "name": "工程數學(1)",
+            "credits": 3
+          },
+          {
+            "name": "工程數學(2)",
+            "credits": 3
+          },
+          {
+            "name": "靜力學",
+            "credits": 3
+          },
+          {
+            "name": "動力學",
+            "credits": 3
+          },
+          {
+            "name": "材料力學",
+            "credits": 3
+          },
+          {
+            "name": "熱力學(1)",
+            "credits": 3
+          },
+          {
+            "name": "流體力學",
+            "credits": 3
+          },
+          {
+            "name": "熱傳學",
+            "credits": 3
+          },
+          {
+            "name": "機械材料",
+            "credits": 3
+          },
+          {
+            "name": "機動學",
+            "credits": 3
+          },
+          {
+            "name": "機械製造",
+            "credits": 3
+          },
+          {
+            "name": "機械設計(1)",
+            "credits": 3
+          },
+          {
+            "name": "自動控制",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {}
+  },
+  {
+    "department": "醫學影像暨放射科學系",
+    "applicationYear": 112,
+    "minCredits": 22,
+    "ruleConfirmed": false,
+    "pendingReason": "合寫科目拆分後各冊學分與本系科目表不同，系統未檢核",
+    "notes": "原表全部必修，合計22學分。放射物理學(1)(2)、放射診斷原理與技術學(1)(2)、核子醫學原理與技術學(1)(2) 原表為合寫，各4學分，系統拆為(1)(2)並平分各2學分。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "放射物理學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "放射物理學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R3",
+        "name": "放射診斷器材學",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "放射診斷原理與技術學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R5",
+        "name": "放射診斷原理與技術學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R6",
+        "name": "核子醫學原理與技術學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R7",
+        "name": "核子醫學原理與技術學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R8",
+        "name": "放射治療原理與技術學(1)",
+        "credits": 4
+      },
+      {
+        "code": "R9",
+        "name": "放射治療原理與技術學(2)",
+        "credits": 1
+      },
+      {
+        "code": "R10",
+        "name": "核子醫學器材學",
+        "credits": 2
+      }
+    ],
+    "groups": [],
+    "substitutions": [],
+    "sourceNames": {
+      "放射物理學(1)": "放射物理學(1)(2)",
+      "放射物理學(2)": "放射物理學(1)(2)",
+      "放射診斷原理與技術學(1)": "放射診斷原理與技術學(1)(2)",
+      "放射診斷原理與技術學(2)": "放射診斷原理與技術學(1)(2)",
+      "核子醫學原理與技術學(1)": "核子醫學原理與技術學(1)(2)",
+      "核子醫學原理與技術學(2)": "核子醫學原理與技術學(1)(2)"
+    }
+  },
+  {
+    "department": "醫學影像暨放射科學系",
+    "applicationYear": 113,
+    "minCredits": 22,
+    "ruleConfirmed": false,
+    "pendingReason": "合寫科目拆分後各冊學分與本系科目表不同，系統未檢核",
+    "notes": "原表全部必修，合計22學分。放射物理學(1)(2)、放射診斷原理與技術學(1)(2)、核子醫學原理與技術學(1)(2) 原表為合寫，各4學分，系統拆為(1)(2)並平分各2學分。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "放射物理學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "放射物理學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R3",
+        "name": "放射診斷器材學",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "放射診斷原理與技術學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R5",
+        "name": "放射診斷原理與技術學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R6",
+        "name": "核子醫學原理與技術學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R7",
+        "name": "核子醫學原理與技術學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R8",
+        "name": "放射治療原理與技術學(1)",
+        "credits": 4
+      },
+      {
+        "code": "R9",
+        "name": "放射治療原理與技術學(2)",
+        "credits": 1
+      },
+      {
+        "code": "R10",
+        "name": "核子醫學器材學",
+        "credits": 2
+      }
+    ],
+    "groups": [],
+    "substitutions": [],
+    "sourceNames": {
+      "放射物理學(1)": "放射物理學(1)(2)",
+      "放射物理學(2)": "放射物理學(1)(2)",
+      "放射診斷原理與技術學(1)": "放射診斷原理與技術學(1)(2)",
+      "放射診斷原理與技術學(2)": "放射診斷原理與技術學(1)(2)",
+      "核子醫學原理與技術學(1)": "核子醫學原理與技術學(1)(2)",
+      "核子醫學原理與技術學(2)": "核子醫學原理與技術學(1)(2)"
+    }
+  },
+  {
+    "department": "醫學影像暨放射科學系",
+    "applicationYear": 114,
+    "minCredits": 22,
+    "ruleConfirmed": false,
+    "pendingReason": "合寫科目拆分後各冊學分與本系科目表不同，系統未檢核",
+    "notes": "原表全部必修，合計22學分。放射物理學(1)(2)、放射診斷原理與技術學(1)(2)、核子醫學原理與技術學(1)(2) 原表為合寫，各4學分，系統拆為(1)(2)並平分各2學分。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "放射物理學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "放射物理學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R3",
+        "name": "放射診斷器材學",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "放射診斷原理與技術學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R5",
+        "name": "放射診斷原理與技術學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R6",
+        "name": "核子醫學原理與技術學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R7",
+        "name": "核子醫學原理與技術學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R8",
+        "name": "放射治療原理與技術學(1)",
+        "credits": 4
+      },
+      {
+        "code": "R9",
+        "name": "放射治療原理與技術學(2)",
+        "credits": 1
+      },
+      {
+        "code": "R10",
+        "name": "核子醫學器材學",
+        "credits": 2
+      }
+    ],
+    "groups": [],
+    "substitutions": [],
+    "sourceNames": {
+      "放射物理學(1)": "放射物理學(1)(2)",
+      "放射物理學(2)": "放射物理學(1)(2)",
+      "放射診斷原理與技術學(1)": "放射診斷原理與技術學(1)(2)",
+      "放射診斷原理與技術學(2)": "放射診斷原理與技術學(1)(2)",
+      "核子醫學原理與技術學(1)": "核子醫學原理與技術學(1)(2)",
+      "核子醫學原理與技術學(2)": "核子醫學原理與技術學(1)(2)"
+    }
+  },
+  {
+    "department": "醫學影像暨放射科學系",
+    "applicationYear": 115,
+    "minCredits": 22,
+    "ruleConfirmed": false,
+    "pendingReason": "合寫科目拆分後各冊學分與本系科目表不同，系統未檢核",
+    "notes": "原表全部必修，合計22學分。放射物理學(1)(2)、放射診斷原理與技術學(1)(2)、核子醫學原理與技術學(1)(2) 原表為合寫，各4學分，系統拆為(1)(2)並平分各2學分。",
+    "required": [
+      {
+        "code": "R1",
+        "name": "放射物理學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "放射物理學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R3",
+        "name": "放射診斷器材學",
+        "credits": 3
+      },
+      {
+        "code": "R4",
+        "name": "放射診斷原理與技術學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R5",
+        "name": "放射診斷原理與技術學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R6",
+        "name": "核子醫學原理與技術學(1)",
+        "credits": 2
+      },
+      {
+        "code": "R7",
+        "name": "核子醫學原理與技術學(2)",
+        "credits": 2
+      },
+      {
+        "code": "R8",
+        "name": "放射治療原理與技術學(1)",
+        "credits": 4
+      },
+      {
+        "code": "R9",
+        "name": "放射治療原理與技術學(2)",
+        "credits": 1
+      },
+      {
+        "code": "R10",
+        "name": "核子醫學器材學",
+        "credits": 2
+      }
+    ],
+    "groups": [],
+    "substitutions": [],
+    "sourceNames": {
+      "放射物理學(1)": "放射物理學(1)(2)",
+      "放射物理學(2)": "放射物理學(1)(2)",
+      "放射診斷原理與技術學(1)": "放射診斷原理與技術學(1)(2)",
+      "放射診斷原理與技術學(2)": "放射診斷原理與技術學(1)(2)",
+      "核子醫學原理與技術學(1)": "核子醫學原理與技術學(1)(2)",
+      "核子醫學原理與技術學(2)": "核子醫學原理與技術學(1)(2)"
+    }
+  },
+  {
+    "department": "護理學系",
+    "applicationYear": 112,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "原表「以下應選修5學分」。先修科目（原表F/G欄，系統不檢核）：解剖學 2學分、生理學 4學分、藥理學 3學分、微生物及免疫學 2學分、病理學 2學分",
+    "required": [
+      {
+        "code": "R1",
+        "name": "基本護理學",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "人類發展學",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "護理學導論",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "成人護理學",
+        "credits": 6
+      },
+      {
+        "code": "R5",
+        "name": "生命倫理學概論",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程5學分",
+        "kind": "credits",
+        "min": 5,
+        "courses": [
+          {
+            "name": "基本護理學實驗",
+            "credits": 1
+          },
+          {
+            "name": "老人護理",
+            "credits": 2
+          },
+          {
+            "name": "長期照護",
+            "credits": 2
+          },
+          {
+            "name": "安寧照護",
+            "credits": 2
+          },
+          {
+            "name": "婦嬰護理學",
+            "credits": 3
+          },
+          {
+            "name": "兒科護理學",
+            "credits": 3
+          },
+          {
+            "name": "精神衛生護理學",
+            "credits": 3
+          },
+          {
+            "name": "社區衛生護理學",
+            "credits": 3
+          },
+          {
+            "name": "護理行政概論",
+            "credits": 2
+          },
+          {
+            "name": "諮商理論與技術概論",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "老人護理": "老人護理學"
+    }
+  },
+  {
+    "department": "護理學系",
+    "applicationYear": 113,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "原表「以下應選修5學分」。先修科目（原表F/G欄，系統不檢核）：解剖學 2學分、生理學 4學分、藥理學 3學分、微生物及免疫學 2學分、病理學 2學分",
+    "required": [
+      {
+        "code": "R1",
+        "name": "基本護理學",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "人類發展學",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "護理學導論",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "成人護理學",
+        "credits": 6
+      },
+      {
+        "code": "R5",
+        "name": "生命倫理學概論",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程5學分",
+        "kind": "credits",
+        "min": 5,
+        "courses": [
+          {
+            "name": "基本護理學實驗",
+            "credits": 1
+          },
+          {
+            "name": "老人護理",
+            "credits": 2
+          },
+          {
+            "name": "長期照護",
+            "credits": 2
+          },
+          {
+            "name": "安寧照護",
+            "credits": 2
+          },
+          {
+            "name": "婦嬰護理學",
+            "credits": 3
+          },
+          {
+            "name": "兒科護理學",
+            "credits": 3
+          },
+          {
+            "name": "精神衛生護理學",
+            "credits": 3
+          },
+          {
+            "name": "社區衛生護理學",
+            "credits": 3
+          },
+          {
+            "name": "護理行政概論",
+            "credits": 2
+          },
+          {
+            "name": "諮商理論與技術概論",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "老人護理": "老人護理學"
+    }
+  },
+  {
+    "department": "護理學系",
+    "applicationYear": 114,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "原表「以下應選修5學分」。先修科目（原表F/G欄，系統不檢核）：解剖學 2學分、生理學 4學分、藥理學 3學分、微生物及免疫學 2學分、病理學 2學分",
+    "required": [
+      {
+        "code": "R1",
+        "name": "基本護理學",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "人類發展學",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "護理學導論",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "成人護理學",
+        "credits": 6
+      },
+      {
+        "code": "R5",
+        "name": "生命倫理學概論",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程5學分",
+        "kind": "credits",
+        "min": 5,
+        "courses": [
+          {
+            "name": "基本護理學實驗",
+            "credits": 1
+          },
+          {
+            "name": "老人護理",
+            "credits": 2
+          },
+          {
+            "name": "長期照護",
+            "credits": 2
+          },
+          {
+            "name": "安寧照護",
+            "credits": 2
+          },
+          {
+            "name": "婦嬰護理學",
+            "credits": 3
+          },
+          {
+            "name": "兒科護理學",
+            "credits": 3
+          },
+          {
+            "name": "精神衛生護理學",
+            "credits": 3
+          },
+          {
+            "name": "社區衛生護理學",
+            "credits": 3
+          },
+          {
+            "name": "護理行政概論",
+            "credits": 2
+          },
+          {
+            "name": "諮商理論與技術概論",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "老人護理": "老人護理學"
+    }
+  },
+  {
+    "department": "護理學系",
+    "applicationYear": 115,
+    "minCredits": 20,
+    "ruleConfirmed": false,
+    "pendingReason": null,
+    "notes": "原表「以下應選修5學分」。先修科目（原表F/G欄，系統不檢核）：生理學 4學分、藥理學 3學分、微生物及免疫學 2學分、病態生理學 2學分",
+    "required": [
+      {
+        "code": "R1",
+        "name": "基本護理學",
+        "credits": 2
+      },
+      {
+        "code": "R2",
+        "name": "人類發展學",
+        "credits": 3
+      },
+      {
+        "code": "R3",
+        "name": "護理學導論",
+        "credits": 2
+      },
+      {
+        "code": "R4",
+        "name": "成人護理學",
+        "credits": 6
+      },
+      {
+        "code": "R5",
+        "name": "生命倫理學概論",
+        "credits": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "選修課程5學分",
+        "kind": "credits",
+        "min": 5,
+        "courses": [
+          {
+            "name": "基本護理學實驗",
+            "credits": 1
+          },
+          {
+            "name": "老人護理",
+            "credits": 2
+          },
+          {
+            "name": "長期照護",
+            "credits": 2
+          },
+          {
+            "name": "安寧照護",
+            "credits": 2
+          },
+          {
+            "name": "婦嬰護理學",
+            "credits": 3
+          },
+          {
+            "name": "兒科護理學",
+            "credits": 3
+          },
+          {
+            "name": "精神衛生護理學",
+            "credits": 3
+          },
+          {
+            "name": "社區衛生護理學",
+            "credits": 3
+          },
+          {
+            "name": "護理行政概論",
+            "credits": 2
+          },
+          {
+            "name": "諮商理論與技術概論",
+            "credits": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "sourceNames": {
+      "老人護理": "老人護理學"
+    }
+  }
+]

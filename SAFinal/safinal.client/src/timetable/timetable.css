@@ -58,7 +58,7 @@
 .tt-credits--ok span { color: var(--ok); }
 .tt-credits--warn span { color: var(--pending); }
 .tt-credits--under span,
-.tt-credits--over span { color: var(--danger); }
+.tt-credits--over span { color: var(--pending); }
 
 /* ---------- 主體 ---------- */
 .tt-body {
@@ -118,6 +118,24 @@
     background: var(--bg);
     color: var(--text-h);
     min-width: 0;
+}
+.tt-filters select:disabled {
+    opacity: 0.55;
+}
+.tt-cohort {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+.tt-cohort-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
 }
 .tt-check {
     grid-column: 1 / -1;
@@ -207,7 +225,21 @@
     margin-top: 2px;
     font-size: 12px;
 }
-.tt-card-clash { color: var(--danger); }
+.tt-card-clash { color: var(--pending); }
+.tt-card-ge { margin-top: 4px; }
+/* 通識領域標籤：中性外框，不用強調色（強調色保留給清單與課表互相標示）也不用狀態色 */
+.tt-ge {
+    display: inline-block;
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 0 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-h);
+    background: var(--surface-2);
+    white-space: nowrap;
+}
+.tt-pref-meta .tt-ge { margin-left: 6px; }
 .tt-card-rank { color: var(--muted); }
 .tt-card-note {
     margin-top: 2px;
@@ -276,16 +308,16 @@
     line-height: 1.3;
 }
 .tt-block {
-    --tt-block-bg: color-mix(in srgb, var(--text-h) 7%, var(--surface));
+    --tt-block-bg: color-mix(in srgb, var(--accent) 14%, var(--surface));
     background: var(--tt-block-bg);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--accent-border);
     color: var(--text);
     cursor: grab;
     box-shadow: var(--shadow-sm);
     transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
 }
 .tt-block--req {
-    --tt-block-bg: color-mix(in srgb, var(--text-h) 16%, var(--surface));
+    --tt-block-bg: color-mix(in srgb, var(--accent) 30%, var(--surface));
 }
 .tt-block strong {
     font-size: 13px;
@@ -295,8 +327,8 @@
 .tt-block--hover,
 .tt-chip--hover {
     border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 18%, var(--surface));
-    box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm);
+    background: color-mix(in srgb, var(--accent) 44%, var(--surface));
+    box-shadow: 0 0 0 2px var(--accent), var(--shadow-sm);
 }
 .tt-rank {
     flex: none;
@@ -317,8 +349,8 @@
 }
 .tt-block--replaced {
     opacity: 0.5;
-    border-color: var(--danger);
-    background-image: repeating-linear-gradient(45deg, transparent 0 6px, var(--danger-bg) 6px 12px);
+    border-color: var(--pending);
+    background-image: repeating-linear-gradient(45deg, transparent 0 6px, var(--pending-bg) 6px 12px);
 }
 .tt-remove {
     position: absolute;
@@ -346,8 +378,8 @@
     color: var(--text-h);
 }
 .tt-ghost--clash {
-    border-color: var(--danger);
-    background: color-mix(in srgb, var(--danger) 18%, var(--bg));
+    border-color: var(--pending);
+    background: color-mix(in srgb, var(--pending) 18%, var(--bg));
 }
 
 /* ---------- 未排時間 / 其他 ---------- */
@@ -368,10 +400,10 @@
     gap: 6px;
     align-items: center;
     padding: 2px 4px 2px 10px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--accent-border);
     border-radius: 6px;
     font-size: 13px;
-    background: var(--surface);
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
 }
 .tt-chip button {
     border: 0;
@@ -480,10 +512,10 @@
     font-weight: 400;
     font-size: 12px;
 }
-.tt-pref--out .tt-pref-status { color: var(--danger); }
-.tt-pref--out .tt-pref-main,
-.tt-pref--out .tt-pref-rank { opacity: 0.6; }
-.tt-pref--over .tt-pref-status em { color: var(--danger); }
+.tt-pref--alt .tt-pref-status { color: var(--pending); }
+.tt-pref--alt .tt-pref-main,
+.tt-pref--alt .tt-pref-rank { opacity: 0.7; }
+.tt-pref--over .tt-pref-status em { color: var(--pending); }
 .tt-pref-actions {
     display: flex;
     gap: 2px;
@@ -509,7 +541,7 @@
     align-items: center;
     gap: 8px;
     margin: 4px 8px;
-    color: var(--danger);
+    color: var(--pending);
     font-size: 12px;
     font-weight: 600;
 }
@@ -517,7 +549,7 @@
 .tt-capline::after {
     content: '';
     flex: 1;
-    border-top: 1px dashed var(--danger);
+    border-top: 1px dashed var(--pending);
 }
 @media (max-width: 640px) {
     .tt-pref {

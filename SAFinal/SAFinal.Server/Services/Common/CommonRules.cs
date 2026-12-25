@@ -45,9 +45,23 @@ public sealed class RuleSet
 
 public sealed class GeneralEdRules
 {
+    /// <summary>每學期選課上限（預選排課用；全校共同頁不讀）。</summary>
+    public PerTermLimits? PerTermLimits { get; set; }
     public List<GroupDef> Groups { get; set; } = [];
     public List<CatalogCourse> Catalog { get; set; } = [];
     public List<WaiverDef> Waivers { get; set; } = [];
+}
+
+/// <summary>通識每學期選課上限：核心門數（不分領域合計）與多元學分。</summary>
+public sealed class PerTermLimits
+{
+    public int CoreMaxCourses { get; set; }
+    public decimal DiverseMaxCredits { get; set; }
+    public string Basis { get; set; } = "";
+    public string? BasisEn { get; set; }
+    /// <summary>通識中心開、但不屬核心或多元的課名（正規化後比對開頭），例如榮譽學程「英文專修學習」抵通識英文領域。</summary>
+    public List<string> NonCoreDiverse { get; set; } = [];
+    public string? NonCoreDiverseBasis { get; set; }
 }
 
 public sealed class DomainDef

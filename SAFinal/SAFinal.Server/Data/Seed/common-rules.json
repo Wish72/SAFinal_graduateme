@@ -18,6 +18,14 @@
     "appliesEn": "Admitted in academic year 112 or later (used here for students admitted in academic year 113 or earlier)"
    },
    "generalEd": {
+    "perTermLimits": {
+     "coreMaxCourses": 1,
+     "diverseMaxCredits": 8,
+     "basis": "核心課程每學期每位學生選課至多 1 門（藝術與人文思維、公民與社會探究兩領域合計），多元課程每學期每位學生選課至多可選 8 學分（通識中心規定，使用者提供）",
+     "basisEn": "Per term: at most one core course in total across both core domains and at most 8 diverse credits (General Education Center rule, provided by the user)",
+     "nonCoreDiverse": ["英文專修學習"],
+     "nonCoreDiverseBasis": "榮譽學程「英文專修學習」抵通識英文領域 6 學分，不屬核心或多元（通識課程表備註）"
+    },
     "groups": [
      {
       "key": "english",
@@ -1992,6 +2000,14 @@
     "appliesEn": "Admitted in academic year 114 or later"
    },
    "generalEd": {
+    "perTermLimits": {
+     "coreMaxCourses": 2,
+     "diverseMaxCredits": 8,
+     "basis": "核心課程每學期每位學生選課至多可選 2 門，多元課程每學期每位學生選課至多可選 8 學分（114 學年度第一學期通識課程表備註 2）",
+     "basisEn": "Per term: at most two core courses and at most 8 diverse credits (AY114 first-term general education course table, note 2)",
+     "nonCoreDiverse": ["英文專修學習"],
+     "nonCoreDiverseBasis": "榮譽學程「英文專修學習」抵通識英文領域 6 學分，不屬核心或多元（114 學年度第一學期通識課程表備註 5）"
+    },
     "groups": [
      {
       "key": "holistic",

@@ -687,6 +687,107 @@ public class SeederTests
 
     #endregion
 
+    #region 規則內容指紋（change curriculum-rule-hash-skip）
+
+    private static CurriculumRuleFile TwoYears(Action<CurriculumRuleVersion>? tweak114 = null) => new()
+    {
+        Department = "工商管理學系",
+        Versions = [MiniFile(year: 114, tweak: tweak114).Versions[0], MiniFile(year: 115).Versions[0]],
+    };
+
+    [Fact]
+    public async Task 規則檔沒有變動_重跑時未核對版本略過_規則列Id不變並記錄內容未變()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", MiniFile()));
+        await rig.Seeder.SeedAsync();
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        Assert.NotNull(ba.RulesContentHash);
+        var before = Signature(rig.Db, ba.Id);
+        var counts = Counts(rig.Db);
+
+        rig.Log.Entries.Clear();
+        await rig.Seeder.SeedAsync();
+
+        Assert.Equal(before, Signature(rig.Db, ba.Id));   // Id 都沒變＝沒有刪除重建
+        Assert.Equal(counts, Counts(rig.Db));
+        Assert.Contains(rig.Log.Entries, e => e.Text.Contains("工商管理學系 115") && e.Text.Contains("規則內容未變"));
+        Assert.DoesNotContain(rig.Log.Entries, e => e.Text.Contains("規則：工商管理學系") && e.Text.Contains("匯入完成"));
+        Assert.DoesNotContain(rig.Log.Entries, e => e.Level >= LogLevel.Error);
+    }
+
+    [Fact]
+    public async Task 只改同檔另一個版本_只有被改的版本重建()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", TwoYears()));
+        await rig.Seeder.SeedAsync();
+        var v114 = Version(rig.Db, "工商管理學系", 114);
+        var v115 = Version(rig.Db, "工商管理學系", 115);
+        var sig114 = Signature(rig.Db, v114.Id);
+        var sig115 = Signature(rig.Db, v115.Id);
+
+        rig.WriteRule("curriculum-ba.json", TwoYears(v => v.CreditRequirements.Single(c => c.Category == "dept_elective").Notes = "114 修正"));
+        await rig.Seeder.SeedAsync();
+
+        Assert.NotEqual(sig114, Signature(rig.Db, v114.Id));
+        Assert.Equal("114 修正", rig.Db.CreditRequirements.Single(r => r.CurriculumVersionId == v114.Id && r.Category == "dept_elective").Notes);
+        Assert.Equal(sig115, Signature(rig.Db, v115.Id));
+    }
+
+    [Fact]
+    public async Task 學院共構課程改變_同學院未核對版本重建_開課單位改為學院()
+    {
+        var ba = MiniFile(tweak: v => v.Electives = [new() { Name = "共構課丙", Credits = 2, Domain = "測試領域" }]);
+        var rig = NewRig(rules: [("curriculum-ba.json", ba), ("curriculum-im.json", MiniFile("資訊管理學系"))]);
+        await rig.Seeder.SeedAsync();
+        Course RuleCourse() => rig.Db.CourseCreditRules
+            .Where(r => r.CreditRequirement.CurriculumVersion.Department == "工商管理學系" && r.Course.Name == "共構課丙")
+            .Select(r => r.Course).Single();
+        Assert.Equal("工商管理學系", RuleCourse().OfferingUnit);
+        var baHash = Version(rig.Db, "工商管理學系", 115).RulesContentHash;
+
+        // 只改資管的規則檔：把共構課丙列為學院共構選修；工商的規則檔不動
+        rig.WriteRule("curriculum-im.json", MiniFile("資訊管理學系", tweak: v => v.CollegeElectives = [new() { Name = "共構課丙", Credits = 2 }]));
+        await rig.Seeder.SeedAsync();
+
+        Assert.NotEqual(baHash, Version(rig.Db, "工商管理學系", 115).RulesContentHash);
+        Assert.Equal("管理學院", RuleCourse().OfferingUnit);
+    }
+
+    [Fact]
+    public async Task 指紋清為null或載入邏輯版本不同_未核對版本重建()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", MiniFile()));
+        await rig.Seeder.SeedAsync();
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        var before = Signature(rig.Db, ba.Id);
+
+        // 模擬載入邏輯改版：資料庫裡的指紋與現在算出的不同（null 或舊版本號算出的值）
+        ba.RulesContentHash = null;
+        await rig.Db.SaveChangesAsync();
+        await rig.Seeder.SeedAsync();
+
+        Assert.NotEqual(before, Signature(rig.Db, ba.Id));
+        Assert.NotNull(Version(rig.Db, "工商管理學系", 115).RulesContentHash);
+    }
+
+    [Fact]
+    public async Task 指紋不受規則檔排版影響()
+    {
+        var rig = NewRig(rules: ("curriculum-ba.json", MiniFile()));
+        await rig.Seeder.SeedAsync();
+        var ba = Version(rig.Db, "工商管理學系", 115);
+        var before = Signature(rig.Db, ba.Id);
+
+        // 同樣內容改用縮排格式寫入
+        var indented = new JsonSerializerOptions(CurriculumRuleFile.JsonOptions) { WriteIndented = true };
+        File.WriteAllText(Path.Combine(rig.SeedDir, "curriculum-ba.json"), JsonSerializer.Serialize(MiniFile(), indented) + "\n\n");
+        await rig.Seeder.SeedAsync();
+
+        Assert.Equal(before, Signature(rig.Db, ba.Id));
+    }
+
+    #endregion
+
     private static Dictionary<string, int> Counts(SAFinalContext db) => new()
     {
         ["StudentIdDeptCodes"] = db.StudentIdDeptCodes.Count(),
@@ -697,7 +798,6 @@ public class SeederTests
         ["CourseCreditRules"] = db.CourseCreditRules.Count(),
         ["CourseSubstitutionRules"] = db.CourseSubstitutionRules.Count(),
         ["Courses"] = db.Courses.Count(),
-        ["RegulationArticles"] = db.RegulationArticles.Count(),
         ["Users"] = db.Users.Count(),
         ["Enrollments"] = db.Enrollments.Count(),
     };

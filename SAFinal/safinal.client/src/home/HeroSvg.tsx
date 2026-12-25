@@ -2,7 +2,6 @@ import Rich from '../i18n/Rich';
 import { t } from '../i18n';
 import { memo } from 'react';
 import {
-    ANSWER,
     BARS,
     BAR_H,
     BAR_PENDING_W,
@@ -16,9 +15,6 @@ import {
     RING_GOAL,
     SQ,
     SQ_N,
-    TAG,
-    TYPING,
-    USER_Q,
     blockRect,
     sqPos,
     type Block,
@@ -177,62 +173,6 @@ const HeroSvg = memo(function HeroSvg() {
                     </text>
                 </g>
             </g>
-
-            {/* 第三幕：對話 */}
-            <g data-t="tg">
-                <rect x={TAG.x} y={TAG.y} width={TAG.w} height={TAG.h} rx={8} strokeWidth={2.5} className="home-fx-amber home-sk-ink" />
-                <text
-                    x={TAG.x + TAG.w / 2}
-                    y={TAG.y + TAG.h / 2}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fontSize={16}
-                    className="home-svgtext home-fx-onaccent"
-                >
-                    {t('hero.cite')}
-                </text>
-            </g>
-            <rect
-                data-t="ab"
-                x={ANSWER.x}
-                y={ANSWER.y}
-                width={ANSWER.w}
-                height={ANSWER.h}
-                rx={20}
-                strokeWidth={2.5}
-                className="home-fx-surface home-sk-ink"
-            />
-            {[300, 252, 276, 156].map((w, k) => (
-                <rect
-                    key={k}
-                    data-t={`al${k}`}
-                    x={ANSWER.x + 24}
-                    y={ANSWER.y + 24 + k * 28}
-                    width={w}
-                    height={10}
-                    className={k === 0 ? 'home-fx-ink' : 'home-fx-strong'}
-                />
-            ))}
-            <g data-t="tb">
-                <rect x={TYPING.x} y={TYPING.y} width={TYPING.w} height={TYPING.h} rx={20} strokeWidth={2.5} className="home-fx-surface home-sk-ink" />
-                {[0, 1, 2].map((k) => (
-                    <circle key={k} data-t={`dot${k}`} cx={TYPING.x + 26 + k * 22} cy={TYPING.y + TYPING.h / 2} r={5} className="home-fx-ink" />
-                ))}
-            </g>
-            <g data-t="ub">
-                <rect x={USER_Q.x} y={USER_Q.y} width={USER_Q.w} height={USER_Q.h} rx={20} className="home-fx-ink" />
-                <text
-                    x={USER_Q.x + USER_Q.w / 2}
-                    y={USER_Q.y + USER_Q.h / 2}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fontSize={16}
-                    className="home-svgtext home-fx-bg"
-                >
-                    {t('hero.q')}
-                </text>
-            </g>
-            <circle data-t="dt" cx={sqPos(0).cx} cy={sqPos(0).cy} r={SQ / 2} className="home-fx-amber" />
         </svg>
     );
 });

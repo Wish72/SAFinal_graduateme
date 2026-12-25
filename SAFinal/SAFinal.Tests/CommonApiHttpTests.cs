@@ -299,7 +299,7 @@ public class CommonApiHttpTests : IAsyncLifetime
     {
         var (s1, e1) = await Call(HttpMethod.Post, "/api/enrollments", "s113", new { custom = new { name = "自填", credits = 3, category = "GeneralEd" }, term = "113-1", status = "Passed" });
         Assert.Equal(HttpStatusCode.BadRequest, s1);
-        Assert.Equal("自填課程只能是他系選修", e1.GetProperty("message").GetString());
+        Assert.Equal("自填課程只能是系選修或他系選修", e1.GetProperty("message").GetString());
         Assert.Equal(HttpStatusCode.BadRequest, (await Call(HttpMethod.Post, "/api/enrollments", "s113", new { custom = new { name = "自填", credits = 3, category = "Nope" }, term = "113-1", status = "Passed" })).Status);
 
         var (s2, e2) = await Call(HttpMethod.Post, "/api/enrollments", "s113", new { custom = new { name = "自填", credits = 3 }, term = "113-1", status = "Passed" });
@@ -307,7 +307,7 @@ public class CommonApiHttpTests : IAsyncLifetime
         Assert.Equal("OtherDept", e2.GetProperty("declaredCategory").GetString());
         Assert.Equal("other_dept", e2.GetProperty("category").GetString());
         Assert.False(e2.GetProperty("legacyCategory").GetBoolean());
-        Assert.Equal(["id", "courseId", "courseName", "courseNameEn", "credits", "term", "status", "declaredCategory", "category", "categoryName", "updatedAt", "legacyCategory", "canTransfer", "creditTransfer"], Keys(e2));
+        Assert.Equal(["id", "courseId", "courseName", "courseNameEn", "credits", "term", "status", "declaredCategory", "category", "categoryName", "updatedAt", "legacyCategory", "canTransfer", "creditTransfer", "selfReported"], Keys(e2));
     }
 
     [Fact]
@@ -319,7 +319,7 @@ public class CommonApiHttpTests : IAsyncLifetime
 
         var (s, p) = await Call(HttpMethod.Get, "/api/progress", "s113");
         Assert.Equal(HttpStatusCode.OK, s);
-        Assert.Equal(["applicability", "credits", "required", "thresholds", "ruleVersion"], Keys(p));
+        Assert.Equal(["applicability", "credits", "required", "thresholds", "ruleVersion", "addOns"], Keys(p));
         Assert.Equal(["key", "name", "document", "version", "url", "retrievedOn", "applies"], Keys(p.GetProperty("ruleVersion")));
         Assert.Equal("ge-112", p.GetProperty("ruleVersion").GetProperty("key").GetString());
         var ge = p.GetProperty("credits").GetProperty("categories").EnumerateArray().Single(c => c.GetProperty("key").GetString() == "general_ed");

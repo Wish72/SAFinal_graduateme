@@ -409,7 +409,7 @@ public class CommonServiceTests
             var ex = await Assert.ThrowsAsync<ServiceException>(() =>
                 env.Enrollments.CreateAsync(s, new EnrollmentCreateRequest(null, new CustomCourseRequest("自填課", 3, cat), "113-1", CourseStatus.Passed)));
             Assert.Equal(400, ex.Status);
-            Assert.Equal("自填課程只能是他系選修", ex.Message);
+            Assert.Equal("自填課程只能是系選修或他系選修", ex.Message);
         }
         Assert.Empty(env.Db.Enrollments);
 
@@ -425,7 +425,7 @@ public class CommonServiceTests
 
         var en = await TestCulture.EnAsync(() => Assert.ThrowsAsync<ServiceException>(() =>
             env.Enrollments.CreateAsync(s, new EnrollmentCreateRequest(null, new CustomCourseRequest("x", 3, DeclaredCategory.GeneralEd), "113-1", CourseStatus.Passed))));
-        Assert.Equal("A custom course can only be an other-department elective", en.Message);
+        Assert.Equal("A custom course can only be a department elective or an other-department elective", en.Message);
     }
 
     [Fact]

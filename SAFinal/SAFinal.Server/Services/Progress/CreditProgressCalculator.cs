@@ -23,6 +23,8 @@ public static class CreditProgressCalculator
     public static string ReasonLegacyCategory => Msg.T("舊類別紀錄，不計入畢業學分", "Legacy category record; does not count toward graduation credits");
     public static string ReasonNoCategory => Msg.T("未分類：不在適用科目表內，也未宣告類別", "Uncategorized: not in the applicable curriculum and no category declared");
     public static string ReasonCapMissing => Msg.T("他系選修承認上限的規則未取得", "The rule for the other-department elective cap is not available");
+    public static string ReasonDoubleMajor => Msg.T("雙主修學分，在本系畢業學分以外加修", "Double major credits; taken in addition to your department's graduation credits");
+    public static string ReasonDeptElectiveMissing => Msg.T("自填系選修，目前學系沒有系選修類別", "Custom department elective, but the current department has no department-elective category");
     public static string ReasonCategoryNotInVersion => Msg.T("課程的類別不在適用科目表的類別內，待確認", "The course's category is not in the applicable curriculum; pending confirmation");
 
     private static readonly string[] AllCategories =
@@ -62,7 +64,8 @@ public static class CreditProgressCalculator
     }
 
     /// <param name="general">通識計算結果（來自全校共同頁的紀錄）；null 代表沒有任何通識紀錄。通識學分只來自這裡，修課紀錄不產生通識學分。</param>
-    public static CreditProgress Calculate(RuleSnapshot rules, IReadOnlyList<EnrollmentSnapshot> enrollments, GeneralEdResult? general = null)
+    /// <param name="addOn">加修上下文（雙主修專用紀錄、輔系課程）；null 代表沒有加修或找不到加修規則，所有課依原規則採計。</param>
+    public static CreditProgress Calculate(RuleSnapshot rules, IReadOnlyList<EnrollmentSnapshot> enrollments, GeneralEdResult? general = null, AddOnContext? addOn = null)
     {
         var categories = CategoriesFor(rules);
         // 內部桶子涵蓋全部類別（避免版本沒有該類別時存取失敗）；只有 categories 內的類別會輸出
@@ -120,7 +123,7 @@ public static class CreditProgressCalculator
         foreach (var e in ordered)
         {
             var use = Use(e);
-            var slot = Classify(rules, categories, e, use);
+            var slot = AddOnSlot(rules, categories, e, use, addOn) ?? Classify(rules, categories, e, use);
             switch (e.Status)
             {
                 case CourseStatus.InProgress:
@@ -321,6 +324,24 @@ public static class CreditProgressCalculator
         return new CreditProgress(total, list, new UncategorizedCredits(uncatNotCounted, uncatPending));
     }
 
+    /// <summary>
+    /// 加修的採計（design 決策 5），在 <see cref="Classify"/> 之前判斷：
+    /// 雙主修專用紀錄不計入本系任何類別與畢業總學分；輔系規則上的課，本系版本沒有採計規則、也沒有被學生宣告成其他類別時，以本系選修採計（不進他系池）。
+    /// 回傳 null 代表沒有加修處理，交給原本的分類。
+    /// </summary>
+    private static Slot? AddOnSlot(RuleSnapshot rules, string[] categories, EnrollmentSnapshot e, CreditUse use, AddOnContext? addOn)
+    {
+        if (addOn is null) return null;
+        if (addOn.DoubleMajorEnrollmentIds.Contains(e.Id)) return new Slot(SlotKind.Excluded, "", true, ReasonDoubleMajor);
+        if (addOn.MinorCourseIds.Contains(use.CourseId)
+            && !rules.Classifications.ContainsKey(use.CourseId)
+            && use.Kind is CreditUseKind.Declared or CreditUseKind.TransferOtherDept
+            && (e.DeclaredCategory is null or Models.DeclaredCategory.OtherDept || use.Kind == CreditUseKind.TransferOtherDept)
+            && categories.Contains(CreditCategories.DeptElective))
+            return new Slot(SlotKind.Category, CreditCategories.DeptElective, true, null);
+        return null;
+    }
+
     /// <summary>步驟 3：版本內的採計規則優先（原課程或抵免對象）；其次抵免結果；都沒有就看學生宣告的類別。</summary>
     private static Slot Classify(RuleSnapshot rules, string[] categories, EnrollmentSnapshot e, CreditUse use)
     {
@@ -345,6 +366,10 @@ public static class CreditProgressCalculator
             DeclaredCategory.OtherDept when !categories.Contains(CreditCategories.DeptElective) =>
                 new Slot(SlotKind.Unclassified, "", true, ReasonCategoryNotInVersion),
             DeclaredCategory.OtherDept => new Slot(SlotKind.OtherDept, CreditCategories.DeptElective, true, null),
+            // 自填系選修：計入本系選修，不進他系池；版本沒有系選修類別（例如轉系後）→ 未分類待確認
+            DeclaredCategory.DeptElective when categories.Contains(CreditCategories.DeptElective) =>
+                new Slot(SlotKind.Category, CreditCategories.DeptElective, true, null),
+            DeclaredCategory.DeptElective => new Slot(SlotKind.Unclassified, "", true, ReasonDeptElectiveMissing),
             DeclaredCategory.PhysicalEd or DeclaredCategory.Military => new Slot(SlotKind.Excluded, "", true, ReasonPeMilitary),
             // 改版前留下的通識（正常情況下已轉入全校共同頁）與其他類別：不計入畢業學分，只能刪除
             DeclaredCategory.GeneralEd or DeclaredCategory.Other => new Slot(SlotKind.Excluded, "", true, ReasonLegacyCategory),

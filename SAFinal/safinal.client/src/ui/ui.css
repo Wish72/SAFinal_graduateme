@@ -334,6 +334,50 @@
 .ui-badge--pending { color: var(--pending); background: var(--pending-bg); }
 .ui-badge--rule_missing { color: var(--missing); background: var(--missing-bg); }
 
+/* 學年度步進器：− 數字 ＋ 共用一個外框 */
+.ui-stepper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+    min-height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    overflow: hidden;
+}
+.ui-stepper:hover { border-color: var(--muted); }
+.ui-stepper:focus-within { border-color: var(--accent); }
+.ui-field--error .ui-stepper { border-color: var(--notdone); }
+.ui-stepper-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    flex: none;
+    border: 0;
+    background: var(--surface-2);
+    color: var(--text-h);
+    cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease-out);
+}
+.ui-stepper-btn:hover:not(:disabled) { background: var(--accent-bg); }
+.ui-stepper-btn:active:not(:disabled) { background: var(--border); }
+.ui-stepper-btn:disabled { color: var(--muted); cursor: not-allowed; opacity: 0.5; }
+.ui-stepper-btn:focus-visible,
+.ui-stepper-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+.ui-stepper-input {
+    flex: 1;
+    min-width: 3.5em;
+    border: 0;
+    border-inline: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-h);
+    font-size: 1rem;
+    text-align: center;
+}
+
 /* 課程類別標籤：色點＋文字，和帶圖示的狀態徽章區分 */
 .ui-cat {
     display: inline-flex;

@@ -11,11 +11,13 @@
  */
 :root {
   /* 表面 */
-  --bg: light-dark(#faf7f1, #14120e);
+  /* 頁面底比卡片暗一階，讓白色卡片與頁面分得開（淺色 1.16:1） */
+  --bg: light-dark(#f3eee5, #0f0d0a);
   --surface: light-dark(#ffffff, #1d1a15);
   --surface-2: light-dark(#f3eee4, #26221b);
   --border: light-dark(#e4dccd, #353026);
-  --border-strong: light-dark(#c9bfab, #4b4435);
+  /* 控制項外框（輸入框、按鈕、選項）：對卡片底至少 3:1 */
+  --border-strong: light-dark(#928771, #776e5c);
 
   /* 文字 */
   --text-h: light-dark(#1d1912, #f5f0e6);
@@ -31,8 +33,8 @@
   --accent-border: rgba(227, 152, 0, 0.55);
 
   /* 狀態 */
-  --done: light-dark(#2c7a4b, #6fc48f);
-  --done-bg: light-dark(rgba(44, 122, 75, 0.12), rgba(111, 196, 143, 0.14));
+  --done: light-dark(#256b42, #6fc48f);
+  --done-bg: light-dark(rgba(37, 107, 66, 0.12), rgba(111, 196, 143, 0.14));
   --notdone: light-dark(#b3432b, #ec8a72);
   --notdone-bg: light-dark(rgba(179, 67, 43, 0.1), rgba(236, 138, 114, 0.14));
   --pending: light-dark(#44688c, #8fb2d6);

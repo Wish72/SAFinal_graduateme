@@ -1,0 +1,790 @@
+{
+ "term": {
+  "id": 74,
+  "name": "115 / 2"
+ },
+ "source": "https://catalog.cgu.edu.tw/course 課程查詢「通識領域」條件（需以學生帳號登入）",
+ "fetchedAt": "2026-12-18",
+ "note": "以一個學生帳號登入課程查詢，用「通識領域」條件逐一查詢的結果。通識課每位學生都可以選，領域歸屬不分入學學年度，兩種通識架構共用。查詢帳號系所不得選修的課不會出現在結果中（例如經濟學與現代社會）。不含學號等個人資料。",
+ "fields": [
+  {
+   "id": "L1",
+   "framework": "112",
+   "group": "core",
+   "domain": "藝術與人文思維",
+   "label": "(112核心)藝術與人文思維"
+  },
+  {
+   "id": "L2",
+   "framework": "112",
+   "group": "core",
+   "domain": "公民與社會探究",
+   "label": "(112核心)公民與社會探究"
+  },
+  {
+   "id": "L3",
+   "framework": "112",
+   "group": "diverse",
+   "domain": "人文藝術",
+   "label": "(112多元)人文藝術"
+  },
+  {
+   "id": "L4",
+   "framework": "112",
+   "group": "diverse",
+   "domain": "社會科學",
+   "label": "(112多元)社會科學"
+  },
+  {
+   "id": "L5",
+   "framework": "112",
+   "group": "diverse",
+   "domain": "自然科學",
+   "label": "(112多元)自然科學"
+  },
+  {
+   "id": "L6",
+   "framework": "112",
+   "group": "diverse",
+   "domain": "跨域學習與實踐",
+   "label": "(112多元)跨領域學習與實踐"
+  },
+  {
+   "id": "L7",
+   "framework": "112",
+   "group": "diverse",
+   "domain": "運算思維",
+   "label": "(112多元)運算思維"
+  },
+  {
+   "id": "M2",
+   "framework": "114",
+   "group": "core",
+   "domain": "公民與社會探究",
+   "label": "(114核心)公民與社會探究"
+  },
+  {
+   "id": "M4",
+   "framework": "114",
+   "group": "diverse",
+   "domain": "社會科學",
+   "label": "(114多元)社會科學"
+  }
+ ],
+ "sections": [
+  {
+   "id": "A362T",
+   "code": "GD0058",
+   "name": "歌劇與歌劇院",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362B",
+   "code": "GD0058",
+   "name": "歌劇與歌劇院",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362U",
+   "code": "GD0078",
+   "name": "現代詩與當代文化",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362C",
+   "code": "GD0078",
+   "name": "現代詩與當代文化",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362D",
+   "code": "GD0079",
+   "name": "寓言-經典與多元思維",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362V",
+   "code": "GD0079",
+   "name": "寓言-經典與多元思維",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A360K",
+   "code": "GD0082",
+   "name": "倫理與美學：電影與戲劇中的莎士比亞",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A360L",
+   "code": "GD0084",
+   "name": "歐美戲劇",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A360M",
+   "code": "GD0085",
+   "name": "北美小說、技藝與性別角色",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362W",
+   "code": "GD0088",
+   "name": "哲學與文化",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362E",
+   "code": "GD0088",
+   "name": "哲學與文化",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362F",
+   "code": "GD0105",
+   "name": "臺灣古典詩選讀",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362X",
+   "code": "GD0105",
+   "name": "臺灣古典詩選讀",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A361W",
+   "code": "GD0110",
+   "name": "文學作品中的性別議題",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362S",
+   "code": "GD0110",
+   "name": "文學作品中的性別議題",
+   "credits": 3.0,
+   "field": "L1"
+  },
+  {
+   "id": "A362Y",
+   "code": "GS0118",
+   "name": "臺灣史",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A362G",
+   "code": "GS0118",
+   "name": "臺灣史",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A362H",
+   "code": "GS0208",
+   "name": "法學緒論",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A362Z",
+   "code": "GS0208",
+   "name": "法學緒論",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A3630",
+   "code": "GS0209",
+   "name": "科技法律",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A362I",
+   "code": "GS0209",
+   "name": "科技法律",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A362J",
+   "code": "GS0304",
+   "name": "政治學與現代公民",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A3631",
+   "code": "GS0304",
+   "name": "政治學與現代公民",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A362K",
+   "code": "GS0305",
+   "name": "全球與兩岸政治經濟",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A362N",
+   "code": "GS0411",
+   "name": "社會情緒學習",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A362O",
+   "code": "GS0504",
+   "name": "社會心理學",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A361X",
+   "code": "GS0505",
+   "name": "檢視人類世",
+   "credits": 3.0,
+   "field": "L2"
+  },
+  {
+   "id": "A360U",
+   "code": "GD0035",
+   "name": "基礎素描",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360V",
+   "code": "GD0045",
+   "name": "電影與醫學的對話",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360E",
+   "code": "GD0106",
+   "name": "寒假海外語文研習",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A361S",
+   "code": "GD0107",
+   "name": "實用中文寫作",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3615",
+   "code": "GD0111",
+   "name": "詩與樂的交融─琵琶與古典文學",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3616",
+   "code": "GD0112",
+   "name": "書法鑑賞與習作",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3608",
+   "code": "GD0116",
+   "name": "學術理解與詮釋：閱讀與聽力",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3609",
+   "code": "GD0117",
+   "name": "學術整合溝通能力：寫作與口說",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3607",
+   "code": "GD0118",
+   "name": "學術閱讀與寫作策略",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3602",
+   "code": "GH0004",
+   "name": "環境與生態",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3603",
+   "code": "GH0046",
+   "name": "德文(1)",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360G",
+   "code": "GH0050",
+   "name": "日文(1)",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3604",
+   "code": "GH0050",
+   "name": "日文(1)",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3610",
+   "code": "GH0054",
+   "name": "自然生態文學",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3611",
+   "code": "GH0066",
+   "name": "道家思想導論與導讀",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3605",
+   "code": "GH0067",
+   "name": "初階法文",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3606",
+   "code": "GH0074",
+   "name": "進階法文",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3618",
+   "code": "GH0109",
+   "name": "交響樂的世界",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A3619",
+   "code": "GH0110",
+   "name": "弦樂欣賞",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360Q",
+   "code": "GS0120",
+   "name": "餐桌上的世界史",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360A",
+   "code": "GT0076",
+   "name": "德文(2)",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360F",
+   "code": "GT0081",
+   "name": "日文(2)",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360B",
+   "code": "GT0081",
+   "name": "日文(2)",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A361F",
+   "code": "GT0087",
+   "name": "音樂與情緒",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360C",
+   "code": "GT0105",
+   "name": "旅遊英文",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360D",
+   "code": "GT0161",
+   "name": "日文(3)",
+   "credits": 2.0,
+   "field": "L3"
+  },
+  {
+   "id": "A360T",
+   "code": "GD0011",
+   "name": "智慧財產權",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A360W",
+   "code": "GD0051",
+   "name": "傳染病史概論",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A360X",
+   "code": "GD0093",
+   "name": "媒體素養",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A360Y",
+   "code": "GD0097",
+   "name": "醫療人權與案例討論",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A360Z",
+   "code": "GH0033",
+   "name": "1960年代專題",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A3612",
+   "code": "GH0077",
+   "name": "影像中的社會與文化",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A3613",
+   "code": "GH0084",
+   "name": "危機調適理論與實務",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A3614",
+   "code": "GH0090",
+   "name": "科技倫理",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A3617",
+   "code": "GH0099",
+   "name": "法律與生活",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A361A",
+   "code": "GS0117",
+   "name": "情境模擬的創新法則",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A360R",
+   "code": "GS0121",
+   "name": "人、生命與科學",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A361Q",
+   "code": "GS0122",
+   "name": "幽默心理學",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A361B",
+   "code": "GT0018",
+   "name": "人際溝通",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A361C",
+   "code": "GT0040",
+   "name": "親職教育",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A361G",
+   "code": "GT0097",
+   "name": "企業組織與工作倫理",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A361I",
+   "code": "GT0125",
+   "name": "生涯發展與規劃",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A361M",
+   "code": "GT0155",
+   "name": "瘟癘瘴蠱",
+   "credits": 2.0,
+   "field": "L4"
+  },
+  {
+   "id": "A361D",
+   "code": "GT0046",
+   "name": "針灸學概論",
+   "credits": 2.0,
+   "field": "L5"
+  },
+  {
+   "id": "A361E",
+   "code": "GT0060",
+   "name": "生物技術概論",
+   "credits": 2.0,
+   "field": "L5"
+  },
+  {
+   "id": "A361H",
+   "code": "GT0110",
+   "name": "草藥的認識與應用",
+   "credits": 2.0,
+   "field": "L5"
+  },
+  {
+   "id": "A361L",
+   "code": "GT0153",
+   "name": "生物技術及生物資訊之發展現況",
+   "credits": 2.0,
+   "field": "L5"
+  },
+  {
+   "id": "A361N",
+   "code": "GT0160",
+   "name": "生醫材料概論",
+   "credits": 2.0,
+   "field": "L5"
+  },
+  {
+   "id": "A361P",
+   "code": "GT0170",
+   "name": "自然科技與永續發展應用",
+   "credits": 2.0,
+   "field": "L5"
+  },
+  {
+   "id": "A360S",
+   "code": "GT1088",
+   "name": "感知外的世界",
+   "credits": 2.0,
+   "field": "L5"
+  },
+  {
+   "id": "A361Z",
+   "code": "GA0001",
+   "name": "從急救案例到人生省思",
+   "credits": 2.0,
+   "field": "L6"
+  },
+  {
+   "id": "A3620",
+   "code": "GA0008",
+   "name": "服務學習與營隊活動導論4-法律與團隊經營",
+   "credits": 0.3,
+   "field": "L6"
+  },
+  {
+   "id": "A3621",
+   "code": "GA0009",
+   "name": "服務學習與營隊活動導論5-口語表達與溝通",
+   "credits": 0.3,
+   "field": "L6"
+  },
+  {
+   "id": "A3622",
+   "code": "GA0015",
+   "name": "創新設計思考",
+   "credits": 2.0,
+   "field": "L6"
+  },
+  {
+   "id": "A3623",
+   "code": "GA0016",
+   "name": "環境教育與永續發展",
+   "credits": 2.0,
+   "field": "L6"
+  },
+  {
+   "id": "A3624",
+   "code": "GA0018",
+   "name": "環境變遷與永續發展策略",
+   "credits": 2.0,
+   "field": "L6"
+  },
+  {
+   "id": "A3625",
+   "code": "GA0020",
+   "name": "能源與文明永續",
+   "credits": 2.0,
+   "field": "L6"
+  },
+  {
+   "id": "A3626",
+   "code": "GA0023",
+   "name": "身心障礙者的社區共融與永續",
+   "credits": 1.0,
+   "field": "L6"
+  },
+  {
+   "id": "A3627",
+   "code": "GA0024",
+   "name": "身心障礙者的社區共融與永續之場域實作",
+   "credits": 1.0,
+   "field": "L6"
+  },
+  {
+   "id": "A3628",
+   "code": "GA0029",
+   "name": "團體領導實作課程(2)",
+   "credits": 1.0,
+   "field": "L6"
+  },
+  {
+   "id": "A3629",
+   "code": "GA0030",
+   "name": "食安永續桃竹苗無抗生素雞場之共創實踐",
+   "credits": 1.0,
+   "field": "L6"
+  },
+  {
+   "id": "A362A",
+   "code": "GA0031",
+   "name": "無抗生素雞場之場域實作",
+   "credits": 1.0,
+   "field": "L6"
+  },
+  {
+   "id": "A360J",
+   "code": "GA0032",
+   "name": "西洋文學與醫學—經典選讀",
+   "credits": 2.0,
+   "field": "L6"
+  },
+  {
+   "id": "A35H8",
+   "code": "GI1001",
+   "name": "人工智慧概論",
+   "credits": 1.0,
+   "field": "L7"
+  },
+  {
+   "id": "A363L",
+   "code": "GI1001",
+   "name": "人工智慧概論",
+   "credits": 1.0,
+   "field": "L7"
+  },
+  {
+   "id": "A363D",
+   "code": "GI1001",
+   "name": "人工智慧概論",
+   "credits": 1.0,
+   "field": "L7"
+  },
+  {
+   "id": "A356B",
+   "code": "GI1001",
+   "name": "人工智慧概論",
+   "credits": 1.0,
+   "field": "L7"
+  },
+  {
+   "id": "A35SE",
+   "code": "GI1001",
+   "name": "人工智慧概論",
+   "credits": 1.0,
+   "field": "L7"
+  },
+  {
+   "id": "A35SN",
+   "code": "GI1001",
+   "name": "人工智慧概論",
+   "credits": 1.0,
+   "field": "L7"
+  },
+  {
+   "id": "A35VK",
+   "code": "GI1001",
+   "name": "人工智慧概論",
+   "credits": 1.0,
+   "field": "L7"
+  },
+  {
+   "id": "A35VV",
+   "code": "GI1001",
+   "name": "人工智慧概論",
+   "credits": 1.0,
+   "field": "L7"
+  },
+  {
+   "id": "A362R",
+   "code": "GS0506",
+   "name": "心理科學與生活思辨",
+   "credits": 3.0,
+   "field": "M2"
+  },
+  {
+   "id": "A361V",
+   "code": "GS0506",
+   "name": "心理科學與生活思辨",
+   "credits": 3.0,
+   "field": "M2"
+  },
+  {
+   "id": "A361R",
+   "code": "GS0507",
+   "name": "人機協作時代：AI 如何改變組織與社會",
+   "credits": 2.0,
+   "field": "M4"
+  },
+  {
+   "id": "A361T",
+   "code": "GS0508",
+   "name": "性別關係",
+   "credits": 2.0,
+   "field": "M4"
+  }
+ ]
+}

@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 using SAFinal.Server.Controllers;
 using SAFinal.Server.Models;
 using SAFinal.Server.Services;
-using SAFinal.Server.Services.Chat;
 using SAFinal.Server.Services.Progress;
 using SAFinal.Server.Services.Common;
 using SAFinal.Server.Services.Seeding;
@@ -98,34 +97,14 @@ namespace SAFinal.Server
             builder.Services.AddScoped<CurriculumCourseService>();
             builder.Services.AddScoped<EnrollmentService>();
             builder.Services.AddSingleton<CommonRulesProvider>();
+            builder.Services.AddSingleton<GeneralEdCatalog>();
             builder.Services.AddScoped<CommonService>();
             builder.Services.AddScoped<ProgressService>();
-
-            // 課業諮詢（FR-09）：條文索引與限流是單例；LLM 金鑰放使用者祕密或環境變數 LLM__ApiKey，沒有就走摘錄模式
-            builder.Services.Configure<LlmOptions>(builder.Configuration.GetSection("LLM"));
-            builder.Services.AddSingleton<IKnowledgeIndexProvider, KnowledgeIndexProvider>();
-            builder.Services.AddSingleton<ChatRateLimiter>();
-            builder.Services.AddSingleton<DepartmentAliasSource>();
-            // HttpClient.Timeout 只是上限（不短於 30 秒）；每次呼叫的逾時由 LlmCall.Timeout 控制（理解 10 秒、回答 30 秒，design D7）
-            builder.Services.AddHttpClient<AnthropicLlmClient>((sp, c) => c.Timeout = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<LlmOptions>>().Value.HttpClientTimeout);
-            builder.Services.AddHttpClient<OpenAiCompatibleLlmClient>((sp, c) => c.Timeout = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<LlmOptions>>().Value.HttpClientTimeout);
-            builder.Services.AddTransient<ILlmClient>(sp =>
-                LlmSelection.From(sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<LlmOptions>>().Value).Provider switch
-                {
-                    LlmOptions.OpenAi => sp.GetRequiredService<OpenAiCompatibleLlmClient>(),
-                    LlmOptions.Anthropic => sp.GetRequiredService<AnthropicLlmClient>(),
-                    _ => new NullLlmClient(),
-                });
-            builder.Services.AddScoped<ChatService>();
 
             builder.Services.AddScoped<DbSeeder>();
             builder.Services.AddHostedService<PendingAccountCleanupService>();
 
             var app = builder.Build();
-
-            // 啟動時說明課業諮詢用哪個模式，避免設定錯了卻默默變成摘錄模式（不記錄金鑰）
-            app.Logger.LogInformation("{Summary}", LlmSelection.From(
-                app.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<LlmOptions>>().Value).Summary);
 
             // 先 Migrate 並匯入種子資料，再開始接受請求
             await DbSeeder.RunAsync(app.Services);

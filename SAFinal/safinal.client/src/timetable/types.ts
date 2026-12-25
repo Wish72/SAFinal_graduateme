@@ -58,3 +58,38 @@ export interface CourseCatalog {
     departments: Department[];
     courses: Course[];
 }
+
+/** 對應後端 GET /api/courses/general-ed（預選排課的通識領域對照與每學期上限） */
+export type GeGroup = 'core' | 'diverse';
+export interface GeDomainRef {
+    group: GeGroup;
+    domain: string;
+}
+export interface GeLimits {
+    /** 核心每學期至多門數，兩個核心領域合計（113 學年度（含）以前 1 門、114 學年度（含）以後 2 門） */
+    coreMaxCourses: number;
+    diverseMaxCredits: number;
+    basis: string;
+    basisEn?: string | null;
+    /** 通識中心開、但不屬核心或多元的課名（正規化課名開頭比對），例如榮譽學程「英文專修學習」 */
+    nonCoreDiverse?: string[];
+}
+export interface GeRuleSet {
+    key: string;
+    name: string;
+    nameEn?: string | null;
+    admissionYearFrom: number | null;
+    admissionYearTo: number | null;
+    perTermLimits: GeLimits;
+    domains: { group: GeGroup; name: string; nameEn?: string | null }[];
+    courses: { name: string; group: GeGroup; domain: string }[];
+}
+export interface GeneralEdData {
+    /** 領域查詢結果的學期；與開課資料 term.id 相同時才採用 sections */
+    termId: number | null;
+    source: string | null;
+    fetchedAt: string | null;
+    /** 開課序號 → 群組與領域（以學校課程查詢為準） */
+    sections: Record<string, GeDomainRef>;
+    ruleSets: GeRuleSet[];
+}

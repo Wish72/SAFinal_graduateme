@@ -241,3 +241,52 @@
     color: var(--text-h);
 }
 
+
+/* 加修 */
+.pr-ao-applies {
+    color: var(--text-h);
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+.pr-ao-notes {
+    margin-bottom: var(--s-3);
+}
+.pr-ao-body {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-3);
+}
+.pr-ao-group {
+    display: grid;
+    gap: var(--s-1);
+}
+.pr-ao-courses {
+    list-style: none;
+    margin: 0 0 var(--s-2);
+    padding: 0 0 0 var(--s-4);
+    display: grid;
+    gap: var(--s-1);
+}
+.pr-ao-courses li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--s-3);
+    font-size: 0.9375rem;
+}
+.pr-ao-note {
+    flex-basis: 100%;
+}
+.pr-ao-all summary {
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-h);
+}
+.pr-ao-all summary:hover {
+    color: var(--accent-text);
+}
+.pr-ao-all .pr-items {
+    margin-top: var(--s-2);
+}
+

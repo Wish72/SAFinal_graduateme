@@ -7,6 +7,8 @@ import type { ControlProps } from '../ui/Field';
 const LIMIT = 80;
 
 function groupLabel(c: CurriculumCourse): string {
+    // 加修科目：分組標題由後端給（例如「輔系：資訊工程學系」），其下以小節（必修、選修群組）區分
+    if (c.addOn && c.addOnGroup) return c.domain ? `${c.addOnGroup}・${c.domain}` : c.addOnGroup;
     if (c.category === null) return t('picker.selfEntered');
     const base = c.categoryName ?? c.category;
     return c.domain ? `${base}・${c.domain}` : base;
@@ -29,17 +31,22 @@ export default function CoursePicker({ courses, value, onChange, control }: {
         const list = kw
             ? courses.filter(c => c.name.toLowerCase().includes(kw) || (c.nameEn ?? '').toLowerCase().includes(kw) || (c.domain ?? '').toLowerCase().includes(kw))
             : courses;
-        const groups = new Map<string, CurriculumCourse[]>();
-        for (const c of list) groups.set(groupLabel(c), [...(groups.get(groupLabel(c)) ?? []), c]);
-        return [...groups.values()].flat().slice(0, LIMIT);
+        const grouped = (items: CurriculumCourse[]) => {
+            const groups = new Map<string, CurriculumCourse[]>();
+            for (const c of items) groups.set(groupLabel(c), [...(groups.get(groupLabel(c)) ?? []), c]);
+            return [...groups.values()].flat();
+        };
+        // 加修科目數量有限且要讓人一眼找到：只截斷本系課程，加修分組永遠完整列在後面
+        return [...grouped(list.filter(c => !c.addOn)).slice(0, LIMIT), ...grouped(list.filter(c => c.addOn))];
     }, [courses, q]);
-    const overflow = !q.trim() ? courses.length > LIMIT : false;
+    const overflow = !q.trim() ? courses.filter(c => !c.addOn).length > LIMIT : false;
 
     if (picked) {
         return (
             <div className="cp-picked" id={control.id} tabIndex={-1}>
                 <span>
                     <strong>{courseLabel(picked.name, picked.nameEn)}</strong>
+                    {picked.addOn && <>&ensp;<span className="cp-tag">{t(picked.addOn === 'double_major' ? 'picker.addOnDouble' : 'picker.addOnMinor')}</span></>}
                     <span className="num">&emsp;{t('common.credits', { n: fmt(picked.credits) })}</span>
                 </span>
                 <button type="button" className="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => onChange(null)}>{t('picker.change')}</button>
@@ -65,7 +72,7 @@ export default function CoursePicker({ courses, value, onChange, control }: {
             <input
                 {...control} className="ui-input" type="search" placeholder={t('picker.search')} autoComplete="off"
                 role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list"
-                aria-activedescendant={filtered[active] ? `${listId}-${filtered[active].courseId}` : undefined}
+                aria-activedescendant={filtered[active] ? `${listId}-${active}` : undefined}
                 value={q} onChange={e => { setQ(e.target.value); setActive(0); }} onKeyDown={onKeyDown}
             />
             <div className="cp-list" role="listbox" id={listId} aria-label={t('picker.list')}>
@@ -74,15 +81,17 @@ export default function CoursePicker({ courses, value, onChange, control }: {
                     const g = groupLabel(c);
                     const head = i === 0 || g !== groupLabel(filtered[i - 1]);
                     return (
-                        <div key={c.courseId} role="presentation">
+                        <div key={`${g}-${c.courseId}-${i}`} role="presentation">
                             {head && <div className="cp-group" role="presentation">{g}</div>}
                             <div
-                                id={`${listId}-${c.courseId}`} role="option" aria-selected={i === active}
+                                id={`${listId}-${i}`} role="option" aria-selected={i === active}
                                 className="cp-opt" data-active={i === active} tabIndex={-1}
                                 onMouseDown={e => e.preventDefault()}
                                 onClick={() => onChange(c.courseId)}
                             >
-                                <span>{courseLabel(c.name, c.nameEn)}{c.required ? t('picker.required') : ''}</span>
+                                <span>
+                                    {courseLabel(c.name, c.nameEn)}{c.required ? t('picker.required') : ''}
+                                </span>
                                 <span className="num">{fmt(c.credits)}</span>
                             </div>
                         </div>

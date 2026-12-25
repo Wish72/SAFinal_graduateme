@@ -18,6 +18,7 @@ export const STATUS_ORDER: CourseStatus[] = ['Passed', 'InProgress', 'Failed', '
 export const CATEGORY_LABEL: Record<DeclaredCategory, string> = {
     GeneralEd: t('cat.GeneralEd'),
     OtherDept: t('cat.OtherDept'),
+    DeptElective: t('cat.DeptElective'),
     PhysicalEd: t('cat.PhysicalEd'),
     Military: t('cat.Military'),
     Other: t('cat.Other'),

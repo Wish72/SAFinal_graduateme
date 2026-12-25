@@ -17,7 +17,10 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
     public DbSet<CourseSubstitutionRule> CourseSubstitutionRules => Set<CourseSubstitutionRule>();
     public DbSet<GeneralEdRecord> GeneralEdRecords => Set<GeneralEdRecord>();
     public DbSet<CommonItemState> CommonItemStates => Set<CommonItemState>();
-    public DbSet<RegulationArticle> RegulationArticles => Set<RegulationArticle>();
+    public DbSet<MinorRule> MinorRules => Set<MinorRule>();
+    public DbSet<MinorRuleItem> MinorRuleItems => Set<MinorRuleItem>();
+    public DbSet<MinorRuleGroup> MinorRuleGroups => Set<MinorRuleGroup>();
+    public DbSet<MinorRuleSubstitution> MinorRuleSubstitutions => Set<MinorRuleSubstitution>();
     public DbSet<CourseSection> CourseSections => Set<CourseSection>();
     public DbSet<ClassMeeting> ClassMeetings => Set<ClassMeeting>();
 
@@ -41,6 +44,8 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
             e.Property(x => x.Track).HasMaxLength(30);
             e.Property(x => x.Name).HasMaxLength(40);
             e.Property(x => x.DeptCode).HasMaxLength(3);
+            e.Property(x => x.DoubleMajorDepartment).HasMaxLength(40);
+            e.Property(x => x.MinorDepartment).HasMaxLength(40);
             e.HasOne(x => x.DeptCodeRef).WithMany().HasForeignKey(x => x.DeptCode).OnDelete(DeleteBehavior.Restrict);
             // 組合關係：刪除帳號時串聯刪除本人的修課與門檻紀錄（FR-11、BR-09④）。
             e.HasMany(x => x.Enrollments).WithOne(x => x.Student).HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
@@ -65,6 +70,7 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
             e.Property(x => x.Track).HasMaxLength(30);
             e.Property(x => x.VersionLabel).HasMaxLength(40);
             e.Property(x => x.FileHash).HasMaxLength(64);
+            e.Property(x => x.RulesContentHash).HasMaxLength(64);
             e.HasIndex(x => new { x.Department, x.Program, x.DocumentYear });
         });
 
@@ -142,6 +148,34 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
             e.HasOne(x => x.SubstituteCourse).WithMany().HasForeignKey(x => x.SubstituteCourseId).OnDelete(DeleteBehavior.Restrict);
         });
 
+        b.Entity<MinorRule>(e =>
+        {
+            e.Property(x => x.Department).HasMaxLength(40);
+            e.Property(x => x.PendingReason).HasMaxLength(300);
+            e.Property(x => x.ContentHash).HasMaxLength(64);
+            // 一個（加修學系, 申請學年度）只有一份規則
+            e.HasIndex(x => new { x.Department, x.ApplicationYear }).IsUnique();
+            e.HasMany(x => x.Items).WithOne(x => x.MinorRule).HasForeignKey(x => x.MinorRuleId).OnDelete(DeleteBehavior.Cascade);
+            e.HasMany(x => x.Groups).WithOne(x => x.MinorRule).HasForeignKey(x => x.MinorRuleId).OnDelete(DeleteBehavior.Cascade);
+            e.HasMany(x => x.Substitutions).WithOne(x => x.MinorRule).HasForeignKey(x => x.MinorRuleId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<MinorRuleItem>(e =>
+        {
+            e.Property(x => x.Code).HasMaxLength(10);
+            e.HasOne(x => x.Course).WithMany().HasForeignKey(x => x.CourseId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.Group).WithMany(g => g.Items).HasForeignKey(x => x.GroupId).OnDelete(DeleteBehavior.NoAction);
+        });
+
+        b.Entity<MinorRuleGroup>(e => e.Property(x => x.Name).HasMaxLength(60));
+
+        b.Entity<MinorRuleSubstitution>(e =>
+        {
+            e.Property(x => x.Basis).HasMaxLength(60);
+            e.HasOne(x => x.RequiredItem).WithMany().HasForeignKey(x => x.RequiredItemId).OnDelete(DeleteBehavior.NoAction);
+            e.HasOne(x => x.SubstituteCourse).WithMany().HasForeignKey(x => x.SubstituteCourseId).OnDelete(DeleteBehavior.Restrict);
+        });
+
         b.Entity<GeneralEdRecord>(e =>
         {
             e.Property(x => x.Group).HasMaxLength(10);
@@ -158,14 +192,6 @@ public class SAFinalContext(DbContextOptions<SAFinalContext> options) : Identity
             e.HasKey(x => new { x.StudentId, x.Key });
             e.Property(x => x.Key).HasMaxLength(30);
             e.ToTable(t => t.HasCheckConstraint("CK_CommonItemState_Value_NonNegative", "[Value] IS NULL OR [Value] >= 0"));
-        });
-
-        b.Entity<RegulationArticle>(e =>
-        {
-            e.Property(x => x.Id).HasMaxLength(20);
-            e.Property(x => x.RegulationCode).HasMaxLength(10);
-            e.Property(x => x.RegulationName).HasMaxLength(40);
-            e.Property(x => x.Cite).HasMaxLength(60);
         });
 
         b.Entity<CourseSection>(e =>

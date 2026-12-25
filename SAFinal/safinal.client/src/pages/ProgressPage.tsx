@@ -7,6 +7,7 @@ import type { Progress } from '../api/types';
 import { useAuth } from '../auth/authContext';
 import { btnClass } from '../ui/btnClass';
 import EmptyState from '../ui/EmptyState';
+import AddOnSection from './progress/AddOnSection';
 import CreditsSection from './progress/CreditsSection';
 import ThresholdsSection from './progress/ThresholdsSection';
 import './pages.css';
@@ -84,6 +85,7 @@ export default function ProgressPage() {
             {data && data.applicability.state === 'ok' && (
                 <>
                     {data.credits && <CreditsSection credits={data.credits} required={data.required} />}
+                    {data.addOns.length > 0 && <AddOnSection addOns={data.addOns} />}
                     {data.thresholds && <ThresholdsSection items={data.thresholds} />}
                 </>
             )}

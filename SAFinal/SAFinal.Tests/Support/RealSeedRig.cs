@@ -40,15 +40,28 @@ internal sealed class RealSeedRig
         new DbSeeder(Db, new TestEnv { ContentRootPath = _root }, new ConfigurationBuilder().Build(), NullLogger<DbSeeder>.Instance)
             .SeedAsync().GetAwaiter().GetResult();
 
-    public RealSeedRig()
+    /// <summary>改寫（或刪除，傳 null）輔系規則檔，之後呼叫 <see cref="Reseed"/> 模擬規則檔更新後重新啟動。</summary>
+    public void WriteMinorRules(IEnumerable<MinorRuleJson>? rules)
+    {
+        var path = Path.Combine(_root, "Data", "Seed", DbSeeder.MinorRulesFileName);
+        if (rules is null) File.Delete(path);
+        else File.WriteAllText(path, System.Text.Json.JsonSerializer.Serialize(rules, MinorRuleJson.JsonOptions));
+    }
+
+    /// <param name="minorRules">測試用輔系規則；省略時使用 Data/Seed 的真實 minor-rules.json（有的話）。</param>
+    public RealSeedRig(IEnumerable<MinorRuleJson>? minorRules = null)
     {
         var real = Path.Combine(AppContext.BaseDirectory, "Data", "Seed");
         var root = _root = Path.Combine(Path.GetTempPath(), "safinal-mc-" + Guid.NewGuid().ToString("N"));
         var seedDir = Path.Combine(root, "Data", "Seed");
         Directory.CreateDirectory(seedDir);
-        foreach (var f in new[] { "curriculum-sources.json", "student-id-dept-codes.json", "common-rules.json", "course-names-en.json", "regulations.json" })
+        foreach (var f in new[] { "curriculum-sources.json", "student-id-dept-codes.json", "common-rules.json", "course-names-en.json" })
             File.Copy(Path.Combine(real, f), Path.Combine(seedDir, f));
         foreach (var f in CurriculumRuleFile.FindAll(real)) File.Copy(f, Path.Combine(seedDir, Path.GetFileName(f)));
+        if (minorRules is not null)
+            File.WriteAllText(Path.Combine(seedDir, DbSeeder.MinorRulesFileName), System.Text.Json.JsonSerializer.Serialize(minorRules, MinorRuleJson.JsonOptions));
+        else if (File.Exists(Path.Combine(real, DbSeeder.MinorRulesFileName)))
+            File.Copy(Path.Combine(real, DbSeeder.MinorRulesFileName), Path.Combine(seedDir, DbSeeder.MinorRulesFileName));
 
         Db = new SAFinalContext(new DbContextOptionsBuilder<SAFinalContext>().UseInMemoryDatabase(Guid.NewGuid().ToString())
             .ConfigureWarnings(w => w.Ignore(InMemoryEventId.TransactionIgnoredWarning)).Options);

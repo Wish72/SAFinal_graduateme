@@ -6,8 +6,10 @@ import { ApiError, fieldError } from '../api/client';
 import { metaApi } from '../api/resources';
 import type { Applicability, DepartmentMeta } from '../api/types';
 import { useAuth } from '../auth/authContext';
+import AddOnFields from '../profile/AddOnFields';
+import { emptyAddOn, type AddOnValue } from '../profile/addOnValue';
 import { AdmissionYearSelect, DepartmentSelect, GradeSelect } from '../profile/ProfileSelects';
-import { deptOptionGroups, deptValue, splitDeptValue, suggestGrade, useAdmissionOptions, yearInRange } from '../profile/options';
+import { ADDON_EXCLUDED, deptOptionGroups, deptValue, splitDeptValue, suggestGrade, useAdmissionOptions, yearInRange } from '../profile/options';
 import Button from '../ui/Button';
 import { btnClass } from '../ui/btnClass';
 import Dialog from '../ui/Dialog';
@@ -21,6 +23,17 @@ const VALUE_KEYS: Record<string, MsgKey> = {
     輔系: 'profile.val.minor',
 };
 const valueLabel = (v: string) => (VALUE_KEYS[v] ? t(VALUE_KEYS[v]) : v);
+
+const ADDON_FIELDS = ['doubleMajor', 'doubleMajorDepartment', 'doubleMajorYear', 'doubleMajorCurriculumYear', 'minor', 'minorDepartment', 'minorYear'];
+
+function doubleMajorOf(user: { doubleMajor: { department: string | null; year: number | null; curriculumYear: number | null } | null } | null): AddOnValue {
+    const d = user?.doubleMajor;
+    return d ? { on: true, dept: d.department ?? '', year: d.year, curYear: d.curriculumYear } : emptyAddOn;
+}
+function minorOf(user: { minor: { department: string | null; year: number | null } | null } | null): AddOnValue {
+    const m = user?.minor;
+    return m ? { on: true, dept: m.department ?? '', year: m.year, curYear: null } : emptyAddOn;
+}
 
 export default function ProfilePage() {
     const { user, setUser } = useAuth();
@@ -44,6 +57,8 @@ export default function ProfilePage() {
     const [formError, setFormError] = useState('');
     const [busy, setBusy] = useState(false);
     const [unsupported, setUnsupported] = useState(false);
+    const [doubleMajor, setDoubleMajor] = useState<AddOnValue>(doubleMajorOf(user));
+    const [minor, setMinor] = useState<AddOnValue>(minorOf(user));
 
     const hasDept = !!user?.department;
 
@@ -75,6 +90,8 @@ export default function ProfilePage() {
     const optionLabel = (value: string) =>
         deptOptionGroups(depts ?? []).flatMap(([, list]) => list).find(o => o.value === value)?.label ?? splitDeptValue(value).department;
 
+    const addOnBlocked = ADDON_EXCLUDED.includes(department);
+
     function applyDept(v: string) {
         setDept(v);
         setStudyMode('');
@@ -97,6 +114,18 @@ export default function ProfilePage() {
         if (!department) next.department = t('profile.errDept');
         if (year == null || (opts && !yearInRange(year, opts))) next.admissionYear = t('profile.errYear');
         if (shownGrade == null) next.grade = t('profile.errGrade');
+        const dm = doubleMajor.on && !addOnBlocked ? doubleMajor : null;
+        const mn = minor.on && !addOnBlocked ? minor : null;
+        if (dm) {
+            if (!dm.dept) next.doubleMajorDepartment = t('profile.errAddOnDept');
+            if (dm.year == null) next.doubleMajorYear = t('profile.errAddOnYear');
+            if (dm.curYear == null) next.doubleMajorCurriculumYear = t('profile.errAddOnCurYear');
+        }
+        if (mn) {
+            if (!mn.dept) next.minorDepartment = t('profile.errAddOnDept');
+            if (mn.year == null) next.minorYear = t('profile.errAddOnYear');
+            if (dm && mn.dept && mn.dept === dm.dept) next.minorDepartment = t('profile.errAddOnSame');
+        }
         setErrs(next);
         setFormError('');
         if (Object.keys(next).length) return;
@@ -111,9 +140,13 @@ export default function ProfilePage() {
                 track: trackNames.length ? track || undefined : undefined,
                 admissionYear: year!,
                 grade: shownGrade!,
+                doubleMajor: dm ? { department: dm.dept, year: dm.year, curriculumYear: dm.curYear } : null,
+                minor: mn ? { department: mn.dept, year: mn.year } : null,
             });
             setUser(me);
             setGrade(me.grade);
+            setDoubleMajor(doubleMajorOf(me));
+            setMinor(minorOf(me));
             toast.show(t('profile.saved'));
             try {
                 const a = await metaApi.applicability();
@@ -125,7 +158,7 @@ export default function ProfilePage() {
         } catch (err) {
             if (err instanceof ApiError) {
                 const mapped: Record<string, string> = {};
-                for (const k of ['department', 'studyMode', 'track', 'admissionYear', 'grade', 'name']) {
+                for (const k of ['department', 'studyMode', 'track', 'admissionYear', 'grade', 'name', ...ADDON_FIELDS]) {
                     const m = fieldError(err.errors, k);
                     if (m) mapped[k] = m;
                 }
@@ -203,6 +236,27 @@ export default function ProfilePage() {
                         )}
                     </Field>
                 )}
+
+                <fieldset className="pg-addon">
+                    <legend className="pg-addon-title">{t('profile.addOnTitle')}</legend>
+                    <p className="ui-hint">{t('profile.addOnLede')}</p>
+                    {addOnBlocked ? (
+                        <p className="ui-formnote" role="status">{t('profile.addOnExcluded')}</p>
+                    ) : (
+                        <>
+                            <AddOnFields
+                                kind="doubleMajor" value={doubleMajor} onChange={setDoubleMajor} depts={depts}
+                                ownDept={department} otherDept={minor.on ? minor.dept : ''}
+                                admissionYear={year} currentYear={opts?.currentYear ?? null} errs={errs}
+                            />
+                            <AddOnFields
+                                kind="minor" value={minor} onChange={setMinor} depts={depts}
+                                ownDept={department} otherDept={doubleMajor.on ? doubleMajor.dept : ''}
+                                admissionYear={year} currentYear={opts?.currentYear ?? null} errs={errs}
+                            />
+                        </>
+                    )}
+                </fieldset>
 
                 <div aria-live="polite">
                     {formError && <p className="ui-formerror" role="alert">{formError}</p>}

@@ -2,7 +2,6 @@ import { t } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/authContext';
-import ChatWidget from '../chat/ChatWidget';
 import { IconChevron, IconMenu, IconX } from '../ui/Icons';
 import DisplayControls from './DisplayControls';
 import './shell.css';
@@ -108,7 +107,6 @@ export default function AppShell() {
             <main id="main" className="sh-main">
                 <Outlet />
             </main>
-            <ChatWidget />
         </div>
     );
 }

@@ -3,12 +3,18 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SAFinal.Server.Models;
 using SAFinal.Server.Services;
+using SAFinal.Server.Services.Progress;
 
 namespace SAFinal.Server.Controllers;
 
 public sealed record ProgramOption(string Program, List<string> StudyModes);
 public sealed record TrackOption(int Year, List<string> Names);
-public sealed record DepartmentOption(string Department, string? NameEn, string College, List<ProgramOption> Programs, List<TrackOption> Tracks, List<int> AdmissionYears);
+/// <summary>
+/// MinorYears＝有輔系規則的申請學年度；AcceptsDoubleMajor＝可被雙主修加修（不是醫學系、中醫學系，且學士班有適用對照）；
+/// CurriculumYears＝學士班有適用對照的入學年度（雙主修科目表年度的選項）。
+/// </summary>
+public sealed record DepartmentOption(string Department, string? NameEn, string College, List<ProgramOption> Programs, List<TrackOption> Tracks,
+    List<int> MinorYears, bool AcceptsDoubleMajor, List<int> CurriculumYears);
 
 [ApiController]
 [AllowAnonymous]
@@ -27,11 +33,11 @@ public class MetaController(SAFinalContext db, DepartmentNames deptNames) : Cont
         var versions = await db.CurriculumVersions.AsNoTracking()
             .Select(v => new { v.Department, v.Program, v.StudyMode, v.Track, v.DocumentYear })
             .ToListAsync(ct);
-        // 可選入學年度：系統已建置適用對照（含沿用他年版本）的年度，由小到大、不重複
-        var assignmentYears = await db.CurriculumAssignments.AsNoTracking()
-            .Select(a => new { a.Department, a.AdmissionYear })
-            .Distinct()
-            .ToListAsync(ct);
+        var minorYears = (await db.MinorRules.AsNoTracking().Select(r => new { r.Department, r.ApplicationYear }).ToListAsync(ct))
+            .GroupBy(r => r.Department).ToDictionary(g => g.Key, g => g.Select(r => r.ApplicationYear).Distinct().Order().ToList());
+        var curriculumYears = (await db.CurriculumAssignments.AsNoTracking()
+                .Where(a => a.Program == "學士班" && a.StudyMode == null).Select(a => new { a.Department, a.AdmissionYear }).ToListAsync(ct))
+            .GroupBy(a => a.Department).ToDictionary(g => g.Key, g => g.Select(a => a.AdmissionYear).Distinct().Order().ToList());
 
         var result = codes.Select(c =>
         {
@@ -44,8 +50,9 @@ public class MetaController(SAFinalContext db, DepartmentNames deptNames) : Cont
             var tracks = vs.Where(v => v.Track != null).GroupBy(v => v.DocumentYear).OrderBy(g => g.Key)
                 .Select(g => new TrackOption(g.Key, g.Select(v => v.Track!).Distinct().Order().ToList()))
                 .ToList();
-            var years = assignmentYears.Where(a => a.Department == c.Department).Select(a => a.AdmissionYear).Distinct().Order().ToList();
-            return new DepartmentOption(c.Department, deptNames.English(c.Department), c.College, programs, tracks, years);
+            var years = curriculumYears.GetValueOrDefault(c.Department) ?? [];
+            return new DepartmentOption(c.Department, deptNames.English(c.Department), c.College, programs, tracks,
+                minorYears.GetValueOrDefault(c.Department) ?? [], !AddOnDepartments.IsExcluded(c.Department) && years.Count > 0, years);
         });
         return Ok(result);
     }

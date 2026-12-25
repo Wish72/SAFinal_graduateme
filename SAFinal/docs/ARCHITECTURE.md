@@ -1,6 +1,6 @@
 # SAFinal 系統架構與 API 契約
 
-長庚大學畢業學分與門檻檢視系統。需求來源：專案根目錄 `SAD_W2_Student_Workbook_需求規格與流程建模_完整版.md`（FR-01～11、QR-01～04、BR-01～09、T-01～20）。本文件是前後端共同遵守的契約；改動 API 形狀時先改這裡。
+長庚大學畢業學分與門檻檢視系統。需求來源：專案根目錄 `SAD_W2_Student_Workbook_需求規格與流程建模_完整版.md`（FR-01～11、QR-01～04、BR-01～09、T-01～20，已移除的項目見需求文件）。本文件是前後端共同遵守的契約；改動 API 形狀時先改這裡。
 
 ## 1. 分層
 
@@ -24,7 +24,7 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 | 列舉 | 值 |
 |---|---|
 | CourseStatus | `InProgress` 修習中、`Passed` 已通過、`Failed` 未通過、`Unconfirmed` 尚未確認 |
-| DeclaredCategory | `OtherDept` 他系選修（自填課程固定寫入這個值）。`GeneralEd`、`PhysicalEd`、`Military`、`Other` 只存在於改版前留下的紀錄（見 4「修課紀錄」），新紀錄不會產生 |
+| DeclaredCategory | 自填課程可宣告 `OtherDept` 他系選修（預設）或 `DeptElective` 系選修（列舉最後新增，既有資料不受影響）。`GeneralEd`、`PhysicalEd`、`Military`、`Other` 只存在於改版前留下的紀錄（見 4「修課紀錄」），新紀錄不會產生 |
 | CommonStatus | `InProgress` 修習中（只用於通識課程）、`Passed` 已通過、`Waived` 已抵免。沒有紀錄代表未完成 |
 | 判定狀態 state | `done` 已完成、`not_done` 未完成、`pending` 待確認、`rule_missing` 規則未取得 |
 
@@ -35,7 +35,7 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
   - `Msg.IsEn`：目前請求是否為英文（看 `CultureInfo.CurrentUICulture`）。
   - `Msg.T("中文", "English")`：依語言取其一，程式裡的訊息就地寫成這樣；內插字串兩邊都寫（`Msg.T($"…{x}…", $"…{x}…")`）。新增使用者看得到的訊息時一律用 `Msg.T`，不得只寫中文。
   - `Msg.Data("中文")`：資料庫種子資料裡的中文文字（學分類別名稱、類別備註與待確認原因、門檻名稱／標準／依據／單位、選修領域、建議學期如「一上」）的英文對照，對照表在 `SAFinal.Server/Services/DataLabelsEn.cs`。英文模式查表，**查不到回原文**；中文模式原樣。新增種子文字時要同步補對照，`LocalizationTests` 會檢查 `Seed/curriculum-*.json`（所有規則檔，不含 `curriculum-sources.json`）的每一筆顯示文字都有英文，含 `pendingReason`、替代規則的 `basis` 與 `consistencyException`。
-- 會依語言改變的欄位：錯誤與驗證訊息（`message`、`errors`）、`Applicability.label` 與 `notes`、學分類別名稱、`sub[].name`、各項 `reason`／`note`、`categoryName`、`domain`、`listedTerm`、必修與門檻的 `note`／`detail`／`basis`／`name`／`unit`、課業諮詢的回覆與免責聲明。
+- 會依語言改變的欄位：錯誤與驗證訊息（`message`、`errors`）、`Applicability.label` 與 `notes`、學分類別名稱、`sub[].name`、各項 `reason`／`note`、`categoryName`、`domain`、`listedTerm`、必修與門檻的 `note`／`detail`／`basis`／`name`／`unit`。
 - **不翻譯**（任何語言都原樣）：課程名稱（英文名用另一個欄位，見 2.3）、學生自填的內容（自訂課名、備註、姓名）、教師姓名、驗證信內容與主旨、log，以及存進資料庫與比對用的值（學制 `學士班`／`學士後`、修讀方式、分組、系所中文名）。列舉值（`state`、`kind`、`status` 等）與 `code` 不隨語言改變。
 - 適用科目表的 `label`：英文沿用其他年度時含 `carried over`（例如 `Applies: curriculum for students admitted in academic year 113 (carried over; the department has not published one for 115)`），前端可用 `carriedOver` 欄位判斷，不要比對文字。
 - 登入失敗的英文訊息同樣不透露是帳號錯還是密碼錯（`Incorrect student ID or password.`）。
@@ -44,16 +44,17 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 
 | 檔案 | 來源 | 用途 |
 |---|---|---|
-| `courses-latest.json` | `資料來源/課表/courses-115-1.json` | `GET /api/courses`；同時匯入 CourseSection／ClassMeeting。`departments[].nameEn`、`courses[].deptEn` 是選課網站提供的系所英文名稱（網站沒有就沒有該欄位） |
-| `Seed/regulations.json` | `資料來源/法規JSON/regulations.json` | 匯入 RegulationArticle；問答檢索 |
+| `courses-latest.json` | `資料來源/課表/courses-<學年>-<學期>.json`（目前 115-2） | `GET /api/courses`；同時匯入 CourseSection／ClassMeeting。`departments[].nameEn`、`courses[].deptEn` 是選課網站提供的系所英文名稱（網站沒有就沒有該欄位） |
 | `Seed/student-id-dept-codes.json` | `資料來源/學號系所代碼.json` | 匯入 StudentIdDeptCode |
 | `Seed/curriculum-sources.json` | `資料來源/長庚大學各系必選修科目表/來源紀錄_全部.json` | 匯入全校 22 系的 CurriculumVersion＋CurriculumAssignment |
 | `Seed/curriculum-<代號>.json`（規則檔，一系一檔） | 由各系科目表（`資料來源/長庚大學各系必選修科目表/`）結構化。`curriculum-im.json`（資管 112～115，已核對）、`curriculum-ba.json`（工商 112～115）、`curriculum-id.json`（工設 112～114，115 沿用 114）、`curriculum-hcm.json`（醫管 112～115）、`curriculum-dfin.json`（數金 112～115）；管院四系待第二位組員核對，整理疑點與核對欄位見 `資料來源/長庚大學各系必選修科目表/管理學院/規則核對紀錄.md` | 該系的學分要求、必修、選修、替代規則（不含門檻，門檻在 `common-rules.json`）。形狀見 2.2；檔內 `department` 是系所全名，種子程式以它對應版本，檔名只是標籤 |
-| `Seed/common-rules.json` | `資料來源/通識/`（兩份通識課程表 PDF）、`資料來源/畢業門檻/`（英文畢業門檻實施辦法 0670002）、深耕學園規定（使用者提供） | 全校共同規定：兩套通識架構與完整課程清單、管院抵免、體育、深耕兩制、英檢標準（見 2.4）。不匯入資料庫，由 `CommonRulesProvider` 載入 |
+| `Seed/minor-rules.json` | 教務處 112～115 學年度輔系科目表（`資料來源/輔系科目表/`）轉錄 | 輔系規則：一個陣列，每個元素是一份（加修學系, 申請學年度）的規則。形狀、自洽檢查與匯入見 2.6。檔案不存在或為空陣列時略過，不影響其他種子 |
+| `Seed/common-rules.json` | `資料來源/通識/`（兩份通識課程表 PDF）、`資料來源/畢業門檻/`（英文畢業門檻實施辦法 0670002）、深耕學園規定（使用者提供） | 全校共同規定：兩套通識架構與完整課程清單、管院抵免、體育、深耕兩制、英檢標準、通識每學期選課上限（見 2.4）。不匯入資料庫，由 `CommonRulesProvider` 載入 |
+| `Seed/ge-fields-latest.json` | `資料來源/通識/ge-fields-<學年>-<學期>.json`（目前 115-2） | 學校課程查詢「通識領域」條件的查詢結果：`fields[]`（`{ id: "L1", framework, group, domain, label }`）與 `sections[]`（`{ id: 開課序號, code, name, credits, field }`）。這份資料要以學生帳號登入課程查詢才查得到，無法由 `fetch_courses.py` 免登入抓取；每學期由有帳號的學生查詢後更新，不含學號等個人資料。由 `GeneralEdCatalog` 載入，供 `GET /api/courses/general-ed` |
 | `Seed/course-names-en.json` | `資料來源/課表/course-names-en.json`（`fetch_courses.py` 產生） | 中文課名 → 英文課名，填入 `Course.NameEn`（見 2.3） |
 | `Seed/dept-names-en.json` | `資料來源/課表/dept-names-en.json`（`fetch_courses.py` 產生） | 系所中文名（全名與簡稱）→ 英文名，`GET /api/meta/departments` 的 `nameEn` |
 
-`DbSeeder` 在啟動時執行 `Migrate()` 後匯入；每一類以「資料表為空才匯入」保持可重複執行（例外：「科目表版本與適用對照」每次啟動都補建缺少的版本與對照，見 2.1；「規則：<系所>」每個規則檔一個步驟、依檔名排序、每次啟動都執行，見 2.2；「英文課名」見 2.3，每次啟動都會補；「全校共同規則」只載入並檢查 `common-rules.json`，不寫資料庫）。
+`DbSeeder` 在啟動時執行 `Migrate()` 後匯入；每一類以「資料表為空才匯入」保持可重複執行（例外：「科目表版本與適用對照」每次啟動都補建缺少的版本與對照，見 2.1；「規則：<系所>」每個規則檔一個步驟、依檔名排序、每次啟動都執行，見 2.2；「輔系規則」見 2.6，每次啟動冪等補建；「英文課名」見 2.3，每次啟動都會補；「全校共同規則」只載入並檢查 `common-rules.json`，不寫資料庫）。
 
 ### 2.1 版本與適用對照的建置規則（BR-04、BR-05）
 
@@ -132,7 +133,7 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
    - 結果：同系各年度共用一門；不同系同名同學分是不同的課（例如資管與工商的「微積分」，對應開課資料中各系自己的課號）；管院共構必修「統計學(1)」等是同一門管理學院課程（開課資料課號 MC1010）。學生自填課程的 `OfferingUnit` 為 `null`。
    - 唯一索引 `(OfferingUnit, Name, Credits, Origin)`，明確 `HasFilter(null)`：不加 EF 預設的 `IS NOT NULL` 篩選，SQL Server 把 NULL 視為相同值，自填課程因此仍以（課名, 學分）唯一（migration `CourseOfferingUnit`）。
 
-**啟動順序**：Migrate → 學號系所代碼 → 科目表版本與適用對照 → 彙整學院共構課程（記錄各學院的課程清單）→ **拆分共用課程** → 各系規則 → 全校共同規則 → 英文課名 → 法規條文 → 開課班級。
+**啟動順序**：Migrate → 學號系所代碼 → 科目表版本與適用對照 → 彙整學院共構課程（記錄各學院的課程清單）→ **拆分共用課程** → 各系規則 → 全校共同規則 → 英文課名 → 開課班級。
 
 **拆分共用課程**（步驟 `拆分共用課程`，每次啟動執行、可重複；升級前的資料庫中，同名同學分的科目表課程由多個系共用一筆）：
 
@@ -199,7 +200,7 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 
 1. 依狀態分流：`Passed` → 候選；`InProgress` → 只計入「修習中學分」；`Failed` → 不採計（原因：未通過）；`Unconfirmed` → 待確認（原因：修課狀態尚未確認）。
 2. 去重：同一門**採計課程**（見下方「抵免結果」）有多筆 `Passed`，學期最早的一筆列入候選，其餘列入待確認，不加學分；原因為「重修採計規則待註冊組確認」，若被擠掉或先採計的那一筆是靠抵免併入的，原因改為「同一門課已採計」。不採計的紀錄（體育、全民國防、舊類別、不予抵免）不佔名額。
-3. 分類：課程在版本內有 `CourseCreditRule` 或必修要求 → 該類別；課程本身的 `CourseCreditRule.RuleConfirmed=false` → 該課待確認並附 `PendingReason`（只看課程自己的規則；類別規則未確認只影響類別狀態，屬於該類別、課程規則已確認的學分照常計入已確認學分）。`CourseCreditRule.CountsAsOtherDept=true` 的課（`collegeElectivesCountAs=otherDept` 的學院共構選修）→ 以他系選修處理（與下方學生宣告 `OtherDept` 的課相同，進他系承認上限）。不在規則內 → 看 `DeclaredCategory`：`OtherDept` → 他系選修；`PhysicalEd`／`Military` → 不採計畢業學分（列入 `uncategorized.notCounted`，原因「體育／全民國防不計入畢業學分」）；改版前留下的 `GeneralEd`／`Other`（舊類別）→ 同樣列入 `uncategorized.notCounted`，原因「舊類別紀錄，不計入畢業學分」；未宣告 → 待確認（原因：未分類）。課程被分到版本沒有列出的類別（資料不一致）→ 列入未分類的待確認（原因：課程的類別不在適用科目表的類別內），不另建類別。**修課紀錄不產生通識學分**：通識學分只來自全校共同頁的紀錄（見 3.5）。
+3. 分類：課程在版本內有 `CourseCreditRule` 或必修要求 → 該類別；課程本身的 `CourseCreditRule.RuleConfirmed=false` → 該課待確認並附 `PendingReason`（只看課程自己的規則；類別規則未確認只影響類別狀態，屬於該類別、課程規則已確認的學分照常計入已確認學分）。`CourseCreditRule.CountsAsOtherDept=true` 的課（`collegeElectivesCountAs=otherDept` 的學院共構選修）→ 以他系選修處理（與下方學生宣告 `OtherDept` 的課相同，進他系承認上限）。不在規則內 → 看 `DeclaredCategory`：`OtherDept` → 他系選修；`DeptElective` → 計入本系選修的本系部分（不進他系承認上限；版本沒有系選修類別，例如轉系後 → 未分類待確認，原因「自填系選修，目前學系沒有系選修類別」）；`PhysicalEd`／`Military` → 不採計畢業學分（列入 `uncategorized.notCounted`，原因「體育／全民國防不計入畢業學分」）；改版前留下的 `GeneralEd`／`Other`（舊類別）→ 同樣列入 `uncategorized.notCounted`，原因「舊類別紀錄，不計入畢業學分」；未宣告 → 待確認（原因：未分類）。課程被分到版本沒有列出的類別（資料不一致）→ 列入未分類的待確認（原因：課程的類別不在適用科目表的類別內），不另建類別。**修課紀錄不產生通識學分**：通識學分只來自全校共同頁的紀錄（見 3.5）。
 4. 系選修 = 本系選修學分 + min(他系選修學分, `OtherDeptCap`)。子項「本系選修至少」「他系選修承認（已承認／上限）」各自回報。他系選修學分包含學生宣告為他系的課與 `CountsAsOtherDept` 的學院共構選修，兩者依學期由早到晚共用同一個上限（例如上限 3：學院共構 2 學分＋他系 3 學分 → 承認 3，超過的 2 學分不採計）。超過上限的他系課列入 notCounted（原因：超過他系承認上限）。系選修若有選修限制條件（`CreditSubRequirement`），每個條件另成一項，判定規則如下（`SubRequirementEvaluator`）：
    - **候選課程**：已通過且去重保留的那一筆、歸在 `dept_elective`、課程採計規則已確認、非他系（非 `CountsAsOtherDept`）的課；他系課程、修習中、待確認的學分都不算（BR-03）。每門課的標記集合＝`{Domain} ∪ Tags`。
    - **單一領域至少 X 學分**（`Domains` 只有一個、`Pick=1`、有 `MinCredits`）：已確認學分＝標記含該領域的候選課程學分合計；`key`＝`domain:<領域>`，`name`＝「<領域>至少」，`required`／`confirmed` 是學分。
@@ -244,6 +245,15 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
 - 英檢：依 `method` 的類型判定（2.4）；`min_score` 未達標時 `detail` 為「多益差 20 分（標準 600）」；培力英檢單項未達時為「讀 95 低於單項標準 100」；`review` 類一律 `pending`、`detail`＝「須經語文中心審核登錄」；通過時 `detail` 附「須持成績單正本至語文中心辦理登錄」。`basis` 為「長庚大學英文畢業門檻實施辦法 第二條第六款」這類依據。
 - 深耕學園的實際認證以服務學習中心紀錄為準（系統不記錄學期，不檢查藝文每學期認證上限）。
 
+### 3.6 加修評估與採計（FR-12、BR-10）— `AddOnEvaluator`
+
+`ProgressService` 在算出本系規則快照與修課紀錄後呼叫 `AddOnEvaluator.EvaluateAsync`，得到兩份東西：給畫面的 `addOns`（陣列，雙主修在前、輔系在後，見第 4 節）與給 `CreditProgressCalculator.Calculate` 的加修上下文 `AddOnContext`（兩項合併）。只在計算器入口加上下文，不改「課程分類」既有分支；沒有加修或找不到加修規則時上下文為空，所有課依原規則採計。學生可同時登記雙主修與輔系：**先算雙主修，被雙主修用掉的紀錄不再進輔系評估（一筆紀錄只算一個加修，雙主修優先）**。`ProgressService.WithAddOnTotal` 再把各加修（`state=ok` 且有要求）的要求與已確認學分加進 `credits.total` 的 `addOnRequired`／`addOnConfirmed`，並產生組成說明 `parts`；本系各類別的數字不變。
+
+- **本系必修不兼充**：用抵免解析後的課程查本系版本分類，屬於 `dept_required`／`college_required` 的紀錄先排除，不給加修使用。
+- **輔系**：以（`MinorDepartment`, `MinorYear`）找 `MinorRule`；找不到 → `state=no_rule`（列出該學系提供的學年度，沒有判定）。必修（含替代，同一門課只用一次）→ 選修群組（`courses` 群組取學分最高的 M 門，`credits` 群組已通過的全部計入）→ 已確認學分＝輔系科目表（含可替代科目）上已通過的課各算一次（群組外與多修的課也計入）；修習中、待確認各自累計。判定：規則未核對或有 `PendingReason` → `pending`（已確認學分照算）；否則必修都完成、每個群組都達成、已確認 ≥ `MinCredits` 為 `done`，其餘 `not_done`。
+- **雙主修**：以（加修學系、學士班、無修讀方式、`DoubleMajorCurriculumYear`）呼叫 `CurriculumResolver`（含沿用）；解析不到 → `state=unsupported_year`。只取該版本 `dept_required`、非分組專屬的必修，用 `RequiredCourseChecker`（以「規則已核對」的快照取得每門的實際完成狀態；版本未核對只讓判定變 `pending`）。與本系必修同名同學分、尚未完成的項目附免修說明，系統不自動判定免修。
+- **採計**（`CreditProgressCalculator.AddOnSlot`）：雙主修專用紀錄（完成必修的那門課的所有修課紀錄，含重修）→ 不計入本系任何類別與畢業總學分，列在 `uncategorized.notCounted`，原因「雙主修學分，在本系畢業學分以外加修」；輔系規則上的課，本系版本沒有採計規則、也沒有宣告成其他類別時 → 本系選修（`SlotKind.Category`、已確認、計入 `in_dept`，不進他系承認池）；本系版本已有類別的課照原類別。
+
 ### 2.4 `common-rules.json` 形狀（全校共同規則，design D1）
 
 依 `Student.AdmissionYear` 選規則集：113（含）以前 → `ge-112`（`admissionYearTo=113`），114（含）以後 → `ge-114`（`admissionYearFrom=114`）。沒有任何規則集涵蓋時用最後一組。通識與深耕是全校規定，沿用科目表版本時用科目表年度會選錯，所以不看版本。
@@ -253,6 +263,8 @@ SAFinal.Tests (xUnit) ── Services 的單元測試（QR-03、T-01～T-05、T-
     "key": "ge-114", "name": "…", "nameEn": "…", "admissionYearFrom": 114, "admissionYearTo": null,
     "source": { "document": "114 學年度第一學期通識課程表", "version": "114.05.08", "url": "https://www.cgu.edu.tw/ge/…", "retrievedOn": "2026-11-17", "applies": "114 學年度（含）後入學" },
     "generalEd": {
+      "perTermLimits": { "coreMaxCourses": 2, "diverseMaxCredits": 8, "basis": "…", "basisEn": "…", "nonCoreDiverse": ["英文專修學習"], "nonCoreDiverseBasis": "…" },
+                       // ge-112：coreMaxCourses 1；核心門數不分領域合計；只有預選排課讀，全校共同頁不讀
       "groups": [ // holistic（只有 ge-114）／english／core／diverse
         { "key": "core", "name": "核心", "nameEn": "Core", "minCredits": 9, "domainMinCourses": 1,       // ge-112：minCredits 12，domains[].minCredits 6
           "domains": [ { "name": "藝術與人文思維", "nameEn": "…" }, { "name": "公民與社會探究", "nameEn": "…" } ] },
@@ -307,70 +319,35 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 - `DbSeeder`：建立科目表課程時填入；另有「英文課名」步驟每次啟動都檢查既有科目表課程，對得到且與現有不同才更新，重跑不產生重複資料（`Course` 以開課單位＋名稱＋學分＋來源唯一，見 2.2 匯入第 6 點）。更新對照檔後重啟後端即可同步。
 - 預選排課的班級直接用 `courses-latest.json` 裡每個班級自己的 `nameEn`，不經這張對照。
 
-### 3.6 課業諮詢（FR-09、BR-06、QR-04）— `ChatService`
+### 2.6 輔系規則與加修資料（FR-12、BR-10）
 
-資料來源有三類：**法規**（學則、學生選課實施辦法、抵免學分辦法、英文畢業門檻實施辦法，共 98 條）、**各系科目表規則**（22 個學系／學制、96 份版本）、**全校共同規則**（`common-rules.json`）。三類都轉成同一種「知識段落」（`KnowledgeChunk`），由 `KnowledgeIndex` 以二元字組加同義詞、topics 計分檢索；每個段落有固定、唯一的**段落標示**（`Cite`），例如「長庚大學學則 第13條」「資訊管理學系 114 學年度入學科目表：系選修」「全校共同規則（114 學年度起入學）：深耕學園」。段落在後端第一次使用時由資料庫與 `common-rules.json` 建立並快取在記憶體，不另存文字複本。
+**Student 加修欄位**（皆可空，沒有登記時為 `null`；雙主修與輔系各一組，可同時登記）：雙主修 `DoubleMajorDepartment`（加修學系全名）、`DoubleMajorYear`（申請學年度，民國）、`DoubleMajorCurriculumYear`（雙主修科目表年度）；輔系 `MinorDepartment`、`MinorYear`。`DoubleMajorDepartment`／`MinorDepartment` 為 `null` 代表沒有登記該項。不沿用 `StudyMode`：中醫系的「雙主修」是系內修讀方式，與跨系加修無關。migration `SplitAddOnFields` 把舊的單組欄位（`AddOnType`／`AddOnDepartment`／`AddOnYear`／`AddOnCurriculumYear`）依 `AddOnType` 搬到新欄位後刪除。
 
-流程（程式碼在 `ChatService.AskAsync`）：
+**輔系規則資料表**：`MinorRule`（`Department`、`ApplicationYear`、`MinCredits`、`RuleConfirmed`、`PendingReason`、`Notes`、`SourceNamesJson`、`ContentHash`；（`Department`, `ApplicationYear`）唯一）→ `MinorRuleItem`（`CourseId`、`IsRequired`、`Code`＝必修編號如 `R1`、`GroupId`、`SortOrder`）、`MinorRuleGroup`（`Name`、`Kind`＝`Credits`／`Courses`、`Min`）、`MinorRuleSubstitution`（`RequiredItemId`、`SubstituteCourseId`、`Basis`）。migration：`AddOnStudy`（加可空欄位與新表）、`SplitAddOnFields`（欄位拆成雙主修與輔系兩組，先搬移資料再刪舊欄位）。
 
-1. **輸入驗證與限流**：問題空白或超過 300 字 → `400`（`errors.question`）；同一 IP 每分鐘 20、每天 100，超過 → `429`。兩者都在任何處理階段事件之前結束，不檢索也不呼叫 LLM。每則問題計一次，不論後面呼叫幾次 LLM。
-2. **個人資料問題**：現行正規式（含「我還差」「我的學分」「我能不能畢業」等樣式，英文有對應樣式）先執行，命中 → `kind=redirect`、`redirectTo=/progress`，不呼叫 LLM。
-3. **理解問題**（`QuestionRouter`；階段 `understanding`）：LLM 已設定時，把最近 6 則問答（每則截 300 字，學生自己打的個人資料問題不送）、本則問題與可用系所清單（約 22 行）送給**理解模型**（`RouterModel`，沒填用 `Model`；逾時 10 秒、`max_tokens` 固定 400）。提示詞要求只輸出 JSON；模型包在 ```` ```json ```` 區塊或前後夾帶說明時仍可解析。輸出：
-   `{ intent: query|clarify|guide|off_topic|personal, standaloneQuestion, queries[≤3], department, admissionYear, clarify:{question,options[≤3]}, reply }`。
-   程式一律重新檢查：JSON 壞掉或 `intent` 不合法 → 視為理解失敗；`queries` 取前 3 組、每組截 60 字；`department` 必須對照到已建置的系所（`DepartmentDetector.Resolve`），`admissionYear` 必須在科目表有的年度，否則丟棄該欄位；`guide`／`off_topic` 的 `reply`、`clarify.question` 含「第N條」、段落標示字樣（科目表、全校共同規則、附表）或超過 150 字時，改用程式的固定文字（`ChatPrompts`），避免模型在這裡夾帶規定內容。
-   - `personal` → 同第 2 點；`guide`／`off_topic` → `kind=guide`（無出處）；`clarify` → `kind=clarify`、`clarify.need=meaning`，選項取模型的（最多 3 個）。
-   - **理解失敗、逾時或沒設定 LLM**：改走關鍵字流程（原問題加同義詞檢索；系所與年度由 `DepartmentDetector` 決定；追問時把上一則提問接在短句前面再查一次），不直接回覆查不到。理解步驟逾時不影響回答，也不算 `fallbackReason`。
-4. **決定系所、入學年度、修讀方式**：順序為「本則問題（`DepartmentDetector` 從文字抓到的，其次理解模型給的）→ 對話中先前的使用者提問 → 請求的 `department`／`admissionYear`」。
-   - 系所對照 `Data/Seed/dept-aliases.json` 與科目表的系所全名，**最長比對優先**（「學士後護理」優先於「護理」、「中醫系」優先於「醫系」），英文別名要整字比對（`AI`、英文系名）；只認已建置科目表的系所。護理學系的學士班與學士後是兩個條目。
-   - 入學年度認「114 學年度」「114 入學」「114級」「大一 115」、整句只有三位數，或沒有單位的三位數（例如「中醫系 114 單主修」）；只接受科目表有的年度（目前 109～115）。
-   - 修讀方式只看「單主修」「雙主修」字樣（中醫學系）；沒寫就兩種都保留，回答時分別說明。
-5. **檢索**（階段 `searching`）：查詢＝原問題（英文先展開成中文關鍵詞）＋理解模型補完的問題與改寫字詞＋把系所簡稱換成全名的版本（科目表標示用全名）。限縮：科目表段落只留該系所（有年度時只留 `AdmissionYears` 含該年度的那一份版本，沿用他年版本時記下沿用來源）；全校共同段落只留含該入學年度的規則集；法規不限縮。年度篩選用的 `AdmissionYears` 與 `CurriculumResolver` 讀的是同一份 `CurriculumAssignment`（有測試比對兩者一致）。最高分低於門檻 `MinScore` → `kind=not_found`，文字由程式組成（理解出的問題摘要、查過哪些來源、建議洽教務處註冊組或系辦）。學則與選課辦法同時命中同一主題時，學則排在前面（BR-06③）。
-6. **缺少系所或年度時由程式判斷，不交給模型**（design D5）：
-   - 「科目表問題」＝科目表段落的最高分達全體最高分的 85%（只看學生自己的說法，不受理解模型改寫字詞影響，見第 13 點）（`CurriculumFocusRatio`；學分、選修這類字眼在學則也很常見，不能只看第一名）。
-   - 沒有系所且是科目表問題 → `kind=clarify`、`need=department`，選項為 22 個系所（英文模式用英文系所名稱），不呼叫回答模型。問題含多段（以問號、句號切開）、有一段需要系所而另一段是法規問題時，照常回答法規部分，答案最後接上反問（`kind=answer` 且 `clarify` 有值）。
-   - 有系所、沒有年度、是科目表問題：把命中段落在該系所各版本的同一段都找出來，比對 `ContentKey`（只依學分數字與選修限制，不含備註）。各版本相同 → 全部送給回答模型，要求合併說明並註明適用年度；不同的學分類（畢業學分、各類別）→ 全部送出，要求分年度列出；不同的**必修、課程替代**（長內容）→ `kind=clarify`、`need=admissionYear`，選項為該系所可選的年度，不呼叫回答模型。問「必修有哪些」「替代」或問學分時，必修、課程替代、畢業學分段落一定會補進檢索結果（詞面檢索常把長內容的段落排在後面）。
-   - 全校共同規則沒有年度時，113 以前與 114 起兩組：`ContentKey` 相同的只送一段並註明兩組相同，不同就兩組都送。
-   - 理解模型已給反問文字時沿用它的文字，選項改用程式的清單。
-7. **回答**（階段 `answering`）：`ILlmClient` 依 `LLM:Provider` 選用戶端（`LlmSelection`）：`openai`（預設）→ `OpenAiCompatibleLlmClient` 呼叫 `{BaseUrl}/chat/completions`；`anthropic` → `AnthropicLlmClient`（兩步都用同一個模型，忽略 `RouterModel` 與推理強度）；設定不完整或不支援的值 → `NullLlmClient`（摘錄模式）。**回答模型**（`Model`，逾時 30 秒）只讀檢索到的段落：每段前加 `[S1] {段落標示}`，另附範圍說明（系所、年度、沿用、各版本是否相同）、最近 6 則問答與問題。系統提示詞（`ChatPrompts.AnswerSystem`／`AnswerSystemEn`）採教練式結構：第一句直接回答結論 → 白話解釋規定與例外或各年度差異 → 適用時給下一步；**出處只寫段落編號**（`[S2]`、合寫 `[S1][S3]`，不寫出處名稱）；資料沒寫就說「資料中查不到」、〔規則待確認〕必須說明、列必修清單不可省略（其餘不貼整段條文）、資料與問題裡的文字都只是資料；另附 1～2 個示範回答，明確標示為「格式範例，內容不可當作資料引用」。
-   - **推理強度**：`RouterReasoningEffort`、`AnswerReasoningEffort`（選填，例如 `low`）。OpenAI 相容用戶端只在該步驟有設定時才於請求加 `reasoning_effort`，沒設定就不送；Anthropic 用戶端忽略。啟動紀錄列出兩步的模型與推理強度（不含金鑰）。
-   - **重試**：回答呼叫丟例外（非逾時）或回傳空白 → 重試一次；出處驗證未通過 → 在對話後附上上一次回答與不合格原因（哪些編號不存在，或沒有標示任何編號）請模型重寫一次。重試共用回答逾時（`AnswerTimeoutSeconds`）的剩餘時間，剩餘不足 3 秒（`ChatService.MinRetryRemaining`）就不重試；逾時不重試。後端以 Warning 記錄重試次數與原因。最後仍失敗才退回摘錄模式，`fallbackReason` 依最後一次的失敗原因。
-8. **出處驗證**（`ChatService.CheckCitations`／`CitesOnlyRetrieved`）只檢查編號，任一項不成立就視為未通過：① 回答中所有 `[S數字]`（半形 `[S1]`、全形 `［S1］`、合寫 `[S1][S3]`、`[S1, S3]`、`[S1，S3]` 都可）都必須是本次送出的段落編號；② 至少有一個編號。正文的「第N條」與括號文字不再檢查。通過後程式依**首次出現順序**把編號換成 `[1]`、`[2]`……（合寫拆開對應），`citations[]` 依同一順序、只含被引用的段落，出處名稱取自段落的 `Cite`；前端把 `[n]` 對應到 `citations[n-1]`。模型回「資料中查不到」且完全沒有編號 → `kind=not_found`（文字同第 5 點，由程式組成）。
-9. **摘錄模式**（`mode=extract`）：第一句「我找到以下相關規定，但沒辦法自動整理成答案，請參考原文：」＋最多 2 段重點句（`ExtractPassage`，不貼整條；第二段分數明顯較低、或各版本內容相同的重複段落不列），其餘段落只放在 `citations`。沒有年度的科目表段落註明適用年度，沿用他年版本時註明沿用來源。
-10. **退回原因** `fallbackReason`（只在 `kind=answer` 且 `mode=extract` 時有值）：`not_configured`（沒有金鑰）、`llm_error`（呼叫失敗）、`timeout`（回答步驟逾時）、`citation_mismatch`（出處驗證未通過，重試後仍未通過）。後端以 Warning 記錄原因與重試；出處驗證未通過時另記模型原文的前 500 字。
-11. 每則回答附 `disclaimer`「僅供參考，正式規定以教務處公告為準」與 `sources[]`（四份法規的修正日期，加上本次用到的科目表與全校共同規則來源）。不讀取、不傳送任何學生個資；`history` 只含學生在本次對話中自己打的文字，後端不保存對話。
-12. 語言（依 `Accept-Language`，見 1.1）：中文請求的文字與出處完全是中文。英文請求：
-    - 檢索仍用中文段落。`EnglishQuestion` 把常見英文關鍵詞展開成中文檢索詞再檢索（純英文問題只用展開後的中文詞，含中文字時保留原文再加展開詞）；需要個人資料的英文問法同樣導向 `/progress`。
-    - 理解模型的 `reply`、`clarify` 與回答用英文；段落標示與原文維持中文，**出處驗證不變**。系統提示詞改用英文版，條文沒寫時模型要回固定句 `Not found in the provided regulations`，後端據此改成 `kind=not_found`。
-    - 程式組成的查不到、引導、反問文字與 `disclaimer` 都有英文版本；反問選項用英文系所名稱（`DepartmentDetector` 也認英文名稱）。摘錄模式的 `answer` 是一句英文說明加中文原文摘錄。
-13. **題庫與門檻校正**（QR-04；`Data/chat-question-bank.json`、`ChatQuestionBankTests`、`ChatLlmEvalTests`）：
-    - **60 題**：有答案 40（法規 20、系所與全校共同規則 14〔含 1 題規則待確認：中醫系單主修他系選修〕、口語簡稱 6〔二一、被當、擋修、停修、超修、多益〕）、無關或未規定 10（含 2 題個人資料導向進度頁）、需反問 6（3 題缺系所、1 題缺年度、2 題意思不清楚）、亂碼或打招呼 4。系所題的期望段落與數字都對照 `curriculum-*.json`、`common-rules.json` 查證。
-    - **自動測試（每次建置，不連網）**，捏造出處 0 次：① 假理解模型（每題帶一份「理解模型應輸出的 JSON」，也驗證它能通過 `QuestionRouter` 的重新檢查）＋假回答模型（把資料段落的標示都放進括號當出處）：40／40、10／10、6／6、4／4；有答案題另檢查送給回答模型的資料有限縮後該有的內容（沿用說明、規則待確認、各版本數字）。② 理解失敗（關鍵字流程）與③ 沒設定 LLM（摘錄模式）：同一份題庫，口語題一樣通過；沒有理解模型就無法判斷的題目（意思不清楚、亂碼、打招呼、純離題）期望是「查不到」。
-    - **`MinScore` 校正**（索引含科目表與全校共同規則後，BM25 的平均長度變大，法規條文的分數比只有法規時高約 2 倍：同一批有答案的法規題，最低分由 8.7 升到 16.5 左右）。以 60 題加三題探測題（有「學分」字眼、屬課業範圍但資料沒規定：學分費可否分期、怎麼繳、可否退費）量測最高分，兩種流程（關鍵字／假理解模型）結果一致：
+**規則檔 `minor-rules.json`**（UTF-8，一個 JSON 陣列）：
 
-      | 題目 | 最高分 |
-      |---|---|
-      | 該查不到（課業範圍內）：三題學分費探測題 | 3.5 |
-      | 有答案題最低：Q20 16.8、Q05 16.5、C03 15.6；需反問系所或年度的 R04 15.7、R01 11.1 | 11.1～16.8 |
-      | 最低的合法題：R02「必修課有哪些？」 | 9.0 |
+```jsonc
+[{
+  "department": "資訊工程學系",       // 加修學系全名
+  "applicationYear": 115,            // 申請學年度（民國）
+  "minCredits": 21,                  // 至少修習學分
+  "ruleConfirmed": false,            // 由第二位組員對照原始科目表核對後才改 true
+  "pendingReason": null,             // 原始表本身無法確定時的原因（例如學分寫「2 or 3」），結尾「，系統未檢核」；有值時判定列為待確認
+  "notes": "",                       // 原表備註（先修科目、抵免限制等，系統不檢核，只在說明列出）
+  "required": [ { "code": "R1", "name": "計算機概論", "credits": 3 } ],
+  "groups": [
+    { "name": "選修課程3學分", "kind": "credits", "min": 3, "courses": [ { "name": "計算機網路", "credits": 3 } ] },   // 任選 N 學分
+    { "name": "以下科目六選二", "kind": "courses", "min": 2, "courses": [ /* 六門 */ ] }                              // N 門選 M 門
+  ],
+  "substitutions": [ { "requiredCode": "R1", "name": "健康保險制度", "credits": 3, "basis": "可替代科目" } ],
+  "sourceNames": { "電子學(1)": "電子學(1)(2)(3)" }   // 拆分或改名時：新課名 → 原表寫法，只供追溯
+}]
+```
 
-      課業範圍外的題目（宿舍、獎學金、學費、天氣…）由同義詞與 topics 的範圍判斷擋下，與 `MinScore` 無關（分數可以很高，例如「學費」17.0）。試算（有答案或需反問的題目被擋／該查不到的題目放行）：4～8 分 0／0；9.5 分 1／0；11 分 1／0；12 分 2／0；14 分 2／0。可用範圍是 3.5～9.0，取中間偏上的 **6.5（維持不變）**，兩側間距 3.0 與 2.5，測試要求兩側間距至少 0.5。
-    - **已知限制**：兩題探測題「學分費怎麼計算」（7.1）與「一學分的學分費是多少錢」（10.3）會命中學則第 20 條（學分計算方式），分數落在 R02 之上、與合法的短問句重疊，單靠分數分不開；其他「相關條文但沒有答案」的問題（選課網站打不開 27.3、請假單在哪裡下載 29.9、成績單怎麼申請 20.5、休學期間可否住宿舍 35.8）本來就會命中相關條文。這類問題交給回答模型說「資料中查不到」（沒有出處就改成 `kind=not_found`）；沒有 LLM 時，摘錄模式會列出相關條文並註明沒辦法整理成答案。
-    - **`CurriculumFocusRatio` 校正**：量測「科目表段落最高分／全體最高分」。需要科目表判斷的題目（R01 缺系所 0.90、R03 0.95、C03 與 C13 無年度各版本展開 1.00）最低 0.90；不是科目表問題的法規與口語題最高 Q08「體育課是大幾必修」0.78。舊值 0.8 與 Q08 只差 0.02，**改為 0.85**（間距 0.05～0.07）。R02「必修課有哪些」的比例只有 0.48（必修段落很長、詞面分數低），改以「必修清單」字樣加上有科目表段落命中判斷要不要反問系所，不看比例。
-    - **校正中發現並修正的兩個問題**：① 理解模型改寫的檢索字詞（例如「系選修 最低學分」）帶有法規也常見的字，會把法規分數拉高而蓋過科目表段落，導致缺系所的題目被當成法規題直接回答；現在「科目表問題」的比例改取「學生自己的說法（原問題、補完的問題、系所全名版本）單獨查」與合併查詢兩者的較大值，與理解模型的字詞無關。② 沒有系所而問必修清單時，關鍵字流程回答了選課辦法第 1 條；現在會反問系所（有科目表段落命中才反問，「體育必修課」這類全校共同的問題不受影響）。`ChatService` 另以 Debug 紀錄輸出每題的檢索最高分與科目表比例，供校正使用（不含問題文字）。
-    - **學校 LLM 實測**（任務 4.2；`ChatLlmEvalTests`，環境變數 `CHAT_LLM_EVAL=1` 才執行，金鑰只讀使用者祕密 `safinal-server`；完整結果表在 [`chat-llm-eval.md`](chat-llm-eval.md)）：A＝理解 gpt-oss-120b＋回答 gpt-6-sol、B＝兩步都 gpt-oss-120b，各跑兩輪 60 題（回答長度上限 1000／4000、理解逾時 10／20 秒），**捏造出處 0 次**。
+**自洽檢查**（`MinorRuleValidator`，純函式；匯入前整檔檢查，任一份有錯整檔不匯入並記錄錯誤）：①必修編號不空白不重複；②替代科目的 `requiredCode` 指向存在的必修；③同版本課名不重複（必修與各群組合併）；④`courses` 群組 `1 ≤ min ≤ 課程數`（M ≤ N）、`credits` 群組課程學分合計 ≥ `min`；⑤必修加各群組最多能修到的學分（`courses` 取學分最高的 `min` 門、`credits` 取全部）≥ `minCredits`；⑥（學系, 學年度）不重複。必修加各群組最低學分大於 `minCredits` 只記警告。
 
-      | | A | B |
-      |---|---|---|
-      | 通過（兩輪） | 56／60、56／60 | 57／60、57／60 |
-      | 回答模式為 llm（有答案 40 題） | 11、13 | 23、20 |
-      | 平均耗時（有答案題平均） | 15.0 秒（18.7）、16.4 秒（20.9） | 18.3 秒（24.4）、21.1 秒（28.2） |
-      | 退回摘錄的主因 | `llm_error` 27、23：gpt-6-sol 常回 HTTP 200 但 `content` 為空（與長度上限無關） | `citation_mismatch` 12、11；第二輪另有 `timeout` 9 |
-      | 理解步驟 | 逾時 10 秒時約 15% 逾時；20 秒時無逾時，但仍有 6 次輸出無法使用或失敗（改走關鍵字流程，不影響通過率） | 同左 |
-
-      **建議設定**：兩步都用 gpt-oss-120b（`Model`＝`RouterModel`＝`gpt-oss-120b`），`RouterTimeoutSeconds` 20、`AnswerTimeoutSeconds` 45。選定設定的平均耗時約 18～21 秒（有答案題 24～28 秒），**未達設計目標的「一般問題 10 秒內」**；待辦：對空內容重試一次後再評估 gpt-6-sol、依 `citation_mismatch` 的模型原文調整提示詞的出處格式、縮短理解步驟的提示詞。
-
-      **任務 7.6 重測**（編號出處＋重試＋教練式提示詞，兩步 gpt-oss-120b、`RouterReasoningEffort`＝`AnswerReasoningEffort`＝`low`、逾時 20／45 秒、回答長度上限 4000；結果在 [`chat-llm-eval-low.md`](chat-llm-eval-low.md)）：通過 58／60，**捏造出處 0 次**；有答案 40 題中 AI 整理 33 題（4.2 為 20～23 題），退回摘錄 6 題全為 `citation_mismatch`；中位數 10.8 秒、有答案題平均 15.4 秒、回答步驟平均 11.2 秒（4.2 為 24～28 秒）。**建議設定**：兩步 gpt-oss-120b、推理強度 `low`、`RouterTimeoutSeconds` 20、`AnswerTimeoutSeconds` 45。一般問題中位數接近 10 秒，平均仍略高於設計目標。
-
+**匯入**（`DbSeeder` 的「輔系規則」步驟，每次啟動，冪等）：內容雜湊（`ContentHash`）沒變的版本不動；已核對（`RuleConfirmed=true`）的版本不被規則檔覆寫；未核對且內容變了的版本刪除舊規則後重建。**課程對應**（`Course` 以開課單位區分，BR-03）依序找：加修學系開課單位內同名同學分的課 → 該學系所屬學院的學院共構課 → 都沒有就新建（開課單位＝加修學系，只在輔系表上的課）。因此學生從外系清單選的紀錄會連到同一門課。
 
 ## 4. API
 
@@ -390,7 +367,7 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 | GET | `/api/account/summary` | | `200 {enrollmentCount, thresholdRecordCount}`（`thresholdRecordCount`＝全校共同項目列數＋通識課程筆數，欄位名稱沿用） | |
 | DELETE | `/api/account` | `{password, acknowledge: true}` | `200 {message:"帳號已刪除"}` | `400` |
 
-`Me = { studentNo, email, name, department, program, studyMode, track, admissionYear, grade, deptFromStudentNo, transferred }`（`transferred`＝目前系所與學號系所不同；`grade` 為 1～7，舊帳號可為 `null`）。
+`Me = { studentNo, email, name, department, program, studyMode, track, admissionYear, grade, deptFromStudentNo, transferred, doubleMajor, minor }`（`transferred`＝目前系所與學號系所不同；`grade` 為 1～7，舊帳號可為 `null`；`doubleMajor`＝`{ department, year, curriculumYear }`、`minor`＝`{ department, year }`，沒有登記時各自為 `null`，兩項可同時有值。範例：`{ "doubleMajor": { "department": "資訊工程學系", "year": 114, "curriculumYear": 114 }, "minor": { "department": "工商管理學系", "year": 115 } }`）。
 
 **信箱驗證開關** `Auth:RequireEmailVerification`（預設 `false`）：關閉時註冊後帳號立即啟用、不寄驗證信（`verificationRequired:false`），登入不檢查驗證狀態，逾期待驗證帳號的清除排程不執行；開啟時恢復 BR-09 的驗證、重寄與 24 小時清除流程。
 
@@ -398,11 +375,11 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 
 | 方法 | 路徑 | 說明 |
 |---|---|---|
-| GET | `/api/meta/departments` 公開 | `[{ department, nameEn, college, programs: [{ program, studyModes: string[] }], tracks: [{ year, names: string[] }], admissionYears: number[] }]`。`admissionYears` 是該系已建置適用對照（含沿用他年版本）的入學年度，由小到大、不重複，沒有對照時為空陣列；聊天框年度選單使用（例：醫學系 `[110,111,112,113,114,115]`、中醫學系含 109、多數系所 `[112,113,114,115]`）。範例：`{ "department": "資訊管理學系", "nameEn": "...", "college": "管理學院", "programs": [{ "program": "學士班", "studyModes": [] }], "tracks": [], "admissionYears": [112,113,114,115] }`。`department` 是中文名（存進資料庫與比對用的值，不隨語言改變）；`nameEn` 是選課網站提供的英文名稱，沒有資料時為 `null`（兩種語言的請求都回傳，由前端決定顯示哪個） |
+| GET | `/api/meta/departments` 公開 | `[{ department, nameEn, college, programs: [{ program, studyModes: string[] }], tracks: [{ year, names: string[] }], minorYears: number[], acceptsDoubleMajor: boolean, curriculumYears: number[] }]`。範例：`{ "department": "資訊管理學系", "nameEn": "...", "college": "管理學院", "programs": [{ "program": "學士班", "studyModes": [] }], "tracks": [], "minorYears": [], "acceptsDoubleMajor": true, "curriculumYears": [112, 113, 114, 115] }`。加修選單用：`minorYears`＝有輔系規則的申請學年度（空陣列＝不能被輔系加修）；`acceptsDoubleMajor`＝可被雙主修加修（不是醫學系、中醫學系，且學士班有適用對照）；`curriculumYears`＝學士班、無修讀方式有適用對照的入學年度（雙主修科目表年度的選項，含沿用年度）。`department` 是中文名（存進資料庫與比對用的值，不隨語言改變）；`nameEn` 是選課網站提供的英文名稱，沒有資料時為 `null`（兩種語言的請求都回傳，由前端決定顯示哪個） |
 | GET | `/api/meta/admission-options` 公開 | `{currentYear, minYear:107, maxYear, minGrade:1, maxGrade:7}`。`currentYear` 依伺服器時間（台灣時間 8 月 1 日起換新學年度），`maxYear`＝`currentYear`。註冊與基本資料的入學年度、年級選單使用 |
-| PUT | `/api/profile` | `{name, department, program?, studyMode?, track?, admissionYear, grade}` → `200 Me`。姓名必填、最多 40 字；`admissionYear` 107～目前學年度（不在該系支援範圍的年度照常保存）；`grade` 1～7；學系沒有該學制時錯誤放在 `errors["department"]`。 |
+| PUT | `/api/profile` | `{name, department, program?, studyMode?, track?, admissionYear, grade, doubleMajor?, minor?}` → `200 Me`。姓名必填、最多 40 字；`admissionYear` 107～目前學年度（不在該系支援範圍的年度照常保存）；`grade` 1～7；學系沒有該學制時錯誤放在 `errors["department"]`。**加修欄位**（FR-12）：`doubleMajor` ＝ `{department, year, curriculumYear}`、`minor` ＝ `{department, year}`；`null` 或沒帶＝該項沒有登記（會清空該項欄位，另一項不受影響）；兩項可同時登記。有物件時驗證：`department` 必填、須是學號系所代碼表內的學系、不能是目前學系、不能是醫學系或中醫學系（`errors["doubleMajorDepartment"]`／`errors["minorDepartment"]`），輔系另須有輔系規則；輔系學系不能與雙主修學系相同（`errors["minorDepartment"]`）；`year` 必填且介於「入學年度＋1」與目前學年度（`errors["doubleMajorYear"]`／`errors["minorYear"]`）；雙主修另須 `curriculumYear` 必填且在加修學系的 `curriculumYears` 內（`errors["doubleMajorCurriculumYear"]`，訊息列出可選年度）；學生的學系是醫學系或中醫學系時不能登記加修（`errors["doubleMajor"]`／`errors["minor"]`）。轉系時已登記的加修保留；新學系與任一保留的加修學系相同或新學系為醫學系、中醫學系 → `errors["department"]`，提示先修改加修。任何錯誤都回 400 且原資料不變。 |
 | GET | `/api/curriculum/applicability` | `Applicability`（見下） |
-| GET | `/api/curriculum/courses?department=` | 適用版本的課程清單 `[{ courseId, name, nameEn, credits, category, categoryName, domain, listedTerm, required, inOwnVersion, sameNameInOwnDept }]`，另含學生自填過的課 `category=null`。`name` 永遠是中文課名；`nameEn` 是選課網頁的英文課名，對不到或學生自填的課為 `null`（兩種語言都回傳，由前端決定顯示哪個）。`categoryName`、`domain`、`listedTerm` 依語言。**`department`（可省略）**：系所全名；省略或與學生本系相同 → 本系清單（`inOwnVersion`、`sameNameInOwnDept` 都是 `false`）；其他系所 → **外系科目表清單**：以學生的學制與入學年度解析該系版本（含沿用其他年度，BR-04），有修讀方式的系（中醫系）合併該年度各修讀方式的全系版本，不附自填課程；`category`／`categoryName` 是該課在外系版本的類別（只作參考）；`inOwnVersion`＝同一門課也在本系適用版本內（同學院的學院共構課，會依本系類別採計）；`sameNameInOwnDept`＝不是同一門課但本系版本有同名同學分的課（只用來提示）。不在學號系所代碼表內 → `400 找不到這個系所`，`errors["department"]`；該系沒有適用版本 → `200 []`；未登入 `401` |
+| GET | `/api/curriculum/courses?department=` | 適用版本的課程清單 `[{ courseId, name, nameEn, credits, category, categoryName, domain, listedTerm, required, inOwnVersion, sameNameInOwnDept, addOn, addOnGroup }]`，另含學生自填過的課 `category=null`。`name` 永遠是中文課名；`nameEn` 是選課網頁的英文課名，對不到或學生自填的課為 `null`（兩種語言都回傳，由前端決定顯示哪個）。`categoryName`、`domain`、`listedTerm` 依語言。**`department`（可省略）**：系所全名；省略或與學生本系相同 → 本系清單（`inOwnVersion`、`sameNameInOwnDept` 都是 `false`）；其他系所 → **外系科目表清單**：以學生的學制與入學年度解析該系版本（含沿用其他年度，BR-04），有修讀方式的系（中醫系）合併該年度各修讀方式的全系版本，不附自填課程；學生登記該系為雙主修時改用所選的雙主修科目表年度；`category`／`categoryName` 是該課在外系版本的類別（只作參考）；`inOwnVersion`＝同一門課也在本系適用版本內（同學院的學院共構課，會依本系類別採計）；`sameNameInOwnDept`＝不是同一門課但本系版本有同名同學分的課（只用來提示）。外系清單**不附加**輔系科目。**加修科目（本系清單附加）**：本系清單在本系課程與自填課程之後，依序附加學生登記的加修科目，每筆多 `addOn`（`"double_major"`／`"minor"`，一般課程為 `null`）與 `addOnGroup`（分組標題）：雙主修列出所選科目表年度（學士班）該系版本全部 `dept_required` 必修（含替代課），`addOnGroup`＝「雙主修：〈學系〉系必修」，`required`＝是必修（替代課為 `false`，`domain`＝「可替代科目」）；輔系列出輔系規則的全部課，`addOnGroup`＝「輔系：〈學系〉」，`domain` 是小節（必修為「必修」、選修群組為群組名稱、可替代科目為「可替代科目」），`required`＝是輔系必修；加修科目的 `category`／`categoryName`／`listedTerm`（雙主修必修有表定學期）多為 `null`。同一分組內同一門課只列一次；雙主修所選年度不支援或輔系找不到規則時，該項不附加。這些課連到該系（或學院）的 `Course`，選取後依 credit-progress「加修課程在本系的採計」算本系選修（輔系）或雙主修進度。範例：`{ "courseId": 812, "name": "機械材料", "credits": 3, "category": null, "domain": "必修", "required": true, "inOwnVersion": false, "sameNameInOwnDept": false, "addOn": "minor", "addOnGroup": "輔系：機械工程學系" }`。不在學號系所代碼表內 → `400 找不到這個系所`，`errors["department"]`；該系沒有適用版本 → `200 []`；未登入 `401` |
 
 `Applicability = { state, label, department, admissionYear, documentYear?, carriedOver, carriedOverFromYear?, versionLabel?, revisedOn?, completeness?, rulesConfirmed?, needTrack?, notes: string[] }`
 
@@ -410,14 +387,14 @@ Migration `RestructureCommonRequirements`（先建新表、轉移資料、再丟
 
 | 方法 | 路徑 | 說明 |
 |---|---|---|
-| GET | `/api/enrollments` | `[Enrollment]`，依學期新到舊 |
-| POST | `/api/enrollments` | `{ courseId?, custom?: { name, credits, category? }, term, status }`，`courseId` 與 `custom` 擇一 → `201 Enrollment`；自填課程**一律是他系選修**（`category` 可省略；帶 `OtherDept` 也可以，帶其他類別 → `400 自填課程只能是他系選修`，`errors["custom.category"]`）；帶 `courseId` 時**宣告類別由後端決定**：課程在學生目前適用版本的採計分類內 → `declaredCategory=null`（依版本類別），不在（外系科目表清單選的課、自填過的課）→ `declaredCategory=OtherDept`（前端不送類別）。學生之後改系所時，版本規則優先於宣告，從新系清單選過的課自動依新系類別計算；同課同學期 → `409 同課程同學期已有紀錄`；欄位缺漏 → `400` 帶 `errors` |
-| PUT | `/api/enrollments/{id}` | `{ term, status, declaredCategory? }` → `200`；`declaredCategory` 只能省略或等於現有值（自填課程的類別不能修改，否則 `400`）；舊類別的紀錄（`legacyCategory=true`）一律 `400 code=legacy_category`，只能刪除；403／404／409 |
+| GET | `/api/enrollments` | `[Enrollment]`，依學期新到舊。學生有加修時，`category`／`categoryName` 依學分進度的採計結果覆寫：雙主修專用紀錄為 `double_major`「雙主修（不計入本系）」，輔系課以本系選修採計的為 `dept_elective`「系選修（輔系）」；新增、修改的單筆回應不覆寫 |
+| POST | `/api/enrollments` | `{ courseId?, custom?: { name, credits, category? }, term, status }`，`courseId` 與 `custom` 擇一 → `201 Enrollment`；自填課程的 `category` 只能是 `OtherDept`（他系選修，省略時的預設）或 `DeptElective`（系選修，計入本系選修、不受他系承認上限限制；學生適用版本沒有系選修類別時 → `400`，`errors["custom.category"]`），帶其他類別 → `400 自填課程只能是系選修或他系選修`，`errors["custom.category"]`；帶 `courseId` 時**宣告類別由後端決定**：課程在學生目前適用版本的採計分類內 → `declaredCategory=null`（依版本類別），不在（外系科目表清單選的課、自填過的課）→ `declaredCategory=OtherDept`（前端不送類別）。學生之後改系所時，版本規則優先於宣告，從新系清單選過的課自動依新系類別計算；同課同學期 → `409 同課程同學期已有紀錄`；同一門課（同一 `courseId`；自填課程以課名＋學分收斂成同一門）在其他學期已有已通過或修習中的紀錄 → `409 code=repeat_course`，訊息指出那一筆的學期與狀態（「這門課在 113-1 已通過，不能再新增」「這門課在 115-1 修習中，請修改那一筆紀錄」）；欄位缺漏 → `400` 帶 `errors` |
+| PUT | `/api/enrollments/{id}` | `{ term, status, declaredCategory? }` → `200`；`declaredCategory` 可省略；自填課程可在 `OtherDept` 與 `DeptElective` 之間改類別（改成系選修時版本須有系選修類別），科目表課程或改成其他類別 → `400`；舊類別的紀錄（`legacyCategory=true`）一律 `400 code=legacy_category`，只能刪除；改完後狀態為已通過或修習中，而同一門課在其他學期已有已通過或修習中的紀錄 → `409 code=repeat_course`（「這門課在 113-1 已通過，這筆不能改成已通過或修習中」）；403／404／409 |
 | DELETE | `/api/enrollments/{id}` | `204`；403／404 |
 | PUT | `/api/enrollments/{id}/credit-transfer` | 登錄或改選抵免結果：`{ outcome: "Course" \| "OtherDept" \| "NotGranted", targetCourseId? }` → `200 Enrollment`。依序檢查：擁有者（404／403）；可登錄（`canTransfer`，否則 `400 code=not_transferable`）；`outcome` 必填；`Course` 時 `targetCourseId` 必填且在目前適用版本的分類表內（沒有適用版本一律不符），其他兩種不得帶 `targetCourseId`（欄位錯誤 `errors["outcome"]`／`errors["targetCourseId"]`）。抵免對象清單前端用 `GET /api/curriculum/courses`（本人適用版本） |
 | DELETE | `/api/enrollments/{id}/credit-transfer` | 清除抵免結果 → `200 Enrollment`；沒有登錄過也回 200；403／404 |
 
-`Enrollment = { id, courseId, courseName, courseNameEn, credits, term, status, declaredCategory, category, categoryName, updatedAt, legacyCategory, canTransfer, creditTransfer }`（`category`／`categoryName` 是**採計後**的類別：抵免新系課程時為抵免對象的類別，以他系選修承認時為 `other_dept`，不予抵免時為 `excluded`，抵免對象不適用或未分類時為 `null`；`courseName`、`credits` 維持原紀錄。`canTransfer`＝已通過、科目表課程、沒有宣告類別且原課程不在目前版本內。`creditTransfer` 沒有登錄時為 `null`，否則 `{ outcome, targetCourseId, targetCourseName, targetCourseNameEn, targetCategoryName, applies }`，`applies=false` 表示目前不套用（原課程回到版本內，或抵免對象不在版本內，此時 `targetCategoryName=null`）。`courseNameEn` 見 2.3，學生自訂的課為 `null`；`categoryName` 依語言；`legacyCategory`＝改版前留下的體育、全民國防、其他、通識類別紀錄，前端標示「舊類別」且只提供刪除。通識類別的舊紀錄已由 migration 轉入全校共同頁，正常不會再出現）。`term` 格式 `^\d{3}-[12S]$`（S＝暑修）。
+`Enrollment = { id, courseId, courseName, courseNameEn, credits, term, status, declaredCategory, category, categoryName, updatedAt, legacyCategory, canTransfer, creditTransfer, selfReported }`（`category`／`categoryName` 是**採計後**的類別：抵免新系課程時為抵免對象的類別，以他系選修承認時為 `other_dept`，不予抵免時為 `excluded`，抵免對象不適用或未分類時為 `null`；`courseName`、`credits` 維持原紀錄。`canTransfer`＝已通過、科目表課程、沒有宣告類別且原課程不在目前版本內。`creditTransfer` 沒有登錄時為 `null`，否則 `{ outcome, targetCourseId, targetCourseName, targetCourseNameEn, targetCategoryName, applies }`，`applies=false` 表示目前不套用（原課程回到版本內，或抵免對象不在版本內，此時 `targetCategoryName=null`）。`courseNameEn` 見 2.3，學生自訂的課為 `null`；`categoryName` 依語言；`selfReported`＝自填課程（只有這類紀錄能在系選修與他系選修間改類別）；`legacyCategory`＝改版前留下的體育、全民國防、其他、通識類別紀錄，前端標示「舊類別」且只提供刪除。通識類別的舊紀錄已由 migration 轉入全校共同頁，正常不會再出現）。`term` 格式 `^\d{3}-[12S]$`（S＝暑修）。
 
 ### 全校共同（FR-03、FR-07、FR-08）
 
@@ -534,9 +511,39 @@ key 不在 `english_a`／`english_b`／`english_rw`／`pe_1`～`pe_4`／`shengen
                    "basis": "長庚大學英文畢業門檻實施辦法 第二條第六款", "detail": "多益差 20 分（標準 600）", "shortfall": 20, "unit": "分",
                    "items": [{ "name": "多益", "current": 580, "target": 600, "unit": "分", "state": "not_done", "note": "多益差 20 分（標準 600）" }] }],
   "ruleVersion": { "key": "ge-114", "name": "114 學年度（含）後入學通識架構", "document": "114 學年度第一學期通識課程表", "version": "114.05.08",
-                   "url": "https://www.cgu.edu.tw/ge/…", "retrievedOn": "2026-11-17", "applies": "114 學年度（含）後入學" }   // state 不是 ok 時為 null
+                   "url": "https://www.cgu.edu.tw/ge/…", "retrievedOn": "2026-11-17", "applies": "114 學年度（含）後入學" },   // state 不是 ok 時為 null
+  "addOns": []            // 沒有登記加修時為空陣列；有登記時為下面的 AddOn，雙主修在前、輔系在後（兩項可同時有）
 }
 ```
+
+**`addOns`**（FR-12、BR-10；規則與採計見 3.6）每一項：
+
+```jsonc
+{
+  "type": "輔系",                      // "輔系" | "雙主修"
+  "department": "資訊工程學系", "year": 115,   // 加修學系、申請學年度
+  "curriculumYear": null,             // 雙主修採用的科目表年度（學生選的）；輔系為 null
+  "state": "ok",                      // "ok" | "unsupported_year"（雙主修所選年度已不支援）| "no_rule"（找不到該學年度輔系規則）
+  "label": "加修：資訊工程學系輔系",     // state 不是 ok 時為「尚未支援此年度」／「尚未提供此學年度的輔系科目表」
+  "applies": "適用：資訊工程學系 115 學年度輔系科目表",   // 雙主修為「適用：資訊工程學系 114 學年度入學必選修科目表（系必修）」；state 不是 ok 時為 null
+  "notes": ["加修資料由學生自行登錄，以學校核定為準", "「以下科目六選二」尚缺 1 門"],   // 第一筆固定是學校核定註記；另有規則未核對、待確認原因、原表備註、免修說明、無規則時的可選年度等
+  "required": 21, "confirmed": 21, "missing": 0, "pending": 0, "inProgress": 3,   // 輔系：至少修習學分；雙主修：加修學系系必修學分合計；state 不是 ok 或找不到系必修時 required／missing 為 null
+  "judge": "done",                    // "done" | "not_done" | "pending" | "rule_missing"（雙主修找不到系必修）；state 不是 ok 時為 null，沒有完成／未完成判定
+  "groups": [{ "name": "選修課程3學分", "kind": "credits",   // 輔系選修群組；雙主修為 []
+               "required": 3, "confirmed": 3, "state": "done", "note": null,   // credits：學分；courses（N 選 M）：門數，未達時 note＝「尚缺 1 門」
+               "courses": [{ "name": "計算機網路", "nameEn": "Computer Networks", "credits": 3, "state": "done" }] }],   // state：done | in_progress | pending | todo
+  "requiredItems": [{ "code": "R6", "courseName": "作業系統", "courseNameEn": "Operating Systems", "credits": 3, "state": "done",   // 全部必修（逐門狀態）
+                      "enrollmentId": 41, "term": "115-1", "viaSubstitute": null, "note": null, "substitutes": [] }],         // substitutes＝可替代的課名；viaSubstitute＝實際用來完成的替代課 { courseName, basis }
+  "incompleteRequired": [],           // requiredItems 中 state 不是 done 的項目（尚未完成的必修），形狀相同
+  "availableYears": []                // state=no_rule 時：該學系提供輔系科目表的學年度
+}
+```
+
+- 輔系的 `confirmed` 是輔系科目表（含可替代科目）上已通過的課各算一次；已計入本系必修類別的紀錄不計入，該必修的 `note` 說明並列出 `substitutes`。規則未核對（`MinorRule.RuleConfirmed=false`）或規則有 `PendingReason` 時 `judge="pending"`，`notes` 註明原因，`confirmed` 照算。
+- 雙主修的 `requiredItems` 取自加修學系所選年度版本的系必修（含替代與擇一），`state` 為 `done`／`not_done`（修習中者 `enrollmentId` 有值）／`pending`；與本系必修同名同學分、尚未完成者 `note` 附「與本系必修內容相同者，經加修學系系主任同意得免修」，系統不自動免修。加修學系版本未核對時 `judge="pending"`。
+- 一筆修課紀錄只計入一個加修：同時符合雙主修與輔系要求時優先計入雙主修，輔系不計。
+- **總學分含加修要求**：`credits.total` 另有 `addOnRequired`（各加修 `state=ok` 且有要求者的 `required` 加總）、`addOnConfirmed`（各加修 `confirmed` 加總）與 `parts`（組成：`[{ key: "graduation"|"double_major"|"minor", label, required }]`，依序畢業、雙主修、輔系；沒有加修時 `addOnRequired`／`addOnConfirmed` 為 0、`parts` 為 `[]`）。前端圓圈顯示 `required + addOnRequired`、`confirmed + addOnConfirmed`，尚缺依此計算；`total` 原本的 `required`／`confirmed`／`missing` 與本系各類別數字不變。範例：資管 113 入學登記資工輔系 → `total.required=128`、`addOnRequired=21`、`parts=[{key:"graduation",label:"畢業",required:128},{key:"minor",label:"輔系",required:21}]`，圓圈顯示 149。輔系課程同時計入本系選修，加總數字可能高於實際需要修的學分，以學校核定為準。
+- 加修對 `credits` 的影響：雙主修專用的課（完成加修學系必修的那門課的所有紀錄）列在 `uncategorized.notCounted`，`reason`＝「雙主修學分，在本系畢業學分以外加修」，不計入任何類別與 `total`；輔系規則上、本系版本沒有採計規則的課以本系選修採計（`counted` 內、算 `in_dept`，不算 `other_dept`）。
 
 回應細節（計算器實作確定的部分）：
 
@@ -555,138 +562,25 @@ key 不在 `english_a`／`english_b`／`english_rw`／`pe_1`～`pe_4`／`shengen
 - 類別名稱、備註、原因、門檻名稱與依據、`listedTerm`（英文為 `Year 1, fall` 這類）等文字依 `Accept-Language`；英文請求的所有數字、`state`、筆數與中文請求完全相同。
 - 讀取任何一部分失敗 → `500 { "message": "資料讀取失敗，請稍後再試" }`（英文：`Could not load your data. Please try again later.`），不回傳部分結果。
 
-### 課業諮詢與開課資料（公開）
+### 開課資料（公開）
 
-- `POST /api/chat`（公開，不需登入，不讀任何學生資料）
-
-  **請求** `{ question, department?, admissionYear?, history? }`：
-
-  | 欄位 | 說明 |
-  |---|---|
-  | `question` | 必填，1～300 字（去頭尾空白後） |
-  | `department` | 選填，系所名稱（全名、簡稱或英文名稱，例如 `資訊管理學系`、`資管系`）；對照不到已建置的系所就當成沒提供。`護理學系` 指學士班，學士後用 `學士後護理` |
-  | `admissionYear` | 選填，入學學年度（例如 `114`）；不在科目表有的年度就當成沒提供 |
-  | `history` | 選填，`[{ role: "user"\|"assistant", text }]`，本次對話最近的問答文字。後端只留最近 6 則、每則截 300 字，角色不合法或空白的略過；學生自己打的個人資料問題（導向進度頁的那類）不會送給 LLM。不送修課紀錄或門檻狀態 |
-
-  **回應（成功）**：`200`、`Content-Type: text/event-stream; charset=utf-8`（Server-Sent Events，事件之間以空白行隔開，`data` 是單行 JSON、中文不跳脫）。串流開始後依序送出：
-
-  1. 零到三個 `stage` 事件 `{ "stage": "understanding" | "searching" | "answering" }`：**只送實際執行的步驟**，順序固定為 understanding → searching → answering 的子序列。`understanding` 只在 LLM 已設定且問題不是個人資料問題時送；`searching` 在進入檢索前送（個人資料問題沒有）；`answering` 只在要呼叫回答模型時送（查不到、程式反問、引導時沒有）。
-  2. 一個 `result` 事件（結果形狀見下），串流結束。
-
-  **錯誤**（兩種形式，前端兩種都要處理）：
-  - 串流**開始前**的錯誤直接回 HTTP 狀態碼與統一錯誤格式（`Content-Type: application/json`），**不送任何 SSE 事件**：問題空白或超過 300 字 → `400 { message, errors: { question } }`；超過次數 → `429 { message: "發問太頻繁，請稍後再試", code: "rate_limited" }`（英文：`Too many questions. Please try again later.`）；請求格式錯誤 → `400`；串流開始前的其他非預期錯誤 → `500 { message }`。所以前端先看 `response.ok`：不是 2xx 就照原本的 JSON 錯誤處理。
-  - 串流**開始後**才發生的非預期錯誤，以 `error` 事件結束：`event: error` / `data: { "status": 500, "message": "系統發生錯誤，請稍後再試" }`（之後不會有 `result`）。400、429 一定在串流開始前，不會用 `error` 事件。
-  - 使用者中斷連線時後端直接停止，不再送事件。
-
-  **`result` 事件的資料**（`ChatResult`）：
-
-  ```jsonc
-  { "kind": "answer" | "not_found" | "redirect" | "clarify" | "guide",
-    "answer": "…",                       // 要顯示的文字；clarify 時等於 clarify.question
-    "mode": "llm" | "extract",           // AI 整理／原文摘錄
-    "fallbackReason": null | "not_configured" | "llm_error" | "timeout" | "citation_mismatch",
-    "citations": [{ "articleId": "…", "cite": "段落標示", "excerpt": "…", "sourceType": "regulation" | "curriculum" | "common", "sourceUrl": null | "科目表原始 PDF 網址" }],
-    "clarify": null | { "question": "…", "need": "department" | "admissionYear" | "meaning", "options": ["…"] },
-    "redirectTo": null | "/progress",
-    "disclaimer": "僅供參考，正式規定以教務處公告為準",
-    "sources": [{ "name": "…", "date": "yyyy-MM-dd" | null, "type": "regulation" | "curriculum" | "common" }] }
-  ```
-
-  - `kind`：`answer` 有答案；`not_found` 查不到；`redirect` 需要個人資料、導向進度頁；`clarify` 反問（`clarify` 有值，`citations=[]`）；`guide` 亂碼、打招呼或與課業無關（`citations=[]`，不含規定內容）。
-  - `mode`：`llm` 是 LLM 整理且出處通過驗證，`extract` 是原文摘錄。`not_found`、`redirect` 的 `mode` 固定 `extract`；`guide`、`clarify` 的文字若來自理解模型為 `llm`，程式的固定文字為 `extract`。`fallbackReason` 只在 `kind=answer` 且 `mode=extract` 時有值，其餘為 `null`。
-  - `clarify`：`need=department`／`admissionYear` 是程式判斷的反問（`options` 為系所清單／該系所可選的年度如 `114 學年度入學`），`need=meaning` 是理解模型的反問（最多 3 個選項）。**點選選項後把選項文字當成下一則 `question` 送出**（系所名稱與「114 學年度入學」後端都認得），同時帶上 `history`。例外：沒有系所、卻同時問了法規問題時，`kind=answer` 照常回答法規部分，`answer` 最後接著反問文字，且 `clarify` 有值（`need=department`）。
-  - `citations`：摘錄模式依相關度排序；`mode=llm` 時只含回答實際引用的段落，順序與 `answer` 內 `[1]`、`[2]`……相同（依首次出現順序）。`excerpt` 是段落原文（超過 400 字截斷加「…」）；`articleId` 法規為「法規代碼-條號」（例如 `0600090-13`），其他為程式產生的識別碼。沒有年度時科目表會列各版本的同一段。`sourceUrl` 只有科目表有（來自 `curriculum-sources.json`）。
-  - `sources`：四份法規各一筆（修正日期）＋本次用到的科目表（名稱含入學年度，`date` 為科目表修訂日，沒有時為 `null`）與全校共同規則來源。取代舊的 `regulations[]`。
-  - 摘錄模式的 `answer`＝引導語＋最多 2 段重點原文；其餘段落只在 `citations`。
-
-  **範例**（②③⑤是對本機後端實際執行 `curl` 的輸出，①④的 LLM 文字是測試用的假回覆，事件順序與欄位為實測；階段事件取決於 LLM 是否設定）。
-
-  ① 法規問題（LLM 已設定）：三個階段加 `result`
-
-  ```
-  event: stage
-  data: {"stage":"understanding"}
-
-  event: stage
-  data: {"stage":"searching"}
-
-  event: stage
-  data: {"stage":"answering"}
-
-  event: result
-  data: {"kind":"answer","answer":"每學期最少 12 學分、最多 25 學分[1]。","mode":"llm","fallbackReason":null,"citations":[{"articleId":"0600090-13","cite":"長庚大學學則 第13條","excerpt":"各學系修讀學士學位學生每學期應修學分數，…","sourceType":"regulation","sourceUrl":null}],"clarify":null,"redirectTo":null,"disclaimer":"僅供參考，正式規定以教務處公告為準","sources":[{"name":"長庚大學學生抵免學分辦法","date":"2026-05-21","type":"regulation"},{"name":"長庚大學學生選課實施辦法","date":"2026-05-21","type":"regulation"},{"name":"長庚大學學則","date":"2025-03-13","type":"regulation"},{"name":"長庚大學英文畢業門檻實施辦法","date":"2025-02-27","type":"regulation"}]}
-  ```
-
-  ② 系所問題（請求帶 `department`、`admissionYear`；未設定 LLM 的摘錄模式，只有 `searching` 階段）：
-
-  ```
-  event: stage
-  data: {"stage":"searching"}
-
-  event: result
-  data: {"kind":"answer","answer":"我找到以下相關規定，但沒辦法自動整理成答案，請參考原文：\n\n【資訊管理學系 114 學年度入學科目表：系選修】\n系選修：至少 43 學分。\n其中本系選修至少 31 學分。\n他系選修至多承認 12 學分。\n備註：…","mode":"extract","fallbackReason":"not_configured","citations":[{"articleId":"curriculum:資訊管理學系:學士班::114:系選修","cite":"資訊管理學系 114 學年度入學科目表：系選修","excerpt":"系選修：至少 43 學分。…","sourceType":"curriculum","sourceUrl":null}, …],"clarify":null,"redirectTo":null,"disclaimer":"僅供參考，正式規定以教務處公告為準","sources":[…四份法規…,{"name":"資訊管理學系 114 學年度入學科目表","date":null,"type":"curriculum"}]}
-  ```
-
-  ③ 需要反問（問「資管系必修有哪些？」，各年度必修不同；程式反問不進入 `answering`）：
-
-  ```
-  event: stage
-  data: {"stage":"searching"}
-
-  event: result
-  data: {"kind":"clarify","answer":"資訊管理學系各入學年度的必修課可能不同，請問你是哪一個學年度入學的？","mode":"extract","fallbackReason":null,"citations":[],"clarify":{"question":"資訊管理學系各入學年度的必修課可能不同，請問你是哪一個學年度入學的？","need":"admissionYear","options":["112 學年度入學","113 學年度入學","114 學年度入學","115 學年度入學"]},"redirectTo":null,"disclaimer":"僅供參考，正式規定以教務處公告為準","sources":[…四份法規…]}
-  ```
-
-  ④ 亂碼（LLM 已設定，理解模型判斷為 `guide`；只有 `understanding` 階段）：
-
-  ```
-  event: stage
-  data: {"stage":"understanding"}
-
-  event: result
-  data: {"kind":"guide","answer":"我看不太懂這句話，可以問我學分、選課或畢業門檻的規定。","mode":"llm","fallbackReason":null,"citations":[],"clarify":null,"redirectTo":null,"disclaimer":"僅供參考，正式規定以教務處公告為準","sources":[…四份法規…]}
-  ```
-
-  （未設定 LLM 時亂碼問題沒有理解步驟，回 `kind=not_found`：`資料中查不到「irjshopsf」的相關規定（已查詢法規、各系科目表與全校共同規則）。請洽教務處註冊組或系辦。`）
-
-  ⑤ 限流（第 21 則／分鐘；串流開始前回 HTTP 狀態碼，沒有任何 SSE 事件）：
-
-  ```
-  HTTP/1.1 429 Too Many Requests
-  Content-Type: application/json; charset=utf-8
-
-  {"message":"發問太頻繁，請稍後再試","code":"rate_limited"}
-  ```
-
-  驗證紀錄（2026-12-02）：後端以 `dotnet SAFinal.Server.dll`（Production、未設定 LLM 金鑰、port 5099、連本機資料庫）啟動，用 `curl -N` 實測法規、系所、反問（含 `need=admissionYear`）、亂碼、限流（400、429 中英文）五種情境，事件順序與結果形狀與上列範例一致；有 LLM 的階段順序與 `guide` 事件由 `SAFinal.Tests/ChatApiHttpTests.cs`（TestServer＋假 LLM）驗證。
-- LLM 設定（區段名稱 `LLM`；`ApiKey` 只放使用者祕密——Visual Studio 對 SAFinal.Server 按右鍵「管理使用者祕密」、`dotnet user-secrets set "LLM:ApiKey" "…"` 或環境變數 `LLM__ApiKey`，不寫進 appsettings.json）：
-
-    | 欄位 | 預設 | 說明 |
-    |---|---|---|
-    | `Provider` | `openai` | `openai`（OpenAI 相容）或 `anthropic` |
-    | `ApiKey` | （無） | 未設定 → 摘錄模式（不做理解步驟，`fallbackReason=not_configured`） |
-    | `BaseUrl` | `https://api.openai.com/v1` | 含版本路徑；程式只補 `chat/completions`。`anthropic` 不使用 |
-    | `Model` | （無） | **回答步驟**的模型。`openai` 必填（學校服務的模型 ID 依學校文件）；`anthropic` 未填用 `claude-haiku-5-5` |
-    | `RouterModel` | （沿用 `Model`） | **理解步驟**的模型，選填，可用比較快的模型（例如 `gpt-oss-120b`）。`anthropic` 忽略，兩步用同一個模型 |
-    | `RouterTimeoutSeconds` | 10 | 理解步驟逾時；逾時改走關鍵字流程 |
-    | `AnswerTimeoutSeconds` | 30 | 回答步驟逾時；逾時改用摘錄（`fallbackReason=timeout`） |
-    | `MaxTokens` | 800 | 回答步驟單次回答的長度上限，不是總用量；理解步驟固定 400 |
-    | `MaxTokensParameter` | `max_completion_tokens` | 服務只認舊名稱時改 `max_tokens` |
-    | `Temperature` | （不送） | 服務接受時設 0 以符合 QR-04；`anthropic` 一律不送（Claude Haiku 5.5 不接受非預設值） |
-
-    逾時由每次呼叫自己的 `CancellationToken` 控制；`HttpClient.Timeout` 只是上限（至少 30 秒，且不短於兩個逾時設定）。後端啟動時記錄一行目前的模式，例如 `LLM 模式（provider=openai，理解 gpt-oss-120b／回答 gpt-6-sol，host=…，逾時 10／30 秒）`，不含金鑰。
-
-    `secrets.json` 範例（欄位必須放在 `LLM` 物件裡面）：
-
-    ```json
-    { "LLM": { "ApiKey": "…", "BaseUrl": "https://學校服務/v1", "Model": "學校文件上的模型 ID", "RouterModel": "選填的快速模型 ID" } }
-    ```
 - `GET /api/courses` → 開課資料 JSON 原樣（與語言無關，兩種語言回同一份）。`departments[]` 為 `{ id, name, college, nameEn? }`、`courses[]` 每個班級有 `name`（中文）、`nameEn`（該班級在選課網頁上的英文課名）與 `deptEn?`（系所英文名稱）；`nameEn`（系所）、`deptEn` 在選課網站沒有英文名稱時省略（不自行翻譯）。範例：
 
   ```jsonc
   { "term": { "year": 115, "semester": "1", … },
     "departments": [{ "id": "C510", "name": "資管系", "college": "管理學院", "nameEn": "Department of Information Management" }],
     "courses": [{ "id": "…", "name": "基礎華語(1)", "nameEn": "Basic Chinese (Ⅰ)", "dept": "語文中心", "deptEn": "Language Center", … }] }
+  ```
+
+- `GET /api/courses/general-ed`（免登入，快取 600 秒）→ 預選排課的通識領域對照與每學期上限（BR-07⑦）。`sections` 以開課序號對到群組與領域，來自 `ge-fields-latest.json`（以 115-2 課程查詢頁為準，兩種入學學年度共用）；`termId` 與 `GET /api/courses` 的 `term.id` 相同時前端才採用。學校結果沒有的課，前端用該架構 `courses[]` 的課名比對（正規化：去空白、全半形括號、間隔號、冒號、連字號與破折號），只比對通識中心（`deptId = G000`）開的課；都對不到的通識中心課程為「領域待確認」。`perTermLimits.nonCoreDiverse` 列出通識中心開、但通識課程表明訂不屬核心或多元的課名（如榮譽學程「英文專修學習」抵通識英文領域），前端以正規化課名開頭比對，命中就不標領域、不計上限，也不算「領域待確認」。
+
+  ```jsonc
+  { "termId": 74, "source": "https://catalog.cgu.edu.tw/course …", "fetchedAt": "2026-12-18",
+    "sections": { "A362T": { "group": "core", "domain": "藝術與人文思維" }, … },
+    "ruleSets": [{ "key": "ge-114", "name": "…", "nameEn": "…", "admissionYearFrom": 114, "admissionYearTo": null,
+        "perTermLimits": { "coreMaxCourses": 2, "diverseMaxCredits": 8, "basis": "…", "basisEn": "…", "nonCoreDiverse": ["英文專修學習"], "nonCoreDiverseBasis": "…" },
+        "domains": [ { "group": "core", "name": "藝術與人文思維", "nameEn": "Arts and Humanities Thinking" }, … ],   // 核心 2 個＋多元 5 個
+        "courses": [ { "name": "法學緒論", "group": "core", "domain": "公民與社會探究" }, … ] }] }
   ```
 
 ## 5. 前端
@@ -703,7 +597,7 @@ key 不在 `english_a`／`english_b`／`english_rw`／`pe_1`～`pe_4`／`shengen
 | `/profile` | 基本資料 | 是 |
 | `/settings` | 帳號設定（刪除帳號、清除這台瀏覽器的資料） | 是 |
 
-全站右下角「課業諮詢」聊天框（對話紀錄只存 localStorage）。未登入開啟需登入的頁面 → 導向 `/login?next=…`。
+未登入開啟需登入的頁面 → 導向 `/login?next=…`。
 
 設計權杖在 `src/index.css`（強調色 `#E39800`）。狀態色固定：已完成＝綠、未完成＝磚紅、待確認＝灰藍、規則未取得＝中性灰；強調色不用來表示狀態。
 

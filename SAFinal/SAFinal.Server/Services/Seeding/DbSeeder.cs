@@ -51,12 +51,12 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         // 未核對版本依規則檔重匯、已核對版本不動，一系失敗不影響其他系
         foreach (var path in CurriculumRuleFile.FindAll(SeedDir))
             await Step("規則：" + PeekDepartment(path), () => Task.FromResult(false), () => SeedDepartmentRulesAsync(path));
+        // 輔系規則（minor-rules.json）：每次啟動冪等補建；課程對應到加修學系或其學院的 Course，所以排在科目表規則之後
+        await Step("輔系規則", () => Task.FromResult(false), SeedMinorRulesAsync);
         // 全校共同規則（common-rules.json）不進資料庫：每次啟動載入並驗證，格式錯誤時記錄錯誤（頁面第一次使用時才會失敗）
         await Step("全校共同規則", () => Task.FromResult(false), SeedCommonRulesAsync);
         // 英文課名：每次啟動都檢查（便宜），讓既有課程也補上；對照檔更新後重啟即可同步
         await Step("英文課名", () => Task.FromResult(false), SeedCourseNamesEnAsync);
-        // 每次啟動補建缺少的條文（新增的法規會補進既有資料庫；已存在的條文不動、不重複）
-        await Step("法規條文", () => Task.FromResult(false), SeedRegulationsAsync);
         await Step("開課班級", () => db.CourseSections.AnyAsync(), SeedCourseSectionsAsync);
     }
 
@@ -302,7 +302,7 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
             return c;
         }
 
-        int nReq = 0, nRequired = 0, nRules = 0, nSubst = 0, nVersions = 0, nSkipped = 0;
+        int nReq = 0, nRequired = 0, nRules = 0, nSubst = 0, nVersions = 0, nSkipped = 0, nSame = 0;
         foreach (var (jv, check) in file.Versions.Zip(checks.Select(c => c.Result)))
         {
             var version = versions.FirstOrDefault(v => v.Program == jv.EffectiveProgram && v.StudyMode == jv.StudyMode && v.DocumentYear == jv.DocumentYear);
@@ -313,6 +313,19 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
             }
             // 已核對的版本不被規則檔覆寫
             if (version.RulesConfirmed) { nSkipped++; log.LogInformation("{Dept} {Year} 學年度已核對，規則不動", file.Department, jv.DocumentYear); continue; }
+
+            // BR-05③：已核對、核對者、核對日期三項齊全才算已核對（內容未變而略過時也要提醒）
+            if (jv.RulesConfirmed && !jv.IsFullyReviewed)
+                log.LogWarning("{Dept} {Year} 學年度標為已核對但缺核對者或核對日期，維持未核對", file.Department, jv.DocumentYear);
+
+            // 內容指紋相同：規則與上次載入時一致，不刪除也不重建（change curriculum-rule-hash-skip，design D3）
+            var hash = RulesContentHash(jv, college);
+            if (version.RulesContentHash == hash)
+            {
+                nSame++;
+                log.LogInformation("{Dept} {Year} 學年度（{Program}、{Mode}）規則內容未變，略過", file.Department, jv.DocumentYear, jv.EffectiveProgram, jv.StudyMode ?? "無修讀方式");
+                continue;
+            }
 
             // 未核對：明確刪除現有規則與子資料（不依賴 cascade），再重建
             var vid = version.Id;
@@ -420,17 +433,16 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
                 if (s.RuleConfirmed) AddRule(rr.Category, sub, null, rr.ListedTerm, true, null);
             }
 
-            // BR-05③：已核對、核對者、核對日期三項齊全才算已核對
-            if (jv.RulesConfirmed && !jv.IsFullyReviewed)
-                log.LogWarning("{Dept} {Year} 學年度標為已核對但缺核對者或核對日期，維持未核對", file.Department, jv.DocumentYear);
             version.RulesConfirmed = jv.IsFullyReviewed;
+            version.RulesContentHash = hash;
             // 資料完整度依規則內容決定（design 決策 4）：有系選修要求 → Full，只有必修 → RequiredOnly（已核對版本不會走到這裡）
             version.Completeness = jv.CreditRequirements.Any(c => c.Category == CreditCategories.DeptElective) ? Completeness.Full : Completeness.RequiredOnly;
             nVersions++;
         }
 
+        if (nVersions == 0) return null;   // 沒有任何版本重建：不記錄「匯入完成」（Step 會回滾空交易）
         await db.SaveChangesAsync();
-        return $"版本 {nVersions} 份（已核對略過 {nSkipped} 份）、學分要求 {nReq}、必修 {nRequired}、採計規則 {nRules}、替代規則 {nSubst}、課程 {courseCache.Count}";
+        return $"版本 {nVersions} 份（已核對略過 {nSkipped} 份、內容未變 {nSame} 份）、學分要求 {nReq}、必修 {nRequired}、採計規則 {nRules}、替代規則 {nSubst}、課程 {courseCache.Count}";
     }
 
     #endregion
@@ -466,46 +478,6 @@ public partial class DbSeeder(SAFinalContext db, IHostEnvironment env, IConfigur
         if (changed == 0) return null;
         await db.SaveChangesAsync();
         return $"{changed} 門課補上英文課名（科目表課程共 {courses.Count} 門，其餘對不到、保持空白）";
-    }
-
-    #endregion
-
-    #region 法規條文
-
-    private sealed class RegulationFile { public List<RegArticle> Articles { get; set; } = []; }
-
-    private sealed class RegArticle
-    {
-        public string Id { get; set; } = "";
-        public string Regulation { get; set; } = "";
-        public string Code { get; set; } = "";
-        public DateOnly Amended { get; set; }
-        public string? Chapter { get; set; }
-        public int Article { get; set; }
-        public string? Title { get; set; }
-        public string Cite { get; set; } = "";
-        public List<string> Topics { get; set; } = [];
-        public string Text { get; set; } = "";
-    }
-
-    private async Task<string?> SeedRegulationsAsync()
-    {
-        var path = Path.Combine(SeedDir, "regulations.json");
-        var file = await ReadAsync<RegulationFile>(path);
-        if (file is null) { log.LogWarning("找不到 {Path}，略過法規條文", path); return null; }
-
-        var existing = (await db.RegulationArticles.Select(a => a.Id).ToListAsync()).ToHashSet();
-        var missing = file.Articles.Where(a => !existing.Contains(a.Id)).ToList();
-        if (missing.Count == 0) return null;
-
-        var topicsJson = new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-        db.RegulationArticles.AddRange(missing.Select(a => new RegulationArticle
-        {
-            Id = a.Id, RegulationCode = a.Code, RegulationName = a.Regulation, AmendedOn = a.Amended, Chapter = a.Chapter,
-            ArticleNo = a.Article, Title = a.Title, Cite = a.Cite, TopicsJson = JsonSerializer.Serialize(a.Topics, topicsJson), Text = a.Text,
-        }));
-        await db.SaveChangesAsync();
-        return $"新增 {missing.Count} 條（檔案共 {file.Articles.Count} 條）";
     }
 
     #endregion

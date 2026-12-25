@@ -10,8 +10,8 @@ namespace SAFinal.Server.Models;
 /// <summary>修課狀態（06 狀態機圖）</summary>
 public enum CourseStatus { InProgress, Passed, Failed, Unconfirmed }
 
-/// <summary>學生自填課程時宣告的類別；科目表內的課不需要宣告。</summary>
-public enum DeclaredCategory { GeneralEd, OtherDept, PhysicalEd, Military, Other }
+/// <summary>學生自填課程時宣告的類別（目前只有他系選修、系選修）；科目表內的課不需要宣告。DeptElective 加在最後，既有資料不受影響。</summary>
+public enum DeclaredCategory { GeneralEd, OtherDept, PhysicalEd, Military, Other, DeptElective }
 
 /// <summary>學生自行登錄的抵免結果（enrollment-records「登錄抵免結果」）：抵免新系課程、以他系選修承認、不予抵免。</summary>
 public enum CreditTransferOutcome { Course, OtherDept, NotGranted }
@@ -32,6 +32,12 @@ public enum CommonStatus { InProgress, Passed, Waived }
 
 /// <summary>課程來源：科目表建置，或學生新增修課紀錄時自填（通識、他系課）。</summary>
 public enum CourseOrigin { Curriculum, SelfReported }
+
+/// <summary>加修類別（FR-12）：雙主修或輔系；兩者可同時登記（各一個）。對外 API 字串為「雙主修」「輔系」，見 AddOnTypes。</summary>
+public enum AddOnType { DoubleMajor, Minor }
+
+/// <summary>輔系選修群組的方式：credits＝任選 N 學分；courses＝N 門選 M 門。</summary>
+public enum MinorGroupKind { Credits, Courses }
 
 #endregion
 
@@ -54,6 +60,16 @@ public class Student : IdentityUser
     /// <summary>學號中的系所代碼（入學系所）</summary>
     public string DeptCode { get; set; } = "";
     public StudentIdDeptCode? DeptCodeRef { get; set; }
+    /// <summary>雙主修學系全名（可空）；null＝沒有登記雙主修（FR-12）。有值時 DoubleMajorYear、DoubleMajorCurriculumYear 必填。</summary>
+    public string? DoubleMajorDepartment { get; set; }
+    /// <summary>雙主修的申請學年度（可空，民國）。</summary>
+    public int? DoubleMajorYear { get; set; }
+    /// <summary>雙主修科目表年度（可空）：依加修學系哪一年入學的科目表。</summary>
+    public int? DoubleMajorCurriculumYear { get; set; }
+    /// <summary>輔系學系全名（可空）；null＝沒有登記輔系（FR-12）。有值時 MinorYear 必填。</summary>
+    public string? MinorDepartment { get; set; }
+    /// <summary>輔系的申請學年度（可空，民國）。</summary>
+    public int? MinorYear { get; set; }
     /// <summary>驗證期限（可空）；已啟用後清空。逾期的待驗證帳號會被刪除（BR-09③）。</summary>
     public DateTimeOffset? VerificationDeadline { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
@@ -96,6 +112,8 @@ public class CurriculumVersion
     public TextSource TextSource { get; set; } = TextSource.Native;
     /// <summary>整份版本的規則是否已建置並由第二位組員核對（BR-05③）。false 時所有類別列為待確認。</summary>
     public bool RulesConfirmed { get; set; }
+    /// <summary>上次依規則檔重建本版規則時的內容指紋（版本內容＋學院共構課程＋載入邏輯版本）；null 代表未記錄，下次啟動一定重建。</summary>
+    public string? RulesContentHash { get; set; }
 
     public List<CreditRequirement> CreditRequirements { get; set; } = [];
     public List<RequiredCourseRequirement> RequiredCourses { get; set; } = [];
@@ -311,25 +329,78 @@ public class CommonItemState
     public DateTimeOffset UpdatedAt { get; set; }
 }
 
-/// <summary>法規條文 RegulationArticle（資料來源/法規JSON/regulations.json）</summary>
-public class RegulationArticle
+/// <summary>
+/// 輔系規則 MinorRule（FR-12、BR-10）：教務處某學年度公告的某學系輔系科目表。以（加修學系, 申請學年度）為鍵。
+/// 規則來自 Data/Seed/minor-rules.json；RuleConfirmed 為 false 時輔系判定列為待確認。
+/// </summary>
+public class MinorRule
 {
-    /// <summary>例如「0600090-13」</summary>
-    public string Id { get; set; } = "";
-    public string RegulationCode { get; set; } = "";
-    public string RegulationName { get; set; } = "";
-    public DateOnly AmendedOn { get; set; }
-    public string? Chapter { get; set; }
-    public int ArticleNo { get; set; }
-    public string? Title { get; set; }
-    /// <summary>引用標示，例如「長庚大學學則 第13條」</summary>
-    public string Cite { get; set; } = "";
-    /// <summary>主題標籤，JSON 陣列字串</summary>
-    public string TopicsJson { get; set; } = "[]";
-    public string Text { get; set; } = "";
+    public int Id { get; set; }
+    /// <summary>加修學系全名</summary>
+    public string Department { get; set; } = "";
+    /// <summary>申請學年度（民國）</summary>
+    public int ApplicationYear { get; set; }
+    /// <summary>至少修習學分</summary>
+    public decimal MinCredits { get; set; }
+    /// <summary>規則是否已由第二位組員對照原始科目表核對</summary>
+    public bool RuleConfirmed { get; set; }
+    /// <summary>原始科目表本身無法確定時的原因（例如學分寫「2 or 3」）；有值時判定列為待確認。</summary>
+    public string? PendingReason { get; set; }
+    /// <summary>原表備註（先修科目、抵免限制等，系統不檢核）</summary>
+    public string? Notes { get; set; }
+    /// <summary>拆分或改名時的原寫法對照（JSON：新課名 → 原表寫法），供追溯。</summary>
+    public string? SourceNamesJson { get; set; }
+    /// <summary>規則檔該版本內容的雜湊；內容沒變時啟動匯入不重建。</summary>
+    public string? ContentHash { get; set; }
+
+    public List<MinorRuleItem> Items { get; set; } = [];
+    public List<MinorRuleGroup> Groups { get; set; } = [];
+    public List<MinorRuleSubstitution> Substitutions { get; set; } = [];
 }
 
-/// <summary>開課班級 CourseSection（資料來源/課表/courses-115-1.json）</summary>
+/// <summary>輔系規則的一門課：必修（IsRequired、Code）或屬於某選修群組（GroupId）。</summary>
+public class MinorRuleItem
+{
+    public int Id { get; set; }
+    public int MinorRuleId { get; set; }
+    public MinorRule MinorRule { get; set; } = null!;
+    public int CourseId { get; set; }
+    public Course Course { get; set; } = null!;
+    public bool IsRequired { get; set; }
+    /// <summary>必修編號（例如 R1），替代規則以它指向必修；選修為 null。</summary>
+    public string? Code { get; set; }
+    public int? GroupId { get; set; }
+    public MinorRuleGroup? Group { get; set; }
+    public int SortOrder { get; set; }
+}
+
+/// <summary>輔系選修群組：Kind＝Credits 時 Min 是任選學分，Kind＝Courses 時 Min 是要修幾門（N 選 M 的 M）。</summary>
+public class MinorRuleGroup
+{
+    public int Id { get; set; }
+    public int MinorRuleId { get; set; }
+    public MinorRule MinorRule { get; set; } = null!;
+    public string Name { get; set; } = "";
+    public MinorGroupKind Kind { get; set; }
+    public decimal Min { get; set; }
+    public int SortOrder { get; set; }
+    public List<MinorRuleItem> Items { get; set; } = [];
+}
+
+/// <summary>輔系必修的可替代科目：通過 SubstituteCourse 視同完成 RequiredItem。</summary>
+public class MinorRuleSubstitution
+{
+    public int Id { get; set; }
+    public int MinorRuleId { get; set; }
+    public MinorRule MinorRule { get; set; } = null!;
+    public int RequiredItemId { get; set; }
+    public MinorRuleItem RequiredItem { get; set; } = null!;
+    public int SubstituteCourseId { get; set; }
+    public Course SubstituteCourse { get; set; } = null!;
+    public string Basis { get; set; } = "";
+}
+
+/// <summary>開課班級 CourseSection（資料來源/課表/courses-<學年>-<學期>.json，最新學期）</summary>
 public class CourseSection
 {
     /// <summary>開課序號</summary>

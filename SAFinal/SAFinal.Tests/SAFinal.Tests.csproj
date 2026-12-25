@@ -26,9 +26,8 @@
     <None Include="..\SAFinal.Server\Data\Seed\common-rules.json" Link="Data\Seed\common-rules.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\SAFinal.Server\Data\Seed\student-id-dept-codes.json" Link="Data\Seed\student-id-dept-codes.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\SAFinal.Server\Data\Seed\curriculum-sources.json" Link="Data\Seed\curriculum-sources.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\SAFinal.Server\Data\Seed\regulations.json" Link="Data\Seed\regulations.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\SAFinal.Server\Data\Seed\course-names-en.json" Link="Data\Seed\course-names-en.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Update="Data\chat-question-bank.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\SAFinal.Server\Data\Seed\ge-fields-latest.json" Link="Data\Seed\ge-fields-latest.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

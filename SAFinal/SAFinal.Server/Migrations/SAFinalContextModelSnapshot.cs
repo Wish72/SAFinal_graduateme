@@ -603,6 +603,10 @@ namespace SAFinal.Server.Migrations
                     b.Property<bool>("RulesConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<string>("RulesContentHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
                     b.Property<string>("SourceFile")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -748,50 +752,155 @@ namespace SAFinal.Server.Migrations
                         });
                 });
 
-            modelBuilder.Entity("SAFinal.Server.Models.RegulationArticle", b =>
+            modelBuilder.Entity("SAFinal.Server.Models.MinorRule", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<DateOnly>("AmendedOn")
-                        .HasColumnType("date");
-
-                    b.Property<int>("ArticleNo")
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<string>("Chapter")
-                        .HasColumnType("nvarchar(max)");
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Cite")
-                        .IsRequired()
-                        .HasMaxLength(60)
-                        .HasColumnType("nvarchar(60)");
+                    b.Property<int>("ApplicationYear")
+                        .HasColumnType("int");
 
-                    b.Property<string>("RegulationCode")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                    b.Property<string>("ContentHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
 
-                    b.Property<string>("RegulationName")
+                    b.Property<string>("Department")
                         .IsRequired()
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)");
 
-                    b.Property<string>("Text")
-                        .IsRequired()
+                    b.Property<decimal>("MinCredits")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("decimal(6,1)");
+
+                    b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Title")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("PendingReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
-                    b.Property<string>("TopicsJson")
-                        .IsRequired()
+                    b.Property<bool>("RuleConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SourceNamesJson")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("RegulationArticles");
+                    b.HasIndex("Department", "ApplicationYear")
+                        .IsUnique();
+
+                    b.ToTable("MinorRules");
+                });
+
+            modelBuilder.Entity("SAFinal.Server.Models.MinorRuleGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<decimal>("Min")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("decimal(6,1)");
+
+                    b.Property<int>("MinorRuleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MinorRuleId");
+
+                    b.ToTable("MinorRuleGroups");
+                });
+
+            modelBuilder.Entity("SAFinal.Server.Models.MinorRuleItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("GroupId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MinorRuleId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("GroupId");
+
+                    b.HasIndex("MinorRuleId");
+
+                    b.ToTable("MinorRuleItems");
+                });
+
+            modelBuilder.Entity("SAFinal.Server.Models.MinorRuleSubstitution", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Basis")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<int>("MinorRuleId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RequiredItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SubstituteCourseId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MinorRuleId");
+
+                    b.HasIndex("RequiredItemId");
+
+                    b.HasIndex("SubstituteCourseId");
+
+                    b.ToTable("MinorRuleSubstitutions");
                 });
 
             modelBuilder.Entity("SAFinal.Server.Models.RequiredCourseRequirement", b =>
@@ -868,6 +977,16 @@ namespace SAFinal.Server.Migrations
                         .HasMaxLength(3)
                         .HasColumnType("nvarchar(3)");
 
+                    b.Property<int?>("DoubleMajorCurriculumYear")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DoubleMajorDepartment")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<int?>("DoubleMajorYear")
+                        .HasColumnType("int");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -883,6 +1002,13 @@ namespace SAFinal.Server.Migrations
 
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("MinorDepartment")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<int?>("MinorYear")
+                        .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .HasMaxLength(40)
@@ -1180,6 +1306,70 @@ namespace SAFinal.Server.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("SAFinal.Server.Models.MinorRuleGroup", b =>
+                {
+                    b.HasOne("SAFinal.Server.Models.MinorRule", "MinorRule")
+                        .WithMany("Groups")
+                        .HasForeignKey("MinorRuleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MinorRule");
+                });
+
+            modelBuilder.Entity("SAFinal.Server.Models.MinorRuleItem", b =>
+                {
+                    b.HasOne("SAFinal.Server.Models.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SAFinal.Server.Models.MinorRuleGroup", "Group")
+                        .WithMany("Items")
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("SAFinal.Server.Models.MinorRule", "MinorRule")
+                        .WithMany("Items")
+                        .HasForeignKey("MinorRuleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Group");
+
+                    b.Navigation("MinorRule");
+                });
+
+            modelBuilder.Entity("SAFinal.Server.Models.MinorRuleSubstitution", b =>
+                {
+                    b.HasOne("SAFinal.Server.Models.MinorRule", "MinorRule")
+                        .WithMany("Substitutions")
+                        .HasForeignKey("MinorRuleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SAFinal.Server.Models.MinorRuleItem", "RequiredItem")
+                        .WithMany()
+                        .HasForeignKey("RequiredItemId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("SAFinal.Server.Models.Course", "SubstituteCourse")
+                        .WithMany()
+                        .HasForeignKey("SubstituteCourseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("MinorRule");
+
+                    b.Navigation("RequiredItem");
+
+                    b.Navigation("SubstituteCourse");
+                });
+
             modelBuilder.Entity("SAFinal.Server.Models.RequiredCourseRequirement", b =>
                 {
                     b.HasOne("SAFinal.Server.Models.Course", "Course")
@@ -1227,6 +1417,20 @@ namespace SAFinal.Server.Migrations
                     b.Navigation("CreditRequirements");
 
                     b.Navigation("RequiredCourses");
+                });
+
+            modelBuilder.Entity("SAFinal.Server.Models.MinorRule", b =>
+                {
+                    b.Navigation("Groups");
+
+                    b.Navigation("Items");
+
+                    b.Navigation("Substitutions");
+                });
+
+            modelBuilder.Entity("SAFinal.Server.Models.MinorRuleGroup", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("SAFinal.Server.Models.RequiredCourseRequirement", b =>

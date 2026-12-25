@@ -1,5 +1,5 @@
 export type CourseStatus = 'InProgress' | 'Passed' | 'Failed' | 'Unconfirmed';
-export type DeclaredCategory = 'GeneralEd' | 'OtherDept' | 'PhysicalEd' | 'Military' | 'Other';
+export type DeclaredCategory = 'GeneralEd' | 'OtherDept' | 'PhysicalEd' | 'Military' | 'Other' | 'DeptElective';
 export type CommonStatus = 'InProgress' | 'Passed' | 'Waived';
 export type JudgeState = 'done' | 'not_done' | 'pending' | 'rule_missing';
 
@@ -16,6 +16,21 @@ export interface Me {
     grade: number | null;
     deptFromStudentNo: string | null;
     transferred: boolean;
+    /** 雙主修（FR-12）：沒有登記時為 null；可與輔系同時登記 */
+    doubleMajor: DoubleMajorInput | null;
+    /** 輔系（FR-12）：沒有登記時為 null */
+    minor: MinorInput | null;
+}
+
+export interface DoubleMajorInput {
+    department: string | null;
+    year: number | null;
+    /** 雙主修科目表年度 */
+    curriculumYear: number | null;
+}
+export interface MinorInput {
+    department: string | null;
+    year: number | null;
 }
 
 export interface RegisterResult {
@@ -60,8 +75,11 @@ export interface DepartmentMeta {
     college: string;
     programs: { program: string; studyModes: string[] }[];
     tracks: { year: number; names: string[] }[];
-    /** 系統已建置、可解析到科目表版本（含沿用）的入學年度，由小到大 */
-    admissionYears: number[];
+    /** 有輔系規則的申請學年度；空陣列＝不能被輔系加修 */
+    minorYears: number[];
+    acceptsDoubleMajor: boolean;
+    /** 雙主修科目表年度的選項 */
+    curriculumYears: number[];
 }
 
 export interface ProfileInput {
@@ -72,6 +90,10 @@ export interface ProfileInput {
     track?: string;
     admissionYear: number;
     grade: number;
+    /** 省略或 null＝沒有雙主修 */
+    doubleMajor?: DoubleMajorInput | null;
+    /** 省略或 null＝沒有輔系 */
+    minor?: MinorInput | null;
 }
 
 export type ApplicabilityState = 'ok' | 'unsupported_year' | 'need_study_mode' | 'no_assignment';
@@ -105,6 +127,10 @@ export interface CurriculumCourse {
     inOwnVersion?: boolean;
     /** 外系清單：本系版本有同名同學分、但不是同一門的課（只用來提示） */
     sameNameInOwnDept?: boolean;
+    /** 本系清單附加的加修科目：double_major（雙主修系必修）或 minor（輔系）；一般課程為 null */
+    addOn?: 'double_major' | 'minor' | null;
+    /** 加修科目的分組標題，例如「輔系：資訊工程學系」；domain 是其下小節（必修、選修群組、可替代科目） */
+    addOnGroup?: string | null;
 }
 
 export interface Enrollment {
@@ -124,6 +150,8 @@ export interface Enrollment {
     /** 目前可登錄抵免結果：已通過、未分類的科目表課程紀錄 */
     canTransfer?: boolean;
     creditTransfer?: CreditTransfer | null;
+    /** 自填課程：類別可在系選修與他系選修之間修改 */
+    selfReported?: boolean;
 }
 export type CreditTransferOutcome = 'Course' | 'OtherDept' | 'NotGranted';
 /** 學生自行登錄的抵免結果；applies=false 表示目前不套用 */
@@ -141,7 +169,7 @@ export interface CreditTransferInput {
 }
 export interface EnrollmentCreate {
     courseId?: number;
-    custom?: { name: string; credits: number };
+    custom?: { name: string; credits: number; category?: DeclaredCategory };
     term: string;
     status: CourseStatus;
 }
@@ -194,12 +222,22 @@ export interface CreditCategory {
     pendingItems: CreditItem[];
     subItems: GeSubItem[];
 }
+export interface TotalPart {
+    key: 'graduation' | 'double_major' | 'minor';
+    label: string;
+    required: number;
+}
 export interface CreditTotal {
     required: number;
     confirmed: number;
     missing: number;
     pending: number;
     inProgress: number;
+    /** 各加修（狀態 ok）要求與已確認學分的加總；圓圈顯示 required＋addOnRequired */
+    addOnRequired: number;
+    addOnConfirmed: number;
+    /** 總學分組成（畢業、雙主修、輔系）；沒有加修時為空 */
+    parts: TotalPart[];
 }
 export interface RequiredItem {
     code: string;
@@ -241,6 +279,49 @@ export interface RuleVersion {
     retrievedOn: string;
     applies: string | null;
 }
+export type AddOnState = 'ok' | 'unsupported_year' | 'no_rule';
+export type AddOnCourseState = 'done' | 'in_progress' | 'pending' | 'todo';
+export interface AddOnRequiredItem {
+    code: string;
+    courseName: string;
+    courseNameEn?: string | null;
+    credits: number;
+    state: JudgeState;
+    enrollmentId: number | null;
+    term: string | null;
+    viaSubstitute: { courseName: string; basis?: string | null } | null;
+    note: string | null;
+    substitutes: string[];
+}
+export interface AddOnGroup {
+    name: string;
+    kind: 'credits' | 'courses';
+    required: number;
+    confirmed: number;
+    state: JudgeState;
+    note: string | null;
+    courses: { name: string; nameEn?: string | null; credits: number; state: AddOnCourseState }[];
+}
+export interface AddOnProgress {
+    type: string;
+    department: string;
+    year: number;
+    curriculumYear: number | null;
+    state: AddOnState;
+    label: string;
+    applies: string | null;
+    notes: string[];
+    required: number | null;
+    confirmed: number;
+    missing: number | null;
+    pending: number;
+    inProgress: number;
+    judge: JudgeState | null;
+    groups: AddOnGroup[];
+    requiredItems: AddOnRequiredItem[];
+    incompleteRequired: AddOnRequiredItem[];
+    availableYears: number[];
+}
 export interface Progress {
     applicability: Applicability;
     credits: null | {
@@ -251,48 +332,8 @@ export interface Progress {
     required: RequiredItem[] | null;
     thresholds: ThresholdProgress[] | null;
     ruleVersion: RuleVersion | null;
-}
-
-export type ChatSourceType = 'regulation' | 'curriculum' | 'common';
-export interface Citation {
-    articleId: string;
-    cite: string;
-    excerpt: string;
-    sourceType: ChatSourceType;
-    sourceUrl?: string | null;
-}
-export type ChatFallbackReason = 'not_configured' | 'llm_error' | 'timeout' | 'citation_mismatch';
-export interface ChatClarify {
-    question: string;
-    need: 'department' | 'admissionYear' | 'meaning';
-    options: string[];
-}
-export interface ChatSource {
-    name: string;
-    date: string | null;
-    type: ChatSourceType;
-}
-export interface ChatResponse {
-    kind: 'answer' | 'not_found' | 'redirect' | 'clarify' | 'guide';
-    answer: string;
-    mode: 'llm' | 'extract';
-    fallbackReason?: ChatFallbackReason | null;
-    citations: Citation[];
-    clarify?: ChatClarify | null;
-    redirectTo?: string | null;
-    disclaimer: string;
-    sources: ChatSource[];
-}
-export type ChatStage = 'understanding' | 'searching' | 'answering';
-export interface ChatHistoryItem {
-    role: 'user' | 'assistant';
-    text: string;
-}
-export interface ChatRequest {
-    question: string;
-    department?: string;
-    admissionYear?: number;
-    history?: ChatHistoryItem[];
+    /** 加修進度，雙主修在前；沒有登記加修時為空陣列 */
+    addOns: AddOnProgress[];
 }
 
 /* ---------- 全校共同（GET /api/common） ---------- */

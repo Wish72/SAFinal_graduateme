@@ -10,9 +10,8 @@ import { useTimelineStage } from './useTimelineStage';
 const SCENES = [
     { name: t('hero.s1.name'), detail: t('hero.s1.detail') },
     { name: t('hero.s2.name'), detail: t('hero.s2.detail') },
-    { name: t('hero.s3.name'), detail: t('hero.s3.detail') },
 ] as const;
-const SCENE_END = [SCENE_START[1], SCENE_START[2], LOOP];
+const SCENE_END = [SCENE_START[1], LOOP];
 
 const LABEL =
     t('hero.alt');
@@ -55,7 +54,7 @@ function LiveStage() {
             if (cnt.textContent !== s) cnt.textContent = s;
         }
 
-        const sc = t < SCENE_START[1] ? 0 : t < SCENE_START[2] ? 1 : 2;
+        const sc = t < SCENE_START[1] ? 0 : 1;
         root.querySelectorAll<HTMLElement>('[data-mark-fill]').forEach((el, k) => {
             const p = k < sc ? 1 : k === sc ? (t - SCENE_START[k]) / (SCENE_END[k] - SCENE_START[k]) : 0;
             el.style.transform = `scaleX(${Math.max(0, Math.min(1, p)).toFixed(3)})`;

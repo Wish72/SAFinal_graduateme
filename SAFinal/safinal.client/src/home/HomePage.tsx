@@ -3,14 +3,13 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import CountUp from './CountUp';
 import HeroStage from './HeroStage';
-import VignetteChat from './VignetteChat';
 import VignettePlanner from './VignettePlanner';
 import VignetteProgress from './VignetteProgress';
 import { useInView } from './useInView';
 import './home.css';
 
 interface FeatureProps {
-    variant: 'a' | 'b' | 'c';
+    variant: 'a' | 'b';
     id: string;
     title: string;
     lead: string;
@@ -65,8 +64,7 @@ function Feature({ variant, id, title, lead, points, vignette, cta, note }: Feat
 const STATS = [
     { n: 128, unit: t('home.stat.credits.unit'), label: t('home.stat.credits.label') },
     { n: 22, unit: t('home.stat.curricula.unit'), label: t('home.stat.curricula.label') },
-    { n: 2090, unit: t('home.stat.sections.unit'), label: t('home.stat.sections.label') },
-    { n: 89, unit: t('home.stat.articles.unit'), label: t('home.stat.articles.label') },
+    { n: 1921, unit: t('home.stat.sections.unit'), label: t('home.stat.sections.label') },
 ];
 
 function Stats() {
@@ -97,7 +95,6 @@ export default function HomePage() {
             <section className="home-hero" aria-labelledby="home-h1">
                 <div className="home-wrap home-hero-grid">
                     <div className="home-hero-copy">
-                        <p className="home-kicker">{t('home.kicker')}</p>
                         <h1 id="home-h1" className="home-title">
                             <span className="home-title-l">{t('home.title1')}</span>
                             <span className="home-title-l home-title-hi">{t('home.title2')}</span>
@@ -113,6 +110,7 @@ export default function HomePage() {
                                 {t('home.cta2')}
                             </Link>
                         </div>
+                        <p className="home-note">{t('home.note')}</p>
                     </div>
                     <HeroStage />
                 </div>
@@ -137,15 +135,6 @@ export default function HomePage() {
                 points={[t('home.f2.p1'), t('home.f2.p2')]}
                 vignette={<VignettePlanner />}
                 cta={{ to: '/planner', label: t('home.f2.cta') }}
-            />
-
-            <Feature
-                variant="c"
-                id="home-chat"
-                title={t('home.f3.title')}
-                lead={t('home.f3.lead')}
-                points={[t('home.f3.p1'), t('home.f3.p2')]}
-                vignette={<VignetteChat />}
             />
 
             <Stats />

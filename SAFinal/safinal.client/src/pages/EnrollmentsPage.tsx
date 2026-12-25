@@ -3,10 +3,11 @@ import { courseLabel, displayName, t, type MsgKey } from '../i18n';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ApiError, fieldError } from '../api/client';
-import { curriculumApi, enrollmentApi, metaApi } from '../api/resources';
-import type { CourseStatus, CurriculumCourse, DepartmentMeta, Enrollment } from '../api/types';
+import { curriculumApi, enrollmentApi, metaApi, progressApi } from '../api/resources';
+import type { CourseStatus, CurriculumCourse, DeclaredCategory, DepartmentMeta, Enrollment } from '../api/types';
 import { useAuth } from '../auth/authContext';
 import CategoryTag from '../ui/CategoryTag';
+import YearStepper from '../ui/YearStepper';
 import { categoryTone } from '../ui/categoryTone';
 import { collegeName } from '../timetable/labels';
 import {
@@ -50,6 +51,8 @@ export default function EnrollmentsPage() {
     const location = useLocation();
     const [items, setItems] = useState<Enrollment[] | null>(null);
     const [courses, setCourses] = useState<CurriculumCourse[]>([]);
+    // 適用版本是否有系選修類別；載入中或讀不到時當作有，由後端驗證
+    const [hasDeptElective, setHasDeptElective] = useState(true);
     const [error, setError] = useState('');
     const [form, setForm] = useState<{ editing: Enrollment | null } | null>(null);
     const [deleting, setDeleting] = useState<Enrollment | null>(null);
@@ -71,6 +74,7 @@ export default function EnrollmentsPage() {
             e => alive && setError(e instanceof ApiError ? e.message : t('common.loadFailed')),
         );
         metaApi.courses().then(c => alive && setCourses(c), () => undefined);
+        progressApi.get().then(p => alive && p.credits && setHasDeptElective(p.credits.categories.some(c => c.key === 'dept_elective')), () => undefined);
         return () => {
             alive = false;
         };
@@ -185,6 +189,7 @@ export default function EnrollmentsPage() {
                 <EnrollmentForm
                     editing={form.editing}
                     courses={courses}
+                    hasDeptElective={hasDeptElective}
                     onClose={() => setForm(null)}
                     onSaved={msg => {
                         setForm(null);
@@ -223,9 +228,13 @@ export default function EnrollmentsPage() {
     );
 }
 
-function EnrollmentForm({ editing, courses, onClose, onSaved }: {
+/** 學年度步進的下限（3 位數民國年） */
+const YEAR_MIN = 100;
+
+function EnrollmentForm({ editing, courses, hasDeptElective, onClose, onSaved }: {
     editing: Enrollment | null;
     courses: CurriculumCourse[];
+    hasDeptElective: boolean;
     onClose: () => void;
     onSaved: (msg: string) => void | Promise<void>;
 }) {
@@ -243,6 +252,9 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
     const [otherState, setOtherState] = useState<{ dept: string; courses: CurriculumCourse[] | null; error: string }>({ dept: '', courses: null, error: '' });
     const [name, setName] = useState('');
     const [credits, setCredits] = useState('');
+    const canPickCat = hasDeptElective;
+    const [customCat, setCustomCat] = useState<DeclaredCategory>(editing?.declaredCategory === 'DeptElective' ? 'DeptElective' : 'OtherDept');
+    const editCat = isEdit && editing.selfReported && (editing.declaredCategory === 'OtherDept' || editing.declaredCategory === 'DeptElective');
     const [year, setYear] = useState(initTerm.year);
     const [sem, setSem] = useState<'1' | '2' | 'S'>(initTerm.sem);
     const [status, setStatus] = useState<CourseStatus>(editing?.status ?? 'Passed');
@@ -332,26 +344,30 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
         setBusy(true);
         try {
             if (editing) {
-                // 自填課程的類別固定為他系選修，不能修改，所以只送學期與狀態
-                await enrollmentApi.update(editing.id, { term, status });
+                // 只有自填課程能改類別（系選修／他系選修）；其他紀錄只送學期與狀態
+                await enrollmentApi.update(editing.id, editCat ? { term, status, declaredCategory: customCat } : { term, status });
                 await onSaved(t('enr.updated'));
             } else {
                 await enrollmentApi.create(custom
-                    ? { custom: { name: name.trim(), credits: Number(credits) }, term, status }
+                    ? { custom: { name: name.trim(), credits: Number(credits), category: canPickCat ? customCat : 'OtherDept' }, term, status }
                     : { courseId: courseId!, term, status });
                 await onSaved(t('enr.added'));
             }
         } catch (err) {
             setBusy(false);
             if (err instanceof ApiError) {
-                if (err.status === 409) {
+                if (err.status === 409 && err.code === 'repeat_course') {
+                    // 同一門課在其他學期已通過或修習中：訊息由後端指出是哪一筆
+                    setErrs({});
+                    setFormError(err.message);
+                } else if (err.status === 409) {
                     setErrs({ term: t('enr.duplicate') });
                     setFormError(t('enr.duplicate'));
                 } else {
                     const mapped: Record<string, string> = {};
                     const pairs: [string, string[]][] = [
                         ['courseId', ['courseId']], ['name', ['name']], ['credits', ['credits']],
-                        ['term', ['term']], ['status', ['status']],
+                        ['term', ['term']], ['status', ['status']], ['category', ['category', 'declaredCategory']],
                     ];
                     for (const [k, names] of pairs) {
                         const m = fieldError(err.errors, ...names);
@@ -365,6 +381,22 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
             }
         }
     }
+
+    const categoryFieldset = (
+        <fieldset className="ui-fieldset">
+            <legend>{t('enr.catLegend')}</legend>
+            <div className="ui-choices">
+                {(['DeptElective', 'OtherDept'] as const).filter(c => c === 'OtherDept' || canPickCat || customCat === c).map(c => (
+                    <label key={c} className="ui-choice">
+                        <input type="radio" name="cat" checked={customCat === c} onChange={() => setCustomCat(c)} />
+                        <span>{CATEGORY_LABEL[c]}</span>
+                    </label>
+                ))}
+            </div>
+            {!canPickCat && <p className="ui-formnote">{t('enr.catNoDeptElective')}</p>}
+            {errs.category && <p className="ui-error" role="alert">{errs.category}</p>}
+        </fieldset>
+    );
 
     return (
         <Dialog title={isEdit ? t('enr.editTitle') : t('enr.add')} onClose={() => !busy && onClose()} wide>
@@ -453,19 +485,16 @@ function EnrollmentForm({ editing, courses, onClose, onSaved }: {
                                         )}
                                     </Field>
                                 </div>
+                                {categoryFieldset}
                             </>
                         )}
                     </>
                 )}
+                {editCat && categoryFieldset}
 
                 <div className="ui-row">
-                    <Field label={t('enr.year')} error={errs.term} hint={t('enr.yearHint')}>
-                        {p => (
-                            <input
-                                {...p} className="ui-input num" inputMode="numeric" maxLength={3}
-                                value={year} onChange={e => setYear(e.target.value.replace(/\D/g, ''))}
-                            />
-                        )}
+                    <Field label={t('enr.year')} error={errs.term}>
+                        {p => <YearStepper {...p} value={year} onChange={setYear} min={YEAR_MIN} max={Number(currentAcademicYear()) + 1} />}
                     </Field>
                     <Field label={t('enr.term')}>
                         {p => (

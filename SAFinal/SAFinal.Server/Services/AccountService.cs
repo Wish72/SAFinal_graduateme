@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using SAFinal.Server.Models;
+using SAFinal.Server.Services.Progress;
 
 namespace SAFinal.Server.Services;
 
@@ -19,9 +20,16 @@ public sealed record RegisterResult(string StudentNo, string Email, string Depar
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? DevVerifyUrl);
 public sealed record ResendResult(string Message,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? DevVerifyUrl);
+/// <summary>雙主修登記（FR-12）：加修學系、申請學年度、雙主修科目表年度。Me 與 PUT /api/profile 共用；沒有登記時整個物件為 null。</summary>
+public sealed record DoubleMajorInfo(string? Department, int? Year, int? CurriculumYear);
+/// <summary>輔系登記（FR-12）：加修學系與申請學年度。沒有登記時整個物件為 null。</summary>
+public sealed record MinorInfo(string? Department, int? Year);
 public sealed record MeDto(string StudentNo, string Email, string? Name, string Department, string Program, string? StudyMode,
-    string? Track, int AdmissionYear, int? Grade, string DeptFromStudentNo, bool Transferred);
-public sealed record ProfileRequest(string? Name, string? Department, string? Program, string? StudyMode, string? Track, int? AdmissionYear, int? Grade = null);
+    string? Track, int AdmissionYear, int? Grade, string DeptFromStudentNo, bool Transferred,
+    DoubleMajorInfo? DoubleMajor = null, MinorInfo? Minor = null);
+/// <summary>DoubleMajor／Minor：null＝沒有登記（改回無）；有物件＝登記。兩項可同時登記；沒帶欄位等同改回無。</summary>
+public sealed record ProfileRequest(string? Name, string? Department, string? Program, string? StudyMode, string? Track, int? AdmissionYear, int? Grade = null,
+    DoubleMajorInfo? DoubleMajor = null, MinorInfo? Minor = null);
 public sealed record RegisterInput(string? Name, string? StudentNo, string? Department, string? Program, int? AdmissionYear, int? Grade, string? Password);
 /// <summary>註冊頁輸入學號後的預填資料（不透露學號是否已註冊）。</summary>
 public sealed record StudentNoPreview(string StudentNo, string Email, string Department, string Program, int AdmissionYear);
@@ -230,12 +238,13 @@ public class AccountService(
         return new ProfileFields(name, department ?? "", program, studyMode, track, admissionYear ?? 0, grade ?? 0);
     }
 
-    /// <summary>FR-02、類別圖 Student.updateProfile(基本資料)：驗證姓名、學系＋學制、修讀方式、分組、入學年度與年級後儲存。
-    /// 入學年度須在 107～目前學年度；不在該系支援範圍的年度照常保存，由適用判定處理。</summary>
+    /// <summary>FR-02、類別圖 Student.updateProfile(基本資料)：驗證姓名、學系＋學制、修讀方式、分組、入學年度、年級與加修後儲存。
+    /// 入學年度須在 107～目前學年度；不在該系支援範圍的年度照常保存，由適用判定處理。加修欄位規則見 student-profile「加修欄位驗證」。</summary>
     public async Task UpdateProfileAsync(Student student, ProfileRequest req, CancellationToken ct = default)
     {
         var errors = new Dictionary<string, string>();
         var f = await ValidateProfileFieldsAsync(req.Name, req.Department, req.Program, req.StudyMode, req.Track, req.AdmissionYear, req.Grade, errors, ct);
+        var addOn = await ValidateAddOnAsync(student, f, req, errors, ct);
         if (errors.Count > 0) throw new ServiceException(400, Msg.T("資料有誤，請檢查標示的欄位", "Some fields are invalid. Please check the marked fields."), null, errors);
 
         student.Name = f.Name;
@@ -245,8 +254,106 @@ public class AccountService(
         student.Track = f.Track;
         student.AdmissionYear = f.AdmissionYear;
         student.Grade = f.Grade;
+        student.DoubleMajorDepartment = addOn.DoubleMajor?.Department;
+        student.DoubleMajorYear = addOn.DoubleMajor?.Year;
+        student.DoubleMajorCurriculumYear = addOn.DoubleMajor?.CurriculumYear;
+        student.MinorDepartment = addOn.Minor?.Department;
+        student.MinorYear = addOn.Minor?.Year;
         var result = await users.UpdateAsync(student);
         if (!result.Succeeded) throw new ServiceException(500, Msg.T("儲存失敗，請稍後再試", "Could not save. Please try again later."));
+    }
+
+    private sealed record AddOnFields(DoubleMajorInfo? DoubleMajor, MinorInfo? Minor);
+
+    /// <summary>學士班有適用對照、且沒有修讀方式的入學年度：雙主修科目表年度的可選值（和 CurriculumResolver 解析加修學系版本的條件一致）。</summary>
+    private async Task<List<int>> DoubleMajorYearsAsync(string department, CancellationToken ct) =>
+        await db.CurriculumAssignments.AsNoTracking()
+            .Where(a => a.Department == department && a.Program == "學士班" && a.StudyMode == null)
+            .Select(a => a.AdmissionYear).Distinct().OrderBy(y => y).ToListAsync(ct);
+
+    private static string? Clean(string? v) => string.IsNullOrWhiteSpace(v) ? null : v.Trim();
+
+    /// <summary>加修欄位驗證（student-profile「加修欄位驗證」、BR-10⑥）。錯誤寫進 errors，鍵是欄位名；
+    /// 某一項有錯就不儲存任何加修（整筆拒絕）；通過回傳要儲存的欄位（沒有帶的項目清除）。</summary>
+    private async Task<AddOnFields> ValidateAddOnAsync(Student student, ProfileFields f, ProfileRequest req, Dictionary<string, string> errors, CancellationToken ct)
+    {
+        var deptNow = f.Department;
+        var dmDept = Clean(req.DoubleMajor?.Department);
+        var minorDept = Clean(req.Minor?.Department);
+        var excludedNow = AddOnDepartments.IsExcluded(deptNow);
+
+        // 轉系衝突：已登記且仍保留的加修，新學系與它相同、或新學系是醫學系／中醫學系 → 在學系欄位提示先修改加修
+        var departmentChanged = student.Department != deptNow;
+        if (departmentChanged && !errors.ContainsKey("department"))
+        {
+            var keptDm = req.DoubleMajor is not null && student.DoubleMajorDepartment is not null;
+            var keptMinor = req.Minor is not null && student.MinorDepartment is not null;
+            if ((keptDm || keptMinor) && (excludedNow || (keptDm && deptNow == dmDept) || (keptMinor && deptNow == minorDept)))
+            {
+                errors["department"] = Msg.T("目前登記的加修與新學系衝突，請先修改加修再轉系", "Your registered add-on study conflicts with the new department. Please change the add-on study first.");
+                return new AddOnFields(null, null);
+            }
+        }
+
+        if (excludedNow)
+        {
+            var msg = Msg.T("醫學系、中醫學系學生不能登記加修；醫學系、中醫系的雙主修另依修讀方式處理",
+                "Students of the Department of Medicine or Chinese Medicine cannot register add-on study; double majors between them are handled through the study mode");
+            if (req.DoubleMajor is not null) errors["doubleMajor"] = msg;
+            if (req.Minor is not null) errors["minor"] = msg;
+            return new AddOnFields(null, null);
+        }
+
+        var current = AcademicYear.Current(clock);
+        var minYear = f.AdmissionYear + 1;
+        string? YearError(int? year) => year is not { } y ? Msg.T("請選擇申請學年度", "Please select the application academic year")
+            : y < minYear || y > current ? Msg.T($"申請學年度須在入學年度之後（{minYear}～{current}）", $"The application academic year must be after your admission year ({minYear} to {current})")
+            : null;
+
+        // 學系的共同檢查；回傳 true 表示學系可用
+        async Task<bool> CheckDeptAsync(string key, string? dept, bool minor)
+        {
+            if (dept is null || !await db.StudentIdDeptCodes.AnyAsync(c => c.Department == dept, ct))
+                errors[key] = Msg.T("請選擇加修學系", "Please select the add-on department");
+            else if (dept == deptNow)
+                errors[key] = Msg.T("不能加修目前的學系", "You cannot add on your current department");
+            else if (AddOnDepartments.IsExcluded(dept))
+                errors[key] = Msg.T("不能加修醫學系或中醫學系", "The Department of Medicine and Chinese Medicine cannot be an add-on department");
+            else if (minor && !await db.MinorRules.AnyAsync(r => r.Department == dept, ct))
+                errors[key] = Msg.T("這個學系沒有輔系科目表", "This department has no minor curriculum table");
+            else if (minor && dmDept is not null && dept == dmDept)
+                errors[key] = Msg.T("不能與雙主修學系相同", "The minor department cannot be the same as the double major department");
+            return !errors.ContainsKey(key);
+        }
+
+        DoubleMajorInfo? dm = null;
+        if (req.DoubleMajor is not null)
+        {
+            var deptOk = await CheckDeptAsync("doubleMajorDepartment", dmDept, false);
+            if (YearError(req.DoubleMajor.Year) is { } ye) errors["doubleMajorYear"] = ye;
+            int? curriculumYear = null;
+            if (deptOk)
+            {
+                var years = await DoubleMajorYearsAsync(dmDept!, ct);
+                if (years.Count == 0) errors["doubleMajorDepartment"] = Msg.T("這個學系尚未提供雙主修的科目表", "This department has no curriculum table available for a double major");
+                else if (req.DoubleMajor.CurriculumYear is not { } cy) errors["doubleMajorCurriculumYear"] = Msg.T("請選擇雙主修科目表年度", "Please select the double major curriculum year");
+                else if (!years.Contains(cy))
+                    errors["doubleMajorCurriculumYear"] = Msg.T($"加修學系支援的科目表年度為：{string.Join("、", years)}", $"The add-on department supports these curriculum years: {string.Join(", ", years)}");
+                else curriculumYear = cy;
+            }
+            dm = new DoubleMajorInfo(dmDept, req.DoubleMajor.Year, curriculumYear);
+        }
+
+        MinorInfo? minor = null;
+        if (req.Minor is not null)
+        {
+            await CheckDeptAsync("minorDepartment", minorDept, true);
+            if (YearError(req.Minor.Year) is { } ye) errors["minorYear"] = ye;
+            minor = new MinorInfo(minorDept, req.Minor.Year);
+        }
+
+        return errors.Keys.Any(k => k is "doubleMajorDepartment" or "doubleMajorYear" or "doubleMajorCurriculumYear" or "minorDepartment" or "minorYear")
+            ? new AddOnFields(null, null) : new AddOnFields(dm, minor);
     }
 
     public async Task<MeDto> BuildMeAsync(Student s)
@@ -254,7 +361,9 @@ public class AccountService(
         var deptFromNo = await db.StudentIdDeptCodes.Where(c => c.Code == s.DeptCode)
             .Select(c => c.Department).FirstOrDefaultAsync() ?? s.Department;
         return new MeDto(s.UserName!, s.Email ?? EmailOf(s.UserName!), s.Name, s.Department, s.Program, s.StudyMode, s.Track, s.AdmissionYear,
-            s.Grade, deptFromNo, s.Department != deptFromNo);
+            s.Grade, deptFromNo, s.Department != deptFromNo,
+            s.DoubleMajorDepartment is null ? null : new DoubleMajorInfo(s.DoubleMajorDepartment, s.DoubleMajorYear, s.DoubleMajorCurriculumYear),
+            s.MinorDepartment is null ? null : new MinorInfo(s.MinorDepartment, s.MinorYear));
     }
 
     public async Task<AccountSummary> GetSummaryAsync(Student s) => new(

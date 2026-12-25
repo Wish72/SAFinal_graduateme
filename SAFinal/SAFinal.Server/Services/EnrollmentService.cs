@@ -18,16 +18,39 @@ public sealed record CreditTransferDto(CreditTransferOutcome Outcome, int? Targe
 
 public sealed record EnrollmentDto(int Id, int CourseId, string CourseName, string? CourseNameEn, decimal Credits, string Term, CourseStatus Status,
     DeclaredCategory? DeclaredCategory, string? Category, string? CategoryName, DateTimeOffset UpdatedAt, bool LegacyCategory = false,
-    bool CanTransfer = false, CreditTransferDto? CreditTransfer = null);
+    bool CanTransfer = false, CreditTransferDto? CreditTransfer = null, bool SelfReported = false);
 
 /// <summary>修課紀錄的驗證與 CRUD（FR-03、FR-04、QR-02、T-02、T-07）。</summary>
-public partial class EnrollmentService(SAFinalContext db, CurriculumResolver resolver, TimeProvider clock)
+public partial class EnrollmentService(SAFinalContext db, CurriculumResolver resolver, TimeProvider clock, ProgressService? progress = null)
 {
-    public static string OnlyOtherDeptMessage => Msg.T("自填課程只能是他系選修", "A custom course can only be an other-department elective");
+    public static string OnlyOtherDeptMessage => Msg.T("自填課程只能是系選修或他系選修", "A custom course can only be a department elective or an other-department elective");
     public static string LegacyReadOnlyMessage => Msg.T("舊類別的紀錄只能刪除，不能修改", "A record with a legacy category can only be deleted, not edited");
     public static string NotTransferableMessage => Msg.T("只有已通過、未分類的科目表課程紀錄可以登錄抵免結果",
         "A credit transfer result can only be recorded for a passed, uncategorized curriculum course");
+    public static string NoDeptElectiveMessage => Msg.T("目前適用版本沒有系選修類別，自填課程只能選他系選修", "The applicable curriculum has no department-elective category; a custom course can only be an other-department elective");
     private static string DuplicateMessage => Msg.T("同課程同學期已有紀錄", "A record for this course in this term already exists.");
+
+    /// <summary>block-repeat-enrollment：同一門課在其他學期已有已通過或修習中的紀錄時，不得再新增，也不得再改成已通過／修習中。</summary>
+    private static bool IsActive(CourseStatus status) => status is CourseStatus.Passed or CourseStatus.InProgress;
+
+    private async Task EnsureNoActiveRecordAsync(Student s, int courseId, int? exceptId, bool editing, CancellationToken ct)
+    {
+        var blockers = await db.Enrollments.AsNoTracking()
+            .Where(e => e.StudentId == s.Id && e.CourseId == courseId && e.Id != (exceptId ?? 0)
+                && (e.Status == CourseStatus.Passed || e.Status == CourseStatus.InProgress))
+            .Select(e => new { e.Term, e.Status }).ToListAsync(ct);
+        if (blockers.Count == 0) return;
+        var b = blockers.OrderBy(x => x.Status == CourseStatus.Passed ? 0 : 1).ThenBy(x => x.Term, StringComparer.Ordinal).First();
+        var passed = b.Status == CourseStatus.Passed;
+        var message = editing
+            ? (passed
+                ? Msg.T($"這門課在 {b.Term} 已通過，這筆不能改成已通過或修習中", $"This course was already passed in {b.Term}; this record cannot be set to passed or in progress.")
+                : Msg.T($"這門課在 {b.Term} 修習中，這筆不能改成已通過或修習中", $"This course is in progress in {b.Term}; this record cannot be set to passed or in progress."))
+            : (passed
+                ? Msg.T($"這門課在 {b.Term} 已通過，不能再新增", $"This course was already passed in {b.Term} and cannot be added again.")
+                : Msg.T($"這門課在 {b.Term} 修習中，請修改那一筆紀錄", $"This course is in progress in {b.Term}; edit that record instead."));
+        throw new ServiceException(409, message, "repeat_course");
+    }
 
     [GeneratedRegex(@"^\d{3}-[12S]$", RegexOptions.CultureInvariant)]
     private static partial Regex TermPattern();
@@ -38,13 +61,42 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
             .Where(e => e.StudentId == s.Id)
             .OrderByDescending(e => e.Term).ThenByDescending(e => e.Id).ToListAsync(ct);
         var classes = await ClassificationsAsync(s, ct);
-        return rows.Select(e => ToDto(e, classes)).ToList();
+        var list = rows.Select(e => ToDto(e, classes)).ToList();
+        return await WithAddOnCategoriesAsync(s, list, ct);
     }
+
+    /// <summary>
+    /// enrollment-records「修課紀錄列表的加修類別標示」：有加修時，類別改依學分進度的採計結果——
+    /// 雙主修專用紀錄顯示「雙主修（不計入本系）」，輔系課以本系選修採計的顯示「系選修（輔系）」。
+    /// </summary>
+    private async Task<List<EnrollmentDto>> WithAddOnCategoriesAsync(Student s, List<EnrollmentDto> list, CancellationToken ct)
+    {
+        if (progress is null || (s.DoubleMajorDepartment is null && s.MinorDepartment is null) || list.Count == 0) return list;
+        var credits = (await progress.GetAsync(s, ct)).Credits;
+        if (credits is null) return list;
+
+        var doubleMajor = credits.Uncategorized.NotCounted
+            .Concat(credits.Categories.SelectMany(c => c.NotCounted))
+            .Where(i => i.Reason == CreditProgressCalculator.ReasonDoubleMajor)
+            .Select(i => i.EnrollmentId).ToHashSet();
+        var deptElective = credits.Categories.Where(c => c.Key == CreditCategories.DeptElective)
+            .SelectMany(c => c.Counted.Concat(c.PendingItems)).Select(i => i.EnrollmentId).ToHashSet();
+
+        return list.Select(e =>
+            doubleMajor.Contains(e.Id) ? e with { Category = "double_major", CategoryName = DoubleMajorLabel }
+            // 原本不是系選修（例如外系清單選的課），卻以系選修採計：只可能是輔系
+            : deptElective.Contains(e.Id) && e.Category != CreditCategories.DeptElective && s.MinorDepartment is not null
+                ? e with { Category = CreditCategories.DeptElective, CategoryName = MinorElectiveLabel }
+            : e).ToList();
+    }
+
+    public static string DoubleMajorLabel => Msg.T("雙主修（不計入本系）", "Double major (not counted for your department)");
+    public static string MinorElectiveLabel => Msg.T("系選修（輔系）", "Department elective (minor)");
 
     public async Task<EnrollmentDto> CreateAsync(Student s, EnrollmentCreateRequest req, CancellationToken ct = default)
     {
-        // 自填課程一律是他系選修；其他類別（通識、體育等）不能由此登錄
-        if (req.Custom?.Category is { } cat && cat != DeclaredCategory.OtherDept)
+        // 自填課程只能是系選修或他系選修（預設他系選修）；其他類別（通識、體育等）不能由此登錄
+        if (req.Custom?.Category is { } cat && cat is not (DeclaredCategory.OtherDept or DeclaredCategory.DeptElective))
             throw ServiceException.Invalid(OnlyOtherDeptMessage, "custom.category");
 
         var errors = new Dictionary<string, string>();
@@ -55,6 +107,8 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         var hasCustom = req.Custom is not null;
         if (hasCourse == hasCustom) errors["courseId"] = Msg.T("請選擇科目表中的課程，或自行填寫課程資料（擇一）", "Choose a course from the curriculum, or enter a custom course (one or the other)");
         if (hasCustom) ValidateCustom(req.Custom!, errors);
+        if (req.Custom?.Category == DeclaredCategory.DeptElective && !await HasDeptElectiveAsync(s, ct))
+            errors["custom.category"] = NoDeptElectiveMessage;
         if (errors.Count > 0) throw new ServiceException(400, Msg.T("資料有誤，請檢查標示的欄位", "Some fields are invalid. Please check the marked fields."), null, errors);
 
         Course course;
@@ -71,12 +125,13 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         else
         {
             course = await FindOrCreateSelfReportedAsync(req.Custom!.Name!.Trim(), req.Custom.Credits!.Value, ct);
-            declared = DeclaredCategory.OtherDept;
+            declared = req.Custom.Category ?? DeclaredCategory.OtherDept;
         }
 
         // T-02：先查再存；真正的保證是唯一索引，同時送出時由下面的 catch 接住
         if (await db.Enrollments.AnyAsync(e => e.StudentId == s.Id && e.CourseId == course.Id && e.Term == req.Term!.Trim(), ct))
             throw new ServiceException(409, DuplicateMessage);
+        await EnsureNoActiveRecordAsync(s, course.Id, null, editing: false, ct);
 
         var enrollment = new Enrollment
         {
@@ -100,8 +155,17 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         var enrollment = await GetOwnedAsync(s, id, ct);
         // 舊類別（改版前的體育、全民國防、其他、通識）只能刪除；自填課程的類別不能修改
         if (IsLegacy(enrollment.DeclaredCategory)) throw new ServiceException(400, LegacyReadOnlyMessage, "legacy_category");
+        var newDeclared = enrollment.DeclaredCategory;
         if (req.DeclaredCategory is { } newCat && newCat != enrollment.DeclaredCategory)
-            throw ServiceException.Invalid(Msg.T("自填課程的類別不能修改", "The category of a custom course cannot be changed"), "declaredCategory");
+        {
+            // 只有自填課程能改類別，且只能在系選修與他系選修之間切換
+            if (enrollment.Course.Origin != CourseOrigin.SelfReported || enrollment.DeclaredCategory is null
+                || newCat is not (DeclaredCategory.OtherDept or DeclaredCategory.DeptElective))
+                throw ServiceException.Invalid(OnlyOtherDeptMessage, "declaredCategory");
+            if (newCat == DeclaredCategory.DeptElective && !await HasDeptElectiveAsync(s, ct))
+                throw ServiceException.Invalid(NoDeptElectiveMessage, "declaredCategory");
+            newDeclared = newCat;
+        }
 
         var errors = new Dictionary<string, string>();
         ValidateTerm(req.Term, errors);
@@ -111,9 +175,12 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         var term = req.Term!.Trim();
         if (await db.Enrollments.AnyAsync(e => e.StudentId == s.Id && e.CourseId == enrollment.CourseId && e.Term == term && e.Id != id, ct))
             throw new ServiceException(409, DuplicateMessage);
+        if (IsActive(req.Status!.Value))
+            await EnsureNoActiveRecordAsync(s, enrollment.CourseId, enrollment.Id, editing: true, ct);
 
         enrollment.Term = term;
         enrollment.Status = req.Status!.Value;
+        enrollment.DeclaredCategory = newDeclared;
         enrollment.UpdatedAt = clock.GetUtcNow();
         try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateException) { throw new ServiceException(409, DuplicateMessage); }
@@ -227,6 +294,19 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
         }
     }
 
+    /// <summary>學生目前適用版本是否有系選修類別（規則同進度計算的 CategoriesFor）；沒有適用版本視為沒有。</summary>
+    private async Task<bool> HasDeptElectiveAsync(Student s, CancellationToken ct)
+    {
+        var applicability = await resolver.ResolveAsync(s, ct);
+        if (applicability.CurriculumVersionId is not { } vid) return false;
+        var v = await db.CurriculumVersions.AsNoTracking().Include(x => x.CreditRequirements).FirstOrDefaultAsync(x => x.Id == vid, ct);
+        if (v is null) return false;
+        var defined = v.CreditRequirements.Select(r => r.Category).ToHashSet();
+        if (v.Completeness == Completeness.Full && defined.Any(c => c != CreditCategories.Total))
+            return defined.Contains(CreditCategories.DeptElective);
+        return true;
+    }
+
     private async Task<Dictionary<int, CourseClassification>> ClassificationsAsync(Student s, CancellationToken ct)
     {
         var applicability = await resolver.ResolveAsync(s, ct);
@@ -267,7 +347,7 @@ public partial class EnrollmentService(SAFinalContext db, CurriculumResolver res
             transfer = new CreditTransferDto(outcome, e.TransferCourseId, e.TransferCourse?.Name, e.TransferCourse?.NameEn, targetCategory, use.Applies);
         }
         return new EnrollmentDto(e.Id, e.CourseId, e.Course.Name, e.Course.NameEn, e.Course.Credits, e.Term, e.Status,
-            e.DeclaredCategory, category, categoryName, e.UpdatedAt, IsLegacy(e.DeclaredCategory), CanTransfer(e, classes), transfer);
+            e.DeclaredCategory, category, categoryName, e.UpdatedAt, IsLegacy(e.DeclaredCategory), CanTransfer(e, classes), transfer, e.Course.Origin == CourseOrigin.SelfReported);
     }
 }
 
@@ -278,6 +358,7 @@ public static class DeclaredCategories
     {
         DeclaredCategory.GeneralEd => (CreditCategories.GeneralEd, Msg.T("通識", "General education")),
         DeclaredCategory.OtherDept => ("other_dept", Msg.T("他系選修", "Other-department electives")),
+        DeclaredCategory.DeptElective => (CreditCategories.DeptElective, Msg.T("系選修", "Department electives")),
         DeclaredCategory.PhysicalEd => ("physical_ed", Msg.T("體育", "Physical education")),
         DeclaredCategory.Military => ("military", Msg.T("全民國防", "National defense education")),
         _ => ("other", Msg.T("其他", "Other")),

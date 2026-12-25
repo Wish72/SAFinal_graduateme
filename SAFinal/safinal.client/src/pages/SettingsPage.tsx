@@ -4,25 +4,26 @@ import { useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { accountApi } from '../api/resources';
 import { useAuth } from '../auth/authContext';
-import { CHAT_CLEARED_EVENT, CHAT_KEY, CHAT_SCOPE_KEY } from '../chat/chatStore';
 import Button from '../ui/Button';
 import Field from '../ui/Field';
 import { useToast } from '../ui/toastContext';
 import './pages.css';
 
-/** 預選排課頁存的 key：timetable-plan-{學期}、timetable-dept；加上對話紀錄 */
+/** 舊版課業諮詢留下的鍵，一併清除 */
+const LEGACY_CHAT_PREFIX = 'safinal.chat.';
+
+/** 預選排課頁存的 key：timetable-plan-{學期}、timetable-dept；加上舊版課業諮詢的殘留鍵 */
 function clearBrowserData(): number {
     const keys: string[] = [];
     try {
         for (let i = 0; i < localStorage.length; i++) {
             const k = localStorage.key(i);
-            if (k && (k.startsWith('timetable-') || k === CHAT_KEY || k === CHAT_SCOPE_KEY)) keys.push(k);
+            if (k && (k.startsWith('timetable-') || k.startsWith(LEGACY_CHAT_PREFIX))) keys.push(k);
         }
         keys.forEach(k => localStorage.removeItem(k));
     } catch {
         return -1;
     }
-    window.dispatchEvent(new Event(CHAT_CLEARED_EVENT));
     return keys.length;
 }
 

@@ -9,7 +9,7 @@ using Xunit;
 
 namespace SAFinal.Tests;
 
-/// <summary>GET /api/meta/departments 的 admissionYears：依系統已建置的適用對照產生，聊天框的年度選單使用。</summary>
+/// <summary>GET /api/meta/departments：基本資料頁的系所、學制與分組選項。</summary>
 public class MetaDepartmentsTests
 {
     private sealed class WebEnv : IWebHostEnvironment
@@ -31,35 +31,12 @@ public class MetaDepartmentsTests
     }
 
     [Fact]
-    public async Task 醫學系年度從110開始()
-    {
-        var d = (await Load()).Single(x => x.Department == "醫學系");
-        Assert.Equal([110, 111, 112, 113, 114, 115], d.AdmissionYears);
-    }
-
-    [Fact]
-    public async Task 中醫學系年度含109()
-    {
-        var d = (await Load()).Single(x => x.Department == "中醫學系");
-        Assert.Contains(109, d.AdmissionYears);
-        Assert.Contains(115, d.AdmissionYears);
-    }
-
-    [Fact]
-    public async Task 一般系所是112到115()
-    {
-        var d = (await Load()).Single(x => x.Department == "資訊管理學系");
-        Assert.Equal([112, 113, 114, 115], d.AdmissionYears);
-    }
-
-    [Fact]
-    public async Task 年度由小到大且不重複()
+    public async Task 系所清單包含各系所與學制()
     {
         var all = await Load();
-        Assert.All(all, d =>
-        {
-            Assert.Equal(d.AdmissionYears.Distinct().Order().ToList(), d.AdmissionYears);
-        });
-        Assert.Contains(all, d => d.AdmissionYears.Count > 0);
+        Assert.NotEmpty(all);
+        var d = all.Single(x => x.Department == "資訊管理學系");
+        Assert.NotEmpty(d.Programs);
+        Assert.False(string.IsNullOrEmpty(d.College));
     }
 }

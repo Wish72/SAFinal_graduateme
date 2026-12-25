@@ -19,7 +19,7 @@ public class ProgressService(SAFinalContext db, CurriculumResolver resolver, Com
             var applicability = await resolver.ResolveAsync(s, ct);
             // 不是 ok（年度不支援、需先選修讀方式、找不到對照）：不做任何判定，前端只顯示提示
             if (!applicability.IsOk || applicability.CurriculumVersionId is not { } versionId)
-                return new ProgressResponse(applicability, null, [], [], null);
+                return new ProgressResponse(applicability, null, [], [], null, []);
 
             var version = await db.CurriculumVersions.AsNoTracking().Where(v => v.Id == versionId)
                 .Select(v => new { v.RulesConfirmed, v.Completeness }).FirstAsync(ct);
@@ -68,17 +68,47 @@ public class ProgressService(SAFinalContext db, CurriculumResolver resolver, Com
             var general = GeneralEdEvaluator.Evaluate(ruleSet, input, shengengDone);
 
             var rules = new RuleSnapshot(version.RulesConfirmed, version.Completeness, creditSnapshots, classifications, required);
+            // 加修（雙主修、輔系）：先評估，再把加修上下文交給學分計算（雙主修專用的課不計入本系、輔系課算本系選修）
+            var addOns = await new AddOnEvaluator(db, resolver).EvaluateAsync(s, rules, enrollments, ct);
+            var progress = CreditProgressCalculator.Calculate(rules, enrollments, general, addOns.Context);
             return new ProgressResponse(
                 applicability,
-                CreditProgressCalculator.Calculate(rules, enrollments, general),
+                WithAddOnTotal(progress, addOns.Progresses),
                 RequiredCourseChecker.Check(rules, enrollments),
                 thresholds,
-                CommonService.ToVersionInfo(ruleSet));
+                CommonService.ToVersionInfo(ruleSet),
+                addOns.Progresses);
         }
         catch (Exception ex) when (ex is not OperationCanceledException and not ServiceException)
         {
             log.LogError(ex, "讀取畢業進度失敗");
             throw new ServiceException(500, LoadFailedMessage);
         }
+    }
+
+    /// <summary>
+    /// 總學分加上加修要求（add-on-study「總學分圓圈含加修要求」）：只計入狀態為 ok 且有要求的加修；
+    /// 組成 Parts 依序為畢業、雙主修、輔系。本系各類別不變。
+    /// </summary>
+    private static CreditProgress? WithAddOnTotal(CreditProgress? credits, IReadOnlyList<AddOnProgress> addOns)
+    {
+        if (credits is null) return null;
+        var counted = addOns.Where(a => a.State == AddOnStates.Ok && a.Required is not null).ToList();
+        if (counted.Count == 0) return credits;
+        var parts = new List<TotalPart>();
+        if (credits.Total.Required is { } own) parts.Add(new TotalPart("graduation", Msg.T("畢業", "Graduation"), own));
+        foreach (var a in counted)
+            parts.Add(a.Type == AddOnTypes.DoubleMajor
+                ? new TotalPart("double_major", Msg.T("雙主修", "Double major"), a.Required!.Value)
+                : new TotalPart("minor", Msg.T("輔系", "Minor"), a.Required!.Value));
+        return credits with
+        {
+            Total = credits.Total with
+            {
+                AddOnRequired = counted.Sum(a => a.Required!.Value),
+                AddOnConfirmed = counted.Sum(a => a.Confirmed),
+                Parts = parts,
+            },
+        };
     }
 }

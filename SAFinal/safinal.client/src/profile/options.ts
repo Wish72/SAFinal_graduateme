@@ -19,6 +19,9 @@ export function splitDeptValue(value: string): { department: string; program: st
     return i < 0 ? { department: value, program: BACHELOR } : { department: value.slice(0, i), program: value.slice(i + 1) };
 }
 
+/** 加修類別與不可加修學系是後端的資料值，不是顯示文字（顯示文字走 profile.val.*）。 */
+export const ADDON_EXCLUDED = ['醫學系', '中醫學系'];
+
 export interface DeptOption { value: string; label: string }
 
 /** 依學院分組的學系選項；學士後護理等學制展開成獨立選項，排在原學系後面。 */

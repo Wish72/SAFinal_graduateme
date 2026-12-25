@@ -1,7 +1,7 @@
 import { t } from '../i18n';
 import { RING_GOAL } from './heroGeo';
 
-/** 減少動態時的靜態合成畫面：圓環填好、課表排好、泡泡展開。 */
+/** 減少動態時的靜態合成畫面：圓環填好、課表排好。 */
 const CX = 100;
 const CY = 96;
 const R = 52;
@@ -87,15 +87,6 @@ export default function HeroStatic() {
                     className={'ring' in b ? 'home-fx-amber home-sk-ink' : b.tone === 'amber' ? 'home-fx-amber' : 'home-fx-ink'}
                 />
             ))}
-
-            {/* 回答泡泡＋條號標籤 */}
-            <rect x={40} y={284} width={300} height={62} rx={16} strokeWidth={2.5} className="home-fx-surface home-sk-ink" />
-            <rect x={60} y={300} width={230} height={9} className="home-fx-ink" />
-            <rect x={60} y={320} width={160} height={9} className="home-fx-strong" />
-            <rect x={40} y={354} width={126} height={32} rx={8} strokeWidth={2.5} className="home-fx-amber home-sk-ink" />
-            <text x={103} y={370} textAnchor="middle" dominantBaseline="central" fontSize={15} className="home-svgtext home-fx-onaccent">
-                {t('hero.cite')}
-            </text>
         </svg>
     );
 }

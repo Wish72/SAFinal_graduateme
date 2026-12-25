@@ -1,9 +1,10 @@
 import { t } from '../i18n';
 /* 首屏舞台的幾何常數（viewBox 480 x 400）。JSX 與時間軸共用，避免兩邊對不上。 */
 
-export const LOOP = 16000;
-/** 三幕的起點（毫秒），點擊標記時跳到這裡。 */
-export const SCENE_START = [0, 5600, 10100] as const;
+/** 循環長度：第二幕 10100 起淡出、約 10500 淡完，留一小段空檔再回第一幕。 */
+export const LOOP = 10800;
+/** 兩幕的起點（毫秒），點擊標記時跳到這裡。 */
+export const SCENE_START = [0, 5600] as const;
 
 export const RING = { cx: 170, cy: 200, r: 78, sw: 22 } as const;
 export const RING_C = 2 * Math.PI * RING.r;
@@ -64,15 +65,6 @@ export function blockRect(b: Block) {
     const h = GRID.rh * b.span - 8;
     return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 };
 }
-
-/* 對話泡泡 */
-export const TYPING = { x: 40, y: 150, w: 96, h: 56 } as const;
-export const ANSWER = { x: 40, y: 140, w: 360, h: 150 } as const;
-export const USER_Q = { x: 210, y: 70, w: 230, h: 48 } as const;
-export const TAG = { x: 40, y: 304, w: 130, h: 36 } as const;
-export const typingCenter = { x: TYPING.x + TYPING.w / 2, y: TYPING.y + TYPING.h / 2 };
-export const answerCenter = { x: ANSWER.x + ANSWER.w / 2, y: ANSWER.y + ANSWER.h / 2 };
-export const userCenter = { x: USER_Q.x + USER_Q.w / 2, y: USER_Q.y + USER_Q.h / 2 };
 
 /* 預選學分數字的階段：[時間, 值]。給 rAF 直接改 textContent。 */
 export const CREDIT_STEPS: ReadonlyArray<readonly [number, number]> = [

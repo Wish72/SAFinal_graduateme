@@ -95,23 +95,6 @@
   align-items: center;
 }
 
-.home-kicker {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  margin-bottom: var(--s-4);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--accent-text);
-}
-.home-kicker::before {
-  content: '';
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
-}
-
 .home-title {
   font-size: clamp(2.75rem, 1.2rem + 6.6vw, 5.5rem);
   font-weight: 900;
@@ -128,9 +111,6 @@
 }
 :lang(en) .home-title-l {
   white-space: nowrap;
-}
-:lang(en) .home-kicker {
-  letter-spacing: 0.02em;
 }
 .home-title-hi {
   width: fit-content;
@@ -153,6 +133,13 @@
   flex-wrap: wrap;
   gap: var(--s-3) var(--s-4);
   margin-top: var(--s-6);
+}
+.home-note {
+  max-width: 34em;
+  margin-top: var(--s-4);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 .home-btn {
@@ -405,21 +392,6 @@
 }
 .home-feat-b .home-feat-art { justify-self: end; width: 100%; max-width: 600px; }
 
-/* C：整條琥珀色帶，字用深墨色 */
-.home-feat-c {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.home-feat-c .home-feat-h,
-.home-feat-c .home-points li,
-.home-feat-c .home-link {
-  color: var(--on-accent);
-}
-.home-feat-c .home-points li::before { background: var(--on-accent); }
-.home-feat-c .home-link { border-bottom-color: var(--on-accent); }
-.home-feat-c .home-feat-art { max-width: 460px; }
-.home-feat-c .home-feat-h { font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.75rem); }
-
 @media (min-width: 900px) {
   .home-feat-a .home-feat-grid {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -430,11 +402,6 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: var(--s-8);
   }
-  .home-feat-c .home-feat-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--s-7);
-  }
-  .home-feat-c .home-feat-art { order: -1; }
 }
 
 /* ---------- 資料來源條 ---------- */
@@ -443,7 +410,7 @@
 }
 .home-stat-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-6) var(--s-5);
   margin: 0;
   padding: 0;
@@ -480,7 +447,7 @@
   color: var(--muted);
 }
 @media (min-width: 800px) {
-  .home-stat-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-stat-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ---------- 頁尾 ---------- */

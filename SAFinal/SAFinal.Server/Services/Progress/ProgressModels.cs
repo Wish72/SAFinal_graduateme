@@ -84,8 +84,18 @@ public sealed record CategoryProgress(
     IReadOnlyList<CreditItem> PendingItems,
     IReadOnlyList<GeSubItem> SubItems);
 
-/// <summary>Required／Missing 在版本沒有總學分要求時為 null。</summary>
-public sealed record CreditTotal(decimal? Required, decimal Confirmed, decimal? Missing, decimal Pending, decimal InProgress);
+/// <summary>總學分圓圈的組成：Key＝graduation／double_major／minor；Label 是本地化名稱（畢業、雙主修、輔系）。</summary>
+public sealed record TotalPart(string Key, string Label, decimal Required);
+
+/// <summary>
+/// Required／Missing 在版本沒有總學分要求時為 null。AddOnRequired／AddOnConfirmed＝各加修（狀態 ok）的要求與已確認學分加總，
+/// 前端圓圈顯示 Required＋AddOnRequired、Confirmed＋AddOnConfirmed；Parts 是組成說明（沒有加修時為空）。本系各類別的數字不受影響。
+/// </summary>
+public sealed record CreditTotal(decimal? Required, decimal Confirmed, decimal? Missing, decimal Pending, decimal InProgress,
+    decimal AddOnRequired = 0, decimal AddOnConfirmed = 0, IReadOnlyList<TotalPart>? Parts = null)
+{
+    public IReadOnlyList<TotalPart> Parts { get; init; } = Parts ?? [];
+}
 
 public sealed record UncategorizedCredits(IReadOnlyList<CreditItem> NotCounted, IReadOnlyList<CreditItem> PendingItems);
 
@@ -113,7 +123,12 @@ public sealed record ProgressResponse(
     CreditProgress? Credits,
     IReadOnlyList<RequiredItem> Required,
     IReadOnlyList<ThresholdProgress> Thresholds,
-    RuleVersionInfo? RuleVersion);
+    RuleVersionInfo? RuleVersion,
+    IReadOnlyList<AddOnProgress>? AddOns = null)
+{
+    /// <summary>加修進度，雙主修在前；沒有加修時為空陣列。</summary>
+    public IReadOnlyList<AddOnProgress> AddOns { get; init; } = AddOns ?? [];
+}
 
 #endregion
 
