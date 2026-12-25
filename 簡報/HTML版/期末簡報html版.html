@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你課了多少？｜系統分析與設計期末專題（第 4 組）</title>
+<style>
+:root{
+  --ink:#1F3A5A; --text:#222B36; --muted:#5B6B7D; --accent:#E39800; --accent-soft:#FDF1DC;
+  --fill:#E8F1FA; --line:#D5DFEA; --bg:#FFFFFF; --red:#C62828; --red-soft:#FDECEA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0E1A28;overflow:hidden;font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;color:var(--text)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- 舞台：固定 1920×1080，依視窗等比縮放 ---------- */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:64px 96px 0;display:none;flex-direction:column}
+.slide.active{display:flex}
+.eyebrow{font-size:26px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.eyebrow .cat{color:var(--muted);font-weight:700}
+h2{font-size:54px;font-weight:700;color:var(--ink);margin-top:6px;line-height:1.25}
+.body{flex:1;display:flex;gap:48px;margin-top:36px;min-height:0;padding-bottom:96px}
+.foot{position:absolute;left:96px;right:96px;bottom:34px;display:flex;justify-content:space-between;font-size:22px;color:var(--muted)}
+
+/* ---------- 圖：標籤、放大、區塊按鈕 ---------- */
+.fig{display:flex;flex-direction:column;min-width:0;min-height:0}
+.figtabs{display:flex;gap:8px;margin-bottom:12px}
+.figtabs button{font-size:22px;padding:8px 22px;border-radius:999px;border:2px solid var(--line);color:var(--muted);font-weight:700}
+.figtabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.figbox{position:relative;flex:1;min-height:0;border:2px solid var(--line);border-radius:18px;background:#fff;cursor:zoom-in;overflow:hidden}
+.figbox img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
+.figbox .zoomhint{position:absolute;right:14px;bottom:14px;background:rgba(31,58,90,.88);color:#fff;font-size:19px;padding:8px 16px;border-radius:999px;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip{font-size:21px;padding:8px 18px;border-radius:12px;background:var(--fill);color:var(--ink);font-weight:700;border:2px solid transparent}
+.chip:hover{border-color:var(--ink)}
+.chip.change{background:var(--red-soft);color:var(--red)}
+.chip::before{content:"⌕ ";font-weight:400}
+
+/* ---------- 側欄卡片 ---------- */
+.side{width:520px;flex:none;display:flex;flex-direction:column;gap:18px}
+.card{border-radius:18px;background:var(--fill);padding:22px 26px}
+.card h3{font-size:28px;color:var(--ink);margin-bottom:8px}
+.card p,.card li{font-size:23px;line-height:1.55}
+.card ul{list-style:none}
+.card li+li{margin-top:6px}
+.demo{background:var(--accent);color:#fff}
+.demo h3{color:#fff}
+.demo .tag{display:inline-block;font-size:19px;font-weight:700;background:rgba(255,255,255,.25);padding:2px 12px;border-radius:999px;margin-bottom:8px}
+.change-card{background:var(--red-soft)}
+.change-card h3{color:var(--red)}
+.mono{font-family:Consolas,"Microsoft JhengHei",monospace;font-size:21px}
+.small{font-size:20px;color:var(--muted)}
+
+/* ---------- 封面 ---------- */
+.cover{padding:0;color:#fff;justify-content:center}
+.cover .bg{position:absolute;inset:-40px;background:url("img/03_類別圖_領域模型.png") center/cover;filter:blur(7px) saturate(.6);opacity:.55}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(110deg,rgba(14,32,54,.96) 0%,rgba(20,45,74,.9) 48%,rgba(31,58,90,.55) 100%)}
+.cover .inner{position:relative;padding:0 150px}
+.cover .course{font-size:32px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.cover h1{font-size:150px;line-height:1.1;margin:26px 0 18px;letter-spacing:.02em}
+.cover .sub{font-size:44px;color:#DCE6F2}
+.cover .team{margin-top:90px;font-size:34px;line-height:1.7;color:#fff}
+.cover .team b{color:var(--accent);margin-right:20px}
+.cover .keys{position:absolute;right:96px;bottom:40px;font-size:20px;color:#A9BBCF}
+
+/* ---------- 目錄 ---------- */
+.toc-wrap{display:flex;flex-direction:column;gap:30px;margin-top:40px}
+.toc-group{display:flex;gap:36px;align-items:stretch}
+.toc-cat{width:250px;flex:none;border-radius:18px;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 30px}
+.toc-cat b{font-size:38px}
+.toc-cat span{font-size:20px;color:#B9C9DB;margin-top:4px;letter-spacing:.03em}
+.toc-cat.none{background:transparent}
+.toc-items{flex:1;display:flex;flex-direction:column;gap:14px}
+.toc-item{display:flex;align-items:center;gap:28px;padding:16px 28px;border-radius:16px;background:#F3F6FA;text-align:left;transition:background .2s}
+.toc-item:hover{background:var(--fill)}
+.toc-item .num{width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid var(--ink);color:var(--ink);font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.toc-item .t{font-size:36px;font-weight:700;color:var(--ink);width:230px;flex:none}
+.toc-item .d{font-size:25px;color:var(--muted)}
+.dim .toc-item{opacity:.38}
+.dim .toc-item.cur{opacity:1;background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent) inset}
+.toc-item.cur .num{background:var(--accent);border-color:var(--accent);color:#fff}
+.dim .toc-cat{opacity:.45}
+.dim .toc-cat.has-cur{opacity:1}
+
+/* ---------- 各頁專用 ---------- */
+.w5h{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:24px;width:100%}
+.w5h .card{display:flex;flex-direction:column}
+.w5h .k{font-size:44px;font-weight:700;color:var(--accent);line-height:1}
+.w5h .q{font-size:26px;color:var(--muted);margin:8px 0 12px;font-weight:700}
+.w5h .a{font-size:30px;line-height:1.55}
+.uc-list{display:flex;flex-direction:column;gap:10px}
+.uc{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 20px;border-radius:14px;background:#F3F6FA}
+.uc b{font-size:26px;color:var(--ink)}
+.uc .fr{grid-row:span 2;align-self:center;font-size:20px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);padding:4px 12px;border-radius:10px}
+.uc span{font-size:21px;color:var(--muted)}
+.uc.gone{background:var(--red-soft)}
+.uc.gone b{color:var(--red)}
+.qr{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:100%}
+.qr .card{display:flex;flex-direction:column;padding:30px 32px}
+.qr .id{font-size:30px;font-weight:700;color:var(--muted)}
+.qr .big{font-size:132px;font-weight:700;color:var(--ink);margin:16px 0 6px;line-height:1}
+.qr .metric{font-size:32px;font-weight:700;color:var(--ink)}
+.qr dl{margin-top:auto;padding-top:22px;border-top:2px solid var(--line)}
+.qr dt{font-size:22px;color:var(--muted);font-weight:700;margin-top:12px}
+.qr dd{font-size:28px;line-height:1.5}
+table.rev{width:100%;border-collapse:separate;border-spacing:0 10px;font-size:24px}
+table.rev th{font-size:21px;color:var(--muted);text-align:left;padding:0 18px}
+table.rev td{background:#F3F6FA;padding:14px 18px;line-height:1.4}
+table.rev td:first-child{border-radius:14px 0 0 14px;font-weight:700;color:var(--ink);white-space:nowrap}
+table.rev td:last-child{border-radius:0 14px 14px 0}
+.badge{display:inline-block;font-size:20px;font-weight:700;padding:4px 14px;border-radius:999px;white-space:nowrap}
+.b-yes{background:#E3F1E4;color:#2E7D32}.b-cov{background:#E3EEFB;color:#1565C0}.b-part{background:#EFE7F7;color:#5E3B8C}
+.b-later{background:#DFF1EE;color:#00695C}.b-no{background:#ECEEF0;color:#555F69}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:18px;align-items:flex-start;text-align:left;padding:14px 18px;border-radius:14px;background:#F3F6FA;border:2px solid transparent}
+.step:hover{border-color:var(--ink)}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:23px;display:flex;align-items:center;justify-content:center;flex:none}
+.step b{font-size:25px;color:var(--ink);display:block}
+.step span{font-size:20px;color:var(--muted)}
+.step.change{background:var(--red-soft)}
+.step.change .n{background:var(--red)}
+.step.change b{color:var(--red)}
+.future{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:24px 32px;width:100%}
+.future .card{display:flex;gap:26px;align-items:center;padding:24px 32px}
+.future .card p{font-size:27px}
+.future .n{width:68px;height:68px;border-radius:50%;background:var(--ink);color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.future h3{font-size:36px;margin-bottom:2px}
+.future .src{font-size:22px;font-weight:700;color:var(--accent)}
+.end{justify-content:center;align-items:center;text-align:center;background:var(--ink);color:#fff}
+.end h1{font-size:120px}
+.end p{font-size:40px;color:#DCE6F2;margin-top:24px}
+.end .s{font-size:24px;color:#A9BBCF;margin-top:80px}
+
+/* ---------- 導覽列（不縮放） ---------- */
+#progress{position:fixed;left:0;top:0;height:5px;background:var(--accent);transition:width .25s;z-index:5}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;display:flex;gap:6px;z-index:5;opacity:.35;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{width:42px;height:42px;border-radius:50%;background:rgba(31,58,90,.85);color:#fff;font-size:20px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(14,26,40,.94);color:#F2F5F8;font-size:18px;line-height:1.7;padding:16px 28px 22px;display:none;z-index:6}
+#notes.on{display:block}
+#notes .h{color:var(--accent);font-weight:700;margin-bottom:4px}
+
+/* ---------- 放大檢視（不縮放，用整個視窗） ---------- */
+#lb{position:fixed;inset:0;background:#F4F7FB;display:none;flex-direction:column;z-index:10}
+#lb.on{display:flex}
+#lb .bar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#lb .ttl{font-size:18px;font-weight:700;color:var(--ink);margin-right:8px}
+#lb .grp{display:flex;gap:6px;flex-wrap:wrap}
+#lb .grp button{font-size:15px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);font-weight:700;background:#fff}
+#lb .grp button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#lb .grp button.change{color:var(--red);border-color:#F2B8B5}
+#lb .sp{flex:1}
+#lb .tools button{width:auto;min-width:38px}
+#lb .canvas{position:relative;flex:1;overflow:hidden;cursor:grab;touch-action:none}
+#lb .canvas.drag{cursor:grabbing}
+#lb .canvas img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none;box-shadow:0 4px 24px rgba(31,58,90,.12);background:#fff}
+#lb .canvas img.anim{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#lb .help{position:absolute;left:16px;bottom:12px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.85);padding:4px 10px;border-radius:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide cover" data-title="封面" data-notes="【約 20 秒】大家好，我們是第 4 組，我們的系統叫「你課了多少？」，是一套長庚大學畢業學分與門檻檢視系統。今天依軟體工程的需求工程與系統建模來介紹，中間穿插三段系統展示。">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="inner">
+    <div class="course">系統分析與設計　期末專題</div>
+    <h1>你課了多少？</h1>
+    <div class="sub">長庚大學畢業學分與門檻檢視系統</div>
+    <div class="team"><b>第 4 組</b>洪維旭、潘清振、黃洺瑋、彭科霖、許恆境</div>
+  </div>
+  <div class="keys">← → 換頁　F 全螢幕　點圖可放大　N 講者備註</div>
+</section>
+
+<!-- 2 目錄 -->
+<section class="slide toc" data-toc="0" data-title="報告流程" data-notes="【約 20 秒】報告分兩大部分：需求工程包含需求蒐集、需求規格、需求變動；系統建模包含靜態模型與動態模型，動態圖各接一段 demo；最後是未來展望。"></section>
+
+<!-- 3 目錄：需求蒐集 -->
+<section class="slide toc" data-toc="1" data-title="目錄：需求蒐集" data-notes="第一段：需求蒐集。"></section>
+
+<!-- 4 5W1H -->
+<section class="slide" data-sec="1" data-title="5W1H" data-notes="【約 1 分鐘】Why：各系科目表、通識體育深耕英文門檻分散在不同文件，又依入學年度不同；他系選修最多採計 12 學分、0.5 學分、替代課程這些細節讓手算容易漏。Who：主要是大學部學生。What：做修課紀錄、學分與門檻試算、預選排課，也講清楚不做什麼：不串校務系統、不做正式畢業審查。Where：資料來自 iCGU 成績查詢與課程查詢。When：選課前預排、成績公布後更新、轉系或申請加修時重新檢視。How：先做需求分析，再做系統建模，最後以規格書和模型讓 AI 撰寫程式碼。">
+  <div class="eyebrow"><span class="cat">需求工程｜</span>01 需求蒐集</div>
+  <h2>5W1H：先確認問題真的存在、要做到哪裡</h2>
+  <div class="body">
+    <div class="w5h">
+      <div class="card"><div class="k">Why</div><div class="q">為什麼做？</div><div class="a">規則分散，各入學年度也不同；成績查詢只看得到成績和修過哪些課。沒有系統協助計算學分，手算容易算錯或漏算，影響畢業。</div></div>
+      <div class="card"><div class="k">Who</div><div class="q">誰會用？</div><div class="a">大學部學生</div></div>
+      <div class="card"><div class="k">What</div><div class="q">要做什麼？不做什麼？</div><div class="a"><b>做：</b>修課紀錄、學分與門檻試算、預選排課<br><b>不做：</b>串接校務系統、正式畢業審查</div></div>
+      <div class="card"><div class="k">Where</div><div class="q">資料發生在哪裡？</div><div class="a">iCGU 成績查詢、課程查詢</div></div>
+      <div class="card"><div class="k">When</div><div class="q">何時用？</div><div class="a">選課前預排、成績公布後更新、轉系或申請加修時重新檢視</div></div>
+      <div class="card"><div class="k">How</div><div class="q">怎麼做？</div><div class="a">先做需求分析，再做系統建模，最後以規格書和模型讓 AI 撰寫程式碼</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 目錄：需求規格 -->
+<section class="slide toc" data-toc="2" data-title="目錄：需求規格" data-notes="第二段：需求規格。"></section>
+
+<!-- 6 使用案例（原始版） -->
+<section class="slide" data-sec="2" data-title="使用案例（原始版）" data-notes="【約 50 秒】這是第 2 週的原始版使用案例圖：只有一個主要參與者「學生」，六個使用案例，右邊是每個使用案例對應的功能需求。最後一個「詢問課業規定」由 LLM 服務回答，對應 FR-09，之後在需求變動裡被刪除。橘色標的是管理修課紀錄，它是所有計算的資料來源。">
+  <div class="eyebrow"><span class="cat">需求工程｜</span>02 需求規格</div>
+  <h2>使用案例（W2 原始版）：學生的六件事</h2>
+  <div class="body">
+    <div class="fig" data-fig="ucOld" style="flex:1"></div>
+    <div class="side" style="width:600px">
+      <div class="uc-list">
+        <div class="uc"><b>管理帳號</b><div class="fr">FR-01、02、11</div><span>註冊、登入、基本資料、刪除帳號</span></div>
+        <div class="uc"><b>管理修課紀錄</b><div class="fr">FR-03、04</div><span>新增、更正、刪除、登錄抵免</span></div>
+        <div class="uc"><b>填寫全校共同項目</b><div class="fr">FR-07</div><span>通識、體育、深耕、英文門檻</span></div>
+        <div class="uc"><b>查詢畢業進度</b><div class="fr">FR-05、06、08</div><span>學分、必修、畢業門檻</span></div>
+        <div class="uc"><b>預排課表</b><div class="fr">FR-10</div><span>志願序、衝堂候補、學分提醒</span></div>
+        <div class="uc"><b>詢問課業規定</b><div class="fr">FR-09</div><span>LLM 依法規與科目表回答</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 非功能需求 -->
+<section class="slide" data-sec="2" data-title="非功能需求" data-notes="【約 40 秒】品質需求用四欄結構化：操作、負載條件、指標與門檻、量測環境。效能：10 人同時各查 10 次，第 95 百分位兩秒內。安全：兩個帳號、七種操作，越權成功次數必須是 0。正確性：20 組測試資料跟人工計算 100% 一致，用 xUnit 自動化測試。">
+  <div class="eyebrow"><span class="cat">需求工程｜</span>02 需求規格</div>
+  <h2>非功能需求：每一條都量得出來</h2>
+  <div class="body">
+    <div class="qr">
+      <div class="card"><div class="id">QR-01　效能</div><div class="big">≤ 2 秒</div><div class="metric">查詢畢業進度的第 95 百分位</div>
+        <dl><dt>操作</dt><dd>查詢畢業進度</dd><dt>負載條件</dt><dd>10 位學生同時查詢、各 10 次</dd><dt>量測環境</dt><dd>每人 60 筆修課紀錄</dd></dl></div>
+      <div class="card"><div class="id">QR-02　資料隔離</div><div class="big">0 次</div><div class="metric">越權存取他人資料的成功次數</div>
+        <dl><dt>操作</dt><dd>讀寫他人的紀錄與基本資料</dd><dt>負載條件</dt><dd>2 個測試帳號 × 7 種操作</dd><dt>量測環境</dt><dd>每次都應回 403、資料不變</dd></dl></div>
+      <div class="card"><div class="id">QR-03　計算正確性</div><div class="big">100%</div><div class="metric">與人工計算的一致率</div>
+        <dl><dt>操作</dt><dd>學分、必修、門檻判定</dd><dt>負載條件</dt><dd>112～115 每年度 5 組，共 20 組</dd><dt>量測環境</dt><dd>含 0.5 學分、他系超過 12 學分</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 目錄：需求變動 -->
+<section class="slide toc" data-toc="3" data-title="目錄：需求變動" data-notes="第三段：需求變動。"></section>
+
+<!-- 9 評審意見 -->
+<section class="slide" data-sec="3" data-title="W5 評審意見" data-notes="【約 50 秒】第 5 週 Demo Day 其他 11 組給了意見，我們每一條都做了決定。影響最大的是第 5、8 組的雙主修與輔系，直接變成新需求；頁面太亂就精簡；第 7 組說看不到需求規格，所以這次報告把 FR、QR、BR 都列出來；第 9 組說對比太低，我們已經把標籤和提示文字的對比調高。自動匯入成績要串校務系統、要個資授權，超出本期範圍，放到未來展望。">
+  <div class="eyebrow"><span class="cat">需求工程｜</span>03 需求變動</div>
+  <h2>W5 評審意見：每一條都有處置與理由</h2>
+  <div class="body" style="display:block">
+    <table class="rev">
+      <tr><th>評審</th><th>意見</th><th>處置</th><th>做法或理由</th></tr>
+      <tr><td>第 5、8 組</td><td>加入雙主修、輔系；外系選修也能算系選修</td><td><span class="badge b-yes">採納</span></td><td>新增 FR-12、BR-10；自填課程可選系選修</td></tr>
+      <tr><td>第 1、11 組</td><td>功能完整，但頁面有點亂、不夠直觀</td><td><span class="badge b-yes">採納</span></td><td>拿掉說明小字，全校共同頁改標籤頁</td></tr>
+      <tr><td>第 7 組</td><td>沒列出需求規格，無法跟 demo 比對</td><td><span class="badge b-yes">採納</span></td><td>本次列出 FR／QR／BR 與追溯關係</td></tr>
+      <tr><td>第 12 組</td><td>可以更即時地統計</td><td><span class="badge b-cov">已涵蓋</span></td><td>儲存紀錄後進度頁即依最新資料重算</td></tr>
+      <tr><td>第 6 組</td><td>各學期建議修課表也可放上系統</td><td><span class="badge b-part">部分</span></td><td>已列出未修必修；完整課表列入展望</td></tr>
+      <tr><td>第 9 組</td><td>淺色背景對比偏低，提示字看不清</td><td><span class="badge b-yes">採納</span></td><td>已提高標籤與提示文字的對比</td></tr>
+      <tr><td>第 2、10 組</td><td>每學期自己填很麻煩；學校會給學分單</td><td><span class="badge b-no">暫不採納</span></td><td>需串接校務系統與個資授權，超出本期</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 10 變更後的使用案例 -->
+<section class="slide" data-sec="3" data-title="變更後的使用案例" data-notes="【約 40 秒】這是需求變動後的使用案例圖，紅字是變動的地方。雙主修、輔系沒有新增使用案例：登記放進管理帳號，加修進度放進查詢畢業進度，對應新的 FR-12。詢問課業規定（FR-09）因為必要性不高、LLM 服務與金鑰的維運成本超出專題範圍，在 115-12-12 移除，LLM 服務這個參與者也一起拿掉。所以使用案例從 6 個收斂成 5 個，後面的系統建模都以變更後的版本為準。可以切到「變更後」標籤看最終版本。">
+  <div class="eyebrow"><span class="cat">需求工程｜</span>03 需求變動</div>
+  <h2>變更後的使用案例：新增加修、刪除課業諮詢</h2>
+  <div class="body">
+    <div class="fig" data-fig="ucNew" style="flex:1"></div>
+    <div class="side">
+      <div class="card change-card"><h3>＋ 新增：登記雙主修／輔系</h3><p>併入「管理帳號」</p><p class="small">FR-12、BR-10</p></div>
+      <div class="card change-card"><h3>＋ 新增：加修進度</h3><p>併入「查詢畢業進度」</p><p class="small">FR-12、T-23、T-24</p></div>
+      <div class="card change-card"><h3>－ 刪除：詢問課業規定</h3><p>連同 LLM 服務參與者</p><p class="small">FR-09、QR-04、BR-06</p></div>
+      <div class="card"><p><b>使用案例 6 → 5 個</b></p><p class="small">現行：FR 11、QR 3、BR 9 條，測試 23 條</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 目錄：靜態模型 -->
+<section class="slide toc" data-toc="4" data-title="目錄：靜態模型" data-notes="第四段：系統建模的靜態模型，由大到小：先看系統跑在哪（部署圖），再拉進伺服器看分層，然後依功能拆成元件，最後看元件處理的資料（類別圖）。"></section>
+
+<!-- 12 部署圖 -->
+<section class="slide" data-sec="4" data-title="部署圖" data-notes="【約 40 秒】先從最大的範圍看：系統跑在哪些機器上。系統已經實際部署在 Microsoft Azure 日本東部。學生的瀏覽器用 HTTPS 443 連到 App Service（cgu-safinal），同一個網站同時提供 React 建置檔和 /api，所以不需要另外的前端伺服器。Web API 用 EF Core 以 TCP 1433 加 TLS 連到 Azure SQL Database；資料庫是無伺服器方案，閒置會自動暫停，所以第一次開啟會比較慢。連線字串和寄信帳密放在 App Service 的應用程式設定，不進版本控制。組員在自己的電腦用 Visual Studio 的 Web Deploy 發佈。預排課表仍然只存在學生自己的瀏覽器。接下來拉近到 App Service 裡面。">
+  <div class="eyebrow"><span class="cat">系統建模｜</span>04 靜態模型</div>
+  <h2>部署圖：實際部署在 Microsoft Azure</h2>
+  <div class="body" style="flex-direction:column;gap:22px">
+    <div class="fig" data-fig="deploy" style="flex:1"></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+      <div class="card"><h3>HTTPS 443</h3><p>瀏覽器 → App Service<br>頁面與 /api 同網域</p></div>
+      <div class="card"><h3>TCP 1433（TLS）</h3><p>App Service → Azure SQL<br>閒置自動暫停</p></div>
+      <div class="card"><h3>Web Deploy</h3><p>組員電腦 → App Service<br>Visual Studio 發佈</p></div>
+      <div class="card"><h3>應用程式設定</h3><p>連線字串、SMTP 帳密<br>不進版本控制</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 分層架構 -->
+<section class="slide" data-sec="4" data-title="分層架構" data-notes="【約 45 秒】拉近到 App Service 裡面：系統是瀏覽器對伺服器的主從式架構，伺服器內再分層，每一層只呼叫下一層。呈現層是 React；API 層是 ASP.NET Core 控制器，負責登入與本人資料隔離；業務規則層是各個服務，學分、必修、門檻的判定都在這裡；資料層是 EF Core 加 SQL Server，科目表規則用 JSON 匯入。分層講的是規矩；接下來改從功能來切，看系統由哪些元件組成、彼此怎麼依賴。">
+  <div class="eyebrow"><span class="cat">系統建模｜</span>04 靜態模型</div>
+  <h2>分層架構：主從式＋四層</h2>
+  <div class="body">
+    <div class="fig" data-fig="layers" style="flex:1"></div>
+    <div class="side">
+      <div class="card"><h3>呈現層</h3><p>React 19＋Vite<br>預排課表存在瀏覽器</p></div>
+      <div class="card"><h3>API 層</h3><p>控制器＋Identity<br>未登入 401、他人 403</p></div>
+      <div class="card"><h3>業務規則層</h3><p>學分、必修、門檻判定<br>寄信經 IEmailSender</p></div>
+      <div class="card"><h3>資料層</h3><p>EF Core＋SQL Server<br>科目表規則 JSON</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 元件圖 -->
+<section class="slide" data-sec="4" data-title="元件圖" data-notes="【約 45 秒】再拉近一層，這次依功能切。每個元件對前端提供一組 API：帳號、修課紀錄、全校共同、進度判定。重點是元件之間的依賴：進度判定需要全校共同的門檻結果，也需要科目表版本對照找適用版本；修課紀錄登錄抵免時也會用到科目表版本對照，所以改版本對照會同時影響這兩個元件。進度判定裡面是學分採計、必修、門檻、轉系抵免、加修五個判定，加修是需求變動新增的，只是多插一個判定，其他元件都沒動。寄信透過 IEmailSender 介面，沒設定 SMTP 時換成開發信箱。預排課表只在瀏覽器，不送到伺服器。右邊的按鈕可以放大各區。">
+  <div class="eyebrow"><span class="cat">系統建模｜</span>04 靜態模型</div>
+  <h2>元件圖：依功能拆成元件，看誰依賴誰</h2>
+  <div class="body">
+    <div class="fig" data-fig="comp" style="flex:1"></div>
+  </div>
+</section>
+
+<!-- 15 類別圖＋DEMO 1 -->
+<section class="slide" data-sec="4" data-title="類別圖" data-notes="【圖約 40 秒＋demo 約 1 分 30 秒】完整類別圖有 25 個類別（可切到「完整版」），這裡只看修課紀錄與加修這一塊。學生擁有零到多筆修課紀錄，每筆對應一門課程，學分要求用 evaluate 採計修課紀錄。需求變動新增的部分以橘底標示：學生多了雙主修學系、輔系學系欄位與 updateProfile(基本資料, 加修)，登記輔系時套用輔系規則 MinorRule。修課紀錄的抵免結果與 registerCreditTransfer 是轉系後登錄抵免用的，後面狀態機圖會講。限制 C1：同一學生、同一課程、同一學期只有一筆，程式由服務檢查並加上資料庫唯一索引。【DEMO 1】登入 → 修課紀錄頁新增一門課（例如 115-1、修習中）→ 再新增同一門同學期，顯示「同課程同學期已有紀錄」（C1）→ 把原紀錄更正為已通過 → 切到學分進度，看到學分已重算。">
+  <div class="eyebrow"><span class="cat">系統建模｜</span>04 靜態模型</div>
+  <h2>類別圖：修課紀錄與加修</h2>
+  <div class="body">
+    <div class="fig" data-fig="cls" style="flex:1"></div>
+    <div class="side" style="width:470px">
+      <div class="card"><h3>限制 C1</h3><p>{（學生, 課程, 修課學期）唯一}</p><p class="small">EnrollmentService 檢查＋資料庫唯一索引（回 409）</p></div>
+      <div class="card demo"><div class="tag">DEMO 1</div><h3>管理修課紀錄</h3><ul><li>① 新增一門課（修習中）</li><li>② 重複新增 → E1 被擋（C1）</li><li>③ 更正為「已通過」</li><li>④ 學分進度即時重算</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 目錄：動態模型 -->
+<section class="slide toc" data-toc="5" data-title="目錄：動態模型" data-notes="第五段：系統建模的動態模型，狀態機圖、循序圖、活動圖。"></section>
+
+<!-- 17 狀態機圖：轉系 -->
+<section class="slide" data-sec="5" data-title="狀態機圖：轉系後的學分抵免" data-notes="【約 40 秒】轉系或改入學年度，適用的科目表版本就換了（橘線）。每筆紀錄都回到選擇節點重新判斷：原課程在新版本內就照原課程採計；不在就進入右邊的複合狀態，依學生登錄的抵免結果分成五種：未分類待確認、抵免新系課程、抵免對象不在版本內、以他系選修承認、不予抵免。學生可以在修課紀錄頁登錄或清除抵免結果，守衛是紀錄屬於自己而且已通過、抵免對象在目前版本內，也就是類別圖的限制 C13。">
+  <div class="eyebrow"><span class="cat">系統建模｜</span>05 動態模型</div>
+  <h2>狀態機圖：轉系後的學分抵免</h2>
+  <div class="body">
+    <div class="fig" data-fig="sm" style="flex:1"></div>
+    <div class="side" style="width:440px">
+      <div class="card"><h3>轉系＝適用版本改變</h3><p>每筆紀錄回到選擇節點，重新判斷採計方式（橘線）</p></div>
+      <div class="card"><h3>對應類別圖</h3><ul><li class="mono">Enrollment.抵免結果</li><li class="mono">registerCreditTransfer()</li><li>C13：已通過的科目表課程才能登錄抵免結果</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 循序圖＋DEMO 2 -->
+<section class="slide" data-sec="5" data-title="循序圖：查詢畢業進度" data-notes="【圖約 40 秒＋demo 約 1 分鐘】學分進度頁送出 GET /api/progress，控制器先確認登入，交給 ProgressService。服務先找適用的科目表版本：找不到就只回提示，不做判定。找到才讀規則與本人紀錄；有登記雙主修或輔系的學生，會先讀取加修規則、判定加修進度（紅色步驟，需求變動新增），再在規則檢查點計算學分、必修與門檻，總學分只加上判定成功的加修。右邊每一步都可以點，圖會放大到那一段。【DEMO 2】學分進度頁：總學分圓圈 → 各類別要求、已確認、尚缺、待確認 → 展開系選修看他系 12 學分上限 → 必修清單 → 全校共同門檻。">
+  <div class="eyebrow"><span class="cat">系統建模｜</span>05 動態模型</div>
+  <h2>循序圖：查詢畢業進度</h2>
+  <div class="body">
+    <div class="fig" data-fig="seq" data-nochips style="flex:1"></div>
+    <div class="side" style="width:560px">
+      <div class="steps">
+        <button class="step" data-focus="seq:0"><div class="n">1</div><div><b>確認登入與本人</b><span>未登入回 401，只算自己的紀錄</span></div></button>
+        <button class="step" data-focus="seq:1"><div class="n">2</div><div><b>找適用版本</b><span>依學系、學制、入學年度；沒有就不判定</span></div></button>
+        <button class="step change" data-focus="seq:2"><div class="n">3</div><div><b>判定加修（需求變動）</b><span>有登記雙主修或輔系才讀加修規則、判定進度</span></div></button>
+        <button class="step" data-focus="seq:3"><div class="n">4</div><div><b>規則檢查點</b><span>去重、他系上限 12、必修與替代、門檻、加修總學分</span></div></button>
+      </div>
+      <div class="card demo"><div class="tag">DEMO 2</div><h3>查詢畢業進度</h3><ul><li>總學分 → 各類別已確認／尚缺／待確認</li><li>展開系選修：他系最多採計 12 學分</li><li>必修清單與全校共同門檻</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 活動圖＋DEMO 3 -->
+<section class="slide" data-sec="5" data-title="活動圖：預選排課" data-notes="【圖約 30 秒＋demo 約 1 分鐘】學生把課加入志願或拖進課表後，瀏覽器從第 1 志願往下推導：跟前面志願衝堂或同科目的就標成候補，並寫出被哪一門擋住；其餘排入課表。推導完估算學分，低於 12 或超過 25 只提醒，不阻止。結果只存在自己的瀏覽器，不會送出選課。【DEMO 3】預排課表：篩選開課 → 加入兩門衝堂的課 → 第二志願變候補並顯示原因 → 調整志願序 → 學分提醒。">
+  <div class="eyebrow"><span class="cat">系統建模｜</span>05 動態模型</div>
+  <h2>活動圖：預選排課依志願序推導</h2>
+  <div class="body" style="flex-direction:column;gap:22px">
+    <div class="fig" data-fig="act" style="flex:1"></div>
+    <div class="card demo" style="display:flex;align-items:center;gap:28px"><div class="tag" style="margin:0">DEMO 3</div><h3 style="margin:0">預排課表</h3><p>加入兩門衝堂的課 → 後面的志願變「候補」並寫原因 → 調整志願序 → 學分提醒</p></div>
+  </div>
+</section>
+
+<!-- 20 目錄：未來展望 -->
+<section class="slide toc" data-toc="6" data-title="目錄：未來展望" data-notes="最後：未來展望。"></section>
+
+<!-- 21 未來展望 -->
+<section class="slide" data-sec="6" data-title="未來展望" data-notes="【約 20 秒】未來展望有兩件，都來自評審意見。第一是第 2、10 組提的匯入成績：每學期手動輸入很麻煩，但串接校務系統需要授權，可以先支援上傳學校給的學分單。第二是第 6 組提的各學期建議修課表，依各系科目表整理，放進學分進度頁。">
+  <div class="eyebrow">06 未來展望</div>
+  <h2>接下來要做的事</h2>
+  <div class="body">
+    <div class="future" style="grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;max-width:1300px;margin:0 auto">
+      <div class="card"><div class="n">1</div><div><h3>匯入成績或學分單</h3><div class="src">第 2、10 組</div><p>減少每學期手動輸入；需校務系統授權，可先支援上傳學分單</p></div></div>
+      <div class="card"><div class="n">2</div><div><h3>各學期建議修課表</h3><div class="src">第 6 組</div><p>依各系科目表整理，放進學分進度頁</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 結尾 -->
+<section class="slide end" data-title="謝謝聆聽" data-notes="【Q&A】謝謝大家，歡迎提問。">
+  <h1>謝謝聆聽</h1>
+  <p>歡迎提問</p>
+  <div class="s">第 4 組｜你課了多少？　書面報告附完整 UML 圖、用例規格書與追溯矩陣</div>
+</section>
+
+</div>
+
+<div id="nav"><button id="prev" title="上一頁（←）">‹</button><button id="tocbtn" title="目錄（T）">☰</button><button id="next" title="下一頁（→）">›</button><button id="fs" title="全螢幕（F）">⛶</button></div>
+<div id="notes"></div>
+
+<div id="lb">
+  <div class="bar">
+    <span class="ttl" id="lbTitle"></span>
+    <div class="grp" id="lbTabs"></div>
+    <div class="grp" id="lbRegions"></div>
+    <span class="sp"></span>
+    <div class="grp tools">
+      <button id="zOut" title="縮小（-）">－</button>
+      <button id="zFit" title="整張（0）">整張</button>
+      <button id="zWidth" title="符合寬度（W）">符合寬度</button>
+      <button id="zIn" title="放大（+）">＋</button>
+      <button id="lbClose" title="關閉（Esc）">✕ 關閉</button>
+    </div>
+  </div>
+  <div class="canvas" id="lbCanvas"><img id="lbImg" alt=""><div class="help">滾輪縮放・拖曳移動・Esc 關閉</div></div>
+</div>
+
+<script>
+/* 每張圖的版本（標籤）與可一鍵放大的區塊：r = [x, y, 寬, 高]，以圖片寬高的比例表示 */
+const FIGS = {
+  ucOld:  {title:"使用案例圖", views:[{label:"W2 原始版", src:"img/P01a_使用案例圖_原始版.png"}]},
+  ucNew:  {title:"使用案例圖", views:[
+            {label:"變更標示", src:"img/P01b_使用案例圖_變更後.png"},
+            {label:"變更後（5 個使用案例）", src:"img/01_使用案例圖.png"}]},
+  layers: {title:"分層架構圖", views:[{label:"分層架構", src:"img/P03_分層架構圖.png"}]},
+  comp:   {title:"元件圖", views:[
+            {label:"簡報版", src:"img/P10_元件圖.png", regions:[
+              {label:"對前端的 API", r:[.04,.03,.74,.30]},
+              {label:"進度判定與加修", r:[.42,.42,.54,.22], change:true},
+              {label:"共用的科目表版本對照", r:[.30,.62,.66,.27]},
+              {label:"寄信可抽換", r:[.05,.42,.24,.47]}]},
+            {label:"原圖 07（依層）", src:"img/07_元件圖_系統元件.png"}]},
+  deploy: {title:"部署圖", views:[
+            {label:"簡報版", src:"img/P09_部署圖.png"},
+            {label:"完整版（含開課資料來源）", src:"img/05_部署圖_建議部署方案.png"}]},
+  cls:    {title:"類別圖", views:[
+            {label:"簡報版", src:"img/P04_類別圖_修課紀錄.png", regions:[
+              {label:"加修（需求變動）", r:[.02,.07,.30,.75], change:true},
+              {label:"修課紀錄與抵免", r:[.35,.07,.30,.33]},
+              {label:"限制 C1", r:[.58,.38,.40,.40]}]},
+            {label:"完整版（25 個類別）", src:"img/03_類別圖_領域模型.png"}]},
+  sm:     {title:"狀態機圖：轉系後的學分抵免", views:[
+            {label:"簡報版", src:"img/P12_狀態機圖_轉系抵免.png", regions:[
+              {label:"轉系（橘線）", r:[.04,.36,.47,.55], change:true},
+              {label:"五種採計狀態", r:[.42,.04,.40,.80]},
+              {label:"登錄／清除抵免結果", r:[.74,.10,.25,.66]}]},
+            {label:"完整版（06-2）", src:"img/06-2_狀態機圖_轉系抵免.png"}]},
+  seq:    {title:"循序圖：查詢畢業進度", views:[
+            {label:"簡報版", src:"img/P13_循序圖_查詢畢業進度.png", regions:[
+              {label:"確認登入", r:[.05,.03,.59,.17]},
+              {label:"找適用版本", r:[.48,.23,.48,.17]},
+              {label:"判定加修", r:[.59,.47,.34,.22], change:true},
+              {label:"規則檢查點", r:[.48,.68,.47,.22]}]},
+            {label:"完整版", src:"img/04_循序圖_查詢畢業進度.png", regions:[
+              {label:"確認登入", r:[.05,.09,.37,.18]},
+              {label:"找適用版本", r:[.35,.28,.59,.19]},
+              {label:"判定加修", r:[.38,.48,.56,.16], change:true},
+              {label:"規則檢查點", r:[.35,.64,.59,.22]}]}]},
+  act:    {title:"活動圖：預選排課", views:[
+            {label:"簡報版", src:"img/P11_活動圖_預選排課.png"},
+            {label:"完整版（02-8）", src:"img/02-8_活動圖_預選排課.png"}]},
+};
+
+/* ---------- 目錄內容 ---------- */
+const TOC = [
+  {cat:"需求工程", en:"Requirements Engineering", items:[
+    [1,"需求蒐集","5W1H"],[2,"需求規格","使用案例・用例規格・品質需求"],[3,"需求變動","依意見反饋做需求更改"]]},
+  {cat:"系統建模", en:"System Modeling", items:[
+    [4,"靜態模型","部署・分層架構・元件・類別圖"],[5,"動態模型","狀態機・循序・活動圖"]]},
+  {cat:"", en:"", items:[[6,"未來展望","尚未採納的評審意見"]]},
+];
+function tocHTML(active){
+  const groups = TOC.map(g=>{
+    const has = g.items.some(i=>i[0]===active);
+    const items = g.items.map(([n,t,d])=>`<button class="toc-item${n===active?' cur':''}" data-go-sec="${n}"><span class="num">${n}</span><span class="t">${t}</span><span class="d">${d}</span></button>`).join("");
+    const cat = g.cat ? `<div class="toc-cat${has?' has-cur':''}"><b>${g.cat}</b><span>${g.en}</span></div>` : `<div class="toc-cat none"></div>`;
+    return `<div class="toc-group">${cat}<div class="toc-items">${items}</div></div>`;
+  }).join("");
+  return `<div class="eyebrow">AGENDA</div><h2>報告流程</h2><div class="toc-wrap${active?' dim':''}">${groups}</div>`;
+}
+
+/* ---------- 投影片 ---------- */
+const stage = document.getElementById("stage");
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0;
+
+slides.forEach((s,i)=>{
+  if (s.dataset.toc !== undefined) s.innerHTML = tocHTML(+s.dataset.toc);
+  if (!s.classList.contains("cover") && !s.classList.contains("end")){
+    const f = document.createElement("div"); f.className="foot";
+    f.innerHTML = `<span>第 4 組｜你課了多少？</span><span>${i+1} / ${slides.length}</span>`;
+    s.appendChild(f);
+  }
+});
+
+function fit(){
+  const k = Math.min(innerWidth/1920, innerHeight/1080);
+  stage.style.transformOrigin = "center center";
+  stage.style.transform = `translate(-50%,-50%) scale(${k})`;
+}
+addEventListener("resize", fit); fit();
+
+function go(i){
+  cur = Math.max(0, Math.min(slides.length-1, i));
+  slides.forEach((s,j)=>s.classList.toggle("active", j===cur));
+  document.getElementById("progress").style.width = ((cur+1)/slides.length*100)+"%";
+  history.replaceState(null,"","#"+(cur+1));
+  const s = slides[cur];
+  document.getElementById("notes").innerHTML = `<div class="h">${cur+1}. ${s.dataset.title||""}</div>${s.dataset.notes||"（無備註）"}`;
+}
+function goSection(n){
+  const i = slides.findIndex(s=>+s.dataset.sec===n);
+  if (i>=0) go(i);
+}
+
+/* ---------- 投影片內的圖 ---------- */
+document.querySelectorAll(".fig").forEach(el=>{
+  const cfg = FIGS[el.dataset.fig]; el._view = 0;
+  const tabs = cfg.views.length>1 ? `<div class="figtabs">${cfg.views.map((v,i)=>`<button data-v="${i}" class="${i?'':'on'}">${v.label}</button>`).join("")}</div>` : "";
+  el.innerHTML = `${tabs}<div class="figbox"><img alt="${cfg.title}" src="${cfg.views[0].src}"><span class="zoomhint">⤢ 點圖放大</span></div><div class="chips"></div>`;
+  const img = el.querySelector("img"), chips = el.querySelector(".chips");
+  const render = ()=>{
+    const v = cfg.views[el._view];
+    img.src = v.src;
+    el.querySelectorAll(".figtabs button").forEach(b=>b.classList.toggle("on", +b.dataset.v===el._view));
+    chips.innerHTML = (el.hasAttribute("data-nochips")||!v.regions) ? "" :
+      v.regions.map((r,i)=>`<button class="chip${r.change?' change':''}" data-r="${i}">${r.label}</button>`).join("");
+    chips.style.display = chips.innerHTML ? "" : "none";
+  };
+  render();
+  el.querySelectorAll(".figtabs button").forEach(b=>b.onclick=e=>{e.stopPropagation(); el._view=+b.dataset.v; render();});
+  el.querySelector(".figbox").onclick = ()=>openLB(el.dataset.fig, el._view, null);
+  chips.onclick = e=>{const b=e.target.closest(".chip"); if(b) openLB(el.dataset.fig, el._view, +b.dataset.r);};
+});
+document.querySelectorAll("[data-focus]").forEach(b=>b.onclick=()=>{
+  const [fig, r] = b.dataset.focus.split(":"); const el = document.querySelector(`.fig[data-fig="${fig}"]`);
+  openLB(fig, el ? el._view : 0, +r);
+});
+document.addEventListener("click", e=>{const t=e.target.closest("[data-go-sec]"); if(t) goSection(+t.dataset.goSec);});
+
+/* ---------- 放大檢視 ---------- */
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), canvas = document.getElementById("lbCanvas");
+let LB = {fig:null, view:0, s:1, x:0, y:0};
+function apply(anim){
+  lbImg.classList.toggle("anim", !!anim);
+  lbImg.style.transform = `translate(${LB.x}px,${LB.y}px) scale(${LB.s})`;
+}
+function fitAll(anim){
+  const W=canvas.clientWidth, H=canvas.clientHeight, iw=lbImg.naturalWidth, ih=lbImg.naturalHeight;
+  LB.s = Math.min(W/iw, H/ih)*0.95; LB.x=(W-iw*LB.s)/2; LB.y=(H-ih*LB.s)/2; apply(anim);
+}
+function fitWidth(anim){
+  const W=canvas.clientWidth, iw=lbImg.naturalWidth;
+  LB.s = W/iw*0.96; LB.x=(W-iw*LB.s)/2; LB.y=20; apply(anim);
+}
+function focusRegion(r, anim){
+  const W=canvas.clientWidth, H=canvas.clientHeight, iw=lbImg.naturalWidth, ih=lbImg.naturalHeight;
+  const rw=r[2]*iw, rh=r[3]*ih;
+  LB.s = Math.min(W/rw, H/rh)*0.92;
+  LB.x = W/2-(r[0]*iw+rw/2)*LB.s; LB.y = H/2-(r[1]*ih+rh/2)*LB.s; apply(anim);
+}
+function zoomAt(f, px, py, anim){
+  const ns = Math.max(0.05, Math.min(LB.s*f, 6));
+  LB.x = px-(px-LB.x)*(ns/LB.s); LB.y = py-(py-LB.y)*(ns/LB.s); LB.s = ns; apply(anim);
+}
+function renderLB(region){
+  const cfg = FIGS[LB.fig], v = cfg.views[LB.view];
+  document.getElementById("lbTitle").textContent = cfg.title;
+  document.getElementById("lbTabs").innerHTML = cfg.views.length>1 ? cfg.views.map((x,i)=>`<button data-v="${i}" class="${i===LB.view?'on':''}">${x.label}</button>`).join("") : "";
+  document.getElementById("lbRegions").innerHTML = (v.regions||[]).map((x,i)=>`<button data-r="${i}" class="${x.change?'change':''}">⌕ ${x.label}</button>`).join("");
+  const go2 = ()=>{ fitAll(false); if(region!=null && v.regions && v.regions[region]) setTimeout(()=>focusRegion(v.regions[region].r, true), 60); };
+  if (lbImg.getAttribute("src")===v.src && lbImg.complete) go2(); else { lbImg.onload = go2; lbImg.src = v.src; }
+}
+function openLB(fig, view, region){
+  LB.fig=fig; LB.view=view; lb.classList.add("on"); renderLB(region);
+}
+function closeLB(){ lb.classList.remove("on"); }
+document.getElementById("lbTabs").onclick = e=>{const b=e.target.closest("button"); if(!b) return; LB.view=+b.dataset.v;
+  const el=document.querySelector(`.fig[data-fig="${LB.fig}"]`); if(el){el._view=LB.view; el.querySelectorAll(".figtabs button")[LB.view]?.click();} renderLB(null);};
+document.getElementById("lbRegions").onclick = e=>{const b=e.target.closest("button"); if(!b) return; focusRegion(FIGS[LB.fig].views[LB.view].regions[+b.dataset.r].r, true);};
+document.getElementById("zIn").onclick = ()=>zoomAt(1.35, canvas.clientWidth/2, canvas.clientHeight/2, true);
+document.getElementById("zOut").onclick = ()=>zoomAt(1/1.35, canvas.clientWidth/2, canvas.clientHeight/2, true);
+document.getElementById("zFit").onclick = ()=>fitAll(true);
+document.getElementById("zWidth").onclick = ()=>fitWidth(true);
+document.getElementById("lbClose").onclick = closeLB;
+canvas.addEventListener("wheel", e=>{e.preventDefault(); const b=canvas.getBoundingClientRect();
+  zoomAt(Math.exp(-e.deltaY*0.0015), e.clientX-b.left, e.clientY-b.top, false);}, {passive:false});
+let drag=null;
+canvas.addEventListener("pointerdown", e=>{drag={x:e.clientX,y:e.clientY,ox:LB.x,oy:LB.y}; canvas.setPointerCapture(e.pointerId); canvas.classList.add("drag");});
+canvas.addEventListener("pointermove", e=>{if(!drag) return; LB.x=drag.ox+e.clientX-drag.x; LB.y=drag.oy+e.clientY-drag.y; apply(false);});
+canvas.addEventListener("pointerup", ()=>{drag=null; canvas.classList.remove("drag");});
+canvas.addEventListener("dblclick", e=>{const b=canvas.getBoundingClientRect(); zoomAt(1.8, e.clientX-b.left, e.clientY-b.top, true);});
+
+/* ---------- 鍵盤與按鈕 ---------- */
+function toggleFS(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+addEventListener("keydown", e=>{
+  if (lb.classList.contains("on")){
+    if (e.key==="Escape") closeLB();
+    else if (e.key==="+"||e.key==="=") document.getElementById("zIn").click();
+    else if (e.key==="-") document.getElementById("zOut").click();
+    else if (e.key==="0") fitAll(true);
+    else if (e.key==="w"||e.key==="W") fitWidth(true);
+    return;
+  }
+  if (["ArrowRight","PageDown"," ","Enter"].includes(e.key)){ e.preventDefault(); go(cur+1); }
+  else if (["ArrowLeft","PageUp","Backspace"].includes(e.key)){ e.preventDefault(); go(cur-1); }
+  else if (e.key==="Home") go(0);
+  else if (e.key==="End") go(slides.length-1);
+  else if (e.key==="f"||e.key==="F") toggleFS();
+  else if (e.key==="n"||e.key==="N") document.getElementById("notes").classList.toggle("on");
+  else if (e.key==="t"||e.key==="T") go(1);
+});
+document.getElementById("prev").onclick = ()=>go(cur-1);
+document.getElementById("next").onclick = ()=>go(cur+1);
+document.getElementById("tocbtn").onclick = ()=>go(1);
+document.getElementById("fs").onclick = toggleFS;
+
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
